@@ -1,10 +1,10 @@
-
 "use client";
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
 import { Search, MapPin, Filter, Sparkles, SlidersHorizontal, Map, Grid, Home, Building2, TrendingUp, Heart } from 'lucide-react';
 import Image from 'next/image';
 import { naturalLanguagePropertySearch } from '@/ai/flows/natural-language-property-search';

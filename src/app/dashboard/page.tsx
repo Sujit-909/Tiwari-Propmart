@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -6,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Heart, Clock, Calendar, Sparkles, TrendingUp, ChevronRight, FileCheck, Landmark } from 'lucide-react';
+import { Heart, Clock, Calendar, Sparkles, TrendingUp, ChevronRight, FileCheck, Landmark, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -20,10 +19,10 @@ export default function DashboardPage() {
         </div>
         <div className="flex gap-4">
           <Button variant="outline" className="gap-2">
-            <landmark className="w-4 h-4" /> Loan Eligibility
+            <Landmark className="w-4 h-4" /> Loan Eligibility
           </Button>
           <Button className="gap-2">
-            <sparkles className="w-4 h-4" /> Personalized Quiz
+            <Sparkles className="w-4 h-4" /> Personalized Quiz
           </Button>
         </div>
       </div>
