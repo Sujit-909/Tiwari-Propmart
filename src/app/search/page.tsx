@@ -103,7 +103,7 @@ export default function SearchPage() {
                   <option>AI Lifestyle Match</option>
                   <option>Price: Low to High</option>
                   <option>Price: High to Low</option>
-                </option>
+                </select>
               </div>
             </div>
 
