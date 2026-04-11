@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -44,8 +43,8 @@ export default function SearchPage() {
     setMounted(true);
     // Generate pins only on the client to avoid hydration mismatch
     const generatedPins = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
-      top: `${15 + Math.random() * 70}%`,
-      left: `${15 + Math.random() * 70}%`,
+      top: `${(15 + Math.random() * 70).toFixed(2)}%`,
+      left: `${(15 + Math.random() * 70).toFixed(2)}%`,
       price: (i + 2).toFixed(1)
     }));
     setPins(generatedPins);
