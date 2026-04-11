@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,17 @@ export default function SearchPage() {
   const [view, setView] = useState<'list' | 'map'>('list');
   const [nlQuery, setNlQuery] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
+  const [pins, setPins] = useState<{ top: string; left: string; price: number }[]>([]);
+
+  useEffect(() => {
+    // Generate pin positions only on the client to avoid hydration mismatch
+    const generatedPins = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
+      top: `${15 + Math.random() * 70}%`,
+      left: `${15 + Math.random() * 70}%`,
+      price: i + 2
+    }));
+    setPins(generatedPins);
+  }, []);
 
   const handleAiSearch = async () => {
     if (!nlQuery) return;
@@ -166,17 +177,17 @@ export default function SearchPage() {
                   fill 
                   className="object-cover opacity-60 grayscale"
                 />
-                {/* Random Pins */}
-                {[1,2,3,4,5,6,7,8].map(i => (
+                {/* Pins with stable positions generated on client */}
+                {pins.map((pin, i) => (
                   <div 
                     key={i}
                     className="absolute bg-white px-3 py-1.5 rounded-full shadow-lg border-2 border-primary text-primary font-bold text-sm cursor-pointer hover:scale-110 transition-transform"
                     style={{ 
-                      top: `${15 + Math.random() * 70}%`, 
-                      left: `${15 + Math.random() * 70}%` 
+                      top: pin.top, 
+                      left: pin.left 
                     }}
                   >
-                    ₹{i + 2}Cr
+                    ₹{pin.price}Cr
                   </div>
                 ))}
                 
