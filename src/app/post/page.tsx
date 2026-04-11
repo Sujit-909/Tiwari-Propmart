@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sparkles, Building2, Upload, CheckCircle2, MapPin, Landmark, ShieldCheck, Zap, Info, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Sparkles, Building2, Upload, CheckCircle2, MapPin, Landmark, ShieldCheck, Zap, Info, ArrowLeft, ArrowRight, TrendingUp, Map as MapIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 
@@ -128,7 +128,7 @@ export default function PostPropertyPage() {
                    </div>
                 </div>
                 <Card className="bg-slate-50 border-dashed border-2 p-10 text-center rounded-[2.5rem]">
-                   <Map className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                   <MapIcon className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                    <p className="text-muted-foreground font-medium">Map feature: Pin will be automatically captured using your GPS</p>
                 </Card>
               </div>

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -12,10 +12,15 @@ import { Badge } from '@/components/ui/badge';
 export default function LegalCheckPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [report, setReport] = useState<LegalHealthReportOutput | null>(null);
+  const [scanDate, setScanDate] = useState<string>('');
   const [formData, setFormData] = useState<LegalHealthReportInput>({
     propertyName: '',
     propertyAddress: ''
   });
+
+  useEffect(() => {
+    setScanDate(new Date().toLocaleDateString());
+  }, []);
 
   const handleGenerate = async () => {
     if (!formData.propertyName || !formData.propertyAddress) return;
@@ -93,7 +98,7 @@ export default function LegalCheckPage() {
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <div>
                     <CardTitle className="text-2xl">{report.reportSummary.split('.')[0]}</CardTitle>
-                    <CardDescription>Scan completed on {new Date().toLocaleDateString()}</CardDescription>
+                    <CardDescription>Scan completed on {scanDate}</CardDescription>
                   </div>
                   <Badge className={`px-4 py-1 text-sm font-bold border ${getRiskColor(report.riskScore)}`}>
                     {report.riskScore} Risk
