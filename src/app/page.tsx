@@ -18,7 +18,12 @@ import {
   Eye, 
   ShieldAlert, 
   SearchCheck,
-  Cpu
+  Cpu,
+  BarChart3,
+  Globe,
+  MessageSquare,
+  Video,
+  CheckCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,108 +32,106 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative min-h-[95vh] flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 hero-gradient" />
         <div className="container relative z-10 px-4 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-8 animate-in fade-in slide-in-from-top-4 duration-1000">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-8 animate-in fade-in slide-in-from-top-4 duration-1000">
             <Sparkles className="w-4 h-4 text-accent" />
             <span>Smart Real Estate. Powered by Navneet Group</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold font-headline text-white mb-6 leading-tight max-w-5xl mx-auto">
+          <h1 className="text-6xl md:text-8xl font-bold font-headline text-white mb-6 leading-tight max-w-5xl mx-auto tracking-tight">
             Find Smarter. <span className="text-accent">Live Better.</span>
           </h1>
-          <p className="text-xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
             Navneet Group ensures transparency, authenticity, and intelligent property solutions. Powered by AI-driven insights, verified listings, and a legacy of trust.
           </p>
 
           <div className="max-w-4xl mx-auto">
-            <div className="bg-white p-2 rounded-2xl shadow-2xl">
+            <div className="bg-white p-2.5 rounded-[2rem] shadow-2xl">
               <Tabs defaultValue="buy" className="w-full">
-                <TabsList className="bg-transparent border-b rounded-none w-full justify-start gap-8 px-6 pb-2">
-                  <TabsTrigger value="buy" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0">Buy</TabsTrigger>
-                  <TabsTrigger value="rent" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0">Rent</TabsTrigger>
-                  <TabsTrigger value="commercial" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0">Commercial</TabsTrigger>
-                  <TabsTrigger value="new-projects" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0">New Projects</TabsTrigger>
+                <TabsList className="bg-transparent border-b rounded-none w-full justify-start gap-8 px-8 pb-3">
+                  <TabsTrigger value="buy" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0 font-bold">Buy</TabsTrigger>
+                  <TabsTrigger value="rent" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0 font-bold">Rent</TabsTrigger>
+                  <TabsTrigger value="commercial" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0 font-bold">Commercial</TabsTrigger>
+                  <TabsTrigger value="new-projects" className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none shadow-none text-base px-0 font-bold">New Projects</TabsTrigger>
                 </TabsList>
                 <div className="p-4 flex flex-col md:flex-row gap-4 items-center">
                   <div className="relative flex-1 w-full">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground w-6 h-6" />
                     <Input 
-                      className="pl-12 h-14 text-lg border-none focus-visible:ring-0 placeholder:text-muted-foreground/60" 
+                      className="pl-14 h-16 text-xl border-none focus-visible:ring-0 placeholder:text-muted-foreground/50 rounded-2xl" 
                       placeholder="Try '3BHK near Bandra Kurla Complex under 5Cr with parking'" 
                     />
                   </div>
-                  <Button className="h-14 px-10 text-lg rounded-xl font-semibold shadow-lg shadow-primary/20 w-full md:w-auto">
+                  <Button className="h-16 px-12 text-xl rounded-2xl font-bold shadow-xl shadow-primary/30 w-full md:w-auto transition-transform hover:scale-105 active:scale-95">
                     AI Search
                   </Button>
                 </div>
               </Tabs>
             </div>
+            <p className="mt-6 text-white/60 text-sm flex items-center justify-center gap-2">
+               <ShieldCheck className="w-4 h-4 text-accent" /> 100% RERA Verified & Authentic Listings
+            </p>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-white border-b">
+      <section className="py-16 bg-white border-b">
         <div className="container px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-3xl font-bold font-headline text-primary mb-1">35L+</div>
-              <div className="text-sm text-muted-foreground">Verified Listings</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold font-headline text-primary mb-1">850+</div>
-              <div className="text-sm text-muted-foreground">Cities Across India</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold font-headline text-primary mb-1">2.1Cr+</div>
-              <div className="text-sm text-muted-foreground">Trusted Users</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold font-headline text-primary mb-1">100%</div>
-              <div className="text-sm text-muted-foreground">Transparency Commitment</div>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+            {[
+              { val: "35L+", label: "Verified Listings" },
+              { val: "850+", label: "Cities Covered" },
+              { val: "2.1Cr+", label: "Trusted Users" },
+              { val: "100%", label: "Transparency" }
+            ].map((stat, i) => (
+              <div key={i} className="text-center group">
+                <div className="text-4xl md:text-5xl font-bold font-headline text-primary mb-2 group-hover:scale-110 transition-transform">{stat.val}</div>
+                <div className="text-sm font-bold text-muted-foreground uppercase tracking-widest">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Vision & Mission Section */}
-      <section className="py-24 bg-slate-50">
-        <div className="container px-4">
+      <section className="py-32 bg-slate-50 relative overflow-hidden">
+        <div className="container px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <Card className="border-none shadow-xl bg-primary text-white p-10 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-700" />
+            <Card className="border-none shadow-2xl bg-primary text-white p-12 relative overflow-hidden group rounded-[3rem]">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 group-hover:scale-150 transition-transform duration-1000" />
               <div className="relative z-10">
-                <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6">
-                  <Eye className="w-8 h-8 text-white" />
+                <div className="w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center mb-8">
+                  <Eye className="w-10 h-10 text-white" />
                 </div>
-                <h2 className="text-3xl font-bold font-headline mb-4 flex items-center gap-2">
-                  Our Vision 🌟
+                <h2 className="text-4xl font-bold font-headline mb-6 flex items-center gap-3">
+                  Our Vision <span className="animate-pulse">🌟</span>
                 </h2>
-                <p className="text-xl text-white/80 leading-relaxed">
+                <p className="text-2xl text-white/90 leading-relaxed font-light">
                   To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
                 </p>
               </div>
             </Card>
 
-            <Card className="border-none shadow-xl bg-white p-10">
-              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary">
-                <Target className="w-8 h-8" />
+            <Card className="border-none shadow-2xl bg-white p-12 rounded-[3rem]">
+              <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-8 text-primary">
+                <Target className="w-10 h-10" />
               </div>
-              <h2 className="text-3xl font-bold font-headline mb-6 flex items-center gap-2">
+              <h2 className="text-4xl font-bold font-headline mb-8 flex items-center gap-3">
                 Our Mission 🎯
               </h2>
-              <ul className="space-y-4">
+              <ul className="space-y-6">
                 {[
-                  "Eliminate fake listings and build a fully verified property marketplace",
-                  "Empower users with AI-driven insights and data-backed decisions",
+                  "Eliminate fake listings with a fully verified marketplace",
+                  "Empower users with AI-driven, data-backed decisions",
                   "Simplify the property journey from search to closure",
-                  "Connect buyers, sellers, and professionals on a single integrated platform",
-                  "Deliver a secure, efficient, and technology-first experience"
+                  "Integrate professionals on a single unified platform",
+                  "Deliver a secure, technology-first experience"
                 ].map((item, i) => (
-                  <li key={i} className="flex gap-3 text-muted-foreground">
-                    <div className="w-2 h-2 rounded-full bg-primary mt-2 shrink-0" />
-                    <span className="text-lg">{item}</span>
+                  <li key={i} className="flex gap-4 text-slate-600 group">
+                    <div className="w-3 h-3 rounded-full bg-primary mt-2.5 shrink-0 group-hover:scale-150 transition-transform" />
+                    <span className="text-xl font-medium">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -138,125 +141,126 @@ export default function LandingPage() {
       </section>
 
       {/* Differentiators Section */}
-      <section className="py-24 bg-white">
+      <section className="py-32 bg-white">
         <div className="container px-4">
-          <div className="text-center mb-16">
-            <Badge variant="outline" className="mb-4 py-1.5 px-4 bg-primary/5 text-primary border-primary/20">
-              Why Choose Us
+          <div className="text-center mb-20">
+            <Badge variant="outline" className="mb-6 py-2 px-6 bg-primary/5 text-primary border-primary/20 text-sm font-bold uppercase tracking-widest">
+              Why Choose Navneet Group
             </Badge>
-            <h2 className="text-4xl md:text-5xl font-bold font-headline mb-4">Our Key <span className="text-primary">Differentiators</span></h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
+            <h2 className="text-5xl md:text-6xl font-bold font-headline mb-6 tracking-tight">Our Key <span className="text-primary">Differentiators</span></h2>
+            <p className="text-muted-foreground text-xl max-w-3xl mx-auto font-light">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-lg hover:shadow-2xl transition-all p-8">
-              <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-primary mb-6">
-                <Cpu className="w-8 h-8" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="border-none shadow-xl hover:shadow-2xl transition-all p-10 rounded-[2.5rem] group hover:-translate-y-2">
+              <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-colors">
+                <Cpu className="w-9 h-9" />
               </div>
-              <h3 className="text-xl font-bold mb-3">🧠 Intelligence First</h3>
-              <p className="text-muted-foreground mb-4">AI-powered property scoring, price trends, and demand insights based on real-time behavior.</p>
-              <ul className="text-sm text-slate-500 space-y-2">
-                <li className="flex items-center gap-2"><Sparkles className="w-3.5 h-3.5 text-primary" /> Smart behavior-based picks</li>
-                <li className="flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5 text-primary" /> Predictive price trends</li>
+              <h3 className="text-2xl font-bold mb-4">🧠 Intelligence First</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">AI property scoring, price trends, and demand insights based on real-time behavior.</p>
+              <ul className="text-sm text-slate-500 space-y-3 font-medium">
+                <li className="flex items-center gap-3"><Sparkles className="w-4 h-4 text-primary" /> Smart behavior-based picks</li>
+                <li className="flex items-center gap-3"><TrendingUp className="w-4 h-4 text-primary" /> Predictive price trends</li>
               </ul>
             </Card>
 
-            <Card className="border-none shadow-lg hover:shadow-2xl transition-all p-8">
-              <div className="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 mb-6">
-                <ShieldCheck className="w-8 h-8" />
+            <Card className="border-none shadow-xl hover:shadow-2xl transition-all p-10 rounded-[2.5rem] group hover:-translate-y-2">
+              <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 mb-8 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                <ShieldCheck className="w-9 h-9" />
               </div>
-              <h3 className="text-xl font-bold mb-3">🔐 Trust & Transparency</h3>
-              <p className="text-muted-foreground mb-4">Verified listings and sellers with advanced document validation and risk scoring.</p>
-              <ul className="text-sm text-slate-500 space-y-2">
-                <li className="flex items-center gap-2"><ShieldAlert className="w-3.5 h-3.5 text-green-600" /> Fraud identification</li>
-                <li className="flex items-center gap-2"><SearchCheck className="w-3.5 h-3.5 text-green-600" /> Document validation</li>
+              <h3 className="text-2xl font-bold mb-4">🔐 Trust & Transparency</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Verified listings and sellers with advanced document validation and risk scoring.</p>
+              <ul className="text-sm text-slate-500 space-y-3 font-medium">
+                <li className="flex items-center gap-3"><ShieldAlert className="w-4 h-4 text-green-600" /> Fraud identification</li>
+                <li className="flex items-center gap-3"><SearchCheck className="w-4 h-4 text-green-600" /> Document validation</li>
               </ul>
             </Card>
 
-            <Card className="border-none shadow-lg hover:shadow-2xl transition-all p-8">
-              <div className="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600 mb-6">
-                <Search className="w-8 h-8" />
+            <Card className="border-none shadow-xl hover:shadow-2xl transition-all p-10 rounded-[2.5rem] group hover:-translate-y-2">
+              <div className="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-orange-600 mb-8 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                <BarChart3 className="w-9 h-9" />
               </div>
-              <h3 className="text-xl font-bold mb-3">🔍 Advanced Search</h3>
-              <p className="text-muted-foreground mb-4">AI-based natural language and map search with deep filters for precise results.</p>
-              <ul className="text-sm text-slate-500 space-y-2">
-                <li className="flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-orange-600" /> Conversational queries</li>
-                <li className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-orange-600" /> Map-based discovery</li>
+              <h3 className="text-2xl font-bold mb-4">📊 Data Decisions</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Locality insights, price trends, and rental yield analytics for smart investments.</p>
+              <ul className="text-sm text-slate-500 space-y-3 font-medium">
+                <li className="flex items-center gap-3"><Globe className="w-4 h-4 text-orange-600" /> Historical property data</li>
+                <li className="flex items-center gap-3"><TrendingUp className="w-4 h-4 text-orange-600" /> Investment analytics</li>
+              </ul>
+            </Card>
+
+            <Card className="border-none shadow-xl hover:shadow-2xl transition-all p-10 rounded-[2.5rem] group hover:-translate-y-2">
+              <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 mb-8 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                <MessageSquare className="w-9 h-9" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4">🤝 Complete Ecosystem</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Agents, builders, and service providers all integrated into one secure platform.</p>
+              <ul className="text-sm text-slate-500 space-y-3 font-medium">
+                <li className="flex items-center gap-3"><Video className="w-4 h-4 text-purple-600" /> Immersive virtual tours</li>
+                <li className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-purple-600" /> End-to-end journey</li>
               </ul>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* Featured Listings */}
-      <section className="py-24 bg-slate-50">
+      {/* Why Choose Us - Features Grid */}
+      <section className="py-32 bg-slate-900 text-white">
         <div className="container px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4">Handpicked <span className="text-primary">Featured Properties</span></h2>
-            <p className="text-muted-foreground">Curated by our AI and verified by Navneet Group for authenticity.</p>
+          <div className="max-w-4xl mb-20">
+            <h2 className="text-5xl font-bold font-headline mb-8">Why Choose <span className="text-accent">Navneet Group</span></h2>
+            <p className="text-xl text-slate-400 font-light">We are committed to delivering a smarter, safer, and more transparent property experience for every user.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="group overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all bg-white">
-                <div className="relative h-64 overflow-hidden">
-                  <Image 
-                    src={`https://picsum.photos/seed/prop${i}/800/600`} 
-                    alt="Property" 
-                    fill 
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 flex gap-2">
-                    <span className="bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold shadow-sm">FOR SALE</span>
-                    <span className="bg-primary px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm">VERIFIED</span>
-                  </div>
-                  <div className="absolute bottom-4 left-4">
-                    <div className="bg-accent text-white px-3 py-1 rounded-lg text-sm font-bold flex items-center gap-1 shadow-lg">
-                      <Sparkles className="w-4 h-4" /> 94% Match
-                    </div>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {[
+              { t: "100% Verified Listings", d: "No fake or misleading properties—only authentic and validated listings." },
+              { t: "Smarter Decisions with AI", d: "Get insights on pricing, demand, and property value before making a move." },
+              { t: "Faster & Easier Journey", d: "From search to site visit to closure—all managed seamlessly." },
+              { t: "Transparent & Secure", d: "Clear information, verified documents, and safe communication channels." },
+              { t: "Access to Verified Experts", d: "Connect with trusted agents, builders, and property managers." },
+              { t: "Advanced Experience", d: "AI search, map-based exploration, and intelligent recommendations." }
+            ].map((feature, i) => (
+              <div key={i} className="flex gap-6 border-l border-slate-700 pl-8 py-4 hover:border-accent transition-colors">
+                <div className="text-accent text-2xl font-bold">0{i+1}</div>
+                <div>
+                  <h4 className="text-2xl font-bold mb-2">{feature.t}</h4>
+                  <p className="text-slate-400 leading-relaxed">{feature.d}</p>
                 </div>
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2">
-                    <MapPin className="w-4 h-4 text-primary" />
-                    Bandra West, Mumbai
-                  </div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Premium 3BHK by Navneet Group</h3>
-                  <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1"><Building2 className="w-4 h-4" /> 1850 sq.ft</span>
-                    <span className="flex items-center gap-1"><Home className="w-4 h-4" /> 3 BHK</span>
-                  </div>
-                  <div className="flex items-center justify-between pt-4 border-t">
-                    <div className="text-2xl font-bold text-primary">₹ 4.85 Cr</div>
-                    <Button variant="outline" size="sm">Details</Button>
-                  </div>
-                </CardContent>
-              </Card>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Positioning Statement */}
+      <section className="py-24 bg-accent text-white">
+        <div className="container px-4 text-center">
+          <p className="text-3xl md:text-4xl font-headline font-bold max-w-5xl mx-auto leading-tight italic">
+            "Navneet Group is committed to transforming real estate through innovation, trust, and intelligence—delivering a smarter, safer, and more transparent property experience for every user."
+          </p>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-20">
+      <footer className="bg-slate-950 text-white py-24">
         <div className="container px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
             <div className="col-span-1 md:col-span-1">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                  <Sparkles className="text-white w-6 h-6" />
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center">
+                  <Sparkles className="text-white w-7 h-7" />
                 </div>
-                <span className="text-2xl font-bold font-headline">
+                <span className="text-3xl font-bold font-headline">
                   Navneet<span className="text-accent">Group</span>
                 </span>
               </div>
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">
+              <p className="text-slate-400 text-sm leading-relaxed mb-8">
                 PropVerse AI, a Navneet Group initiative, is India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
               </p>
             </div>
             <div>
-              <h4 className="font-bold text-lg mb-6">Platform</h4>
-              <ul className="space-y-4 text-slate-400 text-sm">
+              <h4 className="font-bold text-xl mb-8">Platform</h4>
+              <ul className="space-y-4 text-slate-400 text-base">
                 <li><Link href="/search" className="hover:text-white transition-colors">Buy Property</Link></li>
                 <li><Link href="/search?type=rent" className="hover:text-white transition-colors">Rent Home</Link></li>
                 <li><Link href="/new-projects" className="hover:text-white transition-colors">New Projects</Link></li>
@@ -264,28 +268,29 @@ export default function LandingPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-lg mb-6">AI Solutions</h4>
-              <ul className="space-y-4 text-slate-400 text-sm">
+              <h4 className="font-bold text-xl mb-8">Navneet Solutions</h4>
+              <ul className="space-y-4 text-slate-400 text-base">
+                <li><Link href="/agents" className="hover:text-white transition-colors">Verified Agents</Link></li>
+                <li><Link href="/services" className="hover:text-white transition-colors">Service Marketplace</Link></li>
+                <li><Link href="/insights" className="hover:text-white transition-colors">Market Insights</Link></li>
                 <li><Link href="/ai-valuation" className="hover:text-white transition-colors">Price Predictor</Link></li>
-                <li><Link href="/legal-check" className="hover:text-white transition-colors">Legal Health Report</Link></li>
-                <li><Link href="/interior-ai" className="hover:text-white transition-colors">Interior Design AI</Link></li>
-                <li><Link href="/lifestyle-quiz" className="hover:text-white transition-colors">Lifestyle Matcher</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-lg mb-6">Newsletter</h4>
-              <p className="text-slate-400 text-sm mb-4">Join the legacy of trust. Get curated AI picks and market trends.</p>
+              <h4 className="font-bold text-xl mb-8">Contact Us</h4>
+              <p className="text-slate-400 text-sm mb-6">Join the legacy of trust. Stay updated with the latest market trends.</p>
               <div className="flex gap-2">
-                <Input className="bg-slate-800 border-slate-700 text-white" placeholder="Email Address" />
-                <Button className="bg-accent hover:bg-accent/90">Join</Button>
+                <Input className="bg-slate-800 border-slate-700 text-white h-12 rounded-xl" placeholder="Email Address" />
+                <Button className="bg-accent hover:bg-accent/90 h-12 px-6 rounded-xl">Subscribe</Button>
               </div>
             </div>
           </div>
-          <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
-            <p>© 2024 Navneet Group Real Estate. All rights reserved.</p>
-            <div className="flex gap-8">
+          <div className="pt-10 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-sm">
+            <p>© 2024 Navneet Group Real Estate. Built with Trust & Intelligence.</p>
+            <div className="flex gap-10">
               <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white">Terms of Service</Link>
+              <Link href="/sitemap" className="hover:text-white">Sitemap</Link>
             </div>
           </div>
         </div>

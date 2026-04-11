@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Search, Map, User, Bell, Menu, PlusCircle, Sparkles } from 'lucide-react';
+import { Search, Map, User, Bell, Menu, PlusCircle, Sparkles, BookOpen, Users, Briefcase } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import {
   DropdownMenu,
@@ -18,10 +19,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    
-    // Check initial scroll position
     handleScroll();
-    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -38,14 +36,21 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <Link href="/search" className="hover:text-primary transition-colors">Buy</Link>
-          <Link href="/search?type=rent" className="hover:text-primary transition-colors">Rent</Link>
+        <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <Link href="/search" className="hover:text-primary transition-colors">Buy/Rent</Link>
           <Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link>
-          <Link href="/ai-valuation" className="flex items-center gap-1.5 text-accent font-semibold">
+          <Link href="/agents" className="hover:text-primary transition-colors flex items-center gap-1">
+            <Users className="w-4 h-4" /> Find Agent
+          </Link>
+          <Link href="/services" className="hover:text-primary transition-colors flex items-center gap-1">
+            <Briefcase className="w-4 h-4" /> Services
+          </Link>
+          <Link href="/insights" className="hover:text-primary transition-colors flex items-center gap-1">
+            <BookOpen className="w-4 h-4" /> Insights
+          </Link>
+          <Link href="/ai-valuation" className="text-accent font-semibold hover:opacity-80 transition-opacity">
             AI Valuation
           </Link>
-          <Link href="/legal-check" className="hover:text-primary transition-colors">Legal Health</Link>
         </div>
 
         <div className="flex items-center gap-3">
@@ -60,7 +65,7 @@ export default function Navbar() {
           </Link>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" className="rounded-full">
+              <Button variant="outline" size="icon" className="rounded-full overflow-hidden">
                 <User className="w-5 h-5" />
               </Button>
             </DropdownMenuTrigger>
@@ -68,10 +73,10 @@ export default function Navbar() {
               <DropdownMenuItem asChild><Link href="/dashboard">My Dashboard</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/shortlisted">Shortlisted</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link href="/scheduled-visits">Scheduled Visits</Link></DropdownMenuItem>
-              <DropdownMenuItem className="text-destructive">Logout</DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive font-medium">Logout</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="ghost" size="icon" className="md:hidden">
+          <Button variant="ghost" size="icon" className="lg:hidden">
             <Menu className="w-6 h-6" />
           </Button>
         </div>
