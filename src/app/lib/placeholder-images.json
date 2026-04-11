@@ -1,0 +1,53 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Modern luxury apartment building with glass facade",
+      "imageUrl": "https://picsum.photos/seed/propverse-hero/1920/1080",
+      "imageHint": "modern apartment"
+    },
+    {
+      "id": "apt-1",
+      "description": "3BHK Luxury Apartment in Bandra",
+      "imageUrl": "https://picsum.photos/seed/apt1/800/600",
+      "imageHint": "luxury apartment"
+    },
+    {
+      "id": "apt-2",
+      "description": "Modern Penthouse in Gurgaon",
+      "imageUrl": "https://picsum.photos/seed/apt2/800/600",
+      "imageHint": "modern penthouse"
+    },
+    {
+      "id": "apt-3",
+      "description": "Cozy Studio in Bengaluru",
+      "imageUrl": "https://picsum.photos/seed/apt3/800/600",
+      "imageHint": "studio apartment"
+    },
+    {
+      "id": "villa-1",
+      "description": "Premium Villa in Goa",
+      "imageUrl": "https://picsum.photos/seed/villa1/800/600",
+      "imageHint": "luxury villa"
+    },
+    {
+      "id": "office-1",
+      "description": "Corporate Office Space in BKC",
+      "imageUrl": "https://picsum.photos/seed/office1/800/600",
+      "imageHint": "office space"
+    },
+    {
+      "id": "agent-1",
+      "description": "Professional real estate agent portrait",
+      "imageUrl": "https://picsum.photos/seed/agent1/400/400",
+      "imageHint": "professional person"
+    },
+    {
+      "id": "floorplan-1",
+      "description": "Standard 3BHK floor plan",
+      "imageUrl": "https://picsum.photos/seed/fp1/1200/800",
+      "imageHint": "floor plan"
+    }
+  ]
+}
