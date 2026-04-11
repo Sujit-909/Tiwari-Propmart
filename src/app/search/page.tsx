@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -31,19 +31,18 @@ export default function SearchPage() {
   const [nlQuery, setNlQuery] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [pins, setPins] = useState<{top: string, left: string, price: string}[]>([]);
 
   useEffect(() => {
     setMounted(true);
-  }, []);
-
-  const pins = useMemo(() => {
-    if (!mounted) return [];
-    return [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
+    // Generate pins only on the client to avoid hydration mismatch
+    const generatedPins = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
       top: `${15 + Math.random() * 70}%`,
       left: `${15 + Math.random() * 70}%`,
       price: (i + 2).toFixed(1)
     }));
-  }, [mounted]);
+    setPins(generatedPins);
+  }, []);
 
   const handleAiSearch = async () => {
     if (!nlQuery) return;
@@ -55,6 +54,10 @@ export default function SearchPage() {
       setIsAiLoading(false);
     }
   };
+
+  if (!mounted) {
+    return null; // Prevent initial flash or mismatch during hydration
+  }
 
   return (
     <div className="pt-24 min-h-screen bg-background flex flex-col">
@@ -227,7 +230,7 @@ export default function SearchPage() {
                   fill 
                   className="object-cover opacity-70 grayscale-[30%]"
                 />
-                {mounted && pins.map((pin, i) => (
+                {pins.map((pin, i) => (
                   <div 
                     key={i}
                     className="absolute bg-white px-4 py-2 rounded-full shadow-2xl border-2 border-primary text-primary font-black text-sm cursor-pointer hover:scale-125 transition-all hover:z-50 group"
