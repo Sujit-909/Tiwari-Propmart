@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Search, MapPin, Filter, Sparkles, SlidersHorizontal, Map, Grid, Home, Building2, TrendingUp, Heart } from 'lucide-react';
+import { Search, MapPin, Filter, Sparkles, SlidersHorizontal, Map, Grid, Building2, TrendingUp, Heart } from 'lucide-react';
 import Image from 'next/image';
 import { naturalLanguagePropertySearch } from '@/ai/flows/natural-language-property-search';
 
@@ -14,19 +14,21 @@ export default function SearchPage() {
   const [view, setView] = useState<'list' | 'map'>('list');
   const [nlQuery, setNlQuery] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
-  const [pins, setPins] = useState<{ top: string; left: string; price: number }[]>([]);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    // Generate pin positions only on the client to avoid hydration mismatch
-    const generatedPins = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
+  }, []);
+
+  // Generate stable pin positions on client mount to avoid hydration mismatch
+  const pins = useMemo(() => {
+    if (!mounted) return [];
+    return [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
       top: `${15 + Math.random() * 70}%`,
       left: `${15 + Math.random() * 70}%`,
       price: i + 2
     }));
-    setPins(generatedPins);
-  }, []);
+  }, [mounted]);
 
   const handleAiSearch = async () => {
     if (!nlQuery) return;
@@ -34,7 +36,6 @@ export default function SearchPage() {
     try {
       const filters = await naturalLanguagePropertySearch({ query: nlQuery });
       console.log("Extracted filters:", filters);
-      // In a real app, this would update the search result set
     } finally {
       setIsAiLoading(false);
     }
@@ -42,8 +43,7 @@ export default function SearchPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-background flex flex-col">
-      {/* Search Header */}
-      <div className="bg-white border-b py-6 sticky top-[64px] z-40">
+      <div className="bg-white border-b py-6 sticky top-[64px] z-40 shadow-sm">
         <div className="container px-4">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
@@ -93,12 +93,18 @@ export default function SearchPage() {
       </div>
 
       <div className="flex-1 flex overflow-hidden">
-        {/* Results Area */}
         <div className={`flex-1 overflow-y-auto p-6 ${view === 'map' ? 'hidden md:block md:max-w-xl lg:max-w-2xl' : ''}`}>
           <div className="container mx-auto">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-xl font-bold font-headline">842 Properties Found in Mumbai</h2>
-              <SelectSort />
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">Sort by:</span>
+                <select className="bg-transparent text-sm font-bold focus:outline-none cursor-pointer">
+                  <option>AI Lifestyle Match</option>
+                  <option>Price: Low to High</option>
+                  <option>Price: High to Low</option>
+                </option>
+              </div>
             </div>
 
             <div className="space-y-6">
@@ -111,7 +117,7 @@ export default function SearchPage() {
                       fill 
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                    <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors shadow-sm">
                       <Heart className="w-5 h-5" />
                     </button>
                     <div className="absolute bottom-4 left-4">
@@ -151,8 +157,10 @@ export default function SearchPage() {
                     
                     <div className="flex items-center justify-between pt-4 border-t mt-4">
                       <div className="flex items-center gap-2">
-                        <Image src="https://picsum.photos/seed/agent/100/100" width={32} height={32} className="rounded-full" alt="Agent" />
-                        <div className="text-xs">
+                        <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+                          <Image src="https://picsum.photos/seed/agent/100/100" width={32} height={32} alt="Agent" />
+                        </div>
+                        <div className="text-[10px]">
                           <p className="font-bold">Siddharth M.</p>
                           <p className="text-muted-foreground">Premium Agent</p>
                         </div>
@@ -169,10 +177,8 @@ export default function SearchPage() {
           </div>
         </div>
 
-        {/* Map Area */}
         <div className={`flex-1 relative bg-slate-200 ${view === 'list' ? 'hidden' : 'block'}`}>
           <div className="absolute inset-0 flex items-center justify-center text-slate-400">
-             {/* Mock Map View */}
              <div className="relative w-full h-full bg-[#EBF1F6]">
                 <Image 
                   src="https://picsum.photos/seed/mapview/1200/800" 
@@ -180,7 +186,6 @@ export default function SearchPage() {
                   fill 
                   className="object-cover opacity-60 grayscale"
                 />
-                {/* Pins with stable positions generated on client */}
                 {mounted && pins.map((pin, i) => (
                   <div 
                     key={i}
@@ -208,20 +213,6 @@ export default function SearchPage() {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function SelectSort() {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm text-muted-foreground">Sort by:</span>
-      <select className="bg-transparent text-sm font-bold focus:outline-none cursor-pointer">
-        <option>AI Lifestyle Match</option>
-        <option>Price: Low to High</option>
-        <option>Price: High to Low</option>
-        <option>Most Recent</option>
-      </select>
     </div>
   );
 }
