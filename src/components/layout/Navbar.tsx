@@ -1,9 +1,8 @@
-
 "use client";
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Search, Map, User, Bell, Menu, PlusCircle, Sparkles, BookOpen, Users, Briefcase } from 'lucide-react';
+import { Search, Map, User, Bell, Menu, PlusCircle, Sparkles, BookOpen, Users, Briefcase, Landmark } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import {
   DropdownMenu,
@@ -41,6 +40,9 @@ export default function Navbar() {
           <Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link>
           <Link href="/agents" className="hover:text-primary transition-colors flex items-center gap-1">
             <Users className="w-4 h-4" /> Find Agent
+          </Link>
+          <Link href="/loan-eligibility" className="hover:text-primary transition-colors flex items-center gap-1">
+            <Landmark className="w-4 h-4" /> Loans
           </Link>
           <Link href="/services" className="hover:text-primary transition-colors flex items-center gap-1">
             <Briefcase className="w-4 h-4" /> Services

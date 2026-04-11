@@ -18,12 +18,16 @@ export default function DashboardPage() {
           <p className="text-muted-foreground">Here's what's happening with your property search.</p>
         </div>
         <div className="flex gap-4">
-          <Button variant="outline" className="gap-2">
-            <Landmark className="w-4 h-4" /> Loan Eligibility
-          </Button>
-          <Button className="gap-2">
-            <Sparkles className="w-4 h-4" /> Personalized Quiz
-          </Button>
+          <Link href="/loan-eligibility">
+            <Button variant="outline" className="gap-2">
+              <Landmark className="w-4 h-4" /> Loan Eligibility
+            </Button>
+          </Link>
+          <Link href="/lifestyle-quiz">
+            <Button className="gap-2">
+              <Sparkles className="w-4 h-4" /> Personalized Quiz
+            </Button>
+          </Link>
         </div>
       </div>
 
@@ -33,8 +37,8 @@ export default function DashboardPage() {
           <Card className="border-none shadow-md overflow-hidden">
             <CardHeader className="bg-primary text-white pb-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full border-2 border-white/20 overflow-hidden">
-                   <Image src="https://picsum.photos/seed/user/100/100" width={48} height={48} alt="User" />
+                <div className="w-12 h-12 rounded-full border-2 border-white/20 overflow-hidden relative">
+                   <Image src="https://picsum.photos/seed/user/100/100" fill alt="User" className="object-cover" />
                 </div>
                 <div>
                   <div className="font-bold">Rahul Sharma</div>
@@ -51,15 +55,15 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="p-0">
                <nav className="flex flex-col">
-                 <Link href="#" className="p-4 border-b hover:bg-slate-50 flex items-center justify-between text-sm font-medium">
+                 <Link href="/shortlisted" className="p-4 border-b hover:bg-slate-50 flex items-center justify-between text-sm font-medium">
                     <span className="flex items-center gap-3"><Heart className="w-4 h-4 text-primary" /> Shortlisted</span>
                     <Badge variant="secondary">12</Badge>
                  </Link>
-                 <Link href="#" className="p-4 border-b hover:bg-slate-50 flex items-center justify-between text-sm font-medium">
+                 <Link href="/scheduled-visits" className="p-4 border-b hover:bg-slate-50 flex items-center justify-between text-sm font-medium">
                     <span className="flex items-center gap-3"><Calendar className="w-4 h-4 text-primary" /> Visits</span>
                     <Badge variant="secondary">3</Badge>
                  </Link>
-                 <Link href="#" className="p-4 border-b hover:bg-slate-50 flex items-center justify-between text-sm font-medium">
+                 <Link href="/legal-check" className="p-4 border-b hover:bg-slate-50 flex items-center justify-between text-sm font-medium">
                     <span className="flex items-center gap-3"><FileCheck className="w-4 h-4 text-primary" /> Legal Reports</span>
                     <Badge variant="secondary">4</Badge>
                  </Link>
@@ -74,7 +78,9 @@ export default function DashboardPage() {
                 </div>
                 <h4 className="font-bold mb-2">Loan Eligibility</h4>
                 <p className="text-xs text-muted-foreground mb-4">You are pre-approved for loans up to ₹ 4.5 Cr across 8 major banks.</p>
-                <Button variant="outline" size="sm" className="w-full text-xs">View Offers</Button>
+                <Link href="/loan-eligibility">
+                  <Button variant="outline" size="sm" className="w-full text-xs">View Offers</Button>
+                </Link>
              </CardContent>
           </Card>
         </div>
