@@ -34,7 +34,8 @@ import {
   CheckCircle2,
   LayoutGrid,
   ShieldAlert,
-  HelpCircle
+  HelpCircle,
+  Filter
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
