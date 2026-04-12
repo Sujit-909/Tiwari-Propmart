@@ -48,7 +48,7 @@ export default function LoanEligibilityPage() {
     const r = calcRate / (12 * 100);
     const n = calcTenure * 12;
     
-    if (r === 0) return { emi: p / n, totalAmount: p, totalInterest: 0 };
+    if (r === 0) return { emi: p / n, totalAmount: p, totalInterest: 0, principal: p };
     
     const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
     const totalAmount = emi * n;
@@ -60,6 +60,44 @@ export default function LoanEligibilityPage() {
       totalInterest: Math.round(totalInterest),
       principal: p
     };
+  }, [calcAmount, calcRate, calcTenure]);
+
+  const amortizationData = useMemo(() => {
+    const p = calcAmount;
+    const annualRate = calcRate;
+    const r = annualRate / (12 * 100);
+    const n = calcTenure * 12;
+    
+    if (r === 0) return [];
+
+    const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const data = [];
+    let remainingBalance = p;
+    let totalPrincipalPaid = 0;
+    const currentYear = new Date().getFullYear();
+
+    for (let year = 1; year <= calcTenure; year++) {
+      let yearlyPrincipal = 0;
+      let yearlyInterest = 0;
+
+      for (let month = 1; month <= 12; month++) {
+        const interestForMonth = remainingBalance * r;
+        const principalForMonth = emi - interestForMonth;
+        yearlyPrincipal += principalForMonth;
+        yearlyInterest += interestForMonth;
+        remainingBalance -= principalForMonth;
+      }
+
+      totalPrincipalPaid += yearlyPrincipal;
+      data.push({
+        year: currentYear + year,
+        principal: Math.round(yearlyPrincipal),
+        interest: Math.round(yearlyInterest),
+        balance: Math.max(0, Math.round(remainingBalance)),
+        paidPercent: Math.min(100, Math.round((totalPrincipalPaid / p) * 100))
+      });
+    }
+    return data;
   }, [calcAmount, calcRate, calcTenure]);
 
   const chartData = [
@@ -293,6 +331,46 @@ export default function LoanEligibilityPage() {
                 </TableRow>
               </TableBody>
             </Table>
+          </Card>
+
+          <Card className="border-none shadow-xl rounded-[2rem] overflow-hidden">
+            <CardHeader className="p-8 border-b bg-slate-50">
+              <CardTitle className="text-xl flex items-center gap-2">
+                <TableIcon className="w-5 h-5 text-primary" /> Home Loan Amortization Table
+              </CardTitle>
+              <CardDescription>Yearly breakdown of your loan repayment.</CardDescription>
+            </CardHeader>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-slate-50/50">
+                    <TableHead>Year (yyyy)</TableHead>
+                    <TableHead className="text-right">Principal (₹)</TableHead>
+                    <TableHead className="text-right">Interest (₹)</TableHead>
+                    <TableHead className="text-right">Balance (₹)</TableHead>
+                    <TableHead className="text-right">Paid (%)</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {amortizationData.map((row) => (
+                    <TableRow key={row.year}>
+                      <TableCell className="font-medium">{row.year}</TableCell>
+                      <TableCell className="text-right">{formatCurrency(row.principal)}</TableCell>
+                      <TableCell className="text-right">{formatCurrency(row.interest)}</TableCell>
+                      <TableCell className="text-right">{formatCurrency(row.balance)}</TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <span className="text-xs font-bold">{row.paidPercent}%</span>
+                          <div className="w-16 bg-slate-100 h-1.5 rounded-full overflow-hidden hidden sm:block">
+                            <div className="bg-primary h-full" style={{ width: `${row.paidPercent}%` }} />
+                          </div>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </Card>
 
           {result && (
