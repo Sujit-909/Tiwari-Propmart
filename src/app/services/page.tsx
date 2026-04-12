@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
 import { 
   Dialog, 
   DialogContent, 
@@ -54,8 +55,10 @@ import {
   LayoutGrid,
   HelpCircle,
   Filter,
-  Check,
-  Users
+  Users,
+  Phone,
+  Mail,
+  FileBadge
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -68,6 +71,18 @@ const SERVICE_CATEGORIES = [
   { id: 'professional', label: 'Professional services', icon: Star },
   { id: 'investment', label: 'Investment & strategy', icon: TrendingUp },
   { id: 'support', label: 'Support & feedback', icon: HelpCircle }
+];
+
+const REGISTRATION_SERVICES = [
+  "Packers & Movers Services",
+  "Home Construction Services",
+  "Premium Property Services",
+  "Professional Property Photography",
+  "Virtual Tour & 3D Showcase Service",
+  "Home Cleaning & Maintenance Services",
+  "Interior Design & Renovation Services",
+  "Property Management Services",
+  "Tenant Background Verification"
 ];
 
 const ALL_SERVICES = [
@@ -342,7 +357,7 @@ export default function ServicesPage() {
     e.preventDefault();
     toast({
       title: "Application submitted",
-      description: "Our team will review your details and contact you within 24-48 hours.",
+      description: "Our compliance team will review your PAN/Aadhar documents and contact you within 24 hours.",
     });
     setIsDialogOpen(false);
   };
@@ -481,74 +496,127 @@ export default function ServicesPage() {
                 Register as service provider
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[600px] rounded-3xl p-8 max-h-[90vh] overflow-y-auto">
+            <DialogContent className="sm:max-w-[700px] rounded-3xl p-8 max-h-[90vh] overflow-y-auto">
               <DialogHeader className="mb-6">
-                <DialogTitle className="text-3xl font-headline font-bold">Partner Registration</DialogTitle>
+                <DialogTitle className="text-3xl font-headline font-bold">Service Partner Registration</DialogTitle>
                 <DialogDescription className="text-base">
-                  Fill out the form below to join our verified expert network.
+                  Join India's most trusted real estate ecosystem. Please provide accurate business details for verification.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleRegisterSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="fullName">Full Name</Label>
-                    <Input id="fullName" placeholder="Enter your name" required className="rounded-xl h-12" />
+                    <Label htmlFor="fullName" className="font-bold">Full Name</Label>
+                    <Input id="fullName" placeholder="Enter your legal name" required className="rounded-xl h-12" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="serviceType">Primary Service</Label>
+                    <Label htmlFor="serviceType" className="font-bold">Primary Service</Label>
                     <Select required>
                       <SelectTrigger className="rounded-xl h-12">
                         <SelectValue placeholder="Select service" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl">
-                        {ALL_SERVICES.map(s => (
-                          <SelectItem key={s.id} value={s.title}>{s.title}</SelectItem>
+                        {REGISTRATION_SERVICES.map(s => (
+                          <SelectItem key={s} value={s}>{s}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <Label>Registration Type</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="font-bold">Email ID</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="email" type="email" placeholder="name@company.com" required className="rounded-xl h-12 pl-10" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="font-bold">Phone Number</Label>
+                    <div className="relative">
+                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input id="phone" type="tel" placeholder="+91 XXXXX XXXXX" required className="rounded-xl h-12 pl-10" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4 p-4 bg-slate-50 rounded-2xl border">
+                  <Label className="font-bold">Registration Type</Label>
                   <RadioGroup defaultValue="individual" className="flex gap-8" onValueChange={setRegType}>
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="individual" id="individual" />
-                      <Label htmlFor="individual" className="cursor-pointer">Individual</Label>
+                      <Label htmlFor="individual" className="cursor-pointer">Individual / Freelancer</Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="organization" id="organization" />
-                      <Label htmlFor="organization" className="cursor-pointer">Organization</Label>
+                      <Label htmlFor="organization" className="cursor-pointer">Organization / Company</Label>
                     </div>
                   </RadioGroup>
                 </div>
 
                 {regType === 'organization' && (
                   <div className="space-y-2 animate-in fade-in duration-300">
-                    <Label htmlFor="companyName">Company Name</Label>
-                    <Input id="companyName" placeholder="Enter organization name" className="rounded-xl h-12" />
+                    <Label htmlFor="companyName" className="font-bold">Company Name (as per GST)</Label>
+                    <Input id="companyName" placeholder="Enter registered organization name" className="rounded-xl h-12" />
                   </div>
                 )}
 
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="pan" className="font-bold">PAN Card</Label>
+                      <span className="text-[10px] text-green-600 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Auto-Verified</span>
+                    </div>
+                    <Input id="pan" placeholder="ABCDE1234F" required className="rounded-xl h-12 uppercase" />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="aadhar" className="font-bold">Aadhar Card</Label>
+                      <span className="text-[10px] text-green-600 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Auto-Verified</span>
+                    </div>
+                    <Input id="aadhar" placeholder="XXXX XXXX XXXX" required className="rounded-xl h-12" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="gst" className="font-bold">GST Number</Label>
+                    <Input id="gst" placeholder="27XXXXX..." className="rounded-xl h-12 uppercase" />
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="experience">Years of experience</Label>
+                    <Label htmlFor="experience" className="font-bold">Experience (Years)</Label>
                     <Input id="experience" type="number" placeholder="e.g. 5" required className="rounded-xl h-12" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="customers">Customers handled</Label>
-                    <Input id="customers" type="number" placeholder="e.g. 500" required className="rounded-xl h-12" />
+                    <Label htmlFor="customers" className="font-bold">Total Customers Served</Label>
+                    <Input id="customers" type="number" placeholder="e.g. 1500" required className="rounded-xl h-12" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="about">About company / Professional bio</Label>
-                  <Textarea id="about" placeholder="Tell us about your expertise and service quality..." className="rounded-xl min-h-[100px] p-4" required />
+                  <Label htmlFor="about" className="font-bold">About Company / Professional Profile</Label>
+                  <Textarea id="about" placeholder="Detail your core competencies and area of operations..." className="rounded-xl min-h-[100px] p-4" required />
+                </div>
+
+                <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                  <Checkbox id="callback" className="mt-1" />
+                  <div className="grid gap-1.5 leading-none">
+                    <label
+                      htmlFor="callback"
+                      className="text-sm font-bold leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                    >
+                      Want us to call/connect you back?
+                    </label>
+                    <p className="text-xs text-muted-foreground">
+                      Check this to get a personalized callback from our Navneet customer service team.
+                    </p>
+                  </div>
                 </div>
 
                 <DialogFooter className="pt-4">
-                  <Button type="submit" className="w-full h-12 rounded-xl text-lg font-bold shadow-xl shadow-primary/20">
-                    Submit application
+                  <Button type="submit" className="w-full h-14 rounded-xl text-lg font-bold shadow-xl shadow-primary/20">
+                    Apply to Join Network
                   </Button>
                 </DialogFooter>
               </form>
@@ -559,4 +627,3 @@ export default function ServicesPage() {
     </div>
   );
 }
-
