@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,10 +41,100 @@ import {
   Info,
   Scale,
   Mail,
-  Check
+  Check,
+  Filter,
+  Star,
+  Zap
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+
+const ALL_BANK_OFFERS = [
+  {
+    id: 'hdfc',
+    name: "HDFC Bank",
+    logo: "https://picsum.photos/seed/hdfc/100/100",
+    rateRange: "8.50% – 9.25%",
+    minRate: 8.50,
+    maxTenure: "Up to 30 yrs",
+    procFee: "₹3,000–₹10,000",
+    procFeeNum: 3000,
+    sampleEmi: "₹45,000",
+    approvalTime: "3–5 days",
+    approvalTimeNum: 3,
+    type: "Private",
+    interestType: "Floating",
+    prepayment: "No (Floating)",
+    foreclosure: "0% (Floating)",
+    special: "Women Borrower benefit (-0.05%)",
+    minCredit: 750,
+    maxLtv: "90%",
+    criteria: "Salaried & Self-Employed"
+  },
+  {
+    id: 'sbi',
+    name: "State Bank of India",
+    logo: "https://picsum.photos/seed/sbi/100/100",
+    rateRange: "8.30% – 9.10%",
+    minRate: 8.30,
+    maxTenure: "Up to 30 yrs",
+    procFee: "Low / Nil",
+    procFeeNum: 0,
+    sampleEmi: "₹44,000",
+    approvalTime: "5–7 days",
+    approvalTimeNum: 5,
+    type: "PSU",
+    interestType: "Floating",
+    prepayment: "No",
+    foreclosure: "0%",
+    special: "Festival Festive Dhamaka Offer",
+    minCredit: 700,
+    maxLtv: "90%",
+    criteria: "Resident Indians"
+  },
+  {
+    id: 'icici',
+    name: "ICICI Bank",
+    logo: "https://picsum.photos/seed/icici/100/100",
+    rateRange: "8.60% – 9.40%",
+    minRate: 8.60,
+    maxTenure: "Up to 30 yrs",
+    procFee: "₹5,000+",
+    procFeeNum: 5000,
+    sampleEmi: "₹46,000",
+    approvalTime: "3–6 days",
+    approvalTimeNum: 3,
+    type: "Private",
+    interestType: "Floating",
+    prepayment: "No",
+    foreclosure: "0%",
+    special: "Pre-approved for existing customers",
+    minCredit: 750,
+    maxLtv: "80%",
+    criteria: "Salaried Professionals"
+  },
+  {
+    id: 'axis',
+    name: "Axis Bank",
+    logo: "https://picsum.photos/seed/axis/100/100",
+    rateRange: "8.75% – 9.50%",
+    minRate: 8.75,
+    maxTenure: "Up to 30 yrs",
+    procFee: "₹10,000 Fixed",
+    procFeeNum: 10000,
+    sampleEmi: "₹47,200",
+    approvalTime: "4–8 days",
+    approvalTimeNum: 4,
+    type: "Private",
+    interestType: "Fixed / Floating",
+    prepayment: "No on Floating",
+    foreclosure: "As per RBI",
+    special: "12 EMI Waivers on select products",
+    minCredit: 720,
+    maxLtv: "85%",
+    criteria: "Age 21-65 yrs"
+  }
+];
 
 export default function LoanAssistancePage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -52,6 +142,10 @@ export default function LoanAssistancePage() {
   const [showEligibilityForm, setShowEligibilityForm] = useState(false);
   const [scanDate, setScanDate] = useState('');
   
+  // Bank Offer Filtering States
+  const [bankTypeFilter, setBankTypeFilter] = useState('all');
+  const [sortBy, setSortBy] = useState('rate');
+
   // Verification States
   const [isMobileVerified, setIsMobileVerified] = useState(false);
   const [isEmailVerified, setIsEmailVerified] = useState(false);
@@ -86,6 +180,23 @@ export default function LoanAssistancePage() {
       existingEMI: 0,
     },
   });
+
+  const filteredBankOffers = useMemo(() => {
+    let offers = [...ALL_BANK_OFFERS];
+    
+    if (bankTypeFilter !== 'all') {
+      offers = offers.filter(o => o.type.toLowerCase() === bankTypeFilter.toLowerCase());
+    }
+
+    offers.sort((a, b) => {
+      if (sortBy === 'rate') return a.minRate - b.minRate;
+      if (sortBy === 'fee') return a.procFeeNum - b.procFeeNum;
+      if (sortBy === 'time') return a.approvalTimeNum - b.approvalTimeNum;
+      return 0;
+    });
+
+    return offers;
+  }, [bankTypeFilter, sortBy]);
 
   const handleCheck = async () => {
     if (!formData.personal.fullName || !formData.location.city || !formData.personal.mobileNumber || !formData.personal.emailId) {
@@ -219,8 +330,8 @@ export default function LoanAssistancePage() {
       </div>
 
       {!showEligibilityForm && !result ? (
-        <div className="max-w-5xl mx-auto space-y-20 animate-in fade-in duration-700">
-           <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-slate-900 text-white p-12 text-center relative group">
+        <div className="max-w-[1400px] mx-auto space-y-24 animate-in fade-in duration-700">
+           <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-slate-900 text-white p-12 text-center relative group max-w-5xl mx-auto">
               <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent pointer-events-none" />
               <div className="relative z-10">
                 <Sparkles className="w-16 h-16 text-accent mx-auto mb-8" />
@@ -255,38 +366,182 @@ export default function LoanAssistancePage() {
               </div>
            </div>
 
+           {/* RBI & Market Offers Section */}
            <div className="space-y-12">
               <div className="text-center">
-                <Badge className="bg-slate-100 text-slate-600 border-none mb-4"><Scale className="w-3.5 h-3.5 mr-2" /> Regulatory Compliance</Badge>
-                <h3 className="text-3xl font-bold font-headline mb-4">RBI Master Directions & Guidelines</h3>
+                <Badge className="bg-slate-100 text-slate-600 border-none mb-4"><Zap className="w-3.5 h-3.5 mr-2" /> Market Intelligence</Badge>
+                <h3 className="text-3xl font-bold font-headline mb-4">RBI Guidelines & Market Offers</h3>
                 <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-6" />
               </div>
-              <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
-                <Table>
-                  <TableHeader className="bg-slate-50">
-                    <TableRow>
-                      <TableHead className="font-bold py-6 pl-8">Category</TableHead>
-                      <TableHead className="font-bold py-6 pr-8">Standard RBI Norm</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {rbiGuidelines.map((item, i) => (
-                      <TableRow key={i} className="hover:bg-slate-50 transition-colors">
-                        <TableCell className="py-6 pl-8 font-bold text-primary">{item.category}</TableCell>
-                        <TableCell className="py-6 pr-8 text-slate-600">{item.norm}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </Card>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                {/* RBI Section */}
+                <div className="lg:col-span-4">
+                  <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden h-full">
+                    <CardHeader className="bg-slate-900 text-white p-8">
+                      <CardTitle className="flex items-center gap-3 text-lg uppercase tracking-widest font-black">
+                        <Scale className="w-5 h-5 text-accent" /> RBI Master Directions
+                      </CardTitle>
+                    </CardHeader>
+                    <Table>
+                      <TableBody>
+                        {rbiGuidelines.map((item, i) => (
+                          <TableRow key={i} className="hover:bg-slate-50 transition-colors">
+                            <TableCell className="py-6 pl-8 font-bold text-primary text-xs w-1/3">{item.category}</TableCell>
+                            <TableCell className="py-6 pr-8 text-slate-600 text-xs">{item.norm}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </Card>
+                </div>
+
+                {/* Bank Offers Table */}
+                <div className="lg:col-span-8">
+                  <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden h-full">
+                    <CardHeader className="bg-white border-b p-8 space-y-6">
+                      <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <CardTitle className="flex items-center gap-3 text-2xl font-black">
+                          <Landmark className="w-6 h-6 text-primary" /> Top Bank Offers
+                        </CardTitle>
+                        <div className="flex flex-wrap gap-2">
+                          <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-100">
+                            <Filter className="w-3.5 h-3.5 text-muted-foreground" />
+                            <select 
+                              className="bg-transparent text-xs font-bold focus:outline-none"
+                              value={bankTypeFilter}
+                              onChange={(e) => setBankTypeFilter(e.target.value)}
+                            >
+                              <option value="all">All Types</option>
+                              <option value="private">Private</option>
+                              <option value="psu">PSU</option>
+                            </select>
+                          </div>
+                          <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-100">
+                            <TrendingUp className="w-3.5 h-3.5 text-muted-foreground" />
+                            <select 
+                              className="bg-transparent text-xs font-bold focus:outline-none"
+                              value={sortBy}
+                              onChange={(e) => setSortBy(e.target.value)}
+                            >
+                              <option value="rate">Interest Rate</option>
+                              <option value="fee">Processing Fee</option>
+                              <option value="time">Approval Time</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader className="bg-slate-50/50">
+                          <TableRow>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4 pl-8">Bank Partner</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Rate (%)</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Fee</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Approval</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4 text-right pr-8">Action</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {filteredBankOffers.map((bank) => (
+                            <Accordion type="single" collapsible key={bank.id} className="w-full">
+                              <TableRow className="group hover:bg-slate-50/50 transition-colors border-b last:border-0">
+                                <TableCell className="py-6 pl-8">
+                                  <div className="flex items-center gap-4">
+                                    <div className="w-10 h-10 rounded-xl overflow-hidden relative border bg-white p-1">
+                                      <Image src={bank.logo} fill alt={bank.name} className="object-contain" />
+                                    </div>
+                                    <div>
+                                      <div className="font-black text-sm">{bank.name}</div>
+                                      <Badge className="bg-slate-100 text-slate-500 border-none text-[8px] uppercase tracking-tighter">{bank.type}</Badge>
+                                    </div>
+                                  </div>
+                                </TableCell>
+                                <TableCell className="py-6">
+                                  <div className="font-black text-primary text-sm">{bank.rateRange}</div>
+                                  <div className="text-[10px] text-muted-foreground font-bold">{bank.interestType}</div>
+                                </TableCell>
+                                <TableCell className="py-6">
+                                  <div className="font-bold text-xs">{bank.procFee}</div>
+                                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">One-time</div>
+                                </TableCell>
+                                <TableCell className="py-6">
+                                  <div className="font-bold text-xs flex items-center gap-1">
+                                    <Clock className="w-3 h-3 text-primary" /> {bank.approvalTime}
+                                  </div>
+                                </TableCell>
+                                <TableCell className="py-6 text-right pr-8">
+                                  <Dialog>
+                                    <DialogTrigger asChild>
+                                      <Button size="sm" className="h-9 px-6 rounded-lg font-bold">Apply</Button>
+                                    </DialogTrigger>
+                                    <DialogContent className="max-w-2xl rounded-[2rem] p-10">
+                                      <DialogHeader>
+                                        <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                                          <Star className="w-8 h-8 text-primary" /> {bank.name} Detailed Specs
+                                        </DialogTitle>
+                                        <DialogDescription className="text-base pt-2">Comprehensive mortgage details as per current financial spreads.</DialogDescription>
+                                      </DialogHeader>
+                                      <div className="grid grid-cols-2 gap-8 mt-8">
+                                        <div className="space-y-4">
+                                          <div className="flex justify-between border-b pb-2">
+                                            <span className="text-muted-foreground text-sm">Interest Type</span>
+                                            <span className="font-black text-sm">{bank.interestType}</span>
+                                          </div>
+                                          <div className="flex justify-between border-b pb-2">
+                                            <span className="text-muted-foreground text-sm">Prepayment Charges</span>
+                                            <span className="font-black text-sm text-green-600">{bank.prepayment}</span>
+                                          </div>
+                                          <div className="flex justify-between border-b pb-2">
+                                            <span className="text-muted-foreground text-sm">Foreclosure Charges</span>
+                                            <span className="font-black text-sm text-green-600">{bank.foreclosure}</span>
+                                          </div>
+                                          <div className="flex justify-between border-b pb-2">
+                                            <span className="text-muted-foreground text-sm">Min Credit Score</span>
+                                            <span className="font-black text-sm text-primary">{bank.minCredit}+</span>
+                                          </div>
+                                        </div>
+                                        <div className="space-y-4">
+                                          <div className="flex justify-between border-b pb-2">
+                                            <span className="text-muted-foreground text-sm">Max Loan-to-Value</span>
+                                            <span className="font-black text-sm">{bank.maxLtv}</span>
+                                          </div>
+                                          <div className="flex flex-col gap-1 border-b pb-2">
+                                            <span className="text-muted-foreground text-sm">Eligibility Criteria</span>
+                                            <span className="font-black text-xs text-primary uppercase">{bank.criteria}</span>
+                                          </div>
+                                          <div className="flex flex-col gap-1 bg-primary/5 p-3 rounded-xl border border-primary/10">
+                                            <span className="text-primary text-[10px] font-black uppercase tracking-widest">Special Offers</span>
+                                            <span className="font-bold text-xs">{bank.special}</span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <DialogFooter className="mt-8">
+                                        <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => setShowEligibilityForm(true)}>
+                                          Proceed with {bank.name} Application
+                                        </Button>
+                                      </DialogFooter>
+                                    </DialogContent>
+                                  </Dialog>
+                                </TableCell>
+                              </TableRow>
+                            </Accordion>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  </Card>
+                </div>
+              </div>
            </div>
 
-           <div className="space-y-16">
+           <div className="space-y-16 max-w-4xl mx-auto">
               <div className="text-center">
                 <h3 className="text-4xl font-bold font-headline mb-4">Expert Knowledge Base</h3>
                 <p className="text-muted-foreground">Detailed answers to complex mortgage queries across the entire loan lifecycle.</p>
               </div>
-              <div className="max-w-4xl mx-auto space-y-12">
+              <div className="space-y-12">
                 {faqData.map((section, idx) => (
                   <div key={idx} className="space-y-6">
                     <h4 className="text-xl font-black text-primary uppercase tracking-tight border-l-4 border-primary pl-4">{section.category}</h4>
@@ -714,3 +969,13 @@ export default function LoanAssistancePage() {
     </div>
   );
 }
+
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
