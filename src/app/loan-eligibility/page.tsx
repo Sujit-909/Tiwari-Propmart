@@ -23,7 +23,9 @@ import {
   UserPlus,
   ArrowRight,
   MapPin,
-  UserCircle
+  UserCircle,
+  Phone,
+  Mail
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 
@@ -55,7 +57,7 @@ export default function LoanEligibilityPage() {
     },
   });
 
-  // EMI Calculator State Derived from Inputs
+  // Financial Stats Derived from Inputs and AI Suggested Rate
   const financialStats = useMemo(() => {
     const p = formData.requestedAmount;
     const rate = result?.suggestedInterestRate || 8.5;
@@ -76,6 +78,7 @@ export default function LoanEligibilityPage() {
     };
   }, [formData.requestedAmount, formData.tenureYears, result]);
 
+  // Amortization Schedule Generation
   const amortizationData = useMemo(() => {
     const p = formData.requestedAmount;
     const rate = result?.suggestedInterestRate || 8.5;
@@ -144,7 +147,7 @@ export default function LoanEligibilityPage() {
            Financial Solutions by Navneet Group
         </Badge>
         <h1 className="text-5xl font-bold font-headline mb-4">Home Loan <span className="text-primary">Eligibility AI</span></h1>
-        <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light">
+        <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light leading-relaxed">
           Experience a smarter way to finance. Get deep insights and pre-approval markers through our legacy expert system.
         </p>
       </div>
@@ -152,6 +155,7 @@ export default function LoanEligibilityPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Input Section */}
         <div className="lg:col-span-5 space-y-8">
+          {/* Property & Loan Details */}
           <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
             <CardHeader className="bg-slate-50 p-8 border-b">
               <CardTitle className="flex items-center gap-3 text-xl">
@@ -166,7 +170,7 @@ export default function LoanEligibilityPage() {
                     onValueChange={(v) => setFormData({...formData, propertyAmountLacs: Number(v)})}
                     defaultValue={formData.propertyAmountLacs.toString()}
                   >
-                    <SelectTrigger className="h-12"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {[10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500].map(v => (
                         <SelectItem key={v} value={v.toString()}>{v} Lacs</SelectItem>
@@ -180,6 +184,7 @@ export default function LoanEligibilityPage() {
                     type="number" 
                     value={formData.requestedAmount} 
                     onChange={(e) => setFormData({...formData, requestedAmount: Number(e.target.value)})}
+                    className="h-12 rounded-xl"
                   />
                 </div>
               </div>
@@ -187,7 +192,7 @@ export default function LoanEligibilityPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-muted-foreground">Country</Label>
-                  <Input value={formData.location.country} readOnly className="bg-slate-50" />
+                  <Input value={formData.location.country} readOnly className="h-12 rounded-xl bg-slate-50" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-muted-foreground">District</Label>
@@ -195,6 +200,7 @@ export default function LoanEligibilityPage() {
                     placeholder="District"
                     value={formData.location.district}
                     onChange={(e) => setFormData({...formData, location: {...formData.location, district: e.target.value}})}
+                    className="h-12 rounded-xl"
                   />
                 </div>
                 <div className="space-y-2">
@@ -203,6 +209,7 @@ export default function LoanEligibilityPage() {
                     placeholder="City"
                     value={formData.location.city}
                     onChange={(e) => setFormData({...formData, location: {...formData.location, city: e.target.value}})}
+                    className="h-12 rounded-xl"
                   />
                 </div>
               </div>
@@ -214,6 +221,7 @@ export default function LoanEligibilityPage() {
                     placeholder="6 digits"
                     value={formData.location.pincode}
                     onChange={(e) => setFormData({...formData, location: {...formData.location, pincode: e.target.value}})}
+                    className="h-12 rounded-xl"
                   />
                 </div>
                 <div className="flex flex-col justify-center space-y-2">
@@ -230,6 +238,7 @@ export default function LoanEligibilityPage() {
             </CardContent>
           </Card>
 
+          {/* Personal Information */}
           <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
             <CardHeader className="bg-slate-50 p-8 border-b">
               <CardTitle className="flex items-center gap-3 text-xl">
@@ -243,6 +252,7 @@ export default function LoanEligibilityPage() {
                   placeholder="As per PAN"
                   value={formData.personal.fullName}
                   onChange={(e) => setFormData({...formData, personal: {...formData.personal, fullName: e.target.value}})}
+                  className="h-12 rounded-xl"
                 />
               </div>
 
@@ -253,6 +263,7 @@ export default function LoanEligibilityPage() {
                     type="number"
                     value={formData.personal.age}
                     onChange={(e) => setFormData({...formData, personal: {...formData.personal, age: Number(e.target.value)}})}
+                    className="h-12 rounded-xl"
                   />
                 </div>
                 <div className="space-y-2">
@@ -261,7 +272,7 @@ export default function LoanEligibilityPage() {
                     defaultValue="Male"
                     onValueChange={(v) => setFormData({...formData, personal: {...formData.personal, gender: v as any}})}
                   >
-                    <SelectTrigger className="h-12"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Male">Male</SelectItem>
                       <SelectItem value="Female">Female</SelectItem>
@@ -273,24 +284,28 @@ export default function LoanEligibilityPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col justify-center space-y-2">
-                  <Label className="text-xs font-bold uppercase text-muted-foreground">NRI Status</Label>
+                  <Label className="text-xs font-bold uppercase text-muted-foreground">Citizenship Status</Label>
                   <div className="flex items-center space-x-2 h-12">
                     <Switch 
                       checked={formData.personal.isNRI} 
                       onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c}})}
                     />
-                    <span className="text-sm font-medium">{formData.personal.isNRI ? 'NRI' : 'Non-NRI'}</span>
+                    <span className="text-sm font-medium">{formData.personal.isNRI ? 'NRI' : 'Resident Indian'}</span>
                   </div>
                 </div>
-                <div className="flex flex-col justify-end gap-2 h-12">
-                   <Badge variant="secondary" className="bg-green-50 text-green-700 border-none font-bold py-1 px-3">
-                      <CheckCircle2 className="w-3 h-3 mr-2" /> Verified Profile
-                   </Badge>
+                <div className="flex flex-col justify-center gap-1.5 h-12">
+                   <div className="flex items-center gap-2 text-[10px] font-bold text-green-600 uppercase">
+                      <Phone className="w-3 h-3" /> Mobile Verified
+                   </div>
+                   <div className="flex items-center gap-2 text-[10px] font-bold text-green-600 uppercase">
+                      <Mail className="w-3 h-3" /> Email Verified
+                   </div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
+          {/* Professional Details */}
           <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
             <CardHeader className="bg-slate-50 p-8 border-b">
               <CardTitle className="flex items-center gap-3 text-xl">
@@ -304,7 +319,7 @@ export default function LoanEligibilityPage() {
                   defaultValue="Salaried"
                   onValueChange={(v) => setFormData({...formData, professional: {...formData.professional, type: v as any}})}
                 >
-                  <SelectTrigger className="h-12"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Salaried">Salaried</SelectItem>
                     <SelectItem value="Self-Employed">Self Employed</SelectItem>
@@ -317,23 +332,24 @@ export default function LoanEligibilityPage() {
 
               {formData.professional.type === 'Salaried' && (
                 <div className="space-y-2 animate-in fade-in duration-300">
-                  <Label className="text-xs font-bold uppercase text-muted-foreground">Company Name</Label>
+                  <Label className="text-xs font-bold uppercase text-muted-foreground">Current Company Name</Label>
                   <Input 
-                    placeholder="Current employer"
+                    placeholder="Employer Name"
                     value={formData.professional.companyName}
                     onChange={(e) => setFormData({...formData, professional: {...formData.professional, companyName: e.target.value}})}
+                    className="h-12 rounded-xl"
                   />
                 </div>
               )}
 
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase text-muted-foreground">Monthly Salary (in K)</Label>
+                  <Label className="text-xs font-bold uppercase text-muted-foreground">Monthly Salary (₹ K)</Label>
                   <Input 
                     type="number"
                     value={formData.professional.monthlySalaryK}
                     onChange={(e) => setFormData({...formData, professional: {...formData.professional, monthlySalaryK: Number(e.target.value)}})}
-                    placeholder="e.g. 100 for 1L"
+                    className="h-12 rounded-xl"
                   />
                 </div>
                 <div className="space-y-2">
@@ -342,17 +358,18 @@ export default function LoanEligibilityPage() {
                     type="number"
                     value={formData.professional.existingEMI}
                     onChange={(e) => setFormData({...formData, professional: {...formData.professional, existingEMI: Number(e.target.value)}})}
-                    placeholder="Total monthly EMIs"
+                    className="h-12 rounded-xl"
                   />
                 </div>
               </div>
 
               <div className="space-y-2 pt-4">
-                 <Label className="text-xs font-bold uppercase text-muted-foreground">Loan Tenure (Years)</Label>
+                 <Label className="text-xs font-bold uppercase text-muted-foreground">Desired Loan Tenure (Years)</Label>
                  <Input 
                    type="number"
                    value={formData.tenureYears}
                    onChange={(e) => setFormData({...formData, tenureYears: Number(e.target.value)})}
+                   className="h-12 rounded-xl"
                  />
               </div>
 
@@ -375,15 +392,15 @@ export default function LoanEligibilityPage() {
                 <div className={`p-10 text-white ${result.status === 'Eligible' ? 'bg-green-600' : result.status === 'Potentially Eligible' ? 'bg-primary' : 'bg-red-600'}`}>
                    <div className="flex justify-between items-start mb-6">
                       <div>
-                         <Badge className="bg-white/20 text-white border-none mb-3">Legacy AI Assessment</Badge>
-                         <h2 className="text-5xl font-black font-headline">{result.status}</h2>
+                         <Badge className="bg-white/20 text-white border-none mb-3 font-bold uppercase tracking-wider text-[10px]">Legacy AI Assessment</Badge>
+                         <h2 className="text-5xl font-black font-headline tracking-tight">{result.status}</h2>
                       </div>
                       <div className="text-right">
-                         <p className="text-white/60 text-xs font-bold uppercase tracking-widest">Max Capacity</p>
+                         <p className="text-white/60 text-[10px] font-bold uppercase tracking-widest">Max Loan Capacity</p>
                          <p className="text-3xl font-black">{formatCurrency(result.maxEligibleAmount)}</p>
                       </div>
                    </div>
-                   <div className="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-lg leading-relaxed italic">
+                   <div className="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-lg leading-relaxed italic font-light">
                       "{result.justification}"
                    </div>
                 </div>
@@ -391,14 +408,14 @@ export default function LoanEligibilityPage() {
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
                       <div>
                          <h4 className="font-bold flex items-center gap-2 text-primary mb-6">
-                            <CheckCircle2 className="w-5 h-5" /> Bank Offers
+                            <CheckCircle2 className="w-5 h-5" /> Bank Partners
                          </h4>
-                         <div className="space-y-4">
+                         <div className="space-y-3">
                             {result.eligibleBanks.map((bank, i) => (
                               <div key={i} className="p-4 border rounded-2xl flex items-center justify-between hover:border-primary transition-colors cursor-pointer group">
                                  <div>
-                                    <div className="font-bold">{bank.name}</div>
-                                    <div className="text-xs text-muted-foreground">{bank.processingFee} Proc. Fee</div>
+                                    <div className="font-bold text-sm">{bank.name}</div>
+                                    <div className="text-[10px] text-muted-foreground uppercase font-bold">{bank.processingFee} Proc. Fee</div>
                                  </div>
                                  <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-transform" />
                               </div>
@@ -411,7 +428,7 @@ export default function LoanEligibilityPage() {
                          </h4>
                          <ul className="space-y-3">
                             {result.tipsForImprovement.map((tip, i) => (
-                              <li key={i} className="flex gap-3 text-sm text-slate-600">
+                              <li key={i} className="flex gap-3 text-sm text-slate-600 leading-relaxed">
                                  <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
                                  {tip}
                               </li>
@@ -428,35 +445,39 @@ export default function LoanEligibilityPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                  <Card className="border-none shadow-xl rounded-[2.5rem] p-8">
                     <CardHeader className="p-0 mb-6">
-                       <CardTitle className="text-lg flex items-center gap-2">
-                          <Calculator className="w-5 h-5 text-primary" /> Selected Loan Breakdown
+                       <CardTitle className="text-lg flex items-center gap-2 font-bold">
+                          <Calculator className="w-5 h-5 text-primary" /> Loan Breakdown
                        </CardTitle>
                     </CardHeader>
                     <div className="space-y-4">
-                       <div className="p-5 bg-primary/5 rounded-2xl">
-                          <p className="text-[10px] text-muted-foreground uppercase font-black mb-1">Monthly Home Loan EMI</p>
+                       <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10">
+                          <p className="text-[10px] text-muted-foreground uppercase font-black mb-1">Estimated Monthly EMI</p>
                           <p className="text-4xl font-black text-primary">{formatCurrency(financialStats.emi)}</p>
                        </div>
                        <div className="grid grid-cols-2 gap-4">
                           <div className="p-4 bg-slate-50 rounded-2xl border">
                              <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Principal</p>
-                             <p className="font-bold">{formatCurrency(financialStats.principal)}</p>
+                             <p className="font-bold text-sm">{formatCurrency(financialStats.principal)}</p>
                           </div>
                           <div className="p-4 bg-slate-50 rounded-2xl border">
-                             <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Interest</p>
-                             <p className="font-bold text-accent">{formatCurrency(financialStats.totalInterest)}</p>
+                             <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Total Interest</p>
+                             <p className="font-bold text-sm text-accent">{formatCurrency(financialStats.totalInterest)}</p>
                           </div>
+                       </div>
+                       <div className="pt-2">
+                          <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Total Payable Amount</p>
+                          <p className="text-xl font-bold">{formatCurrency(financialStats.totalAmount)}</p>
                        </div>
                     </div>
                  </Card>
 
-                 <Card className="border-none shadow-xl rounded-[2.5rem] p-8">
+                 <Card className="border-none shadow-xl rounded-[2.5rem] p-8 flex flex-col">
                     <CardHeader className="p-0 mb-6">
-                       <CardTitle className="text-lg flex items-center gap-2">
+                       <CardTitle className="text-lg flex items-center gap-2 font-bold">
                           <PieChartIcon className="w-5 h-5 text-accent" /> Cost Distribution
                        </CardTitle>
                     </CardHeader>
-                    <div className="h-[200px]">
+                    <div className="flex-1 min-h-[220px]">
                        <ResponsiveContainer width="100%" height="100%">
                           <PieChart>
                              <Pie
@@ -473,43 +494,44 @@ export default function LoanEligibilityPage() {
                                 ))}
                              </Pie>
                              <RechartsTooltip formatter={(v: number) => formatCurrency(v)} />
-                             <Legend verticalAlign="bottom" height={36} />
+                             <Legend verticalAlign="bottom" height={36} iconType="circle" />
                           </PieChart>
                        </ResponsiveContainer>
                     </div>
                  </Card>
               </div>
 
+              {/* Amortization Table Section */}
               <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
                 <CardHeader className="p-8 bg-slate-50 border-b">
-                   <CardTitle className="text-xl flex items-center gap-3">
+                   <CardTitle className="text-xl flex items-center gap-3 font-bold">
                       <TableIcon className="w-6 h-6 text-primary" /> Home Loan Amortization Table
                    </CardTitle>
-                   <CardDescription>Yearly breakdown of principal and interest components.</CardDescription>
+                   <CardDescription>Yearly breakdown of your loan repayment journey.</CardDescription>
                 </CardHeader>
                 <div className="overflow-x-auto">
                    <Table>
                       <TableHeader className="bg-slate-50/50">
                          <TableRow>
-                            <TableHead className="font-black text-xs uppercase tracking-widest">Year (yyyy)</TableHead>
-                            <TableHead className="text-right font-black text-xs uppercase tracking-widest">Principal (₹)</TableHead>
-                            <TableHead className="text-right font-black text-xs uppercase tracking-widest">Interest (₹)</TableHead>
-                            <TableHead className="text-right font-black text-xs uppercase tracking-widest">Balance (₹)</TableHead>
-                            <TableHead className="text-right font-black text-xs uppercase tracking-widest">Paid (%)</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Year (yyyy)</TableHead>
+                            <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Principal (₹)</TableHead>
+                            <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Interest (₹)</TableHead>
+                            <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Balance (₹)</TableHead>
+                            <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Paid (%)</TableHead>
                          </TableRow>
                       </TableHeader>
                       <TableBody>
                          {amortizationData.map((row) => (
-                           <TableRow key={row.year} className="hover:bg-slate-50/50">
-                              <TableCell className="font-bold">{row.year}</TableCell>
-                              <TableCell className="text-right">{formatCurrency(row.principal)}</TableCell>
-                              <TableCell className="text-right text-accent">{formatCurrency(row.interest)}</TableCell>
-                              <TableCell className="text-right font-medium">{formatCurrency(row.balance)}</TableCell>
-                              <TableCell className="text-right">
+                           <TableRow key={row.year} className="hover:bg-slate-50/50 transition-colors">
+                              <TableCell className="font-bold py-4">{row.year}</TableCell>
+                              <TableCell className="text-right py-4">{formatCurrency(row.principal)}</TableCell>
+                              <TableCell className="text-right text-accent py-4">{formatCurrency(row.interest)}</TableCell>
+                              <TableCell className="text-right font-medium py-4">{formatCurrency(row.balance)}</TableCell>
+                              <TableCell className="text-right py-4">
                                  <div className="flex items-center justify-end gap-3">
                                     <span className="text-xs font-bold">{row.paidPercent}%</span>
                                     <div className="w-16 bg-slate-100 h-1.5 rounded-full overflow-hidden hidden sm:block">
-                                       <div className="bg-primary h-full" style={{ width: `${row.paidPercent}%` }} />
+                                       <div className="bg-primary h-full transition-all" style={{ width: `${row.paidPercent}%` }} />
                                     </div>
                                  </div>
                               </TableCell>
@@ -526,7 +548,7 @@ export default function LoanEligibilityPage() {
                   <Landmark className="w-12 h-12 text-muted-foreground" />
                </div>
                <h3 className="text-3xl font-black mb-4">Calculate Your Power</h3>
-               <p className="text-muted-foreground text-lg max-w-sm mb-10 leading-relaxed">
+               <p className="text-muted-foreground text-lg max-w-sm mb-10 leading-relaxed font-light">
                   Fill in your property and financial details to see our legacy AI assessment and deep-dive repayment breakdown.
                </p>
                <div className="flex gap-4">
