@@ -245,8 +245,11 @@ const ALL_SERVICES = [
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/contract/800/600",
     imageHint: "signing paper",
-    link: "#",
+    link: "/rental-agreement",
     verifiedProviders: 110,
+    satisfiedCustomers: "12,500+",
+    yearlyGrowth: "22%",
+    hideExpertBadges: true,
     aspects: ["Automated drafting", "Stamp duty calculator", "E-sign option", "Safe cloud storage"]
   },
   {
