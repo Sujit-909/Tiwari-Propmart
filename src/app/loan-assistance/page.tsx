@@ -33,7 +33,6 @@ import {
   Search,
   Coffee,
   Home,
-  HelpCircle,
   ArrowLeft,
   Banknote,
   Clock,
@@ -117,33 +116,74 @@ export default function LoanAssistancePage() {
     },
     {
       icon: FileText,
-      title: "2. Profile Assessment",
-      desc: "Provide your professional profile once. Apply to multiple partners with a single unified ID."
+      title: "2. Share Details & Apply",
+      desc: "Provide your professional profile once and apply to multiple partners with a single unified ID."
     },
     {
       icon: Coffee,
-      title: "3. Priority Processing",
-      desc: "Verified Navneet users receive high-priority status and dedicated banking concierges."
+      title: "3. Sit Back & Relax",
+      desc: "Our verified banking concierges will contact you to coordinate document collection."
     },
     {
       icon: Home,
-      title: "4. Digital Sanction",
-      desc: "Receive your pre-sanction letter digitally, speeding up your property acquisition."
+      title: "4. Avail Home Loan",
+      desc: "Receive your pre-sanction letter digitally and close your property acquisition with ease."
     }
   ];
 
   const faqData = [
     {
-      category: "Getting the Basics Right",
+      category: "Getting the Basics Right (Terminology)",
       items: [
-        { q: "What is an EMI? How is it calculated?", a: "EMI is the fixed amount paid monthly. Calculated as: [P x R x (1+R)^N]/[(1+R)^N-1]." },
-        { q: "What is a Floating Rate of Interest?", a: "Rates linked to an external benchmark (EBLR) like the RBI Repo Rate, which fluctuate with market changes." }
+        { q: "What is an EMI? How is it calculated?", a: "Equated Monthly Installment (EMI) is a fixed payment made by a borrower to a lender at a specified date each month. It's calculated using the formula: [P x R x (1+R)^N]/[(1+R)^N-1], where P is Principal, R is monthly interest rate, and N is tenure in months." },
+        { q: "What is a Downpayment?", a: "It is the initial upfront payment made when buying a home, typically 10-20% of the property value, while the rest is financed through a loan." },
+        { q: "What is a Floating Rate of Interest?", a: "A floating interest rate is one that fluctuates based on market conditions, typically linked to an external benchmark like the RBI Repo Rate." },
+        { q: "What is the Base Rate and BPLR?", a: "Base Rate is the minimum interest rate below which a bank cannot lend. BPLR (Benchmark Prime Lending Rate) was the internal benchmark used previously; both have been replaced by MCLR and now EBLR." },
+        { q: "What is a Fixed Rate of Interest?", a: "A fixed interest rate remains constant throughout the loan tenure, offering protection against rising market rates but often at a slightly higher initial cost." },
+        { q: "What is Loan to Value Ratio (LTV)?", a: "LTV is the percentage of the property's value that a bank is willing to finance. For example, an 80% LTV on a ₹1 Cr home means a ₹80 Lakh loan." },
+        { q: "What is Amortisation?", a: "Amortisation is the process of paying off a debt over time through regular installments. A larger portion of early payments goes to interest, while later payments focus on the principal." },
+        { q: "What is Pre-EMI Interest?", a: "Interest paid only on the disbursed amount of the loan before the full loan is disbursed or before regular EMIs begin, common in under-construction projects." },
+        { q: "What is Debt-to-Income Ratio?", a: "It is the percentage of your gross monthly income that goes toward paying your monthly debt obligations. Lower ratios indicate lower risk to lenders." },
+        { q: "What is Balance Transfer?", a: "The process of moving an existing home loan from one bank to another to take advantage of lower interest rates or better terms." },
+        { q: "What is a Top-Up Home Loan?", a: "An additional loan amount offered by banks over and above your existing home loan, usually at competitive rates for any personal or business use." }
       ]
     },
     {
-      category: "CIBIL & Credit",
+      category: "Understanding Eligibility & Loan Types",
       items: [
-        { q: "Why is CIBIL score important?", a: "A score of 750+ ensures faster processing and lower interest rate spreads from top lenders." }
+        { q: "What is my Home Loan Eligibility?", a: "Eligibility is determined by your age, income, credit score, current debts, and property value. Lenders typically ensure your total monthly obligations don't exceed 50-60% of your income." },
+        { q: "How can I increase my Eligibility?", a: "You can add a co-applicant (spouse/parent), clear existing short-term debts, declare additional income sources, or opt for a longer tenure." },
+        { q: "What are the various types of Home Loans?", a: "Includes Home Purchase Loans, Construction Loans, Home Extension Loans, Renovation Loans, and Plot Loans." },
+        { q: "Pros and Cons of Floating vs Fixed rate?", a: "Floating rates are cheaper initially and benefit from rate cuts but are volatile. Fixed rates offer payment certainty but are more expensive and may have prepayment penalties." },
+        { q: "Can I get a loan for a plot of land?", a: "Yes, banks offer 'Plot Loans' specifically for land purchase, though they usually require construction to begin within a few years." }
+      ]
+    },
+    {
+      category: "Understanding CIBIL Scores",
+      items: [
+        { q: "Why is CIBIL score important?", a: "A score of 750+ ensures faster processing and lower interest rate spreads from top lenders as it proves creditworthiness." },
+        { q: "What if my score is bad? How to improve?", a: "Avoid late payments, maintain low credit utilization, and avoid frequent credit inquiries. It takes 6-12 months of consistent behavior to significantly improve your score." },
+        { q: "Difference between Score and Report?", a: "The Score is a 3-digit number (300-900), while the Report is a detailed document containing your full payment history and credit behavior." }
+      ]
+    },
+    {
+      category: "Taking a Loan (Preparing, Evaluating, Applying)",
+      items: [
+        { q: "What are the Tax Benefits?", a: "Under Section 24(b), you can claim up to ₹2 Lakh on interest. Under Section 80C, you can claim up to ₹1.5 Lakh on principal repayment annually." },
+        { q: "Should you Rent or Buy?", a: "Buying builds equity and offers stability, while renting offers flexibility. Use our ROI advisor to see which makes sense for your specific city and budget." },
+        { q: "Checklist for buying a home?", a: "Ensure RERA registration, verify title deeds, check for OC/CC, and assess the builder's track record before applying for a loan." },
+        { q: "How does tenure affect cost?", a: "A longer tenure reduces your monthly EMI but significantly increases the total interest paid over the life of the loan." },
+        { q: "Mistakes to avoid while taking a loan?", a: "Don't borrow your maximum limit, don't ignore additional costs like stamp duty, and always compare processing fees and hidden charges." },
+        { q: "What are the documents required?", a: "KYC (Aadhar/PAN), Income proof (Slips/ITR/Form 16), Bank statements (6 months), and full Property chain documents." }
+      ]
+    },
+    {
+      category: "After Taking a Loan (Servicing & Refinancing)",
+      items: [
+        { q: "How to better plan EMI payments?", a: "Align your EMI date with your salary date and consider automated mandates to avoid late payment penalties and CIBIL impact." },
+        { q: "Can I switch my loan to another bank?", a: "Yes, via Balance Transfer. This is highly recommended if you find a bank offering a significantly lower rate (>0.50% difference)." },
+        { q: "Can I pre-close my loan early?", a: "Yes. RBI forbids prepayment penalties on floating rate loans for individuals. Prepaying even small amounts can save lakhs in interest." },
+        { q: "What happens if I miss an EMI?", a: "Banks charge penal interest and your credit score drops immediately. If you face genuine hardship, contact the bank immediately for restructuring options." }
       ]
     }
   ];
@@ -188,7 +228,7 @@ export default function LoanAssistancePage() {
 
            <div className="space-y-12">
               <div className="text-center">
-                <h3 className="text-3xl font-bold font-headline mb-4">Our Streamlined Process</h3>
+                <h3 className="text-3xl font-bold font-headline mb-4">How It Works</h3>
                 <div className="w-20 h-1.5 bg-primary mx-auto rounded-full" />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -233,17 +273,17 @@ export default function LoanAssistancePage() {
            <div className="space-y-16">
               <div className="text-center">
                 <h3 className="text-4xl font-bold font-headline mb-4">Expert Knowledge Base</h3>
-                <p className="text-muted-foreground">Detailed answers to complex mortgage queries.</p>
+                <p className="text-muted-foreground">Detailed answers to complex mortgage queries across the entire loan lifecycle.</p>
               </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
+              <div className="max-w-4xl mx-auto space-y-12">
                 {faqData.map((section, idx) => (
-                  <div key={idx} className="space-y-4">
-                    <h4 className="text-xl font-black text-primary uppercase tracking-tight">{section.category}</h4>
+                  <div key={idx} className="space-y-6">
+                    <h4 className="text-xl font-black text-primary uppercase tracking-tight border-l-4 border-primary pl-4">{section.category}</h4>
                     <Accordion type="single" collapsible className="w-full">
                       {section.items.map((item, i) => (
                         <AccordionItem key={i} value={`item-${idx}-${i}`} className="border-slate-200">
-                          <AccordionTrigger className="text-left font-bold py-4 hover:no-underline">{item.q}</AccordionTrigger>
-                          <AccordionContent className="text-slate-600 leading-relaxed pb-6">{item.a}</AccordionContent>
+                          <AccordionTrigger className="text-left font-bold py-5 hover:no-underline hover:text-primary transition-colors">{item.q}</AccordionTrigger>
+                          <AccordionContent className="text-slate-600 leading-relaxed pb-6 text-base">{item.a}</AccordionContent>
                         </AccordionItem>
                       ))}
                     </Accordion>
@@ -508,7 +548,7 @@ export default function LoanAssistancePage() {
                            <Landmark className="w-8 h-8 text-primary" /> Personalized Offers
                         </h3>
                         <Badge variant="outline" className="border-primary/20 text-primary uppercase font-black text-[10px] tracking-widest px-4 py-1.5 bg-primary/5">
-                           Best Rates as per RBIRepo Rate
+                           Best Rates as per RBI Repo Rate
                         </Badge>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -619,4 +659,3 @@ export default function LoanAssistancePage() {
     </div>
   );
 }
-
