@@ -121,7 +121,8 @@ const ALL_SERVICES = [
     image: "https://picsum.photos/seed/calculator/800/600",
     imageHint: "loan calculator",
     link: "/loan-emi-calculator",
-    verifiedProviders: 210,
+    verifiedProviders: 0,
+    hideExpertBadges: true,
     aspects: ["Dynamic amount slider", "Interest sensitivity", "Tenure up to 30 years", "Amortization schedule"]
   },
   {
@@ -457,9 +458,11 @@ export default function ServicesPage() {
                           <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors leading-tight">
                             {s.title}
                           </CardTitle>
-                          <Badge variant="secondary" className="bg-green-50 text-green-700 border-none font-bold text-[10px]">
-                            <Users className="w-3 h-3 mr-1" /> {s.verifiedProviders}+ Verified
-                          </Badge>
+                          {!(s as any).hideExpertBadges && (
+                            <Badge variant="secondary" className="bg-green-50 text-green-700 border-none font-bold text-[10px]">
+                              <Users className="w-3 h-3 mr-1" /> {s.verifiedProviders}+ Verified
+                            </Badge>
+                          )}
                         </div>
                         <p className="text-slate-500 text-sm leading-relaxed max-w-2xl font-light">
                           {s.description}
@@ -479,8 +482,14 @@ export default function ServicesPage() {
 
                   <div className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                       <ShieldCheck className="w-4 h-4 text-primary" />
-                       Navneet Verified Expert Guarantee
+                       {!(s as any).hideExpertBadges ? (
+                         <>
+                           <ShieldCheck className="w-4 h-4 text-primary" />
+                           Navneet Verified Expert Guarantee
+                         </>
+                       ) : (
+                         <div className="h-4" />
+                       )}
                     </div>
                     <Link href={s.link} className="w-full sm:w-auto">
                       <Button className="w-full sm:w-auto px-8 h-12 rounded-xl font-bold text-sm gap-2 group/btn shadow-lg shadow-primary/10">
