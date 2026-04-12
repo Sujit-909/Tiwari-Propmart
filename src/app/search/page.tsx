@@ -17,7 +17,6 @@ import {
   MapPin, 
   Filter, 
   Sparkles, 
-  SlidersHorizontal, 
   Map as MapIcon, 
   Grid, 
   Building2, 
@@ -25,7 +24,6 @@ import {
   Heart,
   ShieldCheck,
   AlertTriangle,
-  School,
   Train,
   Wind
 } from 'lucide-react';
@@ -64,7 +62,7 @@ export default function SearchPage() {
   if (!mounted) {
     return (
       <div className="pt-24 min-h-screen bg-background flex flex-col items-center justify-center">
-        <div className="animate-pulse text-muted-foreground font-headline text-xl">Initializing Map & Listings...</div>
+        <div className="animate-pulse text-muted-foreground font-headline text-xl">Initializing Navneet Expert Map...</div>
       </div>
     );
   }
