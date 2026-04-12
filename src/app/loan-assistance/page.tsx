@@ -364,8 +364,7 @@ export default function LoanAssistancePage() {
                           <Label className="text-lg font-bold">NRI Status Consent</Label>
                           <Switch 
                             checked={formData.personal.isNRI} 
-                            onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c})}
-                          }
+                            onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c}})}
                           />
                         </div>
                       </div>
