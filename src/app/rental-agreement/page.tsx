@@ -37,7 +37,8 @@ import {
   Building2,
   Phone,
   Mail,
-  Smartphone
+  Smartphone,
+  UserCircle
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
@@ -54,6 +55,9 @@ export default function RentalAgreementPage() {
     },
     owner: {
       fullName: '',
+      fatherHusbandName: '',
+      age: '',
+      aadhar: '',
       mobile: '',
       email: '',
       address: '',
@@ -61,6 +65,9 @@ export default function RentalAgreementPage() {
     },
     tenant: {
       fullName: '',
+      fatherHusbandName: '',
+      age: '',
+      aadhar: '',
       mobile: '',
       email: '',
       currentAddress: '',
@@ -240,29 +247,52 @@ export default function RentalAgreementPage() {
                     <Input placeholder="Owner's Legal Name" className="h-14 rounded-2xl" />
                   </div>
                   <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Father's / Husband's Name</Label>
+                    <Input placeholder="Care of Name" className="h-14 rounded-2xl" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Age</Label>
+                    <Input type="number" placeholder="e.g. 45" className="h-14 rounded-2xl" />
+                  </div>
+                  <div className="space-y-3 col-span-2">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Aadhar Number</Label>
+                    <Input placeholder="XXXX XXXX XXXX" className="h-14 rounded-2xl" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
-                      <button onClick={() => setIsOwnerVerified(true)} className="text-[10px] font-black text-primary uppercase hover:underline">Verify OTP</button>
+                      {isOwnerVerified ? (
+                        <Badge className="bg-green-50 text-green-700 border-none text-[9px] font-black uppercase"><Check className="w-2 h-2 mr-1" /> Verified</Badge>
+                      ) : (
+                        <button onClick={() => setIsOwnerVerified(true)} className="text-[10px] font-black text-primary uppercase hover:underline">Verify OTP</button>
+                      )}
                     </div>
                     <div className="relative">
                       <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                       <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12" />
                     </div>
                   </div>
+                  <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email ID</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl pl-12" />
+                    </div>
+                  </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email ID</Label>
-                    <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">PAN Number (Recommended)</Label>
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">PAN Number (Optional)</Label>
                     <Input placeholder="ABCDE1234F" className="h-14 rounded-2xl uppercase" />
                   </div>
-                </div>
-                <div className="space-y-3">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Permanent Address</Label>
-                  <Textarea placeholder="Full Residential Address of Owner" className="rounded-2xl p-4 min-h-[100px]" />
+                  <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Permanent Address</Label>
+                    <Input placeholder="Full Residential Address of Owner" className="h-14 rounded-2xl" />
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -271,23 +301,50 @@ export default function RentalAgreementPage() {
             <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
               <CardHeader className="bg-slate-50 p-8 border-b">
                 <CardTitle className="flex items-center gap-3 text-xl">
-                  <Building2 className="w-6 h-6 text-primary" /> B. Tenant Details
+                  <UserCircle className="w-6 h-6 text-primary" /> B. Tenant Details
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-10 space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Full Name (As per Aadhar)</Label>
                     <Input placeholder="Tenant's Legal Name" className="h-14 rounded-2xl" />
                   </div>
                   <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Father's / Husband's Name</Label>
+                    <Input placeholder="Care of Name" className="h-14 rounded-2xl" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Age</Label>
+                    <Input type="number" placeholder="e.g. 28" className="h-14 rounded-2xl" />
+                  </div>
+                  <div className="space-y-3 col-span-2">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Aadhar Number</Label>
+                    <Input placeholder="XXXX XXXX XXXX" className="h-14 rounded-2xl" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
-                      <button onClick={() => setIsTenantVerified(true)} className="text-[10px] font-black text-primary uppercase hover:underline">Verify OTP</button>
+                      {isTenantVerified ? (
+                        <Badge className="bg-green-50 text-green-700 border-none text-[9px] font-black uppercase"><Check className="w-2 h-2 mr-1" /> Verified</Badge>
+                      ) : (
+                        <button onClick={() => setIsTenantVerified(true)} className="text-[10px] font-black text-primary uppercase hover:underline">Verify OTP</button>
+                      )}
                     </div>
                     <div className="relative">
                       <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                       <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12" />
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Email ID</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl pl-12" />
                     </div>
                   </div>
                 </div>
