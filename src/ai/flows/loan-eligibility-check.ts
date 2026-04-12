@@ -11,12 +11,28 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const LoanEligibilityInputSchema = z.object({
-  monthlyIncome: z.number().positive().describe('The user\'s gross monthly income in INR.'),
-  age: z.number().int().min(18).max(70).describe('The age of the primary applicant.'),
-  monthlyObligations: z.number().min(0).describe('Total existing monthly EMI obligations in INR.'),
-  requestedAmount: z.number().positive().describe('The home loan amount being requested in INR.'),
-  tenureYears: z.number().int().min(1).max(30).describe('The desired loan tenure in years.'),
-  employmentType: z.enum(['Salaried', 'Self-Employed', 'Business Owner']).describe('The employment status of the applicant.'),
+  propertyAmountLacs: z.number().describe('The value of the property in Lacs (INR).'),
+  requestedAmount: z.number().describe('The loan amount requested in INR.'),
+  tenureYears: z.number().int().min(1).max(30).describe('Desired loan tenure in years.'),
+  propertyIdentified: z.boolean().describe('Whether the property has been identified.'),
+  location: z.object({
+    country: z.string(),
+    district: z.string(),
+    city: z.string(),
+    pincode: z.string(),
+  }),
+  personal: z.object({
+    fullName: z.string(),
+    age: z.number().int().min(18).max(75),
+    gender: z.enum(['Male', 'Female', 'Other']),
+    isNRI: z.boolean().describe('Whether the applicant is an NRI.'),
+  }),
+  professional: z.object({
+    type: z.enum(['Salaried', 'Self-Employed', 'Retired', 'Home Maker', 'Business Owner']),
+    companyName: z.string().optional(),
+    monthlySalaryK: z.number().describe('Monthly salary in thousands (INR).'),
+    existingEMI: z.number().describe('Total existing monthly EMI obligations in INR.'),
+  }),
 });
 export type LoanEligibilityInput = z.infer<typeof LoanEligibilityInputSchema>;
 
@@ -27,7 +43,6 @@ const LoanEligibilityOutputSchema = z.object({
   estimatedEmi: z.number().describe('Estimated monthly installment for the requested amount.'),
   eligibleBanks: z.array(z.object({
     name: z.string(),
-    logo: z.string().optional(),
     processingFee: z.string(),
     highlights: z.array(z.string()),
   })).describe('List of potential lending partners.'),
@@ -40,23 +55,25 @@ const loanEligibilityPrompt = ai.definePrompt({
   name: 'loanEligibilityPrompt',
   input: { schema: LoanEligibilityInputSchema },
   output: { schema: LoanEligibilityOutputSchema },
-  prompt: `You are an expert Indian mortgage advisor. Assess the home loan eligibility for the applicant based on the provided financial details.
+  prompt: `You are an expert Indian mortgage advisor. Assess the home loan eligibility for the applicant based on the provided financial and personal details.
 
 Consider standard Indian banking norms:
 - FOIR (Fixed Obligation to Income Ratio) usually up to 50-60%.
-- LTV (Loan to Value) ratios.
-- Age constraints for tenure (loan must be repaid by age 60-70).
+- LTV (Loan to Value) ratios (Property Value: ₹{{{propertyAmountLacs}}} Lacs).
+- Age constraints for tenure (loan must be repaid by age 60-75).
 - Interest rates currently range between 8.5% to 10.5% in India.
+- Profession factors (Salaried vs Business Owner vs Retired).
 
 Input Details:
-Income: ₹{{{monthlyIncome}}} / month
-Age: {{{age}}}
-Existing Obligations: ₹{{{monthlyObligations}}} / month
-Requested Amount: ₹{{{requestedAmount}}}
-Tenure: {{{tenureYears}}} years
-Employment: {{{employmentType}}}
+Applicant: {{{personal.fullName}}} ({{{personal.age}}}yr, {{{personal.gender}}})
+Status: {{#if personal.isNRI}}NRI{{else}}Resident Indian{{/if}}
+Profession: {{{professional.type}}} {{#if professional.companyName}}at {{{professional.companyName}}}{{/if}}
+Income: ₹{{{professional.monthlySalaryK}}}K / month
+Obligations: ₹{{{professional.existingEMI}}} / month
+Loan Requested: ₹{{{requestedAmount}}} for {{{tenureYears}}} years
+Location: {{{location.city}}}, {{{location.district}}}, {{{location.country}}} ({{{location.pincode}}})
 
-Provide a comprehensive assessment in the specified JSON format. Include suggested banks (like SBI, HDFC, ICICI, Axis) with realistic processing fees and highlights.`,
+Provide a comprehensive assessment in the specified JSON format.`,
 });
 
 export async function checkLoanEligibility(input: LoanEligibilityInput): Promise<LoanEligibilityOutput> {
