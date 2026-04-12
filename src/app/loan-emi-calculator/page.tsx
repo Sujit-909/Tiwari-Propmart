@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 
+type PrepayFrequency = 'once' | 'monthly' | 'quarterly' | 'half-yearly' | 'yearly';
+
 export default function LoanEMICalculatorPage() {
   const [amount, setAmount] = useState(5000000);
   const [interestRate, setInterestRate] = useState(8.5);
@@ -30,7 +32,7 @@ export default function LoanEMICalculatorPage() {
 
   // Pre-payment states
   const [prepayAmount, setPrepayAmount] = useState(0);
-  const [prepayFrequency, setPrepayFrequency] = useState<'once' | 'monthly' | 'yearly'>('monthly');
+  const [prepayFrequency, setPrepayFrequency] = useState<PrepayFrequency>('monthly');
   const [prepayStartYear, setPrepayStartYear] = useState(1);
 
   const formatCurrency = (val: number) => {
@@ -60,6 +62,7 @@ export default function LoanEMICalculatorPage() {
     for (let year = 1; year <= tenure; year++) {
       let yearlyInterest = 0;
       let yearlyPrincipal = 0;
+      let yearlyPrepayment = 0;
       let yearFinishedEarly = false;
 
       for (let month = 1; month <= 12; month++) {
@@ -74,10 +77,14 @@ export default function LoanEMICalculatorPage() {
 
         // Apply Pre-payments
         let extraPayment = 0;
-        if (prepayAmount > 0) {
-          if (prepayFrequency === 'monthly' && year >= prepayStartYear) {
+        if (prepayAmount > 0 && year >= prepayStartYear) {
+          if (prepayFrequency === 'monthly') {
             extraPayment = prepayAmount;
-          } else if (prepayFrequency === 'yearly' && month === 12 && year >= prepayStartYear) {
+          } else if (prepayFrequency === 'quarterly' && month % 3 === 0) {
+            extraPayment = prepayAmount;
+          } else if (prepayFrequency === 'half-yearly' && month % 6 === 0) {
+            extraPayment = prepayAmount;
+          } else if (prepayFrequency === 'yearly' && month === 12) {
             extraPayment = prepayAmount;
           } else if (prepayFrequency === 'once' && year === prepayStartYear && month === 1) {
             extraPayment = prepayAmount;
@@ -87,9 +94,13 @@ export default function LoanEMICalculatorPage() {
         const totalPrincipalStep = principalForMonth + extraPayment;
         const actualPrincipalPaid = Math.min(balance, totalPrincipalStep);
         
+        // Tracking pre-payment part specifically for display
+        const actualPrepaymentInMonth = Math.max(0, actualPrincipalPaid - principalForMonth);
+        
         balance -= actualPrincipalPaid;
         yearlyInterest += interestForMonth;
-        yearlyPrincipal += actualPrincipalPaid;
+        yearlyPrincipal += (actualPrincipalPaid - actualPrepaymentInMonth);
+        yearlyPrepayment += actualPrepaymentInMonth;
         totalInterest += interestForMonth;
         totalPrincipal += actualPrincipalPaid;
 
@@ -103,6 +114,7 @@ export default function LoanEMICalculatorPage() {
         year: currentYearDate + year,
         principal: Math.round(yearlyPrincipal),
         interest: Math.round(yearlyInterest),
+        prepayment: Math.round(yearlyPrepayment),
         balance: Math.max(0, Math.round(balance)),
         paidPercent: Math.min(100, Math.round(((P - balance) / P) * 100))
       });
@@ -231,7 +243,9 @@ export default function LoanEMICalculatorPage() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="monthly">Monthly</SelectItem>
-                      <SelectItem value="yearly">Yearly</SelectItem>
+                      <SelectItem value="quarterly">Every 3 Months</SelectItem>
+                      <SelectItem value="half-yearly">Every 6 Months</SelectItem>
+                      <SelectItem value="yearly">Every Year</SelectItem>
                       <SelectItem value="once">One-time</SelectItem>
                     </SelectContent>
                   </Select>
@@ -338,6 +352,7 @@ export default function LoanEMICalculatorPage() {
                     <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Year</TableHead>
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Principal (₹)</TableHead>
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Interest (₹)</TableHead>
+                    <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Pre-payment (₹)</TableHead>
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Balance (₹)</TableHead>
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Equity (%)</TableHead>
                   </TableRow>
@@ -348,6 +363,9 @@ export default function LoanEMICalculatorPage() {
                       <TableCell className="font-bold py-4">{row.year}</TableCell>
                       <TableCell className="text-right py-4">{formatCurrency(row.principal)}</TableCell>
                       <TableCell className="text-right text-accent py-4">{formatCurrency(row.interest)}</TableCell>
+                      <TableCell className="text-right text-green-600 font-bold py-4">
+                        {row.prepayment > 0 ? formatCurrency(row.prepayment) : "—"}
+                      </TableCell>
                       <TableCell className="text-right font-medium py-4">{formatCurrency(row.balance)}</TableCell>
                       <TableCell className="text-right py-4">
                         <div className="flex items-center justify-end gap-3">
