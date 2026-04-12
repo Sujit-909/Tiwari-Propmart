@@ -48,110 +48,110 @@ const ALL_SERVICES = [
     id: 1,
     category: 'investment',
     title: "Smart Property Value Estimator",
-    description: "Get accurate market estimates using AI-driven location data and historical price trends.",
+    description: "AI-driven market estimates based on historical trends and comparable properties.",
     icon: Calculator,
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/serv1/800/600",
     link: "/ai-valuation",
-    aspects: ["Location-based pricing", "Comparable properties (6-12m)", "AI Valuation Score", "Historical trends"]
+    aspects: ["Location-based pricing", "Comparable properties (6-12m)", "Price range (min-max)", "AI valuation score", "Historical trends"]
   },
   {
     id: 2,
     category: 'financial',
     title: "Instant Rent Receipt Generator",
-    description: "Generate tax-compliant rent receipts instantly for HRA claims and record keeping.",
+    description: "Generate tax-compliant rent receipts instantly for HRA claims.",
     icon: FileText,
     color: "bg-orange-50 text-orange-600",
     image: "https://picsum.photos/seed/serv2/800/600",
-    aspects: ["Tenant & Landlord details", "PAN compliance", "Downloadable PDF", "Auto-email feature"]
+    aspects: ["Tenant & landlord details", "Monthly rent / duration", "PAN details (tax compliance)", "Downloadable PDF", "Auto email"]
   },
   {
     id: 3,
     category: 'financial',
     title: "Home Loan EMI Calculator",
-    description: "Plan your finances with our precise EMI breakdown and interest vs principal analysis.",
+    description: "Precise EMI breakdown with interest vs principal visual analysis.",
     icon: TrendingUp,
     color: "bg-green-50 text-green-600",
     image: "https://picsum.photos/seed/serv3/800/600",
     link: "/loan-eligibility",
-    aspects: ["Loan amount & Tenure", "Interest rate slider", "Detailed amortization", "Visual graph analysis"]
+    aspects: ["Loan amount", "Interest rate", "Tenure", "EMI breakdown", "Interest vs principal graph"]
   },
   {
     id: 4,
     category: 'financial',
     title: "Home Loan Assistance",
-    description: "Expert guidance to find the best interest rates and pre-approved offers from 15+ banks.",
+    description: "Expert guidance and pre-approved offers from 15+ major banks.",
     icon: Landmark,
     color: "bg-indigo-50 text-indigo-600",
     image: "https://picsum.photos/seed/serv4/800/600",
     link: "/loan-eligibility",
-    aspects: ["Eligibility check", "Bank comparison", "Pre-approved offers", "Document checklist"]
+    aspects: ["Loan eligibility check", "Bank comparison", "Interest rates", "Pre-approved offers", "Document checklist"]
   },
   {
     id: 5,
     category: 'professional',
     title: "Packers & Movers Services",
-    description: "Verified relocation partners for a stress-free shifting experience with insurance coverage.",
+    description: "Verified relocation partners for a stress-free shifting experience.",
     icon: Truck,
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/serv5/800/600",
-    aspects: ["Source & Destination", "Inventory list builder", "Verified vendors", "Insurance options"]
+    aspects: ["Source & destination", "Inventory list", "Pricing estimate", "Verified vendors", "Insurance option"]
   },
   {
     id: 6,
     category: 'professional',
     title: "Premium Property Services",
-    description: "Boost your listing visibility and get priority support for faster closures.",
+    description: "Boost listing visibility and get priority support for faster closures.",
     icon: Star,
     color: "bg-yellow-50 text-yellow-600",
     image: "https://picsum.photos/seed/serv6/800/600",
-    aspects: ["Featured listing status", "Priority support", "Pro Photography", "Boost visibility"]
+    aspects: ["Featured listing", "Boost visibility", "Professional photography", "Priority support"]
   },
   {
     id: 7,
     category: 'financial',
     title: "Home Insurance Solutions",
-    description: "Protect your asset from fire, theft, and natural disasters with tailor-made coverage.",
+    description: "Protect your asset from fire, theft, and natural disasters.",
     icon: ShieldCheck,
     color: "bg-red-50 text-red-600",
     image: "https://picsum.photos/seed/serv7/800/600",
-    aspects: ["Risk coverage (Fire, Theft)", "Property type based", "Premium calculator", "Instant policy"]
+    aspects: ["Property type", "Coverage options", "Risk coverage (fire, theft, etc.)", "Premium calculator"]
   },
   {
     id: 8,
     category: 'maintenance',
     title: "Home Construction Services",
-    description: "End-to-end construction support from plot planning to contractor selection.",
+    description: "End-to-end support from plot planning to contractor selection.",
     icon: Hammer,
     color: "bg-slate-50 text-slate-600",
     image: "https://picsum.photos/seed/serv8/800/600",
-    aspects: ["Plot details & Budget", "Contractor selection", "Material estimation", "Timeline tracking"]
+    aspects: ["Plot details", "Budget", "Contractor selection", "Timeline", "Material estimation"]
   },
   {
     id: 9,
     category: 'investment',
     title: "AI Property Investment Advisor",
-    description: "Maximize your portfolio with ROI calculations and rental yield forecasting.",
+    description: "Maximize portfolio with ROI calculations and rental yield forecasting.",
     icon: Brain,
     color: "bg-purple-50 text-purple-600",
     image: "https://picsum.photos/seed/serv9/800/600",
-    aspects: ["ROI calculation", "Rental yield analytics", "Appreciation forecast", "Investment score"]
+    aspects: ["ROI calculation", "Rental yield", "Appreciation forecast", "Risk level", "Investment score"]
   },
   {
     id: 10,
     category: 'investment',
     title: "Property Price Trend Analyzer",
-    description: "Analyze 5-year historical data to predict future price movements in your locality.",
+    description: "Analyze 5-year historical data to predict future price movements.",
     icon: LineChart,
     color: "bg-cyan-50 text-cyan-600",
     image: "https://picsum.photos/seed/serv10/800/600",
-    aspects: ["5-year trends", "Area comparison", "Price per sq.ft", "Demand heatmaps"]
+    aspects: ["5-year trend", "Area comparison", "Price per sq ft", "Demand trends"]
   },
   {
     id: 11,
     category: 'financial',
-    title: "Legal Document Verification",
-    description: "Get your title deeds, RERA filings, and OC/CC verified by legal experts.",
+    title: "Legal Document Verification Service",
+    description: "Title deeds, RERA filings, and OC/CC verified by legal experts.",
     icon: Scale,
     color: "bg-orange-50 text-orange-600",
     image: "https://picsum.photos/seed/serv11/800/600",
@@ -162,82 +162,82 @@ const ALL_SERVICES = [
     id: 12,
     category: 'financial',
     title: "Rental Agreement Generator",
-    description: "E-signable, state-wise rental agreements with auto-calculation of stamp duty.",
+    description: "E-signable, state-wise rental agreements with auto-stamp duty.",
     icon: PenTool,
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/serv12/800/600",
-    aspects: ["Auto draft agreement", "State-wise format", "Stamp duty calc", "E-sign option"]
+    aspects: ["Auto draft agreement", "State-wise format", "Stamp duty calculation", "E-sign option"]
   },
   {
     id: 13,
     category: 'professional',
     title: "Professional Property Photography",
-    description: "Stunning HDR visuals that make your property stand out from the crowd.",
+    description: "HDR visuals and 360° shoots that make properties stand out.",
     icon: Camera,
     color: "bg-purple-50 text-purple-600",
     image: "https://picsum.photos/seed/serv13/800/600",
-    aspects: ["Package pricing", "360° shoot", "Pro editing", "Before/After comparisons"]
+    aspects: ["Photographer booking", "Package pricing", "Before/after comparison", "360° shoot"]
   },
   {
     id: 14,
     category: 'professional',
-    title: "Virtual Tour & 3D Showcase",
-    description: "Immersive 3D walkthroughs that allow buyers to visit your property virtually.",
+    title: "Virtual Tour & 3D Showcase Service",
+    description: "Immersive 3D walkthroughs for virtual property visits.",
     icon: Maximize,
     color: "bg-indigo-50 text-indigo-600",
     image: "https://picsum.photos/seed/serv14/800/600",
-    aspects: ["360° capture", "3D walkthrough", "Hosting", "Listing integration"]
+    aspects: ["360° capture", "3D walkthrough", "Hosting", "Integration with listing"]
   },
   {
     id: 15,
     category: 'maintenance',
-    title: "Home Cleaning & Maintenance",
-    description: "Professional deep cleaning and AMC services for move-in/move-out readiness.",
+    title: "Home Cleaning & Maintenance Services",
+    description: "Professional deep cleaning for move-in/move-out readiness.",
     icon: Sparkles,
     color: "bg-yellow-50 text-yellow-600",
     image: "https://picsum.photos/seed/serv15/800/600",
-    aspects: ["Deep cleaning", "Move-in/out clean", "AMC services", "Verified staff"]
+    aspects: ["Deep cleaning", "Move-in / move-out cleaning", "AMC services"]
   },
   {
     id: 16,
     category: 'maintenance',
-    title: "Interior Design & Renovation",
-    description: "Transform your space with budget-friendly, high-style interior solutions.",
+    title: "Interior Design & Renovation Services",
+    description: "Budget-friendly renovation and interior solutions.",
     icon: Palette,
     color: "bg-pink-50 text-pink-600",
     image: "https://picsum.photos/seed/serv16/800/600",
     link: "/interior-ai",
-    aspects: ["Budget planning", "Style selection", "Vendor selection", "Timeline mgmt"]
+    aspects: ["Budget", "Design style", "Vendor selection", "Timeline"]
   },
   {
     id: 17,
     category: 'maintenance',
     title: "Property Management Services",
-    description: "Hands-free management for NRIs and busy owners—from rent collection to repairs.",
+    description: "Hands-free management for NRIs and busy owners.",
     icon: Building2,
     color: "bg-emerald-50 text-emerald-600",
     image: "https://picsum.photos/seed/serv17/800/600",
-    aspects: ["Tenant management", "Rent collection", "Maintenance", "Legal liaison"]
+    aspects: ["Tenant management", "Rent collection", "Maintenance handling"]
   },
   {
     id: 18,
     category: 'financial',
     title: "Tenant Background Verification",
-    description: "Ensure peace of mind with ID, employment, and rental history checks for tenants.",
+    description: "Peace of mind with ID, employment, and rental history checks.",
     icon: UserCheck,
     color: "bg-amber-50 text-amber-600",
     image: "https://picsum.photos/seed/serv18/800/600",
-    aspects: ["ID verification", "Employment check", "Rental history", "Criminal check"]
+    aspects: ["ID verification", "Employment check", "Rental history"]
   },
   {
     id: 19,
     category: 'financial',
     title: "Online Rent Payment & Tracking",
-    description: "A centralized dashboard to pay rent via credit cards and track payment history.",
+    description: "Centralized dashboard for monthly rent payments and tracking.",
     icon: CreditCard,
     color: "bg-violet-50 text-violet-600",
     image: "https://picsum.photos/seed/serv19/800/600",
-    aspects: ["Monthly tracking", "Payment reminders", "Digital receipts", "Credit card pay"]
+    aspects: ["Monthly tracking", "Payment reminders", "Digital receipts"]
   }
 ];
 
@@ -258,7 +258,7 @@ export default function ServicesPage() {
         <Badge variant="outline" className="mb-6 py-2 px-6 bg-primary/5 text-primary border-primary/20 font-bold uppercase tracking-widest text-xs">
           Navneet Solutions Marketplace
         </Badge>
-        <h1 className="text-5xl md:text-6xl font-bold font-headline mb-6 tracking-tight">Your Complete <span className="text-primary">Expert Ecosystem</span></h1>
+        <h1 className="text-5xl md:text-6xl font-bold font-headline mb-6 tracking-tight">Your complete <span className="text-primary">Expert ecosystem</span></h1>
         <p className="text-muted-foreground text-xl max-w-3xl mx-auto font-light leading-relaxed">
           From AI-driven advisors to legal experts—discover 19+ verified services to handle every step of your property journey.
         </p>
@@ -304,7 +304,7 @@ export default function ServicesPage() {
                 {s.description}
               </CardDescription>
               <div className="space-y-2">
-                <p className="text-[10px] uppercase font-black tracking-widest text-muted-foreground mb-3">Key Aspects</p>
+                <p className="text-[10px] uppercase font-black tracking-widest text-muted-foreground mb-3">Key aspects</p>
                 <div className="grid grid-cols-1 gap-2">
                   {s.aspects.map((aspect, i) => (
                     <div key={i} className="flex items-center gap-2 text-xs text-slate-600 font-medium">
@@ -318,7 +318,7 @@ export default function ServicesPage() {
             <CardContent className="p-8 pt-0 mt-auto">
               <Link href={s.link || "#"} className="w-full">
                 <Button className="w-full h-14 rounded-2xl font-black text-base shadow-lg shadow-primary/10 group-hover:bg-primary transition-all gap-2">
-                  Explore Service <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  Explore service <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
             </CardContent>
@@ -330,19 +330,19 @@ export default function ServicesPage() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full -mr-48 -mt-48 blur-3xl" />
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-             <h2 className="text-4xl md:text-5xl font-bold font-headline mb-8 leading-tight">Are you a <span className="text-primary">Service Expert?</span></h2>
+             <h2 className="text-4xl md:text-5xl font-bold font-headline mb-8 leading-tight">Are you a <span className="text-primary">Service expert?</span></h2>
              <p className="text-xl text-slate-400 mb-10 font-light leading-relaxed">Join India's most trusted property ecosystem. List your services and reach millions of pre-qualified buyers and sellers.</p>
              <div className="flex flex-wrap gap-4">
-               <Button className="bg-primary hover:bg-primary/90 px-10 py-7 text-xl rounded-2xl font-bold shadow-2xl">Register as Vendor</Button>
-               <Button variant="outline" className="border-slate-700 text-white hover:bg-white hover:text-slate-900 px-10 py-7 text-xl rounded-2xl font-bold">Partner Benefits</Button>
+               <Button className="bg-primary hover:bg-primary/90 px-10 py-7 text-xl rounded-2xl font-bold shadow-2xl">Register as vendor</Button>
+               <Button variant="outline" className="border-slate-700 text-white hover:bg-white hover:text-slate-900 px-10 py-7 text-xl rounded-2xl font-bold">Partner benefits</Button>
              </div>
           </div>
           <div className="grid grid-cols-2 gap-6">
              {[
-               { val: "10x", lab: "Lead Quality" },
-               { val: "100%", lab: "Escrow Security" },
-               { val: "AI", lab: "Predictive Leads" },
-               { val: "24/7", lab: "Admin Concierge" }
+               { val: "10x", lab: "Lead quality" },
+               { val: "100%", lab: "Escrow security" },
+               { val: "AI", lab: "Predictive leads" },
+               { val: "24/7", lab: "Admin concierge" }
              ].map((stat, i) => (
                <Card key={i} className="bg-white/5 border-slate-800 p-8 rounded-[2rem] text-center backdrop-blur-md">
                  <div className="text-3xl font-black text-primary mb-1">{stat.val}</div>

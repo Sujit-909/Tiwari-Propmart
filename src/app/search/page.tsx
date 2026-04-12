@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -73,7 +74,7 @@ export default function SearchPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-background flex flex-col">
-      {/* Dynamic Filter Header */}
+      {/* Dynamic filter header */}
       <div className="bg-white border-b py-6 sticky top-[64px] z-40 shadow-sm">
         <div className="container px-4 mx-auto">
           <div className="flex flex-col md:flex-row gap-4">
@@ -93,7 +94,7 @@ export default function SearchPage() {
                 onClick={handleAiSearch}
                 disabled={isAiLoading}
               >
-                {isAiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply AI Filter'}
+                {isAiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply AI filter'}
               </Button>
             </div>
             <div className="flex items-center gap-3">
@@ -126,13 +127,13 @@ export default function SearchPage() {
                <ShieldCheck className="w-3.5 h-3.5 mr-2" /> 100% Verified
             </Badge>
             <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-blue-50/30 whitespace-nowrap">
-               <TrendingUp className="w-3.5 h-3.5 mr-2" /> High Appreciation
+               <TrendingUp className="w-3.5 h-3.5 mr-2" /> High appreciation
             </Badge>
             <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-purple-50/30 whitespace-nowrap">
-               <Train className="w-3.5 h-3.5 mr-2" /> Near Metro
+               <Train className="w-3.5 h-3.5 mr-2" /> Near metro
             </Badge>
             <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-orange-50/30 whitespace-nowrap">
-               <Wind className="w-3.5 h-3.5 mr-2" /> Vastu Compliant
+               <Wind className="w-3.5 h-3.5 mr-2" /> Vastu compliant
             </Badge>
           </div>
         </div>
@@ -143,7 +144,7 @@ export default function SearchPage() {
           <div className="container mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
               <div>
-                <h2 className="text-2xl font-bold font-headline">842 Verified Properties</h2>
+                <h2 className="text-2xl font-bold font-headline">842 Verified properties</h2>
                 <p className="text-muted-foreground text-sm">Showing top matches for your profile in Mumbai</p>
               </div>
               <div className="flex items-center gap-3">
@@ -153,10 +154,10 @@ export default function SearchPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="lifestyle">AI Lifestyle Match</SelectItem>
-                    <SelectItem value="low-high">Price: Low to High</SelectItem>
-                    <SelectItem value="high-low">Price: High to Low</SelectItem>
-                    <SelectItem value="newest">Newest First</SelectItem>
+                    <SelectItem value="lifestyle">AI lifestyle match</SelectItem>
+                    <SelectItem value="low-high">Price: Low to high</SelectItem>
+                    <SelectItem value="high-low">Price: High to low</SelectItem>
+                    <SelectItem value="newest">Newest first</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -188,7 +189,7 @@ export default function SearchPage() {
                           <div className="flex items-center gap-2 text-[10px] font-bold text-primary uppercase tracking-widest">
                             <ShieldCheck className="w-3.5 h-3.5" /> Verified by Navneet Group
                           </div>
-                          <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">Premium Residence {String.fromCharCode(64 + i)}</h3>
+                          <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">Premium residence {String.fromCharCode(64 + i)}</h3>
                         </div>
                         <div className="text-right">
                           <div className="text-3xl font-black text-primary">₹ {(3.2 + i * 0.45).toFixed(2)} Cr</div>
@@ -206,7 +207,7 @@ export default function SearchPage() {
                           <span className="font-bold text-lg">3 BHK</span>
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1">Total Area</span>
+                          <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-1">Total area</span>
                           <span className="font-bold text-lg">{1150 + i * 140} sq.ft</span>
                         </div>
                         <div className="flex flex-col">
@@ -219,12 +220,12 @@ export default function SearchPage() {
                     <div className="flex items-center justify-between pt-6 border-t mt-6">
                       <div className="flex items-center gap-3">
                         <Badge className="bg-orange-50 text-orange-700 border-orange-100 flex items-center gap-1.5 px-3 py-1">
-                          <AlertTriangle className="w-3 h-3" /> Risk Score: {10 + i}%
+                          <AlertTriangle className="w-3 h-3" /> Risk score: {10 + i}%
                         </Badge>
                       </div>
                       <div className="flex gap-3">
                         <Button variant="outline" className="rounded-xl px-6 font-bold h-11">Shortlist</Button>
-                        <Button className="rounded-xl px-8 font-bold h-11 shadow-lg shadow-primary/20">View Details</Button>
+                        <Button className="rounded-xl px-8 font-bold h-11 shadow-lg shadow-primary/20">View details</Button>
                       </div>
                     </div>
                   </CardContent>
@@ -239,7 +240,7 @@ export default function SearchPage() {
              <div className="relative w-full h-full bg-[#EBF1F6]">
                 <Image 
                   src="https://picsum.photos/seed/mapview/1600/1200" 
-                  alt="Map Placeholder" 
+                  alt="Map placeholder" 
                   fill 
                   className="object-cover opacity-70 grayscale-[30%]"
                 />

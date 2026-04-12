@@ -42,23 +42,15 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
+        <div className="hidden lg:flex items-center gap-8 text-sm font-bold tracking-wider">
           <Link href="/search" className="hover:text-primary transition-colors">Buy/Rent</Link>
           <Link href="/new-projects" className="hover:text-primary transition-colors">Projects</Link>
-          <Link href="/agents" className="hover:text-primary transition-colors flex items-center gap-1">
-             Experts
-          </Link>
-          <Link href="/loan-eligibility" className="hover:text-primary transition-colors flex items-center gap-1">
-             Loans
-          </Link>
-          <Link href="/services" className="hover:text-primary transition-colors flex items-center gap-1">
-             Services
-          </Link>
-          <Link href="/insights" className="hover:text-primary transition-colors flex items-center gap-1">
-             Insights
-          </Link>
+          <Link href="/agents" className="hover:text-primary transition-colors">Experts</Link>
+          <Link href="/loan-eligibility" className="hover:text-primary transition-colors">Loans</Link>
+          <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
+          <Link href="/insights" className="hover:text-primary transition-colors">Insights</Link>
           <Link href="/ai-valuation" className="text-primary font-black hover:opacity-80 transition-opacity">
-            AI Valuation
+            AI valuation
           </Link>
         </div>
 
@@ -66,7 +58,7 @@ export default function Navbar() {
           <Link href="/post" className="hidden sm:block">
             <Button className="flex items-center gap-2 shadow-lg shadow-primary/20 rounded-xl h-11 px-6 font-bold">
               <PlusCircle className="w-4 h-4" />
-              Post Property
+              Post property
             </Button>
           </Link>
           <DropdownMenu>
@@ -76,19 +68,19 @@ export default function Navbar() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64 p-2 rounded-2xl shadow-2xl border-none">
-              <DropdownMenuLabel className="font-headline font-bold text-lg px-3">My Account</DropdownMenuLabel>
+              <DropdownMenuLabel className="font-headline font-bold text-lg px-3">My account</DropdownMenuLabel>
               <DropdownMenuSeparator className="my-2" />
-              <DropdownMenuItem asChild className="rounded-xl h-11 px-3">
-                <Link href="/dashboard">User Dashboard</Link>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer">
+                <Link href="/dashboard">User dashboard</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="rounded-xl h-11 px-3">
-                <Link href="/shortlisted">My Shortlists</Link>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer">
+                <Link href="/shortlisted">My shortlists</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="rounded-xl h-11 px-3">
-                <Link href="/scheduled-visits">Scheduled Visits</Link>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer">
+                <Link href="/scheduled-visits">Scheduled visits</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="my-2" />
-              <DropdownMenuItem className="text-destructive font-bold rounded-xl h-11 px-3">Logout</DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive font-bold rounded-xl h-11 px-3 cursor-pointer">Logout</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <Button variant="ghost" size="icon" className="lg:hidden">
