@@ -136,6 +136,10 @@ const ALL_SERVICES = [
     imageHint: "bank building",
     link: "/loan-assistance",
     verifiedProviders: 320,
+    satisfiedCustomers: "15,400+",
+    yearlyGrowth: "28%",
+    showEmiShortcut: true,
+    hideExpertBadges: true, // Specifically removed guarantee as requested
     aspects: ["Multi-bank eligibility", "Sanction letter issuance", "Exclusive bank rates", "Dedicated loan manager"]
   },
   {
@@ -453,8 +457,8 @@ export default function ServicesPage() {
                 <CardContent className="p-6 md:p-8 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
-                      <div>
-                        <div className="flex items-center gap-3 mb-1">
+                      <div className="flex-1">
+                        <div className="flex items-center flex-wrap gap-3 mb-1">
                           <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors leading-tight">
                             {s.title}
                           </CardTitle>
@@ -463,11 +467,29 @@ export default function ServicesPage() {
                               <Users className="w-3 h-3 mr-1" /> {s.verifiedProviders}+ Verified
                             </Badge>
                           )}
+                          {s.satisfiedCustomers && (
+                            <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-none font-bold text-[10px]">
+                               <UserCheck className="w-3 h-3 mr-1" /> {s.satisfiedCustomers} Satisfied
+                            </Badge>
+                          )}
+                          {s.yearlyGrowth && (
+                            <Badge variant="secondary" className="bg-primary/10 text-primary border-none font-bold text-[10px]">
+                               <TrendingUp className="w-3 h-3 mr-1" /> {s.yearlyGrowth} Growth
+                            </Badge>
+                          )}
                         </div>
                         <p className="text-slate-500 text-sm leading-relaxed max-w-2xl font-light">
                           {s.description}
                         </p>
                       </div>
+                      
+                      {s.showEmiShortcut && (
+                        <Link href="/loan-emi-calculator">
+                          <Button variant="outline" size="icon" className="rounded-full w-10 h-10 border-primary/20 text-primary hover:bg-primary hover:text-white" title="Call EMI Calculator">
+                            <Calculator className="w-5 h-5" />
+                          </Button>
+                        </Link>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-2">
@@ -644,7 +666,7 @@ export default function ServicesPage() {
                       Want us to call/connect you back?
                     </label>
                     <p className="text-xs text-muted-foreground">
-                      Check this to get a personalized callback from our Navneet customer service team.
+                      Get a callback from our customer service team.
                     </p>
                   </div>
                 </div>
