@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { 
   Calculator, 
@@ -15,7 +16,10 @@ import {
   PieChart as PieChartIcon,
   Table as TableIcon,
   ArrowRight,
-  Info
+  Info,
+  Zap,
+  Clock,
+  Banknote
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 
@@ -24,64 +28,10 @@ export default function LoanEMICalculatorPage() {
   const [interestRate, setInterestRate] = useState(8.5);
   const [tenure, setTenure] = useState(20);
 
-  const financialStats = useMemo(() => {
-    const p = amount;
-    const r = interestRate / (12 * 100);
-    const n = tenure * 12;
-    
-    if (r === 0) return { emi: p / n, totalAmount: p, totalInterest: 0, principal: p };
-    
-    const emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    const totalAmount = emi * n;
-    const totalInterest = totalAmount - p;
-    
-    return {
-      emi: Math.round(emi),
-      totalAmount: Math.round(totalAmount),
-      totalInterest: Math.round(totalInterest),
-      principal: p
-    };
-  }, [amount, interestRate, tenure]);
-
-  const amortizationData = useMemo(() => {
-    const p = amount;
-    const r = interestRate / (12 * 100);
-    const n = tenure * 12;
-    const emi = financialStats.emi;
-    
-    const data = [];
-    let remainingBalance = p;
-    let totalPrincipalPaid = 0;
-    const currentYear = new Date().getFullYear();
-
-    for (let year = 1; year <= tenure; year++) {
-      let yearlyPrincipal = 0;
-      let yearlyInterest = 0;
-
-      for (let month = 1; month <= 12; month++) {
-        const interestForMonth = remainingBalance * r;
-        const principalForMonth = emi - interestForMonth;
-        yearlyPrincipal += principalForMonth;
-        yearlyInterest += interestForMonth;
-        remainingBalance -= principalForMonth;
-      }
-
-      totalPrincipalPaid += yearlyPrincipal;
-      data.push({
-        year: currentYear + year,
-        principal: Math.round(yearlyPrincipal),
-        interest: Math.round(yearlyInterest),
-        balance: Math.max(0, Math.round(remainingBalance)),
-        paidPercent: Math.min(100, Math.round((totalPrincipalPaid / p) * 100))
-      });
-    }
-    return data;
-  }, [amount, tenure, financialStats, interestRate]);
-
-  const chartData = [
-    { name: 'Principal Amount', value: financialStats.principal, color: 'hsl(var(--primary))' },
-    { name: 'Interest Amount', value: financialStats.totalInterest, color: 'hsl(var(--accent))' },
-  ];
+  // Pre-payment states
+  const [prepayAmount, setPrepayAmount] = useState(0);
+  const [prepayFrequency, setPrepayFrequency] = useState<'once' | 'monthly' | 'yearly'>('monthly');
+  const [prepayStartYear, setPrepayStartYear] = useState(1);
 
   const formatCurrency = (val: number) => {
     return new Intl.NumberFormat('en-IN', {
@@ -91,15 +41,108 @@ export default function LoanEMICalculatorPage() {
     }).format(val);
   };
 
+  const calculationResults = useMemo(() => {
+    const P = amount;
+    const annualRate = interestRate / 100;
+    const r = annualRate / 12;
+    const n = tenure * 12;
+
+    const emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    
+    let balance = P;
+    let totalInterest = 0;
+    let totalPrincipal = 0;
+    let monthsElapsed = 0;
+    const amortization = [];
+    
+    const currentYearDate = new Date().getFullYear();
+
+    for (let year = 1; year <= tenure; year++) {
+      let yearlyInterest = 0;
+      let yearlyPrincipal = 0;
+      let yearFinishedEarly = false;
+
+      for (let month = 1; month <= 12; month++) {
+        if (balance <= 0) {
+          yearFinishedEarly = true;
+          break;
+        }
+
+        monthsElapsed++;
+        const interestForMonth = balance * r;
+        let principalForMonth = emi - interestForMonth;
+
+        // Apply Pre-payments
+        let extraPayment = 0;
+        if (prepayAmount > 0) {
+          if (prepayFrequency === 'monthly' && year >= prepayStartYear) {
+            extraPayment = prepayAmount;
+          } else if (prepayFrequency === 'yearly' && month === 12 && year >= prepayStartYear) {
+            extraPayment = prepayAmount;
+          } else if (prepayFrequency === 'once' && year === prepayStartYear && month === 1) {
+            extraPayment = prepayAmount;
+          }
+        }
+
+        const totalPrincipalStep = principalForMonth + extraPayment;
+        const actualPrincipalPaid = Math.min(balance, totalPrincipalStep);
+        
+        balance -= actualPrincipalPaid;
+        yearlyInterest += interestForMonth;
+        yearlyPrincipal += actualPrincipalPaid;
+        totalInterest += interestForMonth;
+        totalPrincipal += actualPrincipalPaid;
+
+        if (balance <= 0) {
+          yearFinishedEarly = true;
+          break;
+        }
+      }
+
+      amortization.push({
+        year: currentYearDate + year,
+        principal: Math.round(yearlyPrincipal),
+        interest: Math.round(yearlyInterest),
+        balance: Math.max(0, Math.round(balance)),
+        paidPercent: Math.min(100, Math.round(((P - balance) / P) * 100))
+      });
+
+      if (yearFinishedEarly) break;
+    }
+
+    const totalPayable = totalInterest + P;
+    const tenureSavedMonths = (tenure * 12) - monthsElapsed;
+    const tenureSavedYears = Math.floor(tenureSavedMonths / 12);
+    const remainingMonths = tenureSavedMonths % 12;
+
+    // Standard totals without prepayment for comparison
+    const standardTotalInterest = (emi * n) - P;
+
+    return {
+      emi: Math.round(emi),
+      totalInterest: Math.round(totalInterest),
+      totalAmount: Math.round(totalPayable),
+      interestSaved: Math.round(standardTotalInterest - totalInterest),
+      timeSaved: `${tenureSavedYears}y ${remainingMonths}m`,
+      amortization,
+      monthsElapsed
+    };
+  }, [amount, interestRate, tenure, prepayAmount, prepayFrequency, prepayStartYear]);
+
+  const chartData = [
+    { name: 'Principal Amount', value: amount, color: 'hsl(var(--primary))' },
+    { name: 'Total Interest', value: calculationResults.totalInterest, color: 'hsl(var(--accent))' },
+  ];
+
   return (
     <div className="container py-32 px-4 max-w-7xl">
       <div className="text-center mb-16">
         <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-           Interactive Financial Tools
+           Professional Financial Planning
         </Badge>
-        <h1 className="text-5xl font-bold font-headline mb-4">Home Loan <span className="text-primary">EMI Calculator</span></h1>
+        <h1 className="text-5xl font-bold font-headline mb-4">Smart <span className="text-primary">EMI Calculator</span></h1>
         <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light leading-relaxed">
-          Visualize your repayment journey with our professional amortization engine.
+          Plan your debt-free journey with AI-driven pre-payment modeling and interest saving insights.
         </p>
       </div>
 
@@ -115,7 +158,7 @@ export default function LoanEMICalculatorPage() {
             <CardContent className="p-8 space-y-10">
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
-                  <Label className="font-bold">Loan Amount (₹)</Label>
+                  <Label className="font-bold">Loan Amount</Label>
                   <span className="text-primary font-black text-xl">{formatCurrency(amount)}</span>
                 </div>
                 <Slider 
@@ -124,12 +167,6 @@ export default function LoanEMICalculatorPage() {
                   max={20000000} 
                   step={100000} 
                   onValueChange={(v) => setAmount(v[0])}
-                />
-                <Input 
-                  type="number" 
-                  value={amount} 
-                  onChange={(e) => setAmount(Number(e.target.value))}
-                  className="rounded-xl h-12"
                 />
               </div>
 
@@ -140,23 +177,17 @@ export default function LoanEMICalculatorPage() {
                 </div>
                 <Slider 
                   value={[interestRate]} 
-                  min={1} 
-                  max={20} 
+                  min={5} 
+                  max={15} 
                   step={0.1} 
                   onValueChange={(v) => setInterestRate(v[0])}
-                />
-                <Input 
-                  type="number" 
-                  value={interestRate} 
-                  onChange={(e) => setInterestRate(Number(e.target.value))}
-                  className="rounded-xl h-12"
                 />
               </div>
 
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
                   <Label className="font-bold">Tenure (Years)</Label>
-                  <span className="text-primary font-black text-xl">{tenure} Years</span>
+                  <span className="text-primary font-black text-xl">{tenure} Yrs</span>
                 </div>
                 <Slider 
                   value={[tenure]} 
@@ -165,19 +196,62 @@ export default function LoanEMICalculatorPage() {
                   step={1} 
                   onValueChange={(v) => setTenure(v[0])}
                 />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Pre-payment Controls */}
+          <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-accent/5 border border-accent/10">
+            <CardHeader className="bg-accent/10 p-8 border-b">
+              <CardTitle className="flex items-center gap-3 text-xl text-accent">
+                <Zap className="w-6 h-6" /> Pre-payment Strategy
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-8 space-y-8">
+              <div className="space-y-4">
+                <Label className="font-bold">Pre-payment Amount (₹)</Label>
                 <Input 
                   type="number" 
-                  value={tenure} 
-                  onChange={(e) => setTenure(Number(e.target.value))}
+                  value={prepayAmount || ''} 
+                  placeholder="Extra amount to pay"
+                  onChange={(e) => setPrepayAmount(Number(e.target.value))}
                   className="rounded-xl h-12"
                 />
               </div>
 
-              <div className="p-6 bg-accent/5 rounded-2xl border border-accent/20 flex gap-4">
-                 <Info className="w-6 h-6 text-accent shrink-0" />
-                 <p className="text-sm text-slate-600 leading-relaxed italic">
-                    Note: This is an indicative calculation. Actual EMI and rates depend on the lending bank and your profile.
-                 </p>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <Label className="font-bold">Frequency</Label>
+                  <Select 
+                    value={prepayFrequency} 
+                    onValueChange={(v) => setPrepayFrequency(v as any)}
+                  >
+                    <SelectTrigger className="h-12 rounded-xl">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="monthly">Monthly</SelectItem>
+                      <SelectItem value="yearly">Yearly</SelectItem>
+                      <SelectItem value="once">One-time</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-4">
+                  <Label className="font-bold">Start Year</Label>
+                  <Select 
+                    value={prepayStartYear.toString()} 
+                    onValueChange={(v) => setPrepayStartYear(Number(v))}
+                  >
+                    <SelectTrigger className="h-12 rounded-xl">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Array.from({ length: tenure }, (_, i) => i + 1).map(y => (
+                        <SelectItem key={y} value={y.toString()}>Year {y}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -186,51 +260,76 @@ export default function LoanEMICalculatorPage() {
         {/* Results */}
         <div className="lg:col-span-7 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-primary text-white">
-              <p className="text-[10px] text-white/60 uppercase font-black mb-1">Monthly Home Loan EMI</p>
-              <p className="text-5xl font-black">{formatCurrency(financialStats.emi)}</p>
-              <div className="mt-6 pt-6 border-t border-white/10 grid grid-cols-2 gap-4">
-                 <div>
-                    <p className="text-[10px] text-white/50 uppercase font-bold">Total Interest</p>
-                    <p className="text-lg font-bold">{formatCurrency(financialStats.totalInterest)}</p>
-                 </div>
-                 <div>
-                    <p className="text-[10px] text-white/50 uppercase font-bold">Total Amount</p>
-                    <p className="text-lg font-bold">{formatCurrency(financialStats.totalAmount)}</p>
-                 </div>
+            <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-primary text-white">
+              <p className="text-[10px] text-white/60 uppercase font-black mb-1">Standard Monthly EMI</p>
+              <p className="text-5xl font-black mb-6">{formatCurrency(calculationResults.emi)}</p>
+              
+              <div className="space-y-4 pt-6 border-t border-white/10">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-white/60">Total Interest Payable</span>
+                  <span className="font-bold">{formatCurrency(calculationResults.totalInterest)}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs text-white/60">Total Amount</span>
+                  <span className="font-bold">{formatCurrency(calculationResults.totalAmount)}</span>
+                </div>
               </div>
             </Card>
 
-            <Card className="border-none shadow-xl rounded-[2.5rem] p-8 flex flex-col justify-center">
-               <div className="h-[200px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={chartData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={50}
-                        outerRadius={70}
-                        paddingAngle={5}
-                        dataKey="value"
-                      >
-                        {chartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <RechartsTooltip formatter={(v: number) => formatCurrency(v)} />
-                      <Legend verticalAlign="bottom" height={36} iconType="circle" />
-                    </PieChart>
-                  </ResponsiveContainer>
-               </div>
-            </Card>
+            <div className="space-y-4">
+              <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-white flex flex-col justify-center items-center h-[200px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={chartData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={50}
+                      outerRadius={70}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {chartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <RechartsTooltip formatter={(v: number) => formatCurrency(v)} />
+                    <Legend verticalAlign="bottom" height={36} iconType="circle" />
+                  </PieChart>
+                </ResponsiveContainer>
+              </Card>
+
+              {prepayAmount > 0 && (
+                <Card className="border-none shadow-xl rounded-[2.5rem] p-8 bg-accent text-white overflow-hidden relative group">
+                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-125 transition-transform">
+                    <Zap className="w-16 h-16" />
+                  </div>
+                  <div className="relative z-10">
+                    <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                       Pre-payment Benefits
+                    </h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-[10px] text-white/60 uppercase font-black mb-1">Interest Saved</p>
+                        <p className="text-2xl font-black">{formatCurrency(calculationResults.interestSaved)}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] text-white/60 uppercase font-black mb-1">Tenure Reduced</p>
+                        <p className="text-2xl font-black">{calculationResults.timeSaved}</p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              )}
+            </div>
           </div>
 
           <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
             <CardHeader className="p-8 bg-slate-50 border-b">
               <CardTitle className="text-xl flex items-center gap-3 font-bold">
-                <TableIcon className="w-6 h-6 text-primary" /> Yearly Amortization Schedule
+                <TableIcon className="w-6 h-6 text-primary" /> Updated Amortization Table
               </CardTitle>
+              <CardDescription>Yearly split showing your fast-tracked path to home ownership.</CardDescription>
             </CardHeader>
             <div className="overflow-x-auto">
               <Table>
@@ -240,11 +339,11 @@ export default function LoanEMICalculatorPage() {
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Principal (₹)</TableHead>
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Interest (₹)</TableHead>
                     <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Balance (₹)</TableHead>
-                    <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Paid (%)</TableHead>
+                    <TableHead className="text-right font-black text-[10px] uppercase tracking-widest py-4">Equity (%)</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {amortizationData.map((row) => (
+                  {calculationResults.amortization.map((row) => (
                     <TableRow key={row.year} className="hover:bg-slate-50/50 transition-colors">
                       <TableCell className="font-bold py-4">{row.year}</TableCell>
                       <TableCell className="text-right py-4">{formatCurrency(row.principal)}</TableCell>
