@@ -57,8 +57,7 @@ import {
   Filter,
   Users,
   Phone,
-  Mail,
-  FileBadge
+  Mail
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -93,7 +92,8 @@ const ALL_SERVICES = [
     description: "Leverage India's most advanced AI valuation engine. We process local registry data (IGRS) and demand heatmaps.",
     icon: Calculator,
     color: "bg-blue-50 text-blue-600",
-    image: "https://picsum.photos/seed/serv1/800/600",
+    image: "https://picsum.photos/seed/valuation/800/600",
+    imageHint: "property valuation",
     link: "/ai-valuation",
     verifiedProviders: 142,
     aspects: ["Micro-market pricing", "Comparable properties", "AI valuation score", "Historical trends"]
@@ -105,8 +105,9 @@ const ALL_SERVICES = [
     description: "Stay tax-compliant and claim HRA effortlessly. Automated landlord PAN verification and digital signatures.",
     icon: FileText,
     color: "bg-orange-50 text-orange-600",
-    image: "https://picsum.photos/seed/serv2/800/600",
-    link: "/services/rent-receipt",
+    image: "https://picsum.photos/seed/receipt/800/600",
+    imageHint: "rent receipt",
+    link: "#",
     verifiedProviders: 85,
     aspects: ["Tenant & landlord profiles", "PAN integration", "High-res PDF", "Auto-email service"]
   },
@@ -117,7 +118,8 @@ const ALL_SERVICES = [
     description: "Plan your finances with precision. Visualize amortization schedules and interest vs principal components.",
     icon: TrendingUp,
     color: "bg-green-50 text-green-600",
-    image: "https://picsum.photos/seed/serv3/800/600",
+    image: "https://picsum.photos/seed/calculator/800/600",
+    imageHint: "loan calculator",
     link: "/loan-eligibility",
     verifiedProviders: 210,
     aspects: ["Dynamic amount slider", "Interest sensitivity", "Tenure up to 30 years", "Amortization schedule"]
@@ -129,7 +131,8 @@ const ALL_SERVICES = [
     description: "Get pre-approved in minutes. We partner with India's top 15+ private and PSU banks for best rates.",
     icon: Landmark,
     color: "bg-indigo-50 text-indigo-600",
-    image: "https://picsum.photos/seed/serv4/800/600",
+    image: "https://picsum.photos/seed/bank/800/600",
+    imageHint: "bank building",
     link: "/loan-eligibility",
     verifiedProviders: 320,
     aspects: ["Multi-bank eligibility", "Sanction letter issuance", "Exclusive bank rates", "Dedicated loan manager"]
@@ -141,8 +144,9 @@ const ALL_SERVICES = [
     description: "Relocate without the stress. Navneet-verified logistics partners ensure safe handling and insurance.",
     icon: Truck,
     color: "bg-blue-50 text-blue-600",
-    image: "https://picsum.photos/seed/serv5/800/600",
-    link: "/services/packers-movers",
+    image: "https://picsum.photos/seed/moving/800/600",
+    imageHint: "delivery truck",
+    link: "#",
     verifiedProviders: 540,
     aspects: ["End-to-end logistics", "Digital inventory list", "Fixed pricing", "Transit insurance"]
   },
@@ -153,8 +157,9 @@ const ALL_SERVICES = [
     description: "Maximize your property's visibility. Get 10x more leads with featured listings and priority support.",
     icon: Star,
     color: "bg-yellow-50 text-yellow-600",
-    image: "https://picsum.photos/seed/serv6/800/600",
-    link: "/services/premium",
+    image: "https://picsum.photos/seed/premium/800/600",
+    imageHint: "luxury apartment",
+    link: "#",
     verifiedProviders: 15,
     aspects: ["Featured placement", "Expert taglines", "Relationship manager", "Social media promotion"]
   },
@@ -165,8 +170,9 @@ const ALL_SERVICES = [
     description: "Protect your lifetime investment. Cover structural damage, internal assets, and natural disasters.",
     icon: ShieldCheck,
     color: "bg-red-50 text-red-600",
-    image: "https://picsum.photos/seed/serv7/800/600",
-    link: "/services/insurance",
+    image: "https://picsum.photos/seed/insurance/800/600",
+    imageHint: "home security",
+    link: "#",
     verifiedProviders: 65,
     aspects: ["Custom structural coverage", "Interior asset protection", "Risk coverage (theft/fire)", "Instant policy issuance"]
   },
@@ -177,8 +183,9 @@ const ALL_SERVICES = [
     description: "Build your dream home with experts. From architectural planning to material procurement monitoring.",
     icon: Hammer,
     color: "bg-slate-50 text-slate-600",
-    image: "https://picsum.photos/seed/serv8/800/600",
-    link: "/services/construction",
+    image: "https://picsum.photos/seed/construction/800/600",
+    imageHint: "construction site",
+    link: "#",
     verifiedProviders: 185,
     aspects: ["Vastu consulting", "Budget estimation", "Verified contractors", "Quality audits"]
   },
@@ -189,8 +196,9 @@ const ALL_SERVICES = [
     description: "Ultimate tool for investors. Calculate potential ROI, rental yields, and appreciation forecasts.",
     icon: Brain,
     color: "bg-purple-50 text-purple-600",
-    image: "https://picsum.photos/seed/serv9/800/600",
-    link: "/services/investment-advisor",
+    image: "https://picsum.photos/seed/advisor/800/600",
+    imageHint: "data chart",
+    link: "#",
     verifiedProviders: 45,
     aspects: ["Rental yield analysis", "Appreciation forecast", "Risk level assessment", "Investment score"]
   },
@@ -201,8 +209,9 @@ const ALL_SERVICES = [
     description: "Make data-driven decisions. Visualize 5-year price history and understand supply-demand dynamics.",
     icon: LineChart,
     color: "bg-cyan-50 text-cyan-600",
-    image: "https://picsum.photos/seed/serv10/800/600",
-    link: "/services/price-trends",
+    image: "https://picsum.photos/seed/trends/800/600",
+    imageHint: "financial graph",
+    link: "#",
     verifiedProviders: 120,
     aspects: ["5-year movement analysis", "Cross-locality comparison", "Per sq.ft trends", "Demand heatmaps"]
   },
@@ -213,7 +222,8 @@ const ALL_SERVICES = [
     description: "Don't take risks with documentation. Experts verify Title Deeds, RERA registrations, and OC/CC.",
     icon: Scale,
     color: "bg-orange-50 text-orange-600",
-    image: "https://picsum.photos/seed/serv11/800/600",
+    image: "https://picsum.photos/seed/legal/800/600",
+    imageHint: "law documents",
     link: "/legal-check",
     verifiedProviders: 240,
     aspects: ["Title search & ownership", "RERA status validation", "Encumbrance check", "Final risk score"]
@@ -225,8 +235,9 @@ const ALL_SERVICES = [
     description: "Create airtight rental agreements in minutes. State-wise formats with integrated E-sign facility.",
     icon: PenTool,
     color: "bg-blue-50 text-blue-600",
-    image: "https://picsum.photos/seed/serv12/800/600",
-    link: "/services/rental-agreement",
+    image: "https://picsum.photos/seed/contract/800/600",
+    imageHint: "signing paper",
+    link: "#",
     verifiedProviders: 110,
     aspects: ["Automated drafting", "Stamp duty calculator", "E-sign option", "Safe cloud storage"]
   },
@@ -237,8 +248,9 @@ const ALL_SERVICES = [
     description: "Images that sell. Book HDR photographers specialized in real estate to maximize lead generation.",
     icon: Camera,
     color: "bg-purple-50 text-purple-600",
-    image: "https://picsum.photos/seed/serv13/800/600",
-    link: "/services/photography",
+    image: "https://picsum.photos/seed/camera/800/600",
+    imageHint: "professional camera",
+    link: "#",
     verifiedProviders: 95,
     aspects: ["HDR wide-angle shots", "Digital retouching", "360 panoramic views", "Package pricing"]
   },
@@ -249,8 +261,9 @@ const ALL_SERVICES = [
     description: "Bring the property to the buyer. Immersive 3D walkthroughs that allow buyers to explore virtually.",
     icon: Maximize,
     color: "bg-indigo-50 text-indigo-600",
-    image: "https://picsum.photos/seed/serv14/800/600",
-    link: "/services/virtual-tour",
+    image: "https://picsum.photos/seed/virtual/800/600",
+    imageHint: "virtual reality",
+    link: "#",
     verifiedProviders: 35,
     aspects: ["Matterport tours", "HD interactive walk", "Integration into listing", "Cloud hosting"]
   },
@@ -261,8 +274,9 @@ const ALL_SERVICES = [
     description: "Prepare your home for its new owner. Professional deep cleaning and AMC services.",
     icon: Sparkles,
     color: "bg-yellow-50 text-yellow-600",
-    image: "https://picsum.photos/seed/serv15/800/600",
-    link: "/services/cleaning",
+    image: "https://picsum.photos/seed/cleaning/800/600",
+    imageHint: "clean interior",
+    link: "#",
     verifiedProviders: 420,
     aspects: ["Full-home deep clean", "Move-in/out sanitization", "Pest control", "Eco-friendly materials"]
   },
@@ -273,7 +287,8 @@ const ALL_SERVICES = [
     description: "Transform your space. AI-assisted design connects you with budget-friendly professionals.",
     icon: Palette,
     color: "bg-pink-50 text-pink-600",
-    image: "https://picsum.photos/seed/serv16/800/600",
+    image: "https://picsum.photos/seed/interior/800/600",
+    imageHint: "modern livingroom",
     link: "/interior-ai",
     verifiedProviders: 280,
     aspects: ["AI design concepts", "Budget-specific plans", "Verified contractors", "Post-renovation audit"]
@@ -285,8 +300,9 @@ const ALL_SERVICES = [
     description: "Hands-free ownership. We handle tenant sourcing, rent collection, and maintenance handling.",
     icon: Building2,
     color: "bg-emerald-50 text-emerald-600",
-    image: "https://picsum.photos/seed/serv17/800/600",
-    link: "/services/property-management",
+    image: "https://picsum.photos/seed/management/800/600",
+    imageHint: "apartment complex",
+    link: "#",
     verifiedProviders: 55,
     aspects: ["Tenant management", "Rent ledger tracking", "Utility bill payment", "Routine inspections"]
   },
@@ -297,8 +313,9 @@ const ALL_SERVICES = [
     description: "Total peace of mind. Multi-layer background checks including ID and employment verification.",
     icon: UserCheck,
     color: "bg-amber-50 text-amber-600",
-    image: "https://picsum.photos/seed/serv18/800/600",
-    link: "/services/tenant-verification",
+    image: "https://picsum.photos/seed/verify/800/600",
+    imageHint: "security background",
+    link: "#",
     verifiedProviders: 160,
     aspects: ["Aadhar ID check", "Employment audit", "Past rental history", "Verification report"]
   },
@@ -309,8 +326,9 @@ const ALL_SERVICES = [
     description: "Digital landlord dashboard. Track rent through a secure portal with automated reminders.",
     icon: CreditCard,
     color: "bg-violet-50 text-violet-600",
-    image: "https://picsum.photos/seed/serv19/800/600",
-    link: "/services/rent-payment",
+    image: "https://picsum.photos/seed/payment/800/600",
+    imageHint: "online payment",
+    link: "#",
     verifiedProviders: 45,
     aspects: ["Multi-mode payment", "Automated reminders", "Digital receipts", "Credit card facility"]
   },
@@ -321,8 +339,9 @@ const ALL_SERVICES = [
     description: "Dedicated resolution center. Raise tickets for property issues or service provider disputes.",
     icon: MessageSquareWarning,
     color: "bg-red-50 text-red-600",
-    image: "https://picsum.photos/seed/serv20/800/600",
-    link: "/services/complaints",
+    image: "https://picsum.photos/seed/support/800/600",
+    imageHint: "customer support",
+    link: "#",
     verifiedProviders: 10,
     aspects: ["Ticket raising system", "Real-time tracking", "Dedicated SLAs", "Dispute mediation"]
   },
@@ -333,8 +352,9 @@ const ALL_SERVICES = [
     description: "Help us stay the best. Share your experience with verified experts and help the community.",
     icon: MessageSquareText,
     color: "bg-blue-50 text-blue-600",
-    image: "https://picsum.photos/seed/serv21/800/600",
-    link: "/services/feedback",
+    image: "https://picsum.photos/seed/feedback/800/600",
+    imageHint: "feedback stars",
+    link: "#",
     verifiedProviders: 15,
     aspects: ["Rating & reviews", "Verified user data", "Public leaderboards", "Direct feedback channel"]
   }
@@ -414,9 +434,15 @@ export default function ServicesPage() {
           {filteredServices.map((s) => (
             <Card key={s.id} className="group overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 rounded-[2rem] bg-white">
               <div className="flex flex-col md:flex-row min-h-[220px]">
-                {/* Image Section - Smaller on desktop */}
+                {/* Image Section */}
                 <div className="relative w-full md:w-[240px] h-48 md:h-auto overflow-hidden shrink-0">
-                   <Image src={s.image} fill alt={s.title} className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                   <Image 
+                     src={s.image} 
+                     fill 
+                     alt={s.title} 
+                     data-ai-hint={s.imageHint}
+                     className="object-cover group-hover:scale-110 transition-transform duration-700" 
+                   />
                    <div className={`absolute top-6 left-6 w-12 h-12 ${s.color} rounded-xl flex items-center justify-center shadow-xl border-4 border-white`}>
                       <s.icon className="w-6 h-6" />
                    </div>
@@ -456,7 +482,7 @@ export default function ServicesPage() {
                        <ShieldCheck className="w-4 h-4 text-primary" />
                        Navneet Verified Expert Guarantee
                     </div>
-                    <Link href={s.link || "#"} className="w-full sm:w-auto">
+                    <Link href={s.link} className="w-full sm:w-auto">
                       <Button className="w-full sm:w-auto px-8 h-12 rounded-xl font-bold text-sm gap-2 group/btn shadow-lg shadow-primary/10">
                         Explore service <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </Button>
