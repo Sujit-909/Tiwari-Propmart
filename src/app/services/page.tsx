@@ -120,7 +120,7 @@ const ALL_SERVICES = [
     color: "bg-green-50 text-green-600",
     image: "https://picsum.photos/seed/calculator/800/600",
     imageHint: "loan calculator",
-    link: "/loan-eligibility",
+    link: "/loan-emi-calculator",
     verifiedProviders: 210,
     aspects: ["Dynamic amount slider", "Interest sensitivity", "Tenure up to 30 years", "Amortization schedule"]
   },
@@ -133,7 +133,7 @@ const ALL_SERVICES = [
     color: "bg-indigo-50 text-indigo-600",
     image: "https://picsum.photos/seed/bank/800/600",
     imageHint: "bank building",
-    link: "/loan-eligibility",
+    link: "/loan-assistance",
     verifiedProviders: 320,
     aspects: ["Multi-bank eligibility", "Sanction letter issuance", "Exclusive bank rates", "Dedicated loan manager"]
   },
