@@ -18,6 +18,15 @@ import {
   AccordionContent
 } from "@/components/ui/accordion";
 import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
+import { 
   Landmark, 
   Sparkles, 
   ShieldCheck, 
@@ -445,88 +454,86 @@ export default function LoanAssistancePage() {
                         </TableHeader>
                         <TableBody>
                           {filteredBankOffers.map((bank) => (
-                            <Accordion type="single" collapsible key={bank.id} className="w-full">
-                              <TableRow className="group hover:bg-slate-50/50 transition-colors border-b last:border-0">
-                                <TableCell className="py-6 pl-8">
-                                  <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 rounded-xl overflow-hidden relative border bg-white p-1">
-                                      <Image src={bank.logo} fill alt={bank.name} className="object-contain" />
-                                    </div>
-                                    <div>
-                                      <div className="font-black text-sm">{bank.name}</div>
-                                      <Badge className="bg-slate-100 text-slate-500 border-none text-[8px] uppercase tracking-tighter">{bank.type}</Badge>
-                                    </div>
+                            <TableRow key={bank.id} className="group hover:bg-slate-50/50 transition-colors border-b last:border-0">
+                              <TableCell className="py-6 pl-8">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-10 h-10 rounded-xl overflow-hidden relative border bg-white p-1">
+                                    <Image src={bank.logo} fill alt={bank.name} className="object-contain" />
                                   </div>
-                                </TableCell>
-                                <TableCell className="py-6">
-                                  <div className="font-black text-primary text-sm">{bank.rateRange}</div>
-                                  <div className="text-[10px] text-muted-foreground font-bold">{bank.interestType}</div>
-                                </TableCell>
-                                <TableCell className="py-6">
-                                  <div className="font-bold text-xs">{bank.procFee}</div>
-                                  <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">One-time</div>
-                                </TableCell>
-                                <TableCell className="py-6">
-                                  <div className="font-bold text-xs flex items-center gap-1">
-                                    <Clock className="w-3 h-3 text-primary" /> {bank.approvalTime}
+                                  <div>
+                                    <div className="font-black text-sm">{bank.name}</div>
+                                    <Badge className="bg-slate-100 text-slate-500 border-none text-[8px] uppercase tracking-tighter">{bank.type}</Badge>
                                   </div>
-                                </TableCell>
-                                <TableCell className="py-6 text-right pr-8">
-                                  <Dialog>
-                                    <DialogTrigger asChild>
-                                      <Button size="sm" className="h-9 px-6 rounded-lg font-bold">Apply</Button>
-                                    </DialogTrigger>
-                                    <DialogContent className="max-w-2xl rounded-[2rem] p-10">
-                                      <DialogHeader>
-                                        <DialogTitle className="text-3xl font-black flex items-center gap-3">
-                                          <Star className="w-8 h-8 text-primary" /> {bank.name} Detailed Specs
-                                        </DialogTitle>
-                                        <DialogDescription className="text-base pt-2">Comprehensive mortgage details as per current financial spreads.</DialogDescription>
-                                      </DialogHeader>
-                                      <div className="grid grid-cols-2 gap-8 mt-8">
-                                        <div className="space-y-4">
-                                          <div className="flex justify-between border-b pb-2">
-                                            <span className="text-muted-foreground text-sm">Interest Type</span>
-                                            <span className="font-black text-sm">{bank.interestType}</span>
-                                          </div>
-                                          <div className="flex justify-between border-b pb-2">
-                                            <span className="text-muted-foreground text-sm">Prepayment Charges</span>
-                                            <span className="font-black text-sm text-green-600">{bank.prepayment}</span>
-                                          </div>
-                                          <div className="flex justify-between border-b pb-2">
-                                            <span className="text-muted-foreground text-sm">Foreclosure Charges</span>
-                                            <span className="font-black text-sm text-green-600">{bank.foreclosure}</span>
-                                          </div>
-                                          <div className="flex justify-between border-b pb-2">
-                                            <span className="text-muted-foreground text-sm">Min Credit Score</span>
-                                            <span className="font-black text-sm text-primary">{bank.minCredit}+</span>
-                                          </div>
+                                </div>
+                              </TableCell>
+                              <TableCell className="py-6">
+                                <div className="font-black text-primary text-sm">{bank.rateRange}</div>
+                                <div className="text-[10px] text-muted-foreground font-bold">{bank.interestType}</div>
+                              </TableCell>
+                              <TableCell className="py-6">
+                                <div className="font-bold text-xs">{bank.procFee}</div>
+                                <div className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">One-time</div>
+                              </TableCell>
+                              <TableCell className="py-6">
+                                <div className="font-bold text-xs flex items-center gap-1">
+                                  <Clock className="w-3 h-3 text-primary" /> {bank.approvalTime}
+                                </div>
+                              </TableCell>
+                              <TableCell className="py-6 text-right pr-8">
+                                <Dialog>
+                                  <DialogTrigger asChild>
+                                    <Button size="sm" className="h-9 px-6 rounded-lg font-bold">Apply</Button>
+                                  </DialogTrigger>
+                                  <DialogContent className="max-w-2xl rounded-[2rem] p-10">
+                                    <DialogHeader>
+                                      <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                                        <Star className="w-8 h-8 text-primary" /> {bank.name} Detailed Specs
+                                      </DialogTitle>
+                                      <DialogDescription className="text-base pt-2">Comprehensive mortgage details as per current financial spreads.</DialogDescription>
+                                    </DialogHeader>
+                                    <div className="grid grid-cols-2 gap-8 mt-8">
+                                      <div className="space-y-4">
+                                        <div className="flex justify-between border-b pb-2">
+                                          <span className="text-muted-foreground text-sm">Interest Type</span>
+                                          <span className="font-black text-sm">{bank.interestType}</span>
                                         </div>
-                                        <div className="space-y-4">
-                                          <div className="flex justify-between border-b pb-2">
-                                            <span className="text-muted-foreground text-sm">Max Loan-to-Value</span>
-                                            <span className="font-black text-sm">{bank.maxLtv}</span>
-                                          </div>
-                                          <div className="flex flex-col gap-1 border-b pb-2">
-                                            <span className="text-muted-foreground text-sm">Eligibility Criteria</span>
-                                            <span className="font-black text-xs text-primary uppercase">{bank.criteria}</span>
-                                          </div>
-                                          <div className="flex flex-col gap-1 bg-primary/5 p-3 rounded-xl border border-primary/10">
-                                            <span className="text-primary text-[10px] font-black uppercase tracking-widest">Special Offers</span>
-                                            <span className="font-bold text-xs">{bank.special}</span>
-                                          </div>
+                                        <div className="flex justify-between border-b pb-2">
+                                          <span className="text-muted-foreground text-sm">Prepayment Charges</span>
+                                          <span className="font-black text-sm text-green-600">{bank.prepayment}</span>
+                                        </div>
+                                        <div className="flex justify-between border-b pb-2">
+                                          <span className="text-muted-foreground text-sm">Foreclosure Charges</span>
+                                          <span className="font-black text-sm text-green-600">{bank.foreclosure}</span>
+                                        </div>
+                                        <div className="flex justify-between border-b pb-2">
+                                          <span className="text-muted-foreground text-sm">Min Credit Score</span>
+                                          <span className="font-black text-sm text-primary">{bank.minCredit}+</span>
                                         </div>
                                       </div>
-                                      <DialogFooter className="mt-8">
-                                        <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => setShowEligibilityForm(true)}>
-                                          Proceed with {bank.name} Application
-                                        </Button>
-                                      </DialogFooter>
-                                    </DialogContent>
-                                  </Dialog>
-                                </TableCell>
-                              </TableRow>
-                            </Accordion>
+                                      <div className="space-y-4">
+                                        <div className="flex justify-between border-b pb-2">
+                                          <span className="text-muted-foreground text-sm">Max Loan-to-Value</span>
+                                          <span className="font-black text-sm">{bank.maxLtv}</span>
+                                        </div>
+                                        <div className="flex flex-col gap-1 border-b pb-2">
+                                          <span className="text-muted-foreground text-sm">Eligibility Criteria</span>
+                                          <span className="font-black text-xs text-primary uppercase">{bank.criteria}</span>
+                                        </div>
+                                        <div className="flex flex-col gap-1 bg-primary/5 p-3 rounded-xl border border-primary/10">
+                                          <span className="text-primary text-[10px] font-black uppercase tracking-widest">Special Offers</span>
+                                          <span className="font-bold text-xs">{bank.special}</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <DialogFooter className="mt-8">
+                                      <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => setShowEligibilityForm(true)}>
+                                        Proceed with {bank.name} Application
+                                      </Button>
+                                    </DialogFooter>
+                                  </DialogContent>
+                                </Dialog>
+                              </TableCell>
+                            </TableRow>
                           ))}
                         </TableBody>
                       </Table>
@@ -969,13 +976,3 @@ export default function LoanAssistancePage() {
     </div>
   );
 }
-
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger,
-  DialogDescription,
-  DialogFooter
-} from '@/components/ui/dialog';
