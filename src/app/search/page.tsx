@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -25,7 +26,8 @@ import {
   ShieldCheck,
   AlertTriangle,
   Train,
-  Wind
+  Wind,
+  Loader2
 } from 'lucide-react';
 import Image from 'next/image';
 import { naturalLanguagePropertySearch } from '@/ai/flows/natural-language-property-search';
@@ -54,6 +56,8 @@ export default function SearchPage() {
     try {
       const filters = await naturalLanguagePropertySearch({ query: nlQuery });
       console.log("Extracted filters:", filters);
+    } catch (error) {
+      console.error("AI Search failed:", error);
     } finally {
       setIsAiLoading(false);
     }
@@ -62,7 +66,8 @@ export default function SearchPage() {
   if (!mounted) {
     return (
       <div className="pt-24 min-h-screen bg-background flex flex-col items-center justify-center">
-        <div className="animate-pulse text-muted-foreground font-headline text-xl">Initializing Navneet Expert Map...</div>
+        <Loader2 className="w-10 h-10 animate-spin text-primary mb-4" />
+        <div className="text-muted-foreground font-headline text-xl">Initializing Navneet Expert Map...</div>
       </div>
     );
   }
@@ -71,7 +76,7 @@ export default function SearchPage() {
     <div className="pt-24 min-h-screen bg-background flex flex-col">
       {/* Dynamic Filter Header */}
       <div className="bg-white border-b py-6 sticky top-[64px] z-40 shadow-sm">
-        <div className="container px-4">
+        <div className="container px-4 mx-auto">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
               <Sparkles className="absolute left-5 top-1/2 -translate-y-1/2 text-accent w-6 h-6" />
@@ -89,7 +94,7 @@ export default function SearchPage() {
                 onClick={handleAiSearch}
                 disabled={isAiLoading}
               >
-                {isAiLoading ? 'Analyzing...' : 'Apply AI Filter'}
+                {isAiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply AI Filter'}
               </Button>
             </div>
             <div className="flex items-center gap-3">
@@ -118,16 +123,16 @@ export default function SearchPage() {
           </div>
 
           <div className="flex gap-3 mt-4 overflow-x-auto pb-1 scrollbar-hide">
-            <Badge className="bg-green-50 text-green-700 border-green-100 px-4 py-2 rounded-full cursor-pointer hover:bg-green-100">
+            <Badge className="bg-green-50 text-green-700 border-green-100 px-4 py-2 rounded-full cursor-pointer hover:bg-green-100 whitespace-nowrap">
                <ShieldCheck className="w-3.5 h-3.5 mr-2" /> 100% Verified
             </Badge>
-            <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-blue-50/30">
+            <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-blue-50/30 whitespace-nowrap">
                <TrendingUp className="w-3.5 h-3.5 mr-2" /> High Appreciation
             </Badge>
-            <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-purple-50/30">
+            <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-purple-50/30 whitespace-nowrap">
                <Train className="w-3.5 h-3.5 mr-2" /> Near Metro
             </Badge>
-            <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-orange-50/30">
+            <Badge variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-orange-50/30 whitespace-nowrap">
                <Wind className="w-3.5 h-3.5 mr-2" /> Vastu Compliant
             </Badge>
           </div>

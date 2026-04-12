@@ -20,7 +20,10 @@ import {
   Utensils, 
   Building2, 
   Palmtree,
-  Wifi
+  Wifi,
+  Baby,
+  Briefcase,
+  Heart
 } from 'lucide-react';
 
 export default function LifestyleQuizPage() {
@@ -67,6 +70,14 @@ export default function LifestyleQuizPage() {
         { label: "Independent Villa", icon: Home, val: "villa" },
         { label: "Smart Home Tech", icon: Wifi, val: "smart" }
       ]
+    },
+    {
+      title: "Who are you moving with?",
+      options: [
+        { label: "Family with Kids", icon: Baby, val: "family" },
+        { label: "Single Professional", icon: Briefcase, val: "solo" },
+        { label: "Retiree/Empty Nester", icon: Heart, val: "retiree" }
+      ]
     }
   ];
 
@@ -81,7 +92,7 @@ export default function LifestyleQuizPage() {
   };
 
   return (
-    <div className="container py-32 px-4 max-w-4xl">
+    <div className="container py-32 px-4 max-w-4xl mx-auto">
       <div className="text-center mb-12">
         <Badge className="mb-4 bg-accent text-white py-1.5 px-4 rounded-full">
           <Sparkles className="w-3.5 h-3.5 mr-2" />
@@ -135,9 +146,9 @@ export default function LifestyleQuizPage() {
                   <Sparkles className="w-5 h-5 text-accent" /> AI Personality Summary
                 </h3>
                 <p className="text-white/90 leading-relaxed mb-6">
-                  Based on your preferences, you are a <span className="font-bold text-white uppercase tracking-wider">Modern Connected Professional</span>. 
-                  You value efficiency, high-quality amenities, and seamless urban connectivity. 
-                  Your ideal home isn't just a place to live, but a hub that simplifies your high-paced lifestyle.
+                  Based on your preferences, you are a <span className="font-bold text-white uppercase tracking-wider">Connected Modern Settler</span>. 
+                  You value safety, community connectivity, and high-quality amenities. 
+                  Your ideal home is a secure, tech-enabled sanctuary that minimizes commute time while maximizing family or personal wellness time.
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {answers.map((ans, i) => (

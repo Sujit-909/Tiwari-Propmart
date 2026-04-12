@@ -41,12 +41,23 @@ const SHORTLISTED_PROPERTIES = [
     status: 'Ready to Move',
     image: 'https://picsum.photos/seed/s3/800/600',
     matchScore: 91
+  },
+  {
+    id: 's4',
+    name: 'Godrej Woods',
+    location: 'Sector 43, Noida',
+    price: '₹ 2.1 Cr',
+    area: '1450 sq.ft',
+    bhk: '3 BHK',
+    status: 'Under Construction',
+    image: 'https://picsum.photos/seed/s4/800/600',
+    matchScore: 89
   }
 ];
 
 export default function ShortlistedPage() {
   return (
-    <div className="container py-32 px-4 max-w-6xl">
+    <div className="container py-32 px-4 max-w-6xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
         <div>
           <Badge variant="outline" className="mb-4 py-1 px-4 bg-primary/5 text-primary border-primary/20">
@@ -57,14 +68,14 @@ export default function ShortlistedPage() {
           <p className="text-muted-foreground mt-2">Manage your favorite picks and schedule visits for the top matches.</p>
         </div>
         <div className="flex gap-4">
-          <Button variant="outline">Compare All</Button>
-          <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20">Share List</Button>
+          <Button variant="outline" className="rounded-xl">Compare All</Button>
+          <Button className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 rounded-xl">Share List</Button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {SHORTLISTED_PROPERTIES.map((prop) => (
-          <Card key={prop.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-300">
+          <Card key={prop.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-300 rounded-3xl">
             <div className="relative h-60 overflow-hidden">
               <Image 
                 src={prop.image} 
@@ -73,7 +84,7 @@ export default function ShortlistedPage() {
                 className="object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute top-4 left-4 flex gap-2">
-                <Badge className="bg-white/90 backdrop-blur-md text-primary font-bold shadow-sm">
+                <Badge className="bg-white/90 backdrop-blur-md text-primary font-bold shadow-sm border-none">
                   {prop.matchScore}% Match
                 </Badge>
               </div>
@@ -102,11 +113,11 @@ export default function ShortlistedPage() {
               </div>
 
               <div className="flex gap-2">
-                <Button className="flex-1 gap-2" variant="outline">
+                <Button className="flex-1 gap-2 rounded-xl" variant="outline">
                   <Calendar className="w-4 h-4" /> Book Visit
                 </Button>
                 <Link href={`/search`} className="flex-1">
-                  <Button className="w-full">View Details</Button>
+                  <Button className="w-full rounded-xl">View Details</Button>
                 </Link>
               </div>
             </CardContent>
@@ -122,7 +133,7 @@ export default function ShortlistedPage() {
           <h2 className="text-2xl font-bold mb-2">No shortlists yet</h2>
           <p className="text-muted-foreground mb-8">Start exploring properties and heart your favorites to see them here.</p>
           <Link href="/search">
-            <Button size="lg">Explore Properties</Button>
+            <Button size="lg" className="rounded-xl px-12 h-14">Explore Properties</Button>
           </Link>
         </div>
       )}
