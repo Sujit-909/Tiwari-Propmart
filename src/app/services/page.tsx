@@ -139,7 +139,7 @@ const ALL_SERVICES = [
     satisfiedCustomers: "15,400+",
     yearlyGrowth: "28%",
     showEmiShortcut: true,
-    hideExpertBadges: true, // Specifically removed guarantee as requested
+    hideExpertBadges: true,
     aspects: ["Multi-bank eligibility", "Sanction letter issuance", "Exclusive bank rates", "Dedicated loan manager"]
   },
   {
@@ -177,8 +177,11 @@ const ALL_SERVICES = [
     color: "bg-red-50 text-red-600",
     image: "https://picsum.photos/seed/insurance/800/600",
     imageHint: "home security",
-    link: "#",
+    link: "/home-insurance",
     verifiedProviders: 65,
+    satisfiedCustomers: "8,200+",
+    yearlyGrowth: "15%",
+    hideExpertBadges: true,
     aspects: ["Custom structural coverage", "Interior asset protection", "Risk coverage (theft/fire)", "Instant policy issuance"]
   },
   {
