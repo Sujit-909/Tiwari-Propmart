@@ -32,7 +32,10 @@ import {
   Search,
   Coffee,
   Home,
-  HelpCircle
+  HelpCircle,
+  Phone,
+  Mail,
+  ArrowLeft
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -157,7 +160,7 @@ export default function LoanAssistancePage() {
   return (
     <div className="container py-32 px-4 max-w-7xl">
       <div className="text-center mb-16 relative">
-        <div className="absolute top-0 right-4">
+        <div className="absolute top-0 right-4 flex gap-4">
           <Link href="/loan-emi-calculator">
             <Button variant="outline" size="icon" className="rounded-full w-12 h-12 shadow-md border-primary/20 text-primary hover:bg-primary hover:text-white transition-all" title="Home loan EMI calculator">
               <Calculator className="w-6 h-6" />
@@ -259,308 +262,323 @@ export default function LoanAssistancePage() {
                 </div>
               </div>
            </div>
-           
-           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
-              {[
-                { title: "Bank Guidelines", desc: "Always up-to-date with RBI and individual bank loan policies." },
-                { title: "Real-time Matching", desc: "Connect with the banks most likely to approve your profile." },
-                { title: "Personalized Support", desc: "End-to-end assistance from our human financial experts." }
-              ].map((f, i) => (
-                <div key={i} className="p-8 bg-white rounded-3xl shadow-lg border border-slate-50">
-                  <h4 className="font-bold text-lg mb-2">{f.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-                </div>
-              ))}
-           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Input Form */}
-          <div className="lg:col-span-6 space-y-8">
-            <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
-              <CardHeader className="bg-slate-50 p-8 border-b">
-                <CardTitle className="flex items-center gap-3 text-xl">
-                  <Building2 className="w-6 h-6 text-primary" /> Property & Location
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-8 space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Property Amount (Lacs)</Label>
-                    <Select 
-                      onValueChange={(v) => setFormData({...formData, propertyAmountLacs: Number(v)})}
-                      defaultValue={formData.propertyAmountLacs.toString()}
-                    >
-                      <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        {[25, 50, 75, 100, 150, 200, 300, 500].map(v => (
-                          <SelectItem key={v} value={v.toString()}>{v} Lacs</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Desired Loan (₹)</Label>
-                    <Input 
-                      type="number" 
-                      value={formData.requestedAmount} 
-                      onChange={(e) => setFormData({...formData, requestedAmount: Number(e.target.value)})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
+        <div className="max-w-6xl mx-auto">
+          <Button 
+            variant="ghost" 
+            className="mb-8 font-bold gap-2 text-primary" 
+            onClick={() => {setShowEligibilityForm(false); setResult(null);}}
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to Dashboard
+          </Button>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Input Form Section */}
+            {!result ? (
+              <div className="lg:col-span-12 max-w-4xl mx-auto w-full space-y-10 animate-in fade-in duration-500">
+                <div className="text-center mb-8">
+                  <h2 className="text-3xl font-black font-headline">Enter Loan Details</h2>
+                  <p className="text-muted-foreground">Provide accurate information to generate your personalized bank offer roadmap.</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Country</Label>
-                    <Input value={formData.location.country} readOnly className="h-12 rounded-xl bg-slate-50" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">District</Label>
-                    <Input 
-                      placeholder="Enter District"
-                      value={formData.location.district}
-                      onChange={(e) => setFormData({...formData, location: {...formData.location, district: e.target.value}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">City</Label>
-                    <Input 
-                      placeholder="City"
-                      value={formData.location.city}
-                      onChange={(e) => setFormData({...formData, location: {...formData.location, city: e.target.value}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Pincode</Label>
-                    <Input 
-                      placeholder="6 digits"
-                      value={formData.location.pincode}
-                      onChange={(e) => setFormData({...formData, location: {...formData.location, pincode: e.target.value}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Property Identified?</Label>
-                    <div className="flex items-center space-x-2 h-12">
-                      <Switch 
-                        checked={formData.propertyIdentified} 
-                        onCheckedChange={(c) => setFormData({...formData, propertyIdentified: c})}
-                      />
-                      <span className="text-sm font-medium">{formData.propertyIdentified ? 'Yes' : 'No'}</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
-              <CardHeader className="bg-slate-50 p-8 border-b">
-                <CardTitle className="flex items-center gap-3 text-xl">
-                  <UserCircle className="w-6 h-6 text-primary" /> Personal Details
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-8 space-y-6">
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase text-muted-foreground">Full Name</Label>
-                  <Input 
-                    placeholder="Legal Name"
-                    value={formData.personal.fullName}
-                    onChange={(e) => setFormData({...formData, personal: {...formData.personal, fullName: e.target.value}})}
-                    className="h-12 rounded-xl"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Age</Label>
-                    <Input 
-                      type="number"
-                      value={formData.personal.age}
-                      onChange={(e) => setFormData({...formData, personal: {...formData.personal, age: Number(e.target.value)}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                     <Label className="text-xs font-bold uppercase text-muted-foreground">Gender</Label>
-                     <Select 
-                      defaultValue="Male"
-                      onValueChange={(v) => setFormData({...formData, personal: {...formData.personal, gender: v as any}})}
-                    >
-                      <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Male">Male</SelectItem>
-                        <SelectItem value="Female">Female</SelectItem>
-                        <SelectItem value="Other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex flex-col justify-center gap-3">
-                     <div className="flex items-center gap-2 text-[10px] font-bold text-green-600 uppercase bg-green-50 w-fit px-3 py-1 rounded-full">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Mobile number Verified
-                     </div>
-                     <div className="flex items-center gap-2 text-[10px] font-bold text-green-600 uppercase bg-green-50 w-fit px-3 py-1 rounded-full">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Email ID Verified
-                     </div>
-                  </div>
-                  <div className="flex flex-col justify-center space-y-2">
-                     <Label className="text-xs font-bold uppercase text-muted-foreground">Status Consent</Label>
-                     <div className="flex items-center space-x-2 h-12 bg-slate-50 px-4 rounded-xl border">
-                      <Switch 
-                        checked={formData.personal.isNRI} 
-                        onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c}})}
-                      />
-                      <span className="text-sm font-medium">{formData.personal.isNRI ? 'NRI Applicant' : 'Non NRI / Resident'}</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
-              <CardHeader className="bg-slate-50 p-8 border-b">
-                <CardTitle className="flex items-center gap-3 text-xl">
-                  <TrendingUp className="w-6 h-6 text-primary" /> Professional Profile
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-8 space-y-6">
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase text-muted-foreground">Profession Type</Label>
-                  <Select 
-                    defaultValue="Salaried"
-                    onValueChange={(v) => setFormData({...formData, professional: {...formData.professional, type: v as any}})}
-                  >
-                    <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Salaried">Salaried</SelectItem>
-                      <SelectItem value="Self-Employed">Self Employed</SelectItem>
-                      <SelectItem value="Retired">Retired</SelectItem>
-                      <SelectItem value="Home Maker">Home Maker</SelectItem>
-                      <SelectItem value="Business Owner">Business Owner</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                {formData.professional.type === 'Salaried' && (
-                  <div className="space-y-2 animate-in fade-in duration-300">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Current Company Name</Label>
-                    <Input 
-                      placeholder="Employer Name"
-                      value={formData.professional.companyName}
-                      onChange={(e) => setFormData({...formData, professional: {...formData.professional, companyName: e.target.value}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Monthly Salary (₹ in K)</Label>
-                    <Input 
-                      type="number"
-                      placeholder="e.g. 150"
-                      value={formData.professional.monthlySalaryK}
-                      onChange={(e) => setFormData({...formData, professional: {...formData.professional, monthlySalaryK: Number(e.target.value)}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase text-muted-foreground">Existing EMI Amount (₹)</Label>
-                    <Input 
-                      type="number"
-                      placeholder="e.g. 15000"
-                      value={formData.professional.existingEMI}
-                      onChange={(e) => setFormData({...formData, professional: {...formData.professional, existingEMI: Number(e.target.value)}})}
-                      className="h-12 rounded-xl"
-                    />
-                  </div>
-                </div>
-
-                <Button 
-                  className="w-full h-14 rounded-2xl text-lg font-black gap-3 shadow-2xl shadow-primary/30 mt-4" 
-                  onClick={handleCheck}
-                  disabled={isLoading}
-                >
-                  {isLoading ? <><Loader2 className="w-6 h-6 animate-spin" /> Fetching Offer Details...</> : <><Sparkles className="w-6 h-6" /> Check Loan Offer</>}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* AI Results & Advisor Info */}
-          <div className="lg:col-span-6 space-y-8">
-            {result ? (
-              <div className="space-y-8 animate-in fade-in slide-in-from-right-8 duration-700">
-                <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden">
-                  <div className={`p-10 text-white ${result.status === 'Eligible' ? 'bg-green-600' : result.status === 'Potentially Eligible' ? 'bg-primary' : 'bg-red-600'}`}>
-                     <h2 className="text-4xl font-black font-headline tracking-tight mb-2">{result.status}</h2>
-                     <p className="text-white/80 font-medium mb-6">Bank Guideline Match Score: 94/100</p>
-                     <div className="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-lg italic font-light">
-                        "{result.justification}"
-                     </div>
-                  </div>
-                  <CardContent className="p-10 bg-white space-y-8">
-                     <div className="grid grid-cols-2 gap-6">
-                        <div className="p-6 bg-slate-50 rounded-2xl border">
-                           <p className="text-[10px] text-muted-foreground uppercase font-black mb-1">Max Loan Limit</p>
-                           <p className="text-2xl font-black text-primary">{formatCurrency(result.maxEligibleAmount)}</p>
+                <div className="grid grid-cols-1 gap-10">
+                  {/* Section 1: Property & Location */}
+                  <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
+                    <CardHeader className="bg-slate-50 p-8 border-b">
+                      <CardTitle className="flex items-center gap-3 text-xl">
+                        <Building2 className="w-6 h-6 text-primary" /> Property & Location details
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-10 space-y-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Property amount in Lacs</Label>
+                          <Select 
+                            onValueChange={(v) => setFormData({...formData, propertyAmountLacs: Number(v)})}
+                            defaultValue={formData.propertyAmountLacs.toString()}
+                          >
+                            <SelectTrigger className="h-14 rounded-2xl text-lg font-medium"><SelectValue /></SelectTrigger>
+                            <SelectContent>
+                              {[10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500].map(v => (
+                                <SelectItem key={v} value={v.toString()}>{v} Lacs</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
-                        <div className="p-6 bg-slate-50 rounded-2xl border">
-                           <p className="text-[10px] text-muted-foreground uppercase font-black mb-1">Indicative ROI</p>
-                           <p className="text-2xl font-black text-accent">{result.suggestedInterestRate}% p.a.</p>
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Country</Label>
+                          <Input value={formData.location.country} readOnly className="h-14 rounded-2xl bg-slate-50" />
                         </div>
-                     </div>
+                      </div>
 
-                     <div>
-                        <h4 className="font-bold flex items-center gap-2 text-primary mb-6">
-                           <Landmark className="w-5 h-5" /> Suggested Banking Partners
-                        </h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                           {result.eligibleBanks.map((bank, i) => (
-                             <div key={i} className="p-4 border rounded-2xl hover:border-primary transition-colors cursor-pointer group flex items-center justify-between">
-                                <span className="font-bold text-sm">{bank.name}</span>
-                                <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary" />
-                             </div>
-                           ))}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">District</Label>
+                          <Input 
+                            placeholder="Enter District"
+                            value={formData.location.district}
+                            onChange={(e) => setFormData({...formData, location: {...formData.location, district: e.target.value}})}
+                            className="h-14 rounded-2xl"
+                          />
                         </div>
-                     </div>
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">City</Label>
+                          <Input 
+                            placeholder="City"
+                            value={formData.location.city}
+                            onChange={(e) => setFormData({...formData, location: {...formData.location, city: e.target.value}})}
+                            className="h-14 rounded-2xl"
+                          />
+                        </div>
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Pin code</Label>
+                          <Input 
+                            placeholder="6 digits"
+                            value={formData.location.pincode}
+                            onChange={(e) => setFormData({...formData, location: {...formData.location, pincode: e.target.value}})}
+                            className="h-14 rounded-2xl"
+                          />
+                        </div>
+                      </div>
 
-                     <Button className="w-full h-14 rounded-2xl font-black text-xl shadow-2xl shadow-primary/20">
-                        Connect with Loan Expert <UserPlus className="w-5 h-5 ml-2" />
-                     </Button>
-                  </CardContent>
-                </Card>
+                      <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                        <Label className="text-lg font-bold">Is property identified?</Label>
+                        <div className="flex items-center space-x-3">
+                          <span className="text-sm font-medium text-muted-foreground">{formData.propertyIdentified ? 'Yes' : 'No'}</span>
+                          <Switch 
+                            checked={formData.propertyIdentified} 
+                            onCheckedChange={(c) => setFormData({...formData, propertyIdentified: c})}
+                          />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                   <Card className="p-6 border-none shadow-md bg-white">
-                      <ShieldCheck className="w-8 h-8 text-green-600 mb-4" />
-                      <h5 className="font-bold mb-2">Safe & Verified</h5>
-                      <p className="text-xs text-muted-foreground leading-relaxed">Your data is encrypted and only shared with pre-approved banking partners.</p>
-                   </Card>
-                   <Card className="p-6 border-none shadow-md bg-white">
-                      <FileText className="w-8 h-8 text-primary mb-4" />
-                      <h5 className="font-bold mb-2">Zero Hidden Fees</h5>
-                      <p className="text-xs text-muted-foreground leading-relaxed">Navneet Group provides this assistance as a value-added service with full transparency.</p>
-                   </Card>
+                  {/* Personal Information */}
+                  <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
+                    <CardHeader className="bg-slate-50 p-8 border-b">
+                      <CardTitle className="flex items-center gap-3 text-xl">
+                        <UserCircle className="w-6 h-6 text-primary" /> Personal Information
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-10 space-y-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Full Name</Label>
+                          <Input 
+                            placeholder="As per PAN"
+                            value={formData.personal.fullName}
+                            onChange={(e) => setFormData({...formData, personal: {...formData.personal, fullName: e.target.value}})}
+                            className="h-14 rounded-2xl"
+                          />
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Age</Label>
+                            <Input 
+                              type="number"
+                              value={formData.personal.age}
+                              onChange={(e) => setFormData({...formData, personal: {...formData.personal, age: Number(e.target.value)}})}
+                              className="h-14 rounded-2xl"
+                            />
+                          </div>
+                          <div className="space-y-3">
+                            <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Gender</Label>
+                            <Select 
+                              defaultValue="Male"
+                              onValueChange={(v) => setFormData({...formData, personal: {...formData.personal, gender: v as any}})}
+                            >
+                              <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="Male">Male</SelectItem>
+                                <SelectItem value="Female">Female</SelectItem>
+                                <SelectItem value="Other">Other</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="flex flex-col justify-center gap-4 p-6 bg-green-50/50 rounded-2xl border border-green-100">
+                          <div className="flex items-center gap-2 text-xs font-black text-green-700 uppercase">
+                            <CheckCircle2 className="w-4 h-4" /> Mobile number Verified
+                          </div>
+                          <div className="flex items-center gap-2 text-xs font-black text-green-700 uppercase">
+                            <CheckCircle2 className="w-4 h-4" /> Email ID - verified
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                          <Label className="text-lg font-bold">NRI status consent</Label>
+                          <div className="flex items-center space-x-3">
+                            <span className="text-sm font-medium text-muted-foreground">{formData.personal.isNRI ? 'NRI' : 'Non NRI'}</span>
+                            <Switch 
+                              checked={formData.personal.isNRI} 
+                              onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c}})}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Professional Details */}
+                  <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
+                    <CardHeader className="bg-slate-50 p-8 border-b">
+                      <CardTitle className="flex items-center gap-3 text-xl">
+                        <TrendingUp className="w-6 h-6 text-primary" /> Professional Profile
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-10 space-y-8">
+                      <div className="space-y-3">
+                        <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Select your profession type</Label>
+                        <Select 
+                          defaultValue="Salaried"
+                          onValueChange={(v) => setFormData({...formData, professional: {...formData.professional, type: v as any}})}
+                        >
+                          <SelectTrigger className="h-14 rounded-2xl text-lg"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Salaried">Salaried</SelectItem>
+                            <SelectItem value="Self-Employed">Self Employed</SelectItem>
+                            <SelectItem value="Retired">Retired</SelectItem>
+                            <SelectItem value="Home Maker">Home Maker</SelectItem>
+                            <SelectItem value="Business Owner">Business Owner</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {formData.professional.type === 'Salaried' && (
+                        <div className="space-y-3 animate-in slide-in-from-top-4 duration-300">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Current Company Name</Label>
+                          <Input 
+                            placeholder="Employer Name"
+                            value={formData.professional.companyName}
+                            onChange={(e) => setFormData({...formData, professional: {...formData.professional, companyName: e.target.value}})}
+                            className="h-14 rounded-2xl text-lg"
+                          />
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Monthly salary in K (₹)</Label>
+                          <Input 
+                            type="number"
+                            placeholder="e.g. 150"
+                            value={formData.professional.monthlySalaryK}
+                            onChange={(e) => setFormData({...formData, professional: {...formData.professional, monthlySalaryK: Number(e.target.value)}})}
+                            className="h-14 rounded-2xl text-lg"
+                          />
+                        </div>
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Existing EMI amount (₹)</Label>
+                          <Input 
+                            type="number"
+                            placeholder="e.g. 15000"
+                            value={formData.professional.existingEMI}
+                            onChange={(e) => setFormData({...formData, professional: {...formData.professional, existingEMI: Number(e.target.value)}})}
+                            className="h-14 rounded-2xl text-lg"
+                          />
+                        </div>
+                      </div>
+
+                      <Button 
+                        className="w-full h-16 rounded-2xl text-xl font-black gap-3 shadow-2xl shadow-primary/30 mt-6" 
+                        onClick={handleCheck}
+                        disabled={isLoading}
+                      >
+                        {isLoading ? <><Loader2 className="w-6 h-6 animate-spin" /> Verifying financial markers...</> : <><Sparkles className="w-6 h-6" /> Submit for Offer & Eligibility</>}
+                      </Button>
+                    </CardContent>
+                  </Card>
                 </div>
               </div>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-center p-20 bg-white/50 border-4 border-dashed rounded-[3rem]">
-                 <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-8">
-                    <TrendingUp className="w-12 h-12 text-muted-foreground" />
-                 </div>
-                 <h3 className="text-3xl font-black mb-4">Loan Offer Roadmap</h3>
-                 <p className="text-muted-foreground text-lg max-w-sm leading-relaxed font-light">
-                    Complete the profile check on the left to see your eligibility across top banks and your maximum loan capacity.
-                 </p>
+              /* Result Section */
+              <div className="lg:col-span-12 max-w-5xl mx-auto w-full space-y-10 animate-in slide-in-from-right-10 duration-700">
+                <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden">
+                  <div className={`p-12 text-white ${result.status === 'Eligible' ? 'bg-green-600' : result.status === 'Potentially Eligible' ? 'bg-primary' : 'bg-red-600'}`}>
+                     <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-10">
+                        <div>
+                           <Badge className="bg-white/20 text-white border-none mb-4 font-black uppercase tracking-widest text-xs py-1 px-4">AI Roadmap Result</Badge>
+                           <h2 className="text-6xl font-black font-headline tracking-tighter">{result.status}</h2>
+                        </div>
+                        <div className="bg-white/10 backdrop-blur-md rounded-[2rem] p-8 border border-white/20 flex-1">
+                           <p className="text-white/60 text-xs font-black uppercase tracking-widest mb-1">Max Loan Limit</p>
+                           <p className="text-5xl font-black">{formatCurrency(result.maxEligibleAmount)}</p>
+                           <p className="text-white/60 text-xs mt-4 italic font-light">"Based on your FOIR score of {(formData.professional.monthlySalaryK * 1000) > 0 ? (formData.professional.existingEMI / (formData.professional.monthlySalaryK * 1000) * 100).toFixed(0) : 0}%"</p>
+                        </div>
+                     </div>
+                     <div className="p-10 bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 text-xl italic font-light leading-relaxed">
+                        "{result.justification}"
+                     </div>
+                  </div>
+                  <CardContent className="p-12 bg-white space-y-12">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                           <h4 className="font-black text-2xl flex items-center gap-3 text-primary mb-8 uppercase tracking-tight">
+                              <Landmark className="w-7 h-7" /> Bank Partners Offered
+                           </h4>
+                           <div className="space-y-4">
+                              {result.eligibleBanks.map((bank, i) => (
+                                <div key={i} className="p-6 border-2 rounded-2xl hover:border-primary transition-all cursor-pointer group flex items-center justify-between hover:shadow-lg">
+                                   <div>
+                                      <div className="font-black text-lg">{bank.name}</div>
+                                      <div className="text-xs text-muted-foreground font-bold uppercase">{bank.processingFee} Processing Fee</div>
+                                   </div>
+                                   <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                                      <ArrowRight className="w-5 h-5" />
+                                   </div>
+                                </div>
+                              ))}
+                           </div>
+                        </div>
+                        <div>
+                           <h4 className="font-black text-2xl flex items-center gap-3 text-accent mb-8 uppercase tracking-tight">
+                              <TrendingUp className="w-7 h-7" /> Tips for better rates
+                           </h4>
+                           <div className="space-y-6">
+                              {result.tipsForImprovement.map((tip, i) => (
+                                <div key={i} className="flex gap-4 p-5 bg-accent/5 rounded-2xl border border-accent/10">
+                                   <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0 font-black text-xs">
+                                      {i + 1}
+                                   </div>
+                                   <p className="text-slate-700 font-medium leading-relaxed">{tip}</p>
+                                </div>
+                              ))}
+                           </div>
+                        </div>
+                     </div>
+
+                     <div className="pt-10 border-t flex flex-col md:flex-row gap-6">
+                        <Button className="flex-1 h-16 rounded-2xl font-black text-xl shadow-2xl shadow-primary/20 bg-primary hover:bg-primary/90">
+                           Apply Now via Navneet Expert <UserPlus className="w-6 h-6 ml-2" />
+                        </Button>
+                        <Button variant="outline" className="flex-1 h-16 rounded-2xl font-black text-xl border-2" onClick={() => setResult(null)}>
+                           Recalculate Eligibility
+                        </Button>
+                     </div>
+                  </CardContent>
+                </Card>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                   <Card className="p-8 border-none shadow-xl bg-white text-center rounded-3xl">
+                      <ShieldCheck className="w-12 h-12 text-green-600 mb-4 mx-auto" />
+                      <h5 className="font-black text-lg mb-2">100% Safe</h5>
+                      <p className="text-xs text-muted-foreground leading-relaxed">Your data is encrypted and only shared with pre-approved banking partners.</p>
+                   </Card>
+                   <Card className="p-8 border-none shadow-xl bg-white text-center rounded-3xl">
+                      <FileText className="w-12 h-12 text-primary mb-4 mx-auto" />
+                      <h5 className="font-black text-lg mb-2">Pre-Approval</h5>
+                      <p className="text-xs text-muted-foreground leading-relaxed">Get a simulated pre-sanction roadmap based on real bank guidelines.</p>
+                   </Card>
+                   <Card className="p-8 border-none shadow-xl bg-white text-center rounded-3xl">
+                      <Calculator className="w-12 h-12 text-accent mb-4 mx-auto" />
+                      <h5 className="font-black text-lg mb-2">Zero Hidden Fees</h5>
+                      <p className="text-xs text-muted-foreground leading-relaxed">Navneet Group provides this as a free expert utility for our users.</p>
+                   </Card>
+                </div>
               </div>
             )}
           </div>
@@ -569,3 +587,4 @@ export default function LoanAssistancePage() {
     </div>
   );
 }
+
