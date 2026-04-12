@@ -43,9 +43,12 @@ const LoanEligibilityOutputSchema = z.object({
   estimatedEmi: z.number().describe('Estimated monthly installment for the requested amount.'),
   eligibleBanks: z.array(z.object({
     name: z.string(),
+    logoUrl: z.string().describe('Placeholder URL for bank logo.'),
+    interestRate: z.string().describe('ROI range, e.g., "8.50% - 9.25%".'),
+    maxTenure: z.string().describe('Max tenure allowed, e.g., "30 Years".'),
     processingFee: z.string(),
     highlights: z.array(z.string()),
-  })).describe('List of potential lending partners.'),
+  })).describe('List of potential lending partners with specific offers.'),
   justification: z.string().describe('Detailed explanation of the eligibility assessment.'),
   tipsForImprovement: z.array(z.string()).describe('Actions the user can take to improve eligibility.'),
 });
@@ -73,7 +76,7 @@ Obligations: ₹{{{professional.existingEMI}}} / month
 Loan Requested: ₹{{{requestedAmount}}} for {{{tenureYears}}} years
 Location: {{{location.city}}}, {{{location.district}}}, {{{location.country}}} ({{{location.pincode}}})
 
-Provide a comprehensive assessment in the specified JSON format.`,
+Provide a comprehensive assessment in the specified JSON format. Ensure eligibleBanks includes specific ROI and Tenure details for at least 3-4 major Indian banks (like SBI, HDFC, ICICI, Axis).`,
 });
 
 export async function checkLoanEligibility(input: LoanEligibilityInput): Promise<LoanEligibilityOutput> {
