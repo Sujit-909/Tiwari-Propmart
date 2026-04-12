@@ -447,6 +447,8 @@ export default function LoanAssistancePage() {
                           <TableRow>
                             <TableHead className="font-black text-[10px] uppercase tracking-widest py-4 pl-8">Bank Partner</TableHead>
                             <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Rate (%)</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Max Tenure</TableHead>
+                            <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Prepayment</TableHead>
                             <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Fee</TableHead>
                             <TableHead className="font-black text-[10px] uppercase tracking-widest py-4">Approval</TableHead>
                             <TableHead className="font-black text-[10px] uppercase tracking-widest py-4 text-right pr-8">Action</TableHead>
@@ -469,6 +471,14 @@ export default function LoanAssistancePage() {
                               <TableCell className="py-6">
                                 <div className="font-black text-primary text-sm">{bank.rateRange}</div>
                                 <div className="text-[10px] text-muted-foreground font-bold">{bank.interestType}</div>
+                              </TableCell>
+                              <TableCell className="py-6">
+                                <div className="font-bold text-xs">{bank.maxTenure}</div>
+                              </TableCell>
+                              <TableCell className="py-6">
+                                <Badge className={bank.prepayment.toLowerCase().includes('no') ? 'bg-emerald-50 text-emerald-700 border-emerald-100' : 'bg-orange-50 text-orange-700 border-orange-100'}>
+                                  {bank.prepayment.toLowerCase().includes('no') ? 'No' : 'Yes'}
+                                </Badge>
                               </TableCell>
                               <TableCell className="py-6">
                                 <div className="font-bold text-xs">{bank.procFee}</div>
