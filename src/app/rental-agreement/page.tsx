@@ -38,9 +38,13 @@ import {
   Phone,
   Mail,
   Smartphone,
-  UserCircle
+  UserCircle,
+  Upload,
+  Truck,
+  FileSearch
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import Image from 'next/image';
 
 export default function RentalAgreementPage() {
   const [showAgreementForm, setShowAgreementForm] = useState(false);
@@ -248,7 +252,7 @@ export default function RentalAgreementPage() {
                   </div>
                   <div className="space-y-3">
                     <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Father's / Husband's Name</Label>
-                    <Input placeholder="Care of Name" className="h-14 rounded-2xl" />
+                    <Input placeholder="C/O Name" className="h-14 rounded-2xl" />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -304,7 +308,7 @@ export default function RentalAgreementPage() {
                   <UserCircle className="w-6 h-6 text-primary" /> B. Tenant Details
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-10 space-y-8">
+              <CardContent className="p-10 space-y-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
                     <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Full Name (As per Aadhar)</Label>
@@ -312,7 +316,7 @@ export default function RentalAgreementPage() {
                   </div>
                   <div className="space-y-3">
                     <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Father's / Husband's Name</Label>
-                    <Input placeholder="Care of Name" className="h-14 rounded-2xl" />
+                    <Input placeholder="C/O Name" className="h-14 rounded-2xl" />
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -348,6 +352,32 @@ export default function RentalAgreementPage() {
                     </div>
                   </div>
                 </div>
+                
+                {/* Verification Documents Section */}
+                <div className="space-y-6 pt-4">
+                  <Label className="text-sm font-black uppercase tracking-widest text-slate-900 flex items-center gap-2">
+                    <FileSearch className="w-5 h-5 text-primary" /> Tenant Verification Attachments
+                  </Label>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {[
+                      { id: 'aadhar_file', label: 'Aadhar Card', desc: 'Front & Back side' },
+                      { id: 'pan_file', label: 'PAN Card', desc: 'Copy of PAN' },
+                      { id: 'ebill_file', label: 'Electricity Bill', desc: 'Permanent Address Proof' }
+                    ].map((doc) => (
+                      <div key={doc.id} className="p-6 border-2 border-dashed border-slate-200 rounded-3xl hover:border-primary/50 transition-colors group relative bg-slate-50/50">
+                        <input type="file" id={doc.id} className="absolute inset-0 opacity-0 cursor-pointer z-10" />
+                        <div className="flex flex-col items-center text-center">
+                          <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                            <Upload className="w-5 h-5 text-muted-foreground group-hover:text-primary" />
+                          </div>
+                          <div className="font-bold text-sm mb-1">{doc.label}</div>
+                          <div className="text-[10px] text-muted-foreground uppercase tracking-tight">{doc.desc}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   <div className="space-y-3">
                     <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">ID Proof Type</Label>
@@ -577,19 +607,33 @@ export default function RentalAgreementPage() {
                   <div className="space-y-4">
                     <Label className="text-white/60 font-bold uppercase text-[10px] tracking-widest">Stamp Paper Required?</Label>
                     <div className="flex items-center gap-3">
-                      <Switch defaultChecked />
+                      <Switch 
+                        checked={formData.preferences.stampPaper}
+                        onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, stampPaper: c}})}
+                      />
                       <span className="font-bold">Yes (Legally Essential)</span>
                     </div>
                   </div>
                   <div className="space-y-4">
                     <Label className="text-white/60 font-bold uppercase text-[10px] tracking-widest">Stamp Type</Label>
-                    <Select defaultValue="E-Stamp">
+                    <Select 
+                      defaultValue={formData.preferences.stampType}
+                      onValueChange={(v) => setFormData({...formData, preferences: {...formData.preferences, stampType: v}})}
+                    >
                       <SelectTrigger className="bg-white/10 border-white/20 text-white h-12 rounded-xl"><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="E-Stamp">E-Stamp (Instant)</SelectItem>
-                        <SelectItem value="Physical">Physical Stamp Paper</SelectItem>
+                        <SelectItem value="E-Stamp">E-Stamp (Instant Digital)</SelectItem>
+                        <SelectItem value="Physical">Physical Stamp Paper (Doorstep Delivery)</SelectItem>
                       </SelectContent>
                     </Select>
+                    {formData.preferences.stampType === 'Physical' && (
+                      <div className="flex items-start gap-2 p-3 bg-accent/10 border border-accent/20 rounded-xl animate-in fade-in duration-300">
+                        <Truck className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                        <p className="text-[10px] font-bold text-accent uppercase leading-relaxed">
+                          Delivery Timeline: 3-5 Business Days across major cities.
+                        </p>
+                      </div>
+                    )}
                   </div>
                   <div className="space-y-4">
                     <Label className="text-white/60 font-bold uppercase text-[10px] tracking-widest">Government Registration?</Label>
