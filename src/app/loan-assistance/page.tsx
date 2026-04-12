@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { checkLoanEligibility, LoanEligibilityInput, LoanEligibilityOutput } from '@/ai/flows/loan-eligibility-check';
+import { 
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { 
   Landmark, 
   Sparkles, 
@@ -20,14 +26,13 @@ import {
   UserPlus,
   ArrowRight,
   UserCircle,
-  Phone,
-  Mail,
   Building2,
   FileText,
   Calculator,
   Search,
   Coffee,
-  Home
+  Home,
+  HelpCircle
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -104,6 +109,51 @@ export default function LoanAssistancePage() {
     }
   ];
 
+  const faqData = [
+    {
+      category: "Getting the Basics Right",
+      items: [
+        { q: "What is an EMI? How is it calculated?", a: "Equated Monthly Installment (EMI) is a fixed payment made by a borrower to a lender on a specific date each month. It's calculated based on the principal loan amount, interest rate, and tenure using the formula: [P x R x (1+R)^N]/[(1+R)^N-1]." },
+        { q: "What is a Downpayment?", a: "The upfront payment made by the buyer, usually ranging from 10% to 25% of the total property value. The balance is financed by the home loan." },
+        { q: "Fixed vs Floating Rate of Interest?", a: "A Fixed Rate stays constant throughout the tenure, offering stability. A Floating Rate changes with market dynamics (like RBI repo rates), often starting lower than fixed rates but carrying market risk." },
+        { q: "What is Loan to Value (LTV) Ratio?", a: "LTV is the percentage of the property value that the bank is willing to finance. In India, RBI guidelines usually cap this at 75-90% depending on the loan amount." },
+        { q: "What is Balance Transfer & Top-Up?", a: "Balance Transfer allows you to move your outstanding loan to another bank for a lower interest rate. A Top-Up is an additional loan over your existing home loan for personal or professional use." }
+      ]
+    },
+    {
+      category: "Understanding Eligibility",
+      items: [
+        { q: "How is Home Loan Eligibility determined?", a: "Banks look at your monthly income, age, credit score (CIBIL), existing EMIs (FOIR), and the stability of your employer. Generally, EMIs shouldn't exceed 50-60% of your net income." },
+        { q: "How can I increase my Eligibility?", a: "You can increase eligibility by adding a co-applicant (spouse/parents), clearing existing debts, choosing a longer tenure, or declaring additional income sources like rent or bonuses." },
+        { q: "Can I get a loan for a Plot or Renovation?", a: "Yes. Land Loans are available for purchasing residential plots, while Home Improvement Loans are specifically designed for renovation, extension, or repair of your existing house." }
+      ]
+    },
+    {
+      category: "Understanding CIBIL Scores",
+      items: [
+        { q: "What is a good CIBIL Score?", a: "A CIBIL score of 750 or above is considered excellent and usually guarantees the best interest rates. Scores below 650 may lead to higher rates or rejection." },
+        { q: "How can I improve a bad score?", a: "Pay your EMIs and credit card bills on time, keep credit utilization low, avoid multiple loan inquiries in a short period, and check your report for errors." },
+        { q: "Score vs Report - What's the difference?", a: "The Score is a 3-digit numeric summary of your credit history. The Report is a detailed document listing all your past and current credit accounts, payment history, and inquiries." }
+      ]
+    },
+    {
+      category: "Taking a Loan: Applying & Evaluating",
+      items: [
+        { q: "What documents are required?", a: "Typically: KYC (Aadhar/PAN), Income Proof (Salary slips/ITR), Bank Statements (6 months), and Property Documents (Title deed/RERA registration)." },
+        { q: "Should I get a Pre-approval?", a: "Yes. Pre-approval gives you a clear idea of your budget and makes you a serious buyer in the eyes of sellers and builders." },
+        { q: "What are additional charges?", a: "Apart from interest, you pay Processing Fees, Technical/Legal evaluation fees, Stamp Duty, Registration charges, and sometimes MODT (Memorandum of Deposit of Title Deeds) charges." }
+      ]
+    },
+    {
+      category: "After Taking a Loan",
+      items: [
+        { q: "What happens if I miss an EMI?", a: "Missing an EMI leads to late payment penalties (usually 2% per month) and a significant drop in your CIBIL score. If defaults continue, the bank can initiate recovery proceedings under the SARFAESI Act." },
+        { q: "Can I pre-close my loan?", a: "Yes. As per RBI, there are zero foreclosure charges for floating-rate home loans for individuals. Pre-closing saves you a significant amount in interest." },
+        { q: "Can I sell the property before loan closure?", a: "Yes, but you need the bank's NOC. Usually, the buyer's loan or payment is used to clear your outstanding balance first, after which the original documents are released." }
+      ]
+    }
+  ];
+
   return (
     <div className="container py-32 px-4 max-w-7xl">
       <div className="text-center mb-16 relative">
@@ -156,6 +206,57 @@ export default function LoanAssistancePage() {
                     <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
                   </Card>
                 ))}
+              </div>
+           </div>
+
+           {/* FAQ Section */}
+           <div className="space-y-16 pt-10">
+              <div className="text-center">
+                <Badge className="bg-accent/10 text-accent border-none mb-4"><HelpCircle className="w-3.5 h-3.5 mr-2" /> Expert Knowledge Base</Badge>
+                <h3 className="text-4xl font-bold font-headline mb-4">Frequently Asked Questions</h3>
+                <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Everything you need to know about the Home Loan process in India.</p>
+                <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-6" />
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div className="space-y-10">
+                  {faqData.slice(0, 3).map((section, idx) => (
+                    <div key={idx} className="space-y-4">
+                      <h4 className="text-xl font-black text-primary uppercase tracking-tight flex items-center gap-2">
+                         <div className="w-2 h-8 bg-primary rounded-full" /> {section.category}
+                      </h4>
+                      <Accordion type="single" collapsible className="w-full">
+                        {section.items.map((item, i) => (
+                          <AccordionItem key={i} value={`item-${idx}-${i}`} className="border-b-slate-200">
+                            <AccordionTrigger className="text-left font-bold hover:text-primary py-4">{item.q}</AccordionTrigger>
+                            <AccordionContent className="text-slate-600 leading-relaxed pb-6 pt-2">
+                              {item.a}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  ))}
+                </div>
+                <div className="space-y-10">
+                  {faqData.slice(3).map((section, idx) => (
+                    <div key={idx} className="space-y-4">
+                      <h4 className="text-xl font-black text-primary uppercase tracking-tight flex items-center gap-2">
+                         <div className="w-2 h-8 bg-primary rounded-full" /> {section.category}
+                      </h4>
+                      <Accordion type="single" collapsible className="w-full">
+                        {section.items.map((item, i) => (
+                          <AccordionItem key={i} value={`item-side-${idx}-${i}`} className="border-b-slate-200">
+                            <AccordionTrigger className="text-left font-bold hover:text-primary py-4">{item.q}</AccordionTrigger>
+                            <AccordionContent className="text-slate-600 leading-relaxed pb-6 pt-2">
+                              {item.a}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  ))}
+                </div>
               </div>
            </div>
            
