@@ -24,7 +24,10 @@ import {
   Mail,
   Building2,
   FileText,
-  Calculator
+  Calculator,
+  Search,
+  Coffee,
+  Home
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -78,6 +81,29 @@ export default function LoanAssistancePage() {
     }).format(val);
   };
 
+  const steps = [
+    {
+      icon: Search,
+      title: "1. Compare Various Bank Offers",
+      desc: "Our AI engine analyzes current market rates and policies across 15+ top Indian banks to find your best match."
+    },
+    {
+      icon: FileText,
+      title: "2. Share Details & Apply",
+      desc: "Provide your professional and financial profile once. Apply to one or multiple banks with a single unified form."
+    },
+    {
+      icon: Coffee,
+      title: "3. Relax & Get Contacted",
+      desc: "Sit back and relax. Verified bank representatives will contact you directly to process your high-priority application."
+    },
+    {
+      icon: Home,
+      title: "4. Avail Home Loan",
+      desc: "Receive your sanction letter, complete the documentation with expert guidance, and step into your new home."
+    }
+  ];
+
   return (
     <div className="container py-32 px-4 max-w-7xl">
       <div className="text-center mb-16 relative">
@@ -98,8 +124,9 @@ export default function LoanAssistancePage() {
       </div>
 
       {!showEligibilityForm && !result ? (
-        <div className="max-w-4xl mx-auto space-y-12">
-           <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-slate-900 text-white p-12 text-center">
+        <div className="max-w-5xl mx-auto space-y-20">
+           <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-slate-900 text-white p-12 text-center relative group">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent pointer-events-none" />
               <Sparkles className="w-16 h-16 text-accent mx-auto mb-8" />
               <h2 className="text-3xl font-bold mb-6">Ready to find the best loan offer?</h2>
               <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
@@ -107,13 +134,32 @@ export default function LoanAssistancePage() {
               </p>
               <Button 
                 onClick={() => setShowEligibilityForm(true)}
-                className="bg-primary hover:bg-primary/90 h-16 px-12 rounded-2xl text-xl font-black shadow-2xl shadow-primary/30"
+                className="bg-primary hover:bg-primary/90 h-16 px-12 rounded-2xl text-xl font-black shadow-2xl shadow-primary/30 relative z-10"
               >
                 Check Eligibility Calculator <ArrowRight className="w-6 h-6 ml-2" />
               </Button>
            </Card>
+
+           {/* How It Works Section */}
+           <div className="space-y-12">
+              <div className="text-center">
+                <h3 className="text-3xl font-bold font-headline mb-4">How It Works</h3>
+                <div className="w-20 h-1.5 bg-primary mx-auto rounded-full" />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {steps.map((step, i) => (
+                  <Card key={i} className="border-none shadow-xl rounded-[2rem] p-8 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-1">
+                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                      <step.icon className="w-7 h-7" />
+                    </div>
+                    <h4 className="font-bold text-lg mb-4 leading-tight">{step.title}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                  </Card>
+                ))}
+              </div>
+           </div>
            
-           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
               {[
                 { title: "Bank Guidelines", desc: "Always up-to-date with RBI and individual bank loan policies." },
                 { title: "Real-time Matching", desc: "Connect with the banks most likely to approve your profile." },
