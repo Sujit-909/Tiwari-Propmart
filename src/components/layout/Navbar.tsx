@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Search, Map, User, Bell, Menu, PlusCircle, Sparkles, BookOpen, Users, Briefcase, Landmark } from 'lucide-react';
+import { User, Menu, PlusCircle, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import {
   DropdownMenu,

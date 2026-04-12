@@ -20,7 +20,6 @@ import {
   Sparkles, 
   Map as MapIcon, 
   Grid, 
-  Building2, 
   TrendingUp, 
   Heart,
   ShieldCheck,
@@ -41,7 +40,6 @@ export default function SearchPage() {
 
   useEffect(() => {
     setMounted(true);
-    // Generate pins only on the client to avoid hydration mismatch
     const generatedPins = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
       top: `${(15 + Math.random() * 70).toFixed(2)}%`,
       left: `${(15 + Math.random() * 70).toFixed(2)}%`,
@@ -74,7 +72,6 @@ export default function SearchPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-background flex flex-col">
-      {/* Dynamic filter header */}
       <div className="bg-white border-b py-6 sticky top-[64px] z-40 shadow-sm">
         <div className="container px-4 mx-auto">
           <div className="flex flex-col md:flex-row gap-4">

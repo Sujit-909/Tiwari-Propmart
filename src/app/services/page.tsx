@@ -15,7 +15,6 @@ import {
   Hammer, 
   ShieldCheck, 
   Star, 
-  MapPin,
   Search,
   ArrowRight,
   Calculator,
@@ -30,7 +29,8 @@ import {
   Building2,
   UserCheck,
   CreditCard,
-  Briefcase
+  MessageSquareWarning,
+  MessageSquareText
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,7 +40,8 @@ const SERVICE_CATEGORIES = [
   { id: 'financial', label: 'Financial & Legal' },
   { id: 'maintenance', label: 'Home & Maintenance' },
   { id: 'professional', label: 'Professional Services' },
-  { id: 'investment', label: 'Investment & Strategy' }
+  { id: 'investment', label: 'Investment & Strategy' },
+  { id: 'support', label: 'Support & Feedback' }
 ];
 
 const ALL_SERVICES = [
@@ -238,6 +239,26 @@ const ALL_SERVICES = [
     color: "bg-violet-50 text-violet-600",
     image: "https://picsum.photos/seed/serv19/800/600",
     aspects: ["Monthly tracking", "Payment reminders", "Digital receipts"]
+  },
+  {
+    id: 20,
+    category: 'support',
+    title: "Grievance & Complaint Module",
+    description: "Dedicated portal for resolving property and service-related issues.",
+    icon: MessageSquareWarning,
+    color: "bg-red-50 text-red-600",
+    image: "https://picsum.photos/seed/serv20/800/600",
+    aspects: ["Direct ticket raising", "Real-time tracking", "Dedicated support team", "Resolution SLAs"]
+  },
+  {
+    id: 21,
+    category: 'support',
+    title: "Service Feedback Module",
+    description: "Help us improve by sharing your experience with our services.",
+    icon: MessageSquareText,
+    color: "bg-blue-50 text-blue-600",
+    image: "https://picsum.photos/seed/serv21/800/600",
+    aspects: ["Review providers", "Rating metrics", "Experience sharing", "Improvement suggestions"]
   }
 ];
 
@@ -260,7 +281,7 @@ export default function ServicesPage() {
         </Badge>
         <h1 className="text-5xl md:text-6xl font-bold font-headline mb-6 tracking-tight">Your complete <span className="text-primary">Expert ecosystem</span></h1>
         <p className="text-muted-foreground text-xl max-w-3xl mx-auto font-light leading-relaxed">
-          From AI-driven advisors to legal experts—discover 19+ verified services to handle every step of your property journey.
+          From AI-driven advisors to legal experts—discover 21+ verified services to handle every step of your property journey.
         </p>
       </div>
 
