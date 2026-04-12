@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -35,7 +36,9 @@ import {
   ArrowLeft,
   Banknote,
   Clock,
-  ChevronRight
+  ChevronRight,
+  Mail,
+  Phone
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -119,7 +122,7 @@ export default function LoanAssistancePage() {
       items: [
         { q: "What is an EMI? How is it calculated?", a: "Equated Monthly Installment (EMI) is a fixed payment made by a borrower to a lender on a specific date each month. It's calculated based on the principal loan amount, interest rate, and tenure using the formula: [P x R x (1+R)^N]/[(1+R)^N-1]." },
         { q: "What is a Downpayment?", a: "The upfront payment made by the buyer, usually ranging from 10% to 25% of the total property value. The balance is financed by the home loan." },
-        { q: "Fixed vs Floating Rate of Interest?", a: "A Fixed Rate stays constant throughout the tenure, offering stability. A Floating Rate changes with market dynamics (like RBI repo rates), often starting lower than fixed rates but carrying market risk." }
+        { q: "What is a Floating Rate of Interest?", a: "A Floating Rate changes with market dynamics (like RBI repo rates), often starting lower than fixed rates but carrying market risk." }
       ]
     },
     {
@@ -127,6 +130,13 @@ export default function LoanAssistancePage() {
       items: [
         { q: "How is Home Loan Eligibility determined?", a: "Banks look at your monthly income, age, credit score (CIBIL), existing EMIs (FOIR), and the stability of your employer." },
         { q: "How can I increase my Eligibility?", a: "You can increase eligibility by adding a co-applicant, clearing existing debts, or choosing a longer tenure." }
+      ]
+    },
+    {
+      category: "CIBIL & Credit",
+      items: [
+        { q: "Why is CIBIL score important?", a: "A high CIBIL score (750+) indicates good credit behavior, making it easier to get lower interest rates and faster approvals." },
+        { q: "Does a late payment affect my score?", a: "Yes, even a single late payment can significantly pull down your credit score and impact loan eligibility." }
       ]
     }
   ];
@@ -151,20 +161,22 @@ export default function LoanAssistancePage() {
       </div>
 
       {!showEligibilityForm && !result ? (
-        <div className="max-w-5xl mx-auto space-y-20">
+        <div className="max-w-5xl mx-auto space-y-20 animate-in fade-in duration-700">
            <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-slate-900 text-white p-12 text-center relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent pointer-events-none" />
-              <Sparkles className="w-16 h-16 text-accent mx-auto mb-8" />
-              <h2 className="text-4xl font-bold mb-6">Ready to find the best loan offer?</h2>
-              <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
-                Our bank-standard eligibility engine analyzes your profile across top Indian banks to provide you with a pre-sanction roadmap.
-              </p>
-              <Button 
-                onClick={() => setShowEligibilityForm(true)}
-                className="bg-primary hover:bg-primary/90 h-16 px-12 rounded-2xl text-xl font-black shadow-2xl shadow-primary/30 relative z-10"
-              >
-                Check Eligibility Calculator <ArrowRight className="w-6 h-6 ml-2" />
-              </Button>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent pointer-events-none" />
+              <div className="relative z-10">
+                <Sparkles className="w-16 h-16 text-accent mx-auto mb-8" />
+                <h2 className="text-4xl font-bold mb-6">Find the Best Home Loan Offers</h2>
+                <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
+                  Our bank-standard eligibility engine analyzes your profile across top Indian banks to provide you with a pre-sanction roadmap.
+                </p>
+                <Button 
+                  onClick={() => setShowEligibilityForm(true)}
+                  className="bg-primary hover:bg-primary/90 h-16 px-12 rounded-2xl text-xl font-black shadow-2xl shadow-primary/30"
+                >
+                  Check Eligibility Calculator <ArrowRight className="w-6 h-6 ml-2" />
+                </Button>
+              </div>
            </Card>
 
            <div className="space-y-12">
@@ -215,27 +227,28 @@ export default function LoanAssistancePage() {
             className="mb-8 font-bold gap-2 text-primary" 
             onClick={() => {setShowEligibilityForm(false); setResult(null);}}
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Dashboard
+            <ArrowLeft className="w-4 h-4" /> Back to Overview
           </Button>
 
           {!result ? (
-            <div className="max-w-4xl mx-auto space-y-10 animate-in fade-in duration-500">
+            <div className="max-w-4xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-10 duration-500">
                 <div className="text-center mb-8">
-                  <h2 className="text-3xl font-black font-headline">Enter Loan Details</h2>
-                  <p className="text-muted-foreground">Provide accurate information to generate your personalized bank offer roadmap.</p>
+                  <h2 className="text-4xl font-black font-headline">Loan Eligibility Calculator</h2>
+                  <p className="text-muted-foreground text-lg">Enter your professional and property details to see the best bank offers.</p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-10">
+                  {/* Section 1: Property & Location */}
                   <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
                     <CardHeader className="bg-slate-50 p-8 border-b">
                       <CardTitle className="flex items-center gap-3 text-xl">
-                        <Building2 className="w-6 h-6 text-primary" /> Property & Location details
+                        <Building2 className="w-6 h-6 text-primary" /> 1. Property & Location Details
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-10 space-y-8">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="space-y-3">
-                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Property amount in Lacs</Label>
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Property Amount in Lacs</Label>
                           <Select 
                             onValueChange={(v) => setFormData({...formData, propertyAmountLacs: Number(v)})}
                             defaultValue={formData.propertyAmountLacs.toString()}
@@ -250,7 +263,7 @@ export default function LoanAssistancePage() {
                         </div>
                         <div className="space-y-3">
                           <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Country</Label>
-                          <Input value={formData.location.country} readOnly className="h-14 rounded-2xl bg-slate-50" />
+                          <Input value={formData.location.country} readOnly className="h-14 rounded-2xl bg-slate-50 font-bold" />
                         </div>
                       </div>
 
@@ -285,7 +298,7 @@ export default function LoanAssistancePage() {
                       </div>
 
                       <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                        <Label className="text-lg font-bold">Is property identified?</Label>
+                        <Label className="text-lg font-bold">Property Identified?</Label>
                         <Switch 
                           checked={formData.propertyIdentified} 
                           onCheckedChange={(c) => setFormData({...formData, propertyIdentified: c})}
@@ -294,10 +307,11 @@ export default function LoanAssistancePage() {
                     </CardContent>
                   </Card>
 
+                  {/* Section 2: Personal Info */}
                   <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
                     <CardHeader className="bg-slate-50 p-8 border-b">
                       <CardTitle className="flex items-center gap-3 text-xl">
-                        <UserCircle className="w-6 h-6 text-primary" /> Personal Information
+                        <UserCircle className="w-6 h-6 text-primary" /> 2. Personal Information
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-10 space-y-8">
@@ -339,28 +353,30 @@ export default function LoanAssistancePage() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="flex flex-col justify-center gap-4 p-6 bg-green-50/50 rounded-2xl border border-green-100">
-                          <div className="flex items-center gap-2 text-xs font-black text-green-700 uppercase">
+                          <div className="flex items-center gap-3 text-xs font-black text-green-700 uppercase">
                             <CheckCircle2 className="w-4 h-4" /> Mobile number Verified
                           </div>
-                          <div className="flex items-center gap-2 text-xs font-black text-green-700 uppercase">
+                          <div className="flex items-center gap-3 text-xs font-black text-green-700 uppercase">
                             <CheckCircle2 className="w-4 h-4" /> Email ID - verified
                           </div>
                         </div>
                         <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                          <Label className="text-lg font-bold">NRI status consent</Label>
+                          <Label className="text-lg font-bold">NRI Status Consent</Label>
                           <Switch 
                             checked={formData.personal.isNRI} 
-                            onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c}})}
+                            onCheckedChange={(c) => setFormData({...formData, personal: {...formData.personal, isNRI: c})}
+                          }
                           />
                         </div>
                       </div>
                     </CardContent>
                   </Card>
 
+                  {/* Section 3: Professional Profile */}
                   <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden">
                     <CardHeader className="bg-slate-50 p-8 border-b">
                       <CardTitle className="flex items-center gap-3 text-xl">
-                        <TrendingUp className="w-6 h-6 text-primary" /> Professional Profile
+                        <TrendingUp className="w-6 h-6 text-primary" /> 3. Professional Profile
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-10 space-y-8">
@@ -374,19 +390,33 @@ export default function LoanAssistancePage() {
                           <SelectContent>
                             <SelectItem value="Salaried">Salaried</SelectItem>
                             <SelectItem value="Self-Employed">Self Employed</SelectItem>
+                            <SelectItem value="Retired">Retired</SelectItem>
+                            <SelectItem value="Home Maker">Home Maker</SelectItem>
                             <SelectItem value="Business Owner">Business Owner</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
 
+                      {formData.professional.type === 'Salaried' && (
+                        <div className="space-y-3 animate-in fade-in duration-300">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Current Company Name</Label>
+                          <Input 
+                            placeholder="Employer Name"
+                            value={formData.professional.companyName}
+                            onChange={(e) => setFormData({...formData, professional: {...formData.professional, companyName: e.target.value}})}
+                            className="h-14 rounded-2xl"
+                          />
+                        </div>
+                      )}
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="space-y-3">
-                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Monthly salary in K (₹)</Label>
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Monthly Salary in K (₹)</Label>
                           <Input 
                             type="number"
                             value={formData.professional.monthlySalaryK}
                             onChange={(e) => setFormData({...formData, professional: {...formData.professional, monthlySalaryK: Number(e.target.value)}})}
-                            className="h-14 rounded-2xl text-lg"
+                            className="h-14 rounded-2xl text-lg font-bold"
                           />
                         </div>
                         <div className="space-y-3">
@@ -413,21 +443,22 @@ export default function LoanAssistancePage() {
             </div>
           ) : (
             <div className="max-w-5xl mx-auto w-full space-y-12 animate-in slide-in-from-right-10 duration-700">
+              {/* Results Header */}
               <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
-                <div className={`p-12 text-white ${result.status === 'Eligible' ? 'bg-green-600' : result.status === 'Potentially Eligible' ? 'bg-primary' : 'bg-red-600'}`}>
+                <div className={`p-12 text-white ${result.status === 'Eligible' ? 'bg-emerald-600' : result.status === 'Potentially Eligible' ? 'bg-primary' : 'bg-red-600'}`}>
                   <div className="flex flex-col md:flex-row justify-between items-start gap-8">
-                    <div>
-                      <Badge className="bg-white/20 text-white border-none mb-4 font-black uppercase tracking-widest text-xs py-1 px-4">AI Roadmap Result</Badge>
+                    <div className="flex-1">
+                      <Badge className="bg-white/20 text-white border-none mb-4 font-black uppercase tracking-widest text-[10px] py-1 px-4">AI Eligibility Assessment</Badge>
                       <h2 className="text-6xl font-black font-headline tracking-tighter mb-4">{result.status}</h2>
-                      <div className="flex items-center gap-4 text-white/80">
-                         <div className="flex items-center gap-1.5"><ShieldCheck className="w-5 h-5" /> Verified Profile</div>
-                         <div className="flex items-center gap-1.5"><TrendingUp className="w-5 h-5" /> Optimal FOIR</div>
+                      <div className="flex flex-wrap gap-4 text-white/80">
+                         <div className="flex items-center gap-1.5 text-sm font-bold"><ShieldCheck className="w-5 h-5" /> Verified Profile</div>
+                         <div className="flex items-center gap-1.5 text-sm font-bold"><TrendingUp className="w-5 h-5" /> Optimal FOIR Level</div>
                       </div>
                     </div>
                     <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] p-10 border border-white/20 flex-1 w-full md:max-w-md">
-                      <p className="text-white/60 text-xs font-black uppercase tracking-widest mb-1">Maximum Borrowing Capacity</p>
+                      <p className="text-white/60 text-[10px] font-black uppercase tracking-widest mb-1">Max Borrowing Capacity</p>
                       <p className="text-5xl font-black">{formatCurrency(result.maxEligibleAmount)}</p>
-                      <div className="mt-6 pt-6 border-t border-white/10 space-y-2">
+                      <div className="mt-6 pt-6 border-t border-white/10 space-y-3">
                          <div className="flex justify-between text-sm">
                             <span className="text-white/60">Suggested Rate</span>
                             <span className="font-bold">{result.suggestedInterestRate}% p.a.</span>
@@ -439,15 +470,16 @@ export default function LoanAssistancePage() {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-10 p-8 bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 text-xl font-light leading-relaxed italic">
+                  <div className="mt-10 p-8 bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 text-lg font-light leading-relaxed italic">
                     "{result.justification}"
                   </div>
                 </div>
 
                 <CardContent className="p-12 bg-white">
+                   {/* Bank Offers */}
                    <div className="mb-12">
-                      <h3 className="text-3xl font-black mb-8 flex items-center gap-3">
-                         <Landmark className="w-8 h-8 text-primary" /> Eligible Bank Offers
+                      <h3 className="text-3xl font-black mb-10 flex items-center gap-3">
+                         <Landmark className="w-8 h-8 text-primary" /> Personalized Bank Offers
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {result.eligibleBanks.map((bank, i) => (
@@ -455,16 +487,21 @@ export default function LoanAssistancePage() {
                              <div className="p-8 space-y-6">
                                 <div className="flex justify-between items-start">
                                    <div className="flex items-center gap-4">
-                                      <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center relative overflow-hidden">
-                                         <Image src={`https://picsum.photos/seed/bank-${i}/100/100`} fill alt="Logo" className="object-cover" />
+                                      <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center relative overflow-hidden p-2">
+                                         <Image 
+                                           src={`https://picsum.photos/seed/banklogo-${i}/100/100`} 
+                                           fill 
+                                           alt={bank.name} 
+                                           className="object-contain" 
+                                         />
                                       </div>
                                       <div>
                                          <h4 className="font-black text-xl">{bank.name}</h4>
-                                         <Badge className="bg-primary/10 text-primary border-none text-[10px] uppercase font-black">Pre-Approved</Badge>
+                                         <Badge className="bg-emerald-50 text-emerald-700 border-none text-[10px] uppercase font-black">Pre-Approved</Badge>
                                       </div>
                                    </div>
                                    <div className="text-right">
-                                      <div className="text-xs text-muted-foreground font-black uppercase tracking-widest mb-1">Rate of Interest</div>
+                                      <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mb-1">Rate of Interest</div>
                                       <div className="text-2xl font-black text-primary">{bank.interestRate}</div>
                                    </div>
                                 </div>
@@ -487,12 +524,12 @@ export default function LoanAssistancePage() {
                                 <div className="space-y-3">
                                    {bank.highlights.map((h, idx) => (
                                      <div key={idx} className="flex items-center gap-2 text-sm text-slate-600">
-                                        <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" /> {h}
+                                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> {h}
                                      </div>
                                    ))}
                                 </div>
 
-                                <Button className="w-full h-14 rounded-2xl font-black text-lg gap-2 shadow-xl shadow-primary/20 group-hover:scale-105 transition-transform">
+                                <Button className="w-full h-14 rounded-2xl font-black text-lg gap-2 shadow-xl shadow-primary/20 transition-transform hover:scale-[1.02]">
                                    Apply via Navneet Expert <ChevronRight className="w-5 h-5" />
                                 </Button>
                              </div>
@@ -501,14 +538,15 @@ export default function LoanAssistancePage() {
                       </div>
                    </div>
 
-                   <div className="p-10 bg-accent/5 rounded-[2.5rem] border-2 border-dashed border-accent/20">
-                      <h4 className="text-2xl font-black mb-6 flex items-center gap-3">
-                         <TrendingUp className="w-6 h-6 text-accent" /> Expert Optimization Tips
+                   {/* Expert Tips */}
+                   <div className="p-10 bg-emerald-50/30 rounded-[2.5rem] border-2 border-dashed border-emerald-200">
+                      <h4 className="text-2xl font-black mb-8 flex items-center gap-3">
+                         <TrendingUp className="w-7 h-7 text-emerald-600" /> Expert Optimization Roadmap
                       </h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {result.tipsForImprovement.map((tip, i) => (
-                          <div key={i} className="flex gap-4 p-5 bg-white rounded-2xl shadow-sm border">
-                             <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center text-accent font-black shrink-0">
+                          <div key={i} className="flex gap-5 p-6 bg-white rounded-3xl shadow-sm border border-emerald-100">
+                             <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-700 font-black shrink-0">
                                 {i + 1}
                              </div>
                              <p className="text-slate-700 font-medium leading-relaxed">{tip}</p>
@@ -517,20 +555,22 @@ export default function LoanAssistancePage() {
                       </div>
                    </div>
 
+                   {/* Action Footer */}
                    <div className="pt-12 flex flex-col sm:flex-row gap-6">
                       <Button className="flex-1 h-16 rounded-2xl font-black text-xl bg-slate-900 hover:bg-slate-800 text-white shadow-2xl">
-                         Schedule Expert Callback <Phone className="w-6 h-6 ml-2" />
+                         Schedule Callback <Phone className="w-6 h-6 ml-2" />
                       </Button>
-                      <Button variant="outline" className="flex-1 h-16 rounded-2xl font-black text-xl border-2" onClick={() => setResult(null)}>
+                      <Button variant="outline" className="flex-1 h-16 rounded-2xl font-black text-xl border-2 hover:bg-slate-50" onClick={() => setResult(null)}>
                          Recalculate Roadmap
                       </Button>
                    </div>
                 </CardContent>
               </Card>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Trust Section */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12">
                  <Card className="p-8 border-none shadow-xl bg-white rounded-[2rem] text-center">
-                    <ShieldCheck className="w-12 h-12 text-green-600 mb-4 mx-auto" />
+                    <ShieldCheck className="w-12 h-12 text-emerald-600 mb-4 mx-auto" />
                     <h5 className="font-black text-lg mb-2">Safe Data Flow</h5>
                     <p className="text-xs text-muted-foreground">Encryption standards as per banking norms.</p>
                  </Card>
@@ -552,7 +592,3 @@ export default function LoanAssistancePage() {
     </div>
   );
 }
-
-const Phone = ({ className }: { className?: string }) => (
-  <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.38-2.38a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-);
