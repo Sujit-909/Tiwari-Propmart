@@ -23,6 +23,8 @@ const LoanEligibilityInputSchema = z.object({
   }),
   personal: z.object({
     fullName: z.string(),
+    mobileNumber: z.string().describe('The mobile number of the applicant.'),
+    emailId: z.string().email().describe('The email ID of the applicant.'),
     age: z.number().int().min(18).max(75),
     gender: z.enum(['Male', 'Female', 'Other']),
     isNRI: z.boolean().describe('Whether the applicant is an NRI.'),
@@ -69,6 +71,7 @@ Consider standard Indian banking norms:
 
 Input Details:
 Applicant: {{{personal.fullName}}} ({{{personal.age}}}yr, {{{personal.gender}}})
+Contact: {{{personal.mobileNumber}}} | {{{personal.emailId}}}
 Status: {{#if personal.isNRI}}NRI{{else}}Resident Indian{{/if}}
 Profession: {{{professional.type}}} {{#if professional.companyName}}at {{{professional.companyName}}}{{/if}}
 Income: ₹{{{professional.monthlySalaryK}}}K / month

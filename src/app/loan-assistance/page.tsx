@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -39,7 +38,8 @@ import {
   ChevronRight,
   Phone,
   Info,
-  Scale
+  Scale,
+  Mail
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -67,6 +67,8 @@ export default function LoanAssistancePage() {
     },
     personal: {
       fullName: '',
+      mobileNumber: '',
+      emailId: '',
       age: 30,
       gender: 'Male',
       isNRI: false,
@@ -80,7 +82,7 @@ export default function LoanAssistancePage() {
   });
 
   const handleCheck = async () => {
-    if (!formData.personal.fullName || !formData.location.city) return;
+    if (!formData.personal.fullName || !formData.location.city || !formData.personal.mobileNumber || !formData.personal.emailId) return;
     setIsLoading(true);
     try {
       const res = await checkLoanEligibility(formData);
@@ -385,16 +387,45 @@ export default function LoanAssistancePage() {
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-10 space-y-8">
+                      <div className="space-y-3">
+                        <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Full Name (As per PAN)</Label>
+                        <Input 
+                          placeholder="Full Name"
+                          value={formData.personal.fullName}
+                          onChange={(e) => setFormData({...formData, personal: {...formData.personal, fullName: e.target.value}})}
+                          className="h-14 rounded-2xl"
+                        />
+                      </div>
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="space-y-3">
-                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Full Name (As per PAN)</Label>
-                          <Input 
-                            placeholder="Full Name"
-                            value={formData.personal.fullName}
-                            onChange={(e) => setFormData({...formData, personal: {...formData.personal, fullName: e.target.value}})}
-                            className="h-14 rounded-2xl"
-                          />
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Mobile Number</Label>
+                          <div className="relative">
+                            <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                            <Input 
+                              placeholder="+91 XXXXX XXXXX"
+                              value={formData.personal.mobileNumber}
+                              onChange={(e) => setFormData({...formData, personal: {...formData.personal, mobileNumber: e.target.value}})}
+                              className="h-14 rounded-2xl pl-12"
+                            />
+                          </div>
                         </div>
+                        <div className="space-y-3">
+                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Email ID</Label>
+                          <div className="relative">
+                            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                            <Input 
+                              type="email"
+                              placeholder="name@example.com"
+                              value={formData.personal.emailId}
+                              onChange={(e) => setFormData({...formData, personal: {...formData.personal, emailId: e.target.value}})}
+                              className="h-14 rounded-2xl pl-12"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-3">
                             <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Age</Label>
@@ -417,17 +448,6 @@ export default function LoanAssistancePage() {
                                 <SelectItem value="Female">Female</SelectItem>
                               </SelectContent>
                             </Select>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="flex flex-col justify-center gap-4 p-6 bg-green-50/50 rounded-2xl border border-green-100">
-                          <div className="flex items-center gap-3 text-xs font-black text-green-700 uppercase">
-                            <CheckCircle2 className="w-4 h-4" /> Mobile number Verified
-                          </div>
-                          <div className="flex items-center gap-3 text-xs font-black text-green-700 uppercase">
-                            <CheckCircle2 className="w-4 h-4" /> Email ID Verified
                           </div>
                         </div>
                         <div className="flex items-center justify-between p-6 bg-slate-50 rounded-2xl border border-slate-100">
