@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -12,9 +13,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { checkLoanEligibility, LoanEligibilityInput, LoanEligibilityOutput } from '@/ai/flows/loan-eligibility-check';
 import { 
   Accordion,
-  AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  AccordionContent
 } from "@/components/ui/accordion";
 import { 
   Landmark, 
@@ -39,7 +40,8 @@ import {
   Phone,
   Info,
   Scale,
-  Mail
+  Mail,
+  Check
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -49,6 +51,10 @@ export default function LoanAssistancePage() {
   const [result, setResult] = useState<LoanEligibilityOutput | null>(null);
   const [showEligibilityForm, setShowEligibilityForm] = useState(false);
   const [scanDate, setScanDate] = useState('');
+  
+  // Verification States
+  const [isMobileVerified, setIsMobileVerified] = useState(false);
+  const [isEmailVerified, setIsEmailVerified] = useState(false);
 
   useEffect(() => {
     setScanDate(new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }));
@@ -82,7 +88,10 @@ export default function LoanAssistancePage() {
   });
 
   const handleCheck = async () => {
-    if (!formData.personal.fullName || !formData.location.city || !formData.personal.mobileNumber || !formData.personal.emailId) return;
+    if (!formData.personal.fullName || !formData.location.city || !formData.personal.mobileNumber || !formData.personal.emailId) {
+      alert("Please ensure all personal and location details are filled.");
+      return;
+    }
     setIsLoading(true);
     try {
       const res = await checkLoanEligibility(formData);
@@ -399,26 +408,52 @@ export default function LoanAssistancePage() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="space-y-3">
-                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Mobile Number</Label>
+                          <div className="flex justify-between items-center">
+                            <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Mobile Number</Label>
+                            {formData.personal.mobileNumber.length >= 10 && !isMobileVerified && (
+                              <button onClick={() => setIsMobileVerified(true)} className="text-[10px] font-bold text-primary hover:underline uppercase">Verify Now</button>
+                            )}
+                            {isMobileVerified && (
+                              <Badge className="bg-green-50 text-green-700 hover:bg-green-50 border-none text-[9px] font-black uppercase flex items-center gap-1">
+                                <Check className="w-2.5 h-2.5" /> Verified
+                              </Badge>
+                            )}
+                          </div>
                           <div className="relative">
                             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <Input 
                               placeholder="+91 XXXXX XXXXX"
                               value={formData.personal.mobileNumber}
-                              onChange={(e) => setFormData({...formData, personal: {...formData.personal, mobileNumber: e.target.value}})}
+                              onChange={(e) => {
+                                setFormData({...formData, personal: {...formData.personal, mobileNumber: e.target.value}});
+                                setIsMobileVerified(false);
+                              }}
                               className="h-14 rounded-2xl pl-12"
                             />
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Email ID</Label>
+                          <div className="flex justify-between items-center">
+                            <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Email ID</Label>
+                            {formData.personal.emailId.includes('@') && !isEmailVerified && (
+                              <button onClick={() => setIsEmailVerified(true)} className="text-[10px] font-bold text-primary hover:underline uppercase">Verify Now</button>
+                            )}
+                            {isEmailVerified && (
+                              <Badge className="bg-green-50 text-green-700 hover:bg-green-50 border-none text-[9px] font-black uppercase flex items-center gap-1">
+                                <Check className="w-2.5 h-2.5" /> Verified
+                              </Badge>
+                            )}
+                          </div>
                           <div className="relative">
                             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                             <Input 
                               type="email"
                               placeholder="name@example.com"
                               value={formData.personal.emailId}
-                              onChange={(e) => setFormData({...formData, personal: {...formData.personal, emailId: e.target.value}})}
+                              onChange={(e) => {
+                                setFormData({...formData, personal: {...formData.personal, emailId: e.target.value}});
+                                setIsEmailVerified(false);
+                              }}
                               className="h-14 rounded-2xl pl-12"
                             />
                           </div>
