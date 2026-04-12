@@ -47,7 +47,7 @@ export default function Navbar() {
           <Link href="/new-projects" className="hover:text-primary transition-colors">Projects</Link>
           <Link href="/agents" className="hover:text-primary transition-colors">Experts</Link>
           <Link href="/loan-eligibility" className="hover:text-primary transition-colors">Loans</Link>
-          <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
+          <Link href="/services" className="hover:text-primary transition-colors text-primary border-b-2 border-primary">Services</Link>
           <Link href="/insights" className="hover:text-primary transition-colors">Insights</Link>
           <Link href="/ai-valuation" className="text-primary font-black hover:opacity-80 transition-opacity">
             AI valuation
