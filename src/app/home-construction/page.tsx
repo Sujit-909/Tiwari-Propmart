@@ -60,7 +60,9 @@ import {
   HardHat,
   Trophy,
   UserCheck,
-  Banknote
+  Banknote,
+  Award,
+  CheckCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -75,9 +77,15 @@ const CONTRACTORS = [
     specialization: ["Ultra-Luxury Villas", "Turnkey Projects"],
     rating: 4.9,
     reviews: 420,
-    startingPrice: "₹ 2,800/sq.ft",
+    startingPrice: 2800,
     verified: true,
-    description: "Premium builders specializing in high-end residential architecture and sustainable smart homes."
+    description: "Premium builders specializing in high-end residential architecture and sustainable smart homes.",
+    projectsCompleted: 124,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: true,
+    availability: "Immediate",
+    projectTypes: ["New Construction", "Interior Work"]
   },
   {
     id: 2,
@@ -88,9 +96,15 @@ const CONTRACTORS = [
     specialization: ["Eco-friendly Homes", "Renovations"],
     rating: 4.7,
     reviews: 310,
-    startingPrice: "₹ 2,200/sq.ft",
+    startingPrice: 2200,
     verified: true,
-    description: "Experts in sustainable building materials and cost-effective modular construction techniques."
+    description: "Experts in sustainable building materials and cost-effective modular construction techniques.",
+    projectsCompleted: 85,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: true,
+    availability: "Within 1 Month",
+    projectTypes: ["New Construction", "Renovation"]
   },
   {
     id: 3,
@@ -101,17 +115,111 @@ const CONTRACTORS = [
     specialization: ["Commercial Hubs", "Independent Floors"],
     rating: 4.8,
     reviews: 850,
-    startingPrice: "₹ 2,500/sq.ft",
+    startingPrice: 2500,
     verified: true,
-    description: "A legacy of building robust multi-story structures and corporate office spaces."
+    description: "A legacy of building robust multi-story structures and corporate office spaces.",
+    projectsCompleted: 450,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: false,
+    availability: "Immediate",
+    projectTypes: ["New Construction", "Renovation"]
+  },
+  {
+    id: 4,
+    name: "Vastu Shastra Homes",
+    logo: "https://picsum.photos/seed/build4/100/100",
+    experience: "12+ Years",
+    areas: ["Hyderabad", "Chennai"],
+    specialization: ["Traditional Architecture", "Vastu Compliant"],
+    rating: 4.6,
+    reviews: 210,
+    startingPrice: 2400,
+    verified: true,
+    description: "Specializing in Vastu-compliant residential homes with traditional aesthetics and modern comfort.",
+    projectsCompleted: 62,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: true,
+    availability: "Within 1 Month",
+    projectTypes: ["New Construction"]
+  },
+  {
+    id: 5,
+    name: "Modern Space Interiors",
+    logo: "https://picsum.photos/seed/build5/100/100",
+    experience: "8+ Years",
+    areas: ["Mumbai", "Navi Mumbai"],
+    specialization: ["Apartment Interiors", "Modern Penthouses"],
+    rating: 4.9,
+    reviews: 540,
+    startingPrice: 1800,
+    verified: true,
+    description: "Leading interior design and execution firm for luxury apartments and corporate offices.",
+    projectsCompleted: 310,
+    govtRegistered: false,
+    gstVerified: true,
+    warranty: true,
+    availability: "Immediate",
+    projectTypes: ["Interior Work", "Renovation"]
+  },
+  {
+    id: 6,
+    name: "Heritage Restorations",
+    logo: "https://picsum.photos/seed/build6/100/100",
+    experience: "30+ Years",
+    areas: ["Kolkata", "Jaipur"],
+    specialization: ["Heritage Buildings", "Adaptive Reuse"],
+    rating: 4.8,
+    reviews: 150,
+    startingPrice: 3200,
+    verified: true,
+    description: "Specialized in restoring old heritage structures and bringing them to modern living standards.",
+    projectsCompleted: 45,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: true,
+    availability: "Within 1 Month",
+    projectTypes: ["Renovation"]
+  },
+  {
+    id: 7,
+    name: "Urban Brick Builders",
+    logo: "https://picsum.photos/seed/build7/100/100",
+    experience: "6+ Years",
+    areas: ["Pune", "Nashik"],
+    specialization: ["Affordable Housing", "Quick Builds"],
+    rating: 4.5,
+    reviews: 180,
+    startingPrice: 1900,
+    verified: true,
+    description: "Focusing on rapid construction cycles and high-quality affordable residential units.",
+    projectsCompleted: 92,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: false,
+    availability: "Immediate",
+    projectTypes: ["New Construction"]
+  },
+  {
+    id: 8,
+    name: "DesignCraft Turnkey",
+    logo: "https://picsum.photos/seed/build8/100/100",
+    experience: "14+ Years",
+    areas: ["Ahmedabad", "Surat"],
+    specialization: ["Full Turnkey", "Design-Build"],
+    rating: 4.7,
+    reviews: 290,
+    startingPrice: 2600,
+    verified: true,
+    description: "Your single point of contact for design, procurement, and execution of high-end homes.",
+    projectsCompleted: 115,
+    govtRegistered: true,
+    gstVerified: true,
+    warranty: true,
+    availability: "Immediate",
+    projectTypes: ["New Construction", "Interior Work", "Renovation"]
   }
-];
-
-const PORTFOLIO_PROJECTS = [
-  { id: 1, title: "The Glass House", type: "Ultra-Luxury Villa", location: "Bandra, Mumbai", image: "https://picsum.photos/seed/p1/800/600", budget: "₹ 12 Cr" },
-  { id: 2, title: "Zen Garden Residences", type: "Modern Apartment", location: "Whitefield, Bengaluru", image: "https://picsum.photos/seed/p2/800/600", budget: "₹ 4.5 Cr" },
-  { id: 3, title: "Corporate Plaza", type: "Commercial Office", location: "Cyber City, Gurgaon", image: "https://picsum.photos/seed/p3/800/600", budget: "₹ 25 Cr" },
-  { id: 4, title: "Emerald Estates", type: "Independent Villa", location: "Jubilee Hills, Hyderabad", image: "https://picsum.photos/seed/p4/800/600", budget: "₹ 8 Cr" }
 ];
 
 const TESTIMONIALS = [
@@ -144,6 +252,8 @@ const TESTIMONIALS = [
 export default function HomeConstructionPage() {
   const [view, setView] = useState<'marketplace' | 'quote'>('marketplace');
   const [searchCity, setSearchCity] = useState('');
+  const [activeProjectType, setActiveProjectType] = useState('all');
+  const [activeAvailability, setActiveAvailability] = useState('all');
   const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
   const [isPartnerDialogOpen, setIsPartnerDialogOpen] = useState(false);
   const [selectedContractor, setSelectedContractor] = useState<typeof CONTRACTORS[0] | null>(null);
@@ -151,9 +261,11 @@ export default function HomeConstructionPage() {
   const filteredContractors = useMemo(() => {
     return CONTRACTORS.filter(c => {
       const cityMatch = !searchCity || c.areas.some(a => a.toLowerCase().includes(searchCity.toLowerCase()));
-      return cityMatch;
+      const typeMatch = activeProjectType === 'all' || c.projectTypes.includes(activeProjectType);
+      const availMatch = activeAvailability === 'all' || c.availability === activeAvailability;
+      return cityMatch && typeMatch && availMatch;
     });
-  }, [searchCity]);
+  }, [searchCity, activeProjectType, activeAvailability]);
 
   const handleQuoteSubmit = () => {
     toast({
@@ -234,50 +346,47 @@ export default function HomeConstructionPage() {
             </div>
           </div>
 
-          {/* Why Choose Us Section */}
-          <div className="py-24 bg-white rounded-[3rem] shadow-sm border mb-24 px-12">
-            <div className="text-center mb-16">
-              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">Navneet Construction</span></h3>
-              <p className="text-muted-foreground mt-2">Setting the gold standard for residential building in India.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-              {[
-                { title: "Verified Professionals", desc: "Every contractor undergoes a 5-step background check and license verification.", icon: UserCheck },
-                { title: "Transparent Pricing", desc: "Detailed line-item billing with zero hidden costs. Fixed per-sq.ft rates available.", icon: Banknote },
-                { title: "Quality Assurance", desc: "Navneet Group engineers perform mandatory quality audits at 8 construction stages.", icon: ShieldCheck },
-                { title: "On-time Delivery", desc: "Penalty-backed timelines. If we're late, you get compensated.", icon: Clock }
-              ].map((item, i) => (
-                <div key={i} className="space-y-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-black text-lg text-slate-900 leading-tight">{item.title}</h4>
-                  <p className="text-sm text-slate-500 leading-relaxed font-medium">{item.desc}</p>
+          {/* Filters Dashboard */}
+          <div className="mb-12 bg-white p-10 rounded-[3rem] shadow-xl border space-y-8">
+            <div className="flex flex-col lg:flex-row gap-8 items-center">
+              <div className="flex-1 w-full relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                <Input 
+                  placeholder="Search by city (e.g. Mumbai, Bangalore)..." 
+                  className="pl-12 h-14 rounded-2xl border-none bg-slate-50 font-medium text-lg"
+                  value={searchCity}
+                  onChange={(e) => setSearchCity(e.target.value)}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto">
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Project Type</Label>
+                  <Select value={activeProjectType} onValueChange={setActiveProjectType}>
+                    <SelectTrigger className="h-14 rounded-2xl bg-slate-50 border-none font-bold">
+                      <SelectValue placeholder="Project Type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Types</SelectItem>
+                      <SelectItem value="New Construction">New Construction</SelectItem>
+                      <SelectItem value="Renovation">Renovation</SelectItem>
+                      <SelectItem value="Interior Work">Interior Work</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Filters */}
-          <div className="mb-12 bg-white p-8 rounded-[3rem] shadow-xl border flex flex-col lg:flex-row gap-8 items-center">
-            <div className="flex-1 w-full relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
-              <Input 
-                placeholder="Search by city (e.g. Mumbai, Bangalore)..." 
-                className="pl-12 h-14 rounded-2xl border-none bg-slate-50 font-medium"
-                value={searchCity}
-                onChange={(e) => setSearchCity(e.target.value)}
-              />
-            </div>
-            <div className="flex gap-2 overflow-x-auto w-full lg:w-auto pb-2 sm:pb-0">
-              {['New Construction', 'Renovation', 'Turnkey', 'Vastu'].map(f => (
-                <button 
-                  key={f}
-                  className={`px-6 h-12 rounded-xl text-xs font-black uppercase tracking-widest bg-slate-50 text-slate-500 hover:bg-slate-100 whitespace-nowrap transition-all`}
-                >
-                  {f}
-                </button>
-              ))}
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Availability</Label>
+                  <Select value={activeAvailability} onValueChange={setActiveAvailability}>
+                    <SelectTrigger className="h-14 rounded-2xl bg-slate-50 border-none font-bold">
+                      <SelectValue placeholder="Availability" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Availability</SelectItem>
+                      <SelectItem value="Immediate">Immediate</SelectItem>
+                      <SelectItem value="Within 1 Month">Within 1 Month</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -309,6 +418,38 @@ export default function HomeConstructionPage() {
                     </p>
                   </div>
 
+                  {/* New Metadata Grid */}
+                  <div className="grid grid-cols-2 gap-3 py-2">
+                    <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
+                      <LayoutGrid className="w-3.5 h-3.5 text-primary" />
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase">Projects</span>
+                        <span className="text-xs font-bold">{c.projectsCompleted}+</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
+                      <Award className="w-3.5 h-3.5 text-orange-500" />
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase">Certifications</span>
+                        <span className="text-[9px] font-bold leading-tight">GST & Govt. Reg</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase">Warranty</span>
+                        <span className="text-xs font-bold">{c.warranty ? 'Yes' : 'On Demand'}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
+                      <Clock className="w-3.5 h-3.5 text-blue-600" />
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase">Availability</span>
+                        <span className="text-[9px] font-bold leading-tight">{c.availability}</span>
+                      </div>
+                    </div>
+                  </div>
+
                   <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 italic font-light">"{c.description}"</p>
 
                   <div className="grid grid-cols-2 gap-4 py-4 border-t border-b border-slate-50">
@@ -318,7 +459,7 @@ export default function HomeConstructionPage() {
                     </div>
                     <div className="text-right space-y-1">
                       <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Starts From</p>
-                      <p className="font-black text-primary text-sm">{c.startingPrice}</p>
+                      <p className="font-black text-primary text-sm">₹ {c.startingPrice}/sq.ft</p>
                     </div>
                   </div>
                 </div>
@@ -338,54 +479,99 @@ export default function HomeConstructionPage() {
                               <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center p-3 relative overflow-hidden shrink-0">
                                 <Image src={selectedContractor.logo} fill alt={selectedContractor.name} className="object-contain" />
                               </div>
-                              <div>
-                                <DialogTitle className="text-3xl font-black">{selectedContractor.name}</DialogTitle>
-                                <DialogDescription className="text-slate-400 text-lg flex items-center gap-2 pt-1">
-                                  <Badge className="bg-primary text-white border-none">{selectedContractor.experience} Experience</Badge>
-                                  <span className="flex items-center gap-1 text-yellow-400"><Star className="w-4 h-4 fill-yellow-400" /> {selectedContractor.rating}</span>
-                                </DialogDescription>
+                              <div className="flex-1">
+                                <div className="flex justify-between items-start">
+                                  <div>
+                                    <DialogTitle className="text-3xl font-black">{selectedContractor.name}</DialogTitle>
+                                    <div className="text-slate-400 text-lg flex items-center gap-2 pt-1">
+                                      <Badge className="bg-primary text-white border-none">{selectedContractor.experience} Experience</Badge>
+                                      <span className="flex items-center gap-1 text-yellow-400"><Star className="w-4 h-4 fill-yellow-400" /> {selectedContractor.rating}</span>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="text-[10px] font-black uppercase text-slate-500">Projects Done</p>
+                                    <p className="text-2xl font-black text-accent">{selectedContractor.projectsCompleted}</p>
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           </DialogHeader>
                         </div>
                         <div className="p-10 space-y-10 max-h-[70vh] overflow-y-auto">
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            <div className="col-span-2 space-y-6">
-                              <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Company Overview</h4>
-                              <p className="text-slate-600 leading-relaxed">{selectedContractor.description}</p>
+                            <div className="col-span-2 space-y-8">
+                              <section className="space-y-4">
+                                <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Company Overview</h4>
+                                <p className="text-slate-600 leading-relaxed">{selectedContractor.description}</p>
+                              </section>
                               
-                              <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Project Portfolio</h4>
-                              <div className="grid grid-cols-2 gap-4">
-                                {[1, 2].map(i => (
-                                  <div key={i} className="relative h-48 rounded-2xl overflow-hidden group">
-                                    <Image src={`https://picsum.photos/seed/port${i}/400/300`} fill alt="Portfolio" className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                                      <p className="text-white text-xs font-bold">Luxury Villa Project #{i}</p>
+                              <section className="space-y-4">
+                                <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Project Types Handled</h4>
+                                <div className="flex flex-wrap gap-2">
+                                  {selectedContractor.projectTypes.map(t => (
+                                    <Badge key={t} className="bg-slate-100 text-slate-700 py-2 px-4 rounded-xl border-none font-bold">{t}</Badge>
+                                  ))}
+                                </div>
+                              </section>
+
+                              <section className="space-y-4">
+                                <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Work Portfolio</h4>
+                                <div className="grid grid-cols-2 gap-4">
+                                  {[1, 2, 3, 4].map(i => (
+                                    <div key={i} className="relative h-40 rounded-2xl overflow-hidden group">
+                                      <Image src={`https://picsum.photos/seed/port${selectedContractor.id}${i}/400/300`} fill alt="Portfolio" className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+                                        <p className="text-white text-[10px] font-bold">Verified Completed Project #{i}</p>
+                                      </div>
                                     </div>
-                                  </div>
-                                ))}
-                              </div>
+                                  ))}
+                                </div>
+                              </section>
                             </div>
                             <div className="space-y-6">
-                              <div className="bg-slate-50 p-6 rounded-[2rem] border space-y-4">
-                                <h5 className="font-black text-xs uppercase tracking-widest text-slate-500">Service Metadata</h5>
-                                <div className="space-y-3">
-                                  <div className="flex justify-between items-center text-sm font-bold">
-                                    <span className="text-muted-foreground">Pricing Model</span>
-                                    <span className="text-primary">{selectedContractor.startingPrice}</span>
+                              <Card className="bg-slate-50 p-6 rounded-[2.5rem] border space-y-6 shadow-none">
+                                <h5 className="font-black text-xs uppercase tracking-widest text-slate-500 border-b pb-2">Technical Certifications</h5>
+                                <div className="space-y-4">
+                                  <div className="flex items-center gap-3">
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${selectedContractor.govtRegistered ? 'bg-green-100 text-green-600' : 'bg-slate-200 text-slate-400'}`}>
+                                      <ShieldCheck className="w-4 h-4" />
+                                    </div>
+                                    <span className={`text-xs font-bold ${selectedContractor.govtRegistered ? 'text-slate-900' : 'text-slate-400'}`}>Govt Registered</span>
                                   </div>
-                                  <div className="flex justify-between items-center text-sm font-bold">
-                                    <span className="text-muted-foreground">ISO Certified</span>
-                                    <span className="text-emerald-600">Yes</span>
+                                  <div className="flex items-center gap-3">
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${selectedContractor.gstVerified ? 'bg-green-100 text-green-600' : 'bg-slate-200 text-slate-400'}`}>
+                                      <Building2 className="w-4 h-4" />
+                                    </div>
+                                    <span className={`text-xs font-bold ${selectedContractor.gstVerified ? 'text-slate-900' : 'text-slate-400'}`}>GST Verified</span>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center ${selectedContractor.warranty ? 'bg-green-100 text-green-600' : 'bg-slate-200 text-slate-400'}`}>
+                                      <Award className="w-4 h-4" />
+                                    </div>
+                                    <span className={`text-xs font-bold ${selectedContractor.warranty ? 'text-slate-900' : 'text-slate-400'}`}>Comprehensive Warranty</span>
                                   </div>
                                 </div>
-                              </div>
+                              </Card>
+
+                              <Card className="bg-primary/5 p-6 rounded-[2.5rem] border border-primary/10 shadow-none">
+                                <h5 className="font-black text-[10px] uppercase tracking-widest text-primary mb-4">Pricing & Slot</h5>
+                                <div className="space-y-3">
+                                  <div className="flex justify-between items-center text-xs font-bold">
+                                    <span className="text-muted-foreground">Standard Rate</span>
+                                    <span className="text-primary">₹ {selectedContractor.startingPrice}/sq.ft</span>
+                                  </div>
+                                  <div className="flex justify-between items-center text-xs font-bold">
+                                    <span className="text-muted-foreground">Availability</span>
+                                    <span className="text-emerald-600">{selectedContractor.availability}</span>
+                                  </div>
+                                </div>
+                              </Card>
                             </div>
                           </div>
                         </div>
                         <DialogFooter className="p-8 bg-slate-50 border-t">
-                          <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => setView('quote')}>
-                            Request Quote from {selectedContractor.name}
+                          <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => { setView('quote'); setIsExpertDialogOpen(false); }}>
+                            Request Project Quote from {selectedContractor.name}
                           </Button>
                         </DialogFooter>
                       </DialogContent>
@@ -397,6 +583,42 @@ export default function HomeConstructionPage() {
                 </div>
               </Card>
             ))}
+          </div>
+
+          {/* Fallback */}
+          {filteredContractors.length === 0 && (
+            <div className="py-24 text-center bg-white/50 border-4 border-dashed rounded-[3rem]">
+              <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
+                <Search className="w-10 h-10 text-muted-foreground" />
+              </div>
+              <h3 className="text-2xl font-black mb-2">No contractors found</h3>
+              <p className="text-muted-foreground mb-8">Try adjusting your filters or search city.</p>
+              <Button onClick={() => { setSearchCity(''); setActiveProjectType('all'); setActiveAvailability('all'); }} className="rounded-xl px-10 h-12 font-bold">Reset Filters</Button>
+            </div>
+          )}
+
+          {/* Why Choose Us Section */}
+          <div className="mt-32 py-24 bg-white rounded-[3rem] shadow-sm border mb-24 px-12">
+            <div className="text-center mb-16">
+              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">Navneet Construction</span></h3>
+              <p className="text-muted-foreground mt-2">Setting the gold standard for residential building in India.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+              {[
+                { title: "Verified Professionals", desc: "Every contractor undergoes a 5-step background check and license verification.", icon: UserCheck },
+                { title: "Transparent Pricing", desc: "Detailed line-item billing with zero hidden costs. Fixed per-sq.ft rates available.", icon: Banknote },
+                { title: "Quality Assurance", desc: "Navneet Group engineers perform mandatory quality audits at 8 construction stages.", icon: ShieldCheck },
+                { title: "On-time Delivery", desc: "Penalty-backed timelines. If we're late, you get compensated.", icon: Clock }
+              ].map((item, i) => (
+                <div key={i} className="space-y-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-black text-lg text-slate-900 leading-tight">{item.title}</h4>
+                  <p className="text-sm text-slate-500 leading-relaxed font-medium">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Testimonials Section */}
@@ -501,7 +723,6 @@ export default function HomeConstructionPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-10 space-y-10">
-              {/* Form implementation for quote... */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Plot Location</Label>
@@ -515,11 +736,11 @@ export default function HomeConstructionPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">No. of Floors</Label>
-                  <Select><SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent><SelectItem value="g">Ground Only</SelectItem><SelectItem value="g1">G+1 Floor</SelectItem></SelectContent></Select>
+                  <Select><SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent><SelectItem value="g">Ground Only</SelectItem><SelectItem value="g1">G+1 Floor</SelectItem><SelectItem value="g2">G+2 Floor</SelectItem></SelectContent></Select>
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Construction Quality</Label>
-                  <Select defaultValue="standard"><SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="basic">Basic</SelectItem><SelectItem value="standard">Standard</SelectItem><SelectItem value="premium">Premium</SelectItem></SelectContent></Select>
+                  <Select defaultValue="standard"><SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="basic">Basic (₹1,800/sqft)</SelectItem><SelectItem value="standard">Standard (₹2,200/sqft)</SelectItem><SelectItem value="premium">Premium (₹2,800/sqft)</SelectItem></SelectContent></Select>
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Expected Start</Label>
