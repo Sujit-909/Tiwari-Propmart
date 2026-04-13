@@ -49,7 +49,8 @@ import {
   Headphones, 
   Info,
   TrendingUp,
-  MessageSquare
+  MessageSquare,
+  FileText
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -321,7 +322,7 @@ export default function PackersMoversPage() {
             className="mb-8 font-bold gap-2 text-primary" 
             onClick={() => setView('marketplace')}
           >
-            <ArrowPin className="w-4 h-4" /> Back to Marketplace
+            <ChevronLeftIcon className="w-4 h-4" /> Back to Marketplace
           </Button>
 
           <div className="text-center mb-12">
@@ -505,7 +506,7 @@ export default function PackersMoversPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Standardized Expert Consultation Dialog */}
+      {/* Synchronized Service Expert Consultation Dialog */}
       <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="bg-primary p-8 text-white">
@@ -525,7 +526,7 @@ export default function PackersMoversPage() {
                 <ShieldCheck className="w-5 h-5 text-primary" />
                 <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
               </div>
-              <Badge className="bg-primary/10 text-primary border-none font-bold">Relocation & Moving Services</Badge>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">Packers & movers services</Badge>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -548,7 +549,7 @@ export default function PackersMoversPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Slot</Label>
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Slot</Label>
                 <Select>
                   <SelectTrigger className="h-12 rounded-xl">
                     <SelectValue placeholder="Select Slot" />
@@ -563,7 +564,7 @@ export default function PackersMoversPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Specific Requirement</Label>
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Message / Requirement</Label>
               <Textarea placeholder="Describe your moving needs or any specific items requiring special care..." className="rounded-xl min-h-[100px] p-4" required />
             </div>
 
@@ -583,6 +584,15 @@ export default function PackersMoversPage() {
               <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleExpertConsultSubmit}>
                 Submit Expert Request
               </Button>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-primary border-primary/20">
+                  <Phone className="w-4 h-4" /> Call Now
+                </Button>
+                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-emerald-600 border-emerald-100 bg-emerald-50">
+                  <MessageSquare className="w-4 h-4" /> Chat Now
+                </Button>
+              </div>
             </div>
           </div>
         </DialogContent>
@@ -591,7 +601,7 @@ export default function PackersMoversPage() {
   );
 }
 
-function ArrowPin({ className }: { className?: string }) {
+function ChevronLeftIcon({ className }: { className?: string }) {
   return (
     <svg 
       className={className} 
