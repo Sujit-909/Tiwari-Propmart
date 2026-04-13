@@ -65,11 +65,11 @@ export default function Navbar() {
 
           <Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link>
           <Link href="/agents" className="hover:text-primary transition-colors">Experts</Link>
-          <Link href="/loan-assistance" className="hover:text-primary transition-colors">Hotlist</Link>
+          <Link href="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
           <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
           <Link href="/insights" className="hover:text-primary transition-colors">Insights</Link>
           <Link href="/ai-valuation" className="text-primary font-black hover:opacity-80 transition-opacity border-b-2 border-primary/20">
-            AI valuation
+            AI Help
           </Link>
         </div>
 
