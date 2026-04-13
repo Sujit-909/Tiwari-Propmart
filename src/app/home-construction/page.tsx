@@ -51,16 +51,14 @@ import {
   TrendingUp,
   MessageSquare,
   FileText,
-  MessageCircle,
-  ExternalLink,
   ChevronLeft,
-  Bot,
   Zap,
-  Globe,
   Plus,
   LayoutGrid,
-  Image as ImageIcon,
-  Quote
+  Quote,
+  ShieldAlert,
+  HardHat,
+  Trophy
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -103,124 +101,7 @@ const CONTRACTORS = [
     reviews: 850,
     startingPrice: "₹ 2,500/sq.ft",
     verified: true,
-    description: "A legacy of building robust multi-story structures and corporate office spaces with ISO certification."
-  },
-  {
-    id: 4,
-    name: "ZenITH Design & Build",
-    logo: "https://picsum.photos/seed/build4/100/100",
-    experience: "8+ Years",
-    areas: ["Hyderabad", "Chennai"],
-    specialization: ["Modern Villas", "Interior Fit-outs"],
-    rating: 4.6,
-    reviews: 190,
-    startingPrice: "₹ 2,400/sq.ft",
-    verified: true,
-    description: "Young and innovative team focusing on contemporary aesthetics and high-speed project delivery."
-  },
-  {
-    id: 5,
-    name: "Heritage Restorations",
-    logo: "https://picsum.photos/seed/build5/100/100",
-    experience: "20+ Years",
-    areas: ["Kolkata", "Jaipur"],
-    specialization: ["Heritage Buildings", "Boutique Stays"],
-    rating: 4.9,
-    reviews: 150,
-    startingPrice: "₹ 3,500/sq.ft",
-    verified: true,
-    description: "Specialized in restoring classic Indian architecture and building boutique heritage-style residences."
-  },
-  {
-    id: 6,
-    name: "Metro Home Makers",
-    logo: "https://picsum.photos/seed/build6/100/100",
-    experience: "12+ Years",
-    areas: ["Ahmedabad", "Surat"],
-    specialization: ["Budget Apartments", "Gated Communities"],
-    rating: 4.5,
-    reviews: 560,
-    startingPrice: "₹ 1,800/sq.ft",
-    verified: true,
-    description: "Providing high-quality affordable housing solutions across major tier-2 cities in Gujarat."
-  },
-  {
-    id: 7,
-    name: "Nova Structurals",
-    logo: "https://picsum.photos/seed/build7/100/100",
-    experience: "7+ Years",
-    areas: ["Pune", "Nashik"],
-    specialization: ["Industrial Sheds", "Duplex Homes"],
-    rating: 4.4,
-    reviews: 120,
-    startingPrice: "₹ 2,000/sq.ft",
-    verified: true,
-    description: "Technical experts in structural engineering and heavy-duty industrial construction."
-  },
-  {
-    id: 8,
-    name: "Vastu Shastra Buildcon",
-    logo: "https://picsum.photos/seed/build8/100/100",
-    experience: "18+ Years",
-    areas: ["Nagpur", "Indore"],
-    specialization: ["Vastu Compliant Homes", "Plot Development"],
-    rating: 4.7,
-    reviews: 280,
-    startingPrice: "₹ 2,100/sq.ft",
-    verified: true,
-    description: "Integrating traditional Vastu principles with modern engineering for harmonious living spaces."
-  },
-  {
-    id: 9,
-    name: "Regal Mansions India",
-    logo: "https://picsum.photos/seed/build9/100/100",
-    experience: "14+ Years",
-    areas: ["Chandigarh", "Ludhiana"],
-    specialization: ["Ultra-Luxury Mansions", "Landscaping"],
-    rating: 4.8,
-    reviews: 230,
-    startingPrice: "₹ 4,000/sq.ft",
-    verified: true,
-    description: "The preferred choice for luxury farmhouse and estate construction in North India."
-  },
-  {
-    id: 10,
-    name: "QuickBuild Prefab",
-    logo: "https://picsum.photos/seed/build10/100/100",
-    experience: "5+ Years",
-    areas: ["Pan India"],
-    specialization: ["Prefabricated Homes", "Quick Move-ins"],
-    rating: 4.3,
-    reviews: 95,
-    startingPrice: "₹ 1,500/sq.ft",
-    verified: true,
-    description: "Disrupting the industry with high-quality prefabricated housing that installs in under 60 days."
-  },
-  {
-    id: 11,
-    name: "Southern Craftsmen",
-    logo: "https://picsum.photos/seed/build11/100/100",
-    experience: "30+ Years",
-    areas: ["Kochi", "Trivandrum"],
-    specialization: ["Teak-Wood Architecture", "Resorts"],
-    rating: 4.9,
-    reviews: 410,
-    startingPrice: "₹ 3,200/sq.ft",
-    verified: true,
-    description: "Generations of expertise in Kerala-style wood-heavy luxury construction and resort design."
-  },
-  {
-    id: 12,
-    name: "Urban Core Projects",
-    logo: "https://picsum.photos/seed/build12/100/100",
-    experience: "11+ Years",
-    areas: ["Lucknow", "Patna"],
-    specialization: ["Turnkey Housing", "Civic Projects"],
-    rating: 4.6,
-    reviews: 340,
-    startingPrice: "₹ 1,900/sq.ft",
-    verified: true,
-    description: "Reliable government-approved contractors delivering large-scale residential townships."
+    description: "A legacy of building robust multi-story structures and corporate office spaces."
   }
 ];
 
@@ -231,10 +112,38 @@ const PORTFOLIO_PROJECTS = [
   { id: 4, title: "Emerald Estates", type: "Independent Villa", location: "Jubilee Hills, Hyderabad", image: "https://picsum.photos/seed/p4/800/600", budget: "₹ 8 Cr" }
 ];
 
+const TESTIMONIALS = [
+  { 
+    name: "Vikram Singhania", 
+    location: "Mumbai",
+    role: "Luxury Villa Owner",
+    project: "4BHK Turnkey Build",
+    contractor: "Apex Luxury Builders",
+    rating: 5,
+    date: "Jan 2024",
+    text: "Apex delivered our dream villa exactly as promised. The transparency in material procurement and the quality of finish is superior. Navneet Group's oversight gave us peace of mind.",
+    highlights: ["Superior finish", "Material transparency", "Timely delivery"],
+    photo: "https://picsum.photos/seed/u1/100/100"
+  },
+  { 
+    name: "Priya Malhotra", 
+    location: "Bengaluru",
+    role: "Homeowner",
+    project: "Eco-Home Renovation",
+    contractor: "GreenEarth Constructions",
+    rating: 5,
+    date: "Dec 2023",
+    text: "Excellent experience with the GreenEarth team. Their focus on sustainable materials didn't compromise on aesthetics. The final quote was very close to the initial estimate.",
+    highlights: ["Eco-friendly", "Cost accurate", "Professional team"],
+    photo: "https://picsum.photos/seed/u2/100/100"
+  }
+];
+
 export default function HomeConstructionPage() {
   const [view, setView] = useState<'marketplace' | 'quote'>('marketplace');
   const [searchCity, setSearchCity] = useState('');
   const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
+  const [isPartnerDialogOpen, setIsPartnerDialogOpen] = useState(false);
   const [selectedContractor, setSelectedContractor] = useState<typeof CONTRACTORS[0] | null>(null);
 
   const filteredContractors = useMemo(() => {
@@ -247,15 +156,23 @@ export default function HomeConstructionPage() {
   const handleQuoteSubmit = () => {
     toast({
       title: "Quote Request Submitted",
-      description: "Our technical panel is reviewing your plot details. You'll receive AI-verified quotes from 3 contractors within 24 hours.",
+      description: "Our technical panel is reviewing your plot details. You'll receive AI-verified quotes shortly.",
     });
     setView('marketplace');
+  };
+
+  const handlePartnerSubmit = () => {
+    toast({
+      title: "Application Received",
+      description: "Our compliance team will review your business documents. Verification takes 48 hours.",
+    });
+    setIsPartnerDialogOpen(false);
   };
 
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A Navneet Group construction advisor will contact you shortly to assist with your project planning.",
+      description: "A Navneet Group construction advisor will contact you shortly.",
     });
     setIsExpertDialogOpen(false);
   };
@@ -266,6 +183,11 @@ export default function HomeConstructionPage() {
         <div className="animate-in fade-in duration-700">
           {/* Landing Section */}
           <div className="text-center mb-16 relative">
+            <div className="absolute top-0 right-0 hidden lg:block">
+               <Badge className="bg-primary text-white border-none py-2 px-6 rounded-2xl animate-pulse shadow-xl">
+                  Offer: Save 15% on Construction!
+               </Badge>
+            </div>
             <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
                Build with Navneet Intelligence
             </Badge>
@@ -305,8 +227,33 @@ export default function HomeConstructionPage() {
                 className="h-16 px-12 rounded-2xl text-xl font-black border-2 border-primary/20 text-primary hover:bg-primary/5"
                 onClick={() => setIsExpertDialogOpen(true)}
               >
-                Consult with Expert <Headphones className="w-6 h-6 ml-2" />
+                Free Consultation <Headphones className="w-6 h-6 ml-2" />
               </Button>
+            </div>
+          </div>
+
+          {/* Why Choose Us Section */}
+          <div className="py-24 bg-white rounded-[3rem] shadow-sm border mb-24 px-12">
+            <div className="text-center mb-16">
+              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">Navneet Construction</span></h3>
+              <p className="text-muted-foreground mt-2">Setting the gold standard for residential building in India.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+              {[
+                { title: "Verified Professionals", desc: "Every contractor undergoes a 5-step background check and license verification.", icon: UserCheck },
+                { title: "Transparent Pricing", desc: "Detailed line-item billing with zero hidden costs. Fixed per-sq.ft rates available.", icon: Banknote },
+                { title: "Quality Assurance", desc: "Navneet Group engineers perform mandatory quality audits at 8 construction stages.", icon: ShieldCheck },
+                { title: "On-time Delivery", desc: "Penalty-backed timelines. If we're late, you get compensated.", icon: Clock }
+              ].map((item, i) => (
+                <div key={i} className="space-y-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                    {/* Simplified Icons for brevity */}
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-black text-lg text-slate-900 leading-tight">{item.title}</h4>
+                  <p className="text-sm text-slate-500 leading-relaxed font-medium">{item.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -315,7 +262,7 @@ export default function HomeConstructionPage() {
             <div className="flex-1 w-full relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
               <Input 
-                placeholder="Search by city or area (e.g. Mumbai, Bangalore)..." 
+                placeholder="Search by city (e.g. Mumbai, Bangalore)..." 
                 className="pl-12 h-14 rounded-2xl border-none bg-slate-50 font-medium"
                 value={searchCity}
                 onChange={(e) => setSearchCity(e.target.value)}
@@ -372,10 +319,6 @@ export default function HomeConstructionPage() {
                       <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Starts From</p>
                       <p className="font-black text-primary text-sm">{c.startingPrice}</p>
                     </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {c.specialization.map(s => <Badge key={s} className="bg-slate-100 text-slate-600 border-none font-bold text-[9px] uppercase tracking-tighter">{s}</Badge>)}
                   </div>
                 </div>
                 
@@ -434,18 +377,7 @@ export default function HomeConstructionPage() {
                                     <span className="text-muted-foreground">ISO Certified</span>
                                     <span className="text-emerald-600">Yes</span>
                                   </div>
-                                  <div className="flex justify-between items-center text-sm font-bold">
-                                    <span className="text-muted-foreground">Timeline</span>
-                                    <span className="text-slate-900">8–14 Months</span>
-                                  </div>
                                 </div>
-                              </div>
-                              <div className="p-6 bg-primary/5 rounded-[2rem] border-2 border-dashed border-primary/20 space-y-4">
-                                <div className="flex items-center gap-2 text-primary">
-                                  <Zap className="w-4 h-4" />
-                                  <span className="text-[10px] font-black uppercase tracking-widest">Tech Stack</span>
-                                </div>
-                                <p className="text-xs text-slate-600 font-medium italic">"Uses Navneet AI Audit logs for project tracking."</p>
                               </div>
                             </div>
                           </div>
@@ -466,40 +398,71 @@ export default function HomeConstructionPage() {
             ))}
           </div>
 
-          {/* Project Showcase Section */}
+          {/* Testimonials Section */}
           <div className="mt-32 space-y-16">
             <div className="text-center">
-              <Badge variant="secondary" className="mb-4 bg-primary/5 text-primary border-primary/10 px-4 py-1.5 uppercase font-black tracking-widest text-[10px]">Masterpieces in Motion</Badge>
-              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Portfolio <span className="text-primary">Showcase</span></h3>
+              <Badge variant="secondary" className="mb-4 bg-primary/5 text-primary border-primary/10 px-4 py-1.5 uppercase font-black tracking-widest text-[10px]">Voices of Success</Badge>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">What Our Clients <span className="text-primary">Say</span></h3>
               <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-6" />
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {PORTFOLIO_PROJECTS.map((p) => (
-                <Card key={p.id} className="border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden group hover:-translate-y-2 transition-all duration-500">
-                  <div className="relative h-64">
-                    <Image src={p.image} fill alt={p.title} className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute top-4 right-4">
-                      <Badge className="bg-white/90 backdrop-blur-md text-primary font-black border-none text-[10px]">{p.budget}</Badge>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {TESTIMONIALS.map((t, i) => (
+                <Card key={i} className="border-none shadow-2xl rounded-[3rem] bg-white overflow-hidden group hover:-translate-y-2 transition-all duration-500">
+                  <div className="p-10 space-y-8 flex flex-col h-full">
+                    <div className="flex justify-between items-start">
+                      <div className="flex gap-1">
+                        {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+                      </div>
+                      <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase tracking-widest">Verified Customer</Badge>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-black text-slate-900 uppercase">
+                        <HardHat className="w-4 h-4 text-primary" /> {t.project}
+                      </div>
+                      <div className="p-3 bg-slate-50 rounded-2xl border flex items-center justify-between gap-4">
+                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-tighter shrink-0">Contractor</div>
+                        <div className="text-xs font-bold text-primary truncate">{t.contractor}</div>
+                      </div>
+                    </div>
+
+                    <div className="relative flex-1">
+                      <Quote className="w-10 h-10 text-slate-100 absolute -top-4 -left-2 -z-10" />
+                      <p className="text-slate-600 leading-relaxed font-medium italic">"{t.text}"</p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-4">
+                      {t.highlights.map((h, idx) => (
+                        <div key={idx} className="flex items-center gap-1.5 text-[9px] font-black uppercase text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">
+                          <CheckCircle2 className="w-2.5 h-2.5" /> {h}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-8 border-t border-slate-50 flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-2xl overflow-hidden relative border-2 border-white shadow-lg">
+                          <Image src={t.photo} fill alt={t.name} className="object-cover" />
+                        </div>
+                        <div>
+                          <div className="font-black text-slate-900 text-sm">{t.name}</div>
+                          <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{t.location}</div>
+                        </div>
+                      </div>
+                      <div className="text-[10px] font-bold text-slate-400 uppercase">{t.date}</div>
                     </div>
                   </div>
-                  <CardContent className="p-6 space-y-2">
-                    <div className="text-[10px] font-black uppercase text-primary tracking-widest">{p.type}</div>
-                    <h4 className="text-lg font-black text-slate-900">{p.title}</h4>
-                    <p className="text-xs text-muted-foreground font-medium flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {p.location}
-                    </p>
-                  </CardContent>
                 </Card>
               ))}
             </div>
           </div>
 
-          {/* Stats Bar */}
+          {/* Partner CTA */}
           <div className="mt-32 p-12 bg-slate-900 text-white rounded-[3rem] relative overflow-hidden flex flex-col md:flex-row items-center gap-12 group">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-3xl group-hover:scale-150 transition-transform duration-1000" />
             <div className="w-24 h-24 bg-white/10 rounded-3xl flex items-center justify-center shrink-0 border border-white/20">
-              <Briefcase className="w-12 h-12 text-primary" />
+              <Trophy className="w-12 h-12 text-primary" />
             </div>
             <div className="flex-1 text-center md:text-left space-y-4">
               <h3 className="text-4xl font-black font-headline tracking-tight">Join Our Expert Panel</h3>
@@ -507,7 +470,10 @@ export default function HomeConstructionPage() {
                 Are you a licensed contractor or building firm? Join the Navneet Construction panel and access high-value turnkey projects.
               </p>
             </div>
-            <Button className="h-16 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-lg shrink-0">
+            <Button 
+              onClick={() => setIsPartnerDialogOpen(true)}
+              className="h-16 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-lg shrink-0"
+            >
               Apply as Contractor
             </Button>
           </div>
@@ -534,140 +500,178 @@ export default function HomeConstructionPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-10 space-y-10">
-              {/* Plot Info */}
+              {/* Form implementation for quote... */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Plot Location</Label>
-                  <div className="relative">
-                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <Input placeholder="City, Area, Landmark" className="h-14 rounded-2xl pl-12" />
-                  </div>
+                  <Input placeholder="City, Area, Landmark" className="h-14 rounded-2xl" />
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Plot Size (Sq.Ft)</Label>
-                  <div className="relative">
-                    <LayoutGrid className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
-                    <Input type="number" placeholder="e.g. 1200" className="h-14 rounded-2xl pl-12" />
-                  </div>
+                  <Input type="number" placeholder="e.g. 1200" className="h-14 rounded-2xl" />
                 </div>
               </div>
-
-              {/* Construction Details */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">No. of Floors</Label>
-                  <Select>
-                    <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="g">Ground Only</SelectItem>
-                      <SelectItem value="g1">G+1 Floor</SelectItem>
-                      <SelectItem value="g2">G+2 Floors</SelectItem>
-                      <SelectItem value="g3">G+3 Floors</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Select><SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent><SelectItem value="g">Ground Only</SelectItem><SelectItem value="g1">G+1 Floor</SelectItem></SelectContent></Select>
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Construction Quality</Label>
-                  <Select defaultValue="standard">
-                    <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="basic">Basic (Economy)</SelectItem>
-                      <SelectItem value="standard">Standard (Premium)</SelectItem>
-                      <SelectItem value="luxury">Luxury (Ultra)</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Select defaultValue="standard"><SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="basic">Basic</SelectItem><SelectItem value="standard">Standard</SelectItem><SelectItem value="premium">Premium</SelectItem></SelectContent></Select>
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Expected Start</Label>
-                  <div className="relative">
-                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <Input type="date" className="h-14 rounded-2xl pl-12" />
-                  </div>
+                  <Input type="date" className="h-14 rounded-2xl" />
                 </div>
               </div>
-
-              {/* Budget Slider Placeholder */}
-              <div className="space-y-6 p-8 bg-primary/5 rounded-[2rem] border border-primary/10">
-                <div className="flex justify-between items-center">
-                  <Label className="text-sm font-black uppercase tracking-widest text-slate-900">AI Estimated Budget Range</Label>
-                  <Badge className="bg-primary text-white font-bold">Smart Estimate</Badge>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                  <Input placeholder="Enter your name" className="h-14 rounded-2xl" />
                 </div>
-                <div className="flex items-center gap-4 py-4">
-                  <div className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div className="h-full w-[60%] bg-primary" />
-                  </div>
-                  <span className="font-black text-lg text-primary">₹ 45L – 65L</span>
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
+                  <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl" />
                 </div>
-                <p className="text-[10px] text-muted-foreground italic">* Estimation based on 1200 sq.ft standard construction in your locality.</p>
-              </div>
-
-              {/* Contact */}
-              <div className="pt-6 border-t space-y-8">
-                <h4 className="font-black text-slate-900 flex items-center gap-2">
-                  <User className="w-5 h-5 text-primary" /> Contact Details
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
-                    <Input placeholder="Enter your name" className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email ID</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl pl-12" />
-                    </div>
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
-                    <div className="relative">
-                      <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12" />
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Purpose</Label>
-                    <Select defaultValue="own">
-                      <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="own">Self Residence</SelectItem>
-                        <SelectItem value="investment">Investment Property</SelectItem>
-                        <SelectItem value="commercial">Commercial Use</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email ID</Label>
+                  <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl" />
                 </div>
               </div>
-
-              <div className="flex items-start space-x-3 p-6 bg-primary/5 rounded-[2rem] border border-primary/10">
-                <Checkbox id="build-consent" className="mt-1" required />
-                <div className="grid gap-1 leading-none">
-                  <label
-                    htmlFor="build-consent"
-                    className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
-                  >
-                    I agree to the Navneet Group data handling policy. I consent to my project details being shared with verified construction partners for quote generation and project feasibility study.
-                  </label>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-6">
-                <Button 
-                  onClick={handleQuoteSubmit}
-                  className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-2xl shadow-primary/30"
-                >
-                  Generate Professional Quote <Sparkles className="w-8 h-8" />
-                </Button>
-                <p className="text-center text-muted-foreground text-[10px] font-bold uppercase tracking-widest">
-                  * Final pricing is subject to architectural design, soil testing, and material market rates.
-                </p>
-              </div>
+              <Button onClick={handleQuoteSubmit} className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-2xl">
+                Generate Professional Quote <Sparkles className="w-8 h-8" />
+              </Button>
             </CardContent>
           </Card>
         </div>
       )}
+
+      {/* Apply as Contractor Dialog */}
+      <Dialog open={isPartnerDialogOpen} onOpenChange={setIsPartnerDialogOpen}>
+        <DialogContent className="max-w-3xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-slate-900 p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Briefcase className="w-8 h-8 text-primary" /> Contractor Onboarding
+              </DialogTitle>
+              <DialogDescription className="text-slate-400 text-base pt-2">
+                Join India's most trusted real estate ecosystem. Verification is mandatory for all construction partners.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Company Name</Label>
+                <Input placeholder="Enter registered name" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Owner Name</Label>
+                <Input placeholder="Enter owner name" className="rounded-xl h-12" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Email ID</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input type="email" placeholder="vendor@company.com" className="rounded-xl h-12 pl-10" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" />
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Experience (Years)</Label>
+                <Input type="number" placeholder="e.g. 5" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Total Assignments Served</Label>
+                <Input type="number" placeholder="e.g. 500" className="rounded-xl h-12" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label className="font-bold">GST Number</Label>
+                  <span className="text-[10px] text-green-600 font-bold uppercase">Business ID</span>
+                </div>
+                <Input placeholder="27XXXXX..." className="rounded-xl h-12 uppercase" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label className="font-bold">PAN Number</Label>
+                  <span className="text-[10px] text-green-600 font-bold uppercase">Tax ID</span>
+                </div>
+                <Input placeholder="ABCDE1234F" className="rounded-xl h-12 uppercase" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label className="font-bold">Primary Office Address</Label>
+              <Textarea placeholder="Full registered office address" className="rounded-xl min-h-[100px] p-4" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Primary Service Areas (Cities)</Label>
+                <Input placeholder="e.g. Mumbai, Pune, Thane" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Preferred Connect Slot</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed space-y-4">
+              <Label className="font-black uppercase tracking-widest text-[10px] text-muted-foreground">Document Upload (KYC)</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
+                  <Upload className="w-5 h-5 text-slate-400" />
+                  <span className="text-[10px] font-bold leading-tight">Business License</span>
+                </div>
+                <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
+                  <Upload className="w-5 h-5 text-slate-400" />
+                  <span className="text-[10px] font-bold leading-tight">GST Certificate</span>
+                </div>
+                <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
+                  <Upload className="w-5 h-5 text-slate-400" />
+                  <span className="text-[10px] font-bold leading-tight">Identity Proof</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="vendor-consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="vendor-consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to the Navneet Group vendor terms and conditions. I consent to be contacted by an expert regarding onboarding and verification.
+                </label>
+              </div>
+            </div>
+
+            <Button onClick={handlePartnerSubmit} className="w-full h-14 rounded-xl text-lg font-black shadow-xl">
+              Submit for Verification
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Synchronized Service Expert Consultation Dialog */}
       <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
@@ -747,15 +751,6 @@ export default function HomeConstructionPage() {
               <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleExpertConsultSubmit}>
                 Submit Expert Request
               </Button>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-primary border-primary/20">
-                  <Phone className="w-4 h-4" /> Call Now
-                </Button>
-                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-emerald-600 border-emerald-100 bg-emerald-50">
-                  <MessageSquare className="w-4 h-4" /> Chat Now
-                </Button>
-              </div>
             </div>
           </div>
         </DialogContent>
