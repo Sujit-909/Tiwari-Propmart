@@ -189,6 +189,14 @@ export default function HomeCleaningPage() {
     });
   };
 
+  const handleExpertConsultSubmit = () => {
+    toast({
+      title: "Consultation Request Received",
+      description: "A Navneet Group service specialist will contact you shortly.",
+    });
+    setIsExpertDialogOpen(false);
+  };
+
   return (
     <div className="container py-32 px-4 max-w-7xl">
       {view === 'marketplace' && (
