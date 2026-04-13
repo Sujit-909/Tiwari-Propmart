@@ -53,7 +53,13 @@ import {
   FileText,
   MessageCircle,
   ExternalLink,
-  ChevronLeft
+  ChevronLeft,
+  Bot,
+  Zap,
+  Globe,
+  Plus,
+  ShieldAlert,
+  CreditCard
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -287,7 +293,7 @@ export default function PackersMoversPage() {
   const handlePartnerSubmit = () => {
     toast({
       title: "Application Received",
-      description: "Our compliance team will review your license and GST documents. Verification takes 48 hours.",
+      description: "Our compliance team will review your business documents. Verification takes 48 hours.",
     });
     setIsPartnerDialogOpen(false);
   };
@@ -591,11 +597,33 @@ export default function PackersMoversPage() {
                     <Input placeholder="Enter your name" className="h-14 rounded-2xl" />
                   </div>
                   <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email ID</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl pl-12" />
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
                     <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
                     <div className="relative">
                       <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                       <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12" />
                     </div>
+                  </div>
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Preferred Time to Connect</Label>
+                    <Select>
+                      <SelectTrigger className="h-14 rounded-2xl">
+                        <SelectValue placeholder="Select Slot" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                        <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                        <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
               </div>
@@ -654,17 +682,68 @@ export default function PackersMoversPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label className="font-bold">Mobile Number</Label>
-                <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+                <Label className="font-bold">Email ID</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input type="email" placeholder="vendor@company.com" className="rounded-xl h-12 pl-10" />
+                </div>
               </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Mobile Number</Label>
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12 pl-10" />
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold">Experience (Years)</Label>
                 <Input type="number" placeholder="e.g. 5" className="rounded-xl h-12" />
               </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Total Assignments Served</Label>
+                <Input type="number" placeholder="e.g. 500" className="rounded-xl h-12" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label className="font-bold">GST Number</Label>
+                  <span className="text-[10px] text-green-600 font-bold uppercase">Business ID</span>
+                </div>
+                <Input placeholder="27XXXXX..." className="rounded-xl h-12 uppercase" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <Label className="font-bold">PAN Number</Label>
+                  <span className="text-[10px] text-green-600 font-bold uppercase">Tax ID</span>
+                </div>
+                <Input placeholder="ABCDE1234F" className="rounded-xl h-12 uppercase" />
+              </div>
             </div>
             <div className="space-y-2">
-              <Label className="font-bold">Primary Service Areas (Cities)</Label>
-              <Input placeholder="e.g. Mumbai, Pune, Thane" className="rounded-xl h-12" />
+              <Label className="font-bold">Primary Office Address</Label>
+              <Textarea placeholder="Full registered office address" className="rounded-xl min-h-[100px] p-4" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Primary Service Areas (Cities)</Label>
+                <Input placeholder="e.g. Mumbai, Pune, Thane" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Preferred Connect Slot</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed space-y-4">
               <Label className="font-black uppercase tracking-widest text-[10px] text-muted-foreground">Document Upload (KYC)</Label>
@@ -683,6 +762,19 @@ export default function PackersMoversPage() {
                 </div>
               </div>
             </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="vendor-consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="vendor-consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to the Navneet Group vendor terms and conditions. I consent to be contacted by an expert regarding onboarding and verification.
+                </label>
+              </div>
+            </div>
+
             <Button onClick={handlePartnerSubmit} className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20">
               Submit for Verification
             </Button>
