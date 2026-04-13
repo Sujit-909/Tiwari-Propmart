@@ -68,9 +68,6 @@ export default function Navbar() {
           <Link href="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
           <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
           <Link href="/insights" className="hover:text-primary transition-colors">Insights</Link>
-          <Link href="/ai-valuation" className="text-primary font-black hover:opacity-80 transition-opacity border-b-2 border-primary/20">
-            AI Help
-          </Link>
         </div>
 
         <div className="flex items-center gap-3">
