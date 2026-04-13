@@ -45,7 +45,8 @@ import {
   Eye,
   CreditCard,
   CheckCircle2,
-  Calendar as CalendarIcon
+  Calendar as CalendarIcon,
+  ShieldAlert
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import Image from 'next/image';
@@ -54,21 +55,21 @@ const STEPS = [
   { id: 1, title: 'Owner Details', icon: User },
   { id: 2, title: 'Tenant Details', icon: Smartphone },
   { id: 3, title: 'Property Details', icon: Building2 },
-  { id: 4, title: 'Terms & Clauses', icon: FileText },
-  { id: 5, title: 'Preferences', icon: PenTool },
+  { id: 4, title: 'Terms & Clauses', icon: PenTool },
+  { id: 5, title: 'Preferences', icon: FileText },
   { id: 6, title: 'Upload Documents', icon: Upload },
   { id: 7, title: 'Payment', icon: Banknote },
 ];
 
 const STANDARD_CLAUSES = [
-  "The tenant shall pay the rent on or before the 5th of every month.",
+  "The tenant shall pay the rent on or before the due date specified.",
   "A late fee of ₹500 per week shall apply for delayed rent payments.",
   "The tenant shall not make any structural changes to the property without written consent.",
   "The security deposit shall be refunded within 15 days of vacation after deducting painting charges.",
   "The owner has the right to inspect the property with a 24-hour prior notice.",
   "Tenant is responsible for minor repairs like bulb changes and tap washers.",
   "The premises shall be used for residential purposes only.",
-  "Lock-in period of 6 months applies to both parties."
+  "Lock-in period applies to both parties as specified in the terms."
 ];
 
 const RELATIONSHIP_TYPES = ["Husband", "Father", "Son", "Wife", "Mother", "Daughter", "Other"];
@@ -83,7 +84,26 @@ export default function RentalAgreementPage() {
     owner: { name: '', mobile: '', email: '', address: '', pan: '', age: '', relationshipType: '', relationshipName: '', aadhar: '' },
     tenant: { name: '', mobile: '', email: '', address: '', occupation: '', age: '', relationshipType: '', relationshipName: '', aadhar: '' },
     property: { type: 'Flat', address: '', city: '', pincode: '', furnishing: 'Semi-furnished', parking: true },
-    terms: { rent: '', deposit: '', maintenance: '', startDate: '', duration: '11 months', lockIn: '3 months', notice: '1 month' },
+    terms: { 
+      rent: '', 
+      deposit: '', 
+      maintenance: '', 
+      advance: '',
+      paymentMode: 'Online',
+      rentDueDate: '5th',
+      startDate: '', 
+      duration: '11 months', 
+      lockIn: '3 months', 
+      notice: '1 month',
+      increaseClause: '10%'
+    },
+    policies: {
+      subletting: false,
+      pets: false,
+      smoking: false,
+      damageLiability: true,
+      utilities: 'Tenant is responsible for electricity and water charges as per meter readings.'
+    },
     clauses: [...STANDARD_CLAUSES.slice(0, 4)],
     customClause: '',
     preferences: { stampRequired: true, stampType: 'E-stamp', registration: false, physicalCopy: false, deliveryAddress: '' },
@@ -115,7 +135,7 @@ export default function RentalAgreementPage() {
     if (step === 1) return !!(formData.owner.name && formData.owner.aadhar && formData.owner.relationshipName && formData.owner.address);
     if (step === 2) return !!(formData.tenant.name && formData.tenant.aadhar && formData.tenant.relationshipName && formData.tenant.address);
     if (step === 3) return !!(formData.property.address && formData.property.pincode);
-    if (step === 4) return formData.clauses.length > 0 && !!formData.terms.startDate;
+    if (step === 4) return !!(formData.terms.rent && formData.terms.deposit && formData.terms.startDate);
     if (step === 6) return !!(formData.uploads.aadhar && formData.uploads.pan);
     return true;
   };
@@ -182,9 +202,9 @@ export default function RentalAgreementPage() {
         <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
            Navneet Legal Document Ecosystem
         </Badge>
-        <h1 className="text-5xl font-black font-headline mb-2 text-slate-900 tracking-tight">Rental Agreement <span className="text-primary">Drafting Engine</span></h1>
+        <h1 className="text-5xl font-black font-headline mb-2 text-slate-900 tracking-tight">Create Your <span className="text-primary">Rental Agreement</span></h1>
         <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light">
-          Legally compliant, state-specific agreements with E-stamp and digital signature integration.
+          Fast, legally compliant agreements with expert assistance and digital signature integration.
         </p>
       </div>
 
@@ -211,7 +231,7 @@ export default function RentalAgreementPage() {
               <CardTitle className="text-3xl font-black font-headline text-slate-900">
                 Step {currentStep}: {STEPS.find(s => s.id === currentStep)?.title}
               </CardTitle>
-              <CardDescription className="text-lg">Enter accurate data for a legally binding contract.</CardDescription>
+              <CardDescription className="text-lg">Fill in the details to generate your AI-optimized legal contract.</CardDescription>
             </CardHeader>
             <CardContent className="p-10 space-y-8">
               {currentStep === 1 && (
@@ -235,7 +255,7 @@ export default function RentalAgreementPage() {
                       </Select>
                     </div>
                     <div className="space-y-3">
-                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relative's Name</Label>
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Guardian / Spouse Name</Label>
                       <Input placeholder="Father / Husband / Spouse Name" value={formData.owner.relationshipName} onChange={(e) => setFormData({...formData, owner: {...formData.owner, relationshipName: e.target.value}})} className="h-14 rounded-2xl" />
                     </div>
                     <div className="space-y-3">
@@ -243,13 +263,13 @@ export default function RentalAgreementPage() {
                       <Input placeholder="+91 XXXXX XXXXX" value={formData.owner.mobile} onChange={(e) => setFormData({...formData, owner: {...formData.owner, mobile: e.target.value}})} className="h-14 rounded-2xl" />
                     </div>
                     <div className="space-y-3">
-                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Age</Label>
-                      <Input type="number" placeholder="Years" value={formData.owner.age} onChange={(e) => setFormData({...formData, owner: {...formData.owner, age: e.target.value}})} className="h-14 rounded-2xl" />
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">PAN Number (Optional)</Label>
+                      <Input placeholder="ABCDE1234F" value={formData.owner.pan} onChange={(e) => setFormData({...formData, owner: {...formData.owner, pan: e.target.value.toUpperCase()}})} className="h-14 rounded-2xl uppercase" />
                     </div>
                   </div>
                   <div className="space-y-3">
                     <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Permanent Address</Label>
-                    <Textarea placeholder="Full residential address of the owner" value={formData.owner.address} onChange={(e) => setFormData({...formData, owner: {...formData.owner, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
+                    <Textarea placeholder="Full residential address of the owner as per legal records" value={formData.owner.address} onChange={(e) => setFormData({...formData, owner: {...formData.owner, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
                   </div>
                 </div>
               )}
@@ -275,7 +295,7 @@ export default function RentalAgreementPage() {
                       </Select>
                     </div>
                     <div className="space-y-3">
-                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relative's Name</Label>
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Guardian / Spouse Name</Label>
                       <Input placeholder="Father / Husband / Spouse Name" value={formData.tenant.relationshipName} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, relationshipName: e.target.value}})} className="h-14 rounded-2xl" />
                     </div>
                     <div className="space-y-3">
@@ -295,40 +315,197 @@ export default function RentalAgreementPage() {
               )}
 
               {currentStep === 3 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-right-4">
-                  <div className="space-y-3 col-span-2">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Leased Property Full Address</Label>
-                    <Textarea placeholder="Unit No, Building, Street, Area" value={formData.property.address} onChange={(e) => setFormData({...formData, property: {...formData.property, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
+                <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Property Type</Label>
+                      <Select defaultValue={formData.property.type} onValueChange={(v) => setFormData({...formData, property: {...formData.property, type: v}})}>
+                        <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Flat">Flat / Apartment</SelectItem>
+                          <SelectItem value="House">Independent House</SelectItem>
+                          <SelectItem value="PG">PG / Co-living</SelectItem>
+                          <SelectItem value="Commercial">Commercial Office</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Furnishing Status</Label>
+                      <Select defaultValue={formData.property.furnishing} onValueChange={(v) => setFormData({...formData, property: {...formData.property, furnishing: v}})}>
+                        <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Unfurnished">Unfurnished</SelectItem>
+                          <SelectItem value="Semi-furnished">Semi-furnished</SelectItem>
+                          <SelectItem value="Fully-furnished">Fully-furnished</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                   <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">City</Label>
-                    <Input placeholder="City" value={formData.property.city} onChange={(e) => setFormData({...formData, property: {...formData.property, city: e.target.value}})} className="h-14 rounded-2xl" />
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Leased Property Address</Label>
+                    <Textarea placeholder="Full address of the property being rented" value={formData.property.address} onChange={(e) => setFormData({...formData, property: {...formData.property, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
                   </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Pincode</Label>
-                    <Input placeholder="6-digit" value={formData.property.pincode} onChange={(e) => setFormData({...formData, property: {...formData.property, pincode: e.target.value}})} className="h-14 rounded-2xl" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">City</Label>
+                      <Input placeholder="City" value={formData.property.city} onChange={(e) => setFormData({...formData, property: {...formData.property, city: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Pincode</Label>
+                      <Input placeholder="6-digit" value={formData.property.pincode} onChange={(e) => setFormData({...formData, property: {...formData.property, pincode: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
                   </div>
                 </div>
               )}
 
               {currentStep === 4 && (
-                <div className="space-y-10 animate-in fade-in slide-in-from-right-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
-                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Agreement Start Date</Label>
-                      <div className="relative">
-                        <CalendarIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                        <Input type="date" value={formData.terms.startDate} onChange={(e) => setFormData({...formData, terms: {...formData.terms, startDate: e.target.value}})} className="h-14 rounded-2xl pl-12" />
+                <div className="space-y-12 animate-in fade-in slide-in-from-right-4">
+                  {/* Rent & Financials */}
+                  <div className="space-y-6">
+                    <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
+                      <Banknote className="w-6 h-6 text-primary" /> Rent & Financial Details
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Monthly Rent (₹)</Label>
+                        <Input type="number" placeholder="Rent" value={formData.terms.rent} onChange={(e) => setFormData({...formData, terms: {...formData.terms, rent: e.target.value}})} className="h-12 rounded-xl" />
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Security Deposit (₹)</Label>
+                        <Input type="number" placeholder="Deposit" value={formData.terms.deposit} onChange={(e) => setFormData({...formData, terms: {...formData.terms, deposit: e.target.value}})} className="h-12 rounded-xl" />
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Advance Amount (₹)</Label>
+                        <Input type="number" placeholder="Advance" value={formData.terms.advance} onChange={(e) => setFormData({...formData, terms: {...formData.terms, advance: e.target.value}})} className="h-12 rounded-xl" />
                       </div>
                     </div>
-                    <div className="space-y-3">
-                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Monthly Rent (₹)</Label>
-                      <Input type="number" placeholder="Rent Amount" value={formData.terms.rent} onChange={(e) => setFormData({...formData, terms: {...formData.terms, rent: e.target.value}})} className="h-14 rounded-2xl" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Maintenance (₹)</Label>
+                        <Input type="number" placeholder="Maintenance" value={formData.terms.maintenance} onChange={(e) => setFormData({...formData, terms: {...formData.terms, maintenance: e.target.value}})} className="h-12 rounded-xl" />
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Payment Mode</Label>
+                        <Select defaultValue={formData.terms.paymentMode} onValueChange={(v) => setFormData({...formData, terms: {...formData.terms, paymentMode: v}})}>
+                          <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Online">Online Transfer</SelectItem>
+                            <SelectItem value="Cash">Cash</SelectItem>
+                            <SelectItem value="Bank Transfer">Bank Transfer / Cheque</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Rent Due Date</Label>
+                        <Select defaultValue={formData.terms.rentDueDate} onValueChange={(v) => setFormData({...formData, terms: {...formData.terms, rentDueDate: v}})}>
+                          <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="1st">1st of month</SelectItem>
+                            <SelectItem value="5th">5th of month</SelectItem>
+                            <SelectItem value="7th">7th of month</SelectItem>
+                            <SelectItem value="10th">10th of month</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="p-8 bg-primary/5 rounded-[2.5rem] border border-primary/10">
-                    <h4 className="font-black text-xl mb-6 flex items-center gap-2"><Sparkles className="w-6 h-6 text-primary" /> Select Standard Clauses</h4>
+                  {/* Agreement Schedule */}
+                  <div className="space-y-6">
+                    <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
+                      <CalendarIcon className="w-6 h-6 text-primary" /> Agreement Schedule & Terms
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Start Date</Label>
+                        <Input type="date" value={formData.terms.startDate} onChange={(e) => setFormData({...formData, terms: {...formData.terms, startDate: e.target.value}})} className="h-12 rounded-xl" />
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Agreement Duration</Label>
+                        <Select defaultValue={formData.terms.duration} onValueChange={(v) => setFormData({...formData, terms: {...formData.terms, duration: v}})}>
+                          <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="11 months">11 Months</SelectItem>
+                            <SelectItem value="22 months">22 Months</SelectItem>
+                            <SelectItem value="33 months">33 Months</SelectItem>
+                            <SelectItem value="5 years">5 Years</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Lock-in Period</Label>
+                        <Select defaultValue={formData.terms.lockIn} onValueChange={(v) => setFormData({...formData, terms: {...formData.terms, lockIn: v}})}>
+                          <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="No lock-in">No Lock-in</SelectItem>
+                            <SelectItem value="3 months">3 Months</SelectItem>
+                            <SelectItem value="6 months">6 Months</SelectItem>
+                            <SelectItem value="12 months">12 Months</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Notice Period</Label>
+                        <Select defaultValue={formData.terms.notice} onValueChange={(v) => setFormData({...formData, terms: {...formData.terms, notice: v}})}>
+                          <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="1 month">1 Month</SelectItem>
+                            <SelectItem value="2 months">2 Months</SelectItem>
+                            <SelectItem value="3 months">3 Months</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-bold uppercase text-muted-foreground">Rent Increase Clause (%)</Label>
+                        <Select defaultValue={formData.terms.increaseClause} onValueChange={(v) => setFormData({...formData, terms: {...formData.terms, increaseClause: v}})}>
+                          <SelectTrigger className="h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="No increase">None</SelectItem>
+                            <SelectItem value="5%">5% Annual</SelectItem>
+                            <SelectItem value="10%">10% Annual</SelectItem>
+                            <SelectItem value="15%">15% Annual</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Policies & Clauses */}
+                  <div className="space-y-6">
+                    <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
+                      <ShieldAlert className="w-6 h-6 text-primary" /> Property Policies
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-8 rounded-[2rem] border">
+                      <div className="flex items-center justify-between">
+                        <Label className="font-bold">Subletting Allowed</Label>
+                        <Switch checked={formData.policies.subletting} onCheckedChange={(c) => setFormData({...formData, policies: {...formData.policies, subletting: c}})} />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="font-bold">Pets Allowed</Label>
+                        <Switch checked={formData.policies.pets} onCheckedChange={(c) => setFormData({...formData, policies: {...formData.policies, pets: c}})} />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="font-bold">Smoking Allowed</Label>
+                        <Switch checked={formData.policies.smoking} onCheckedChange={(c) => setFormData({...formData, policies: {...formData.policies, smoking: c}})} />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="font-bold">Damage Liability Clause</Label>
+                        <Switch checked={formData.policies.damageLiability} onCheckedChange={(c) => setFormData({...formData, policies: {...formData.policies, damageLiability: c}})} />
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-bold uppercase text-muted-foreground">Utility Payment Terms</Label>
+                      <Textarea value={formData.policies.utilities} onChange={(e) => setFormData({...formData, policies: {...formData.policies, utilities: e.target.value}})} className="rounded-xl" />
+                    </div>
+                  </div>
+
+                  {/* Standard Clauses Selection */}
+                  <div className="space-y-6">
+                    <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
+                      <Sparkles className="w-6 h-6 text-primary" /> Select Standard Clauses
+                    </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {STANDARD_CLAUSES.map((clause, i) => (
                         <div key={i} className="flex items-start space-x-3 p-4 bg-white rounded-2xl border hover:border-primary transition-all cursor-pointer">
@@ -336,38 +513,17 @@ export default function RentalAgreementPage() {
                             id={`clause-${i}`} 
                             checked={formData.clauses.includes(clause)} 
                             onCheckedChange={(checked) => {
-                              if (checked) setFormData(p => ({...p, clauses: [...p.clauses, clause]}));
-                              else setFormData(p => ({...p, clauses: p.clauses.filter(c => c !== clause)}));
+                              if (checked) setFormData(prev => ({...prev, clauses: [...prev.clauses, clause]}));
+                              else setFormData(prev => ({...prev, clauses: prev.clauses.filter(c => c !== clause)}));
                             }}
                           />
                           <Label htmlFor={`clause-${i}`} className="text-xs leading-relaxed cursor-pointer font-medium">{clause}</Label>
                         </div>
                       ))}
                     </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Add Custom Clause</Label>
                     <div className="flex gap-4">
-                      <Textarea 
-                        placeholder="Type your own terms here..." 
-                        value={formData.customClause} 
-                        onChange={(e) => setFormData({...formData, customClause: e.target.value})}
-                        className="rounded-2xl"
-                      />
-                      <Button onClick={addCustomClause} className="h-auto px-6 rounded-2xl shrink-0"><Plus className="w-6 h-6" /></Button>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Agreement Clause Set ({formData.clauses.length})</Label>
-                    <div className="space-y-3">
-                      {formData.clauses.map((c, i) => (
-                        <div key={i} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100 group">
-                          <p className="text-sm font-medium pr-4">{i + 1}. {c}</p>
-                          <Button variant="ghost" size="icon" onClick={() => removeClause(i)} className="text-muted-foreground hover:text-destructive opacity-0 group-hover:opacity-100"><Trash2 className="w-4 h-4" /></Button>
-                        </div>
-                      ))}
+                      <Input placeholder="Type custom clause..." value={formData.customClause} onChange={(e) => setFormData({...formData, customClause: e.target.value})} className="h-12 rounded-xl" />
+                      <Button onClick={addCustomClause} size="icon" className="h-12 w-12 rounded-xl"><Plus /></Button>
                     </div>
                   </div>
                 </div>
@@ -376,24 +532,33 @@ export default function RentalAgreementPage() {
               {currentStep === 5 && (
                 <div className="space-y-10 animate-in fade-in slide-in-from-right-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="p-8 border-2 rounded-[2.5rem] bg-slate-50 space-y-6">
-                      <h4 className="font-black text-xl">Stamp Paper Preference</h4>
+                    <div className="p-10 border-2 rounded-[3rem] bg-slate-50 space-y-8">
                       <div className="flex items-center justify-between">
-                        <Label className="font-bold">Digital E-stamp</Label>
-                        <Switch checked={formData.preferences.stampType === 'Physical'} onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, stampType: c ? 'Physical' : 'E-stamp'}})} />
-                        <Label className="font-bold">Physical Paper</Label>
+                        <h4 className="font-black text-2xl">Stamp Paper</h4>
+                        <Switch checked={formData.preferences.stampRequired} onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, stampRequired: c}})} />
                       </div>
-                      <p className="text-[10px] text-muted-foreground uppercase leading-relaxed font-bold">
-                        * Physical stamps are delivered to your doorstep in 3–5 business days.
-                      </p>
+                      {formData.preferences.stampRequired && (
+                        <div className="space-y-6 animate-in fade-in">
+                          <div className="flex items-center justify-between p-4 bg-white rounded-2xl border">
+                            <Label className="font-bold">Type: {formData.preferences.stampType}</Label>
+                            <Button variant="ghost" size="sm" onClick={() => setFormData({...formData, preferences: {...formData.preferences, stampType: formData.preferences.stampType === 'E-stamp' ? 'Physical' : 'E-stamp'}})} className="text-primary font-bold">Switch</Button>
+                          </div>
+                          {formData.preferences.stampType === 'Physical' && (
+                            <div className="p-4 bg-amber-50 text-amber-700 rounded-2xl border border-amber-100 flex gap-3 items-center">
+                              <Clock className="w-5 h-5 shrink-0" />
+                              <p className="text-xs font-bold leading-tight uppercase">Physical stamps delivered in 3–5 business days</p>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <div className="p-8 border-2 rounded-[2.5rem] bg-slate-50 flex flex-col justify-between">
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="font-black text-xl text-slate-600">Govt. Registration</h4>
+                    <div className="p-10 border-2 rounded-[3rem] bg-slate-50 flex flex-col justify-between">
+                      <div className="flex items-center justify-between mb-6">
+                        <h4 className="font-black text-2xl text-slate-600">Govt. Registration</h4>
                         <Switch checked={formData.preferences.registration} onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, registration: c}})} />
                       </div>
-                      <p className="text-[10px] text-muted-foreground uppercase leading-relaxed font-bold">
-                        * Optional for 11-month agreements. Highly recommended for legal admissibility.
+                      <p className="text-xs text-muted-foreground leading-relaxed italic font-medium">
+                        Registration provides higher legal admissibility in courts. Highly recommended for longer lease periods.
                       </p>
                     </div>
                   </div>
@@ -404,12 +569,12 @@ export default function RentalAgreementPage() {
                 <div className="space-y-10 animate-in fade-in slide-in-from-right-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {[
-                      { id: 'aadhar', label: 'Tenant Aadhaar Card', icon: FileSearch },
-                      { id: 'pan', label: 'Tenant PAN Card', icon: User },
+                      { id: 'aadhar', label: 'Tenant Aadhaar', icon: FileSearch },
+                      { id: 'pan', label: 'Tenant PAN', icon: User },
                       { id: 'electricity', label: 'Electricity Bill', icon: Building2 }
                     ].map((slot) => (
-                      <div key={slot.id} className="relative">
-                        <div className={`p-8 border-2 border-dashed rounded-[2rem] text-center transition-all ${formData.uploads[slot.id as keyof typeof formData.uploads] ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50 hover:border-primary'}`}>
+                      <div key={slot.id} className="relative group">
+                        <div className={`p-10 border-2 border-dashed rounded-[3rem] text-center transition-all ${formData.uploads[slot.id as keyof typeof formData.uploads] ? 'border-emerald-500 bg-emerald-50 shadow-inner' : 'border-slate-200 bg-slate-50 hover:border-primary hover:bg-white'}`}>
                           <input 
                             type="file" 
                             className="absolute inset-0 opacity-0 cursor-pointer z-10" 
@@ -418,12 +583,12 @@ export default function RentalAgreementPage() {
                           />
                           {formData.uploads[slot.id as keyof typeof formData.uploads] ? (
                             <div className="flex flex-col items-center">
-                              <CheckCircle2 className="w-10 h-10 text-emerald-600 mb-2" />
+                              <CheckCircle2 className="w-12 h-12 text-emerald-600 mb-3" />
                               <span className="text-[10px] font-black uppercase text-emerald-700 truncate w-full">{(formData.uploads[slot.id as keyof typeof formData.uploads] as File).name}</span>
                             </div>
                           ) : (
                             <>
-                              <slot.icon className="w-10 h-10 text-slate-400 mx-auto mb-4" />
+                              <slot.icon className="w-12 h-12 text-slate-400 mx-auto mb-4 group-hover:text-primary transition-colors" />
                               <span className="text-xs font-black uppercase tracking-widest leading-tight block">{slot.label}</span>
                             </>
                           )}
@@ -431,66 +596,68 @@ export default function RentalAgreementPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="p-6 bg-blue-50 border border-blue-100 rounded-2xl flex gap-4 items-center">
-                    <ShieldCheck className="w-8 h-8 text-primary" />
-                    <p className="text-xs text-blue-700 font-medium">All uploaded documents are encrypted and shared only with our panel of legal vetting advocates.</p>
+                  <div className="p-8 bg-blue-50 border border-blue-100 rounded-[2rem] flex gap-6 items-center">
+                    <ShieldCheck className="w-10 h-10 text-primary" />
+                    <div>
+                      <h5 className="font-black text-primary text-sm mb-1 uppercase tracking-wider">Secure Verification Vault</h5>
+                      <p className="text-xs text-blue-700 font-medium leading-relaxed">Your documents are encrypted and shared only with verified legal panel advocates for agreement vetting.</p>
+                    </div>
                   </div>
                 </div>
               )}
 
               {currentStep === 7 && (
                 <div className="space-y-10 animate-in fade-in slide-in-from-right-4">
-                  <div className="p-10 bg-slate-900 text-white rounded-[3rem] shadow-2xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-[100px]" />
+                  <div className="p-12 bg-slate-900 text-white rounded-[3rem] shadow-2xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-80 h-80 bg-primary/20 rounded-full -mr-40 -mt-40 blur-[120px]" />
                     <div className="relative z-10">
-                      <h3 className="text-3xl font-black font-headline mb-8 flex items-center gap-3">
-                        <CreditCard className="w-8 h-8 text-accent" /> Cost Architecture
+                      <h3 className="text-4xl font-black font-headline mb-10 flex items-center gap-4">
+                        <CreditCard className="w-10 h-10 text-accent" /> Billing Architecture
                       </h3>
                       <div className="space-y-6">
-                        <div className="flex justify-between items-center text-lg">
-                          <span className="text-slate-400 font-medium">Professional Drafting Fee</span>
+                        <div className="flex justify-between items-center text-xl">
+                          <span className="text-slate-400 font-medium">Drafting & Vetting Fee</span>
                           <span className="font-black">₹ {pricing.service}</span>
                         </div>
                         {formData.preferences.stampRequired && (
-                          <div className="flex justify-between items-center text-lg">
-                            <span className="text-slate-400 font-medium">Stamp Duty Cost</span>
+                          <div className="flex justify-between items-center text-xl">
+                            <span className="text-slate-400 font-medium">Stamp Duty ({formData.preferences.stampType})</span>
                             <span className="font-black">₹ {pricing.stamp}</span>
                           </div>
                         )}
                         {formData.preferences.registration && (
-                          <div className="flex justify-between items-center text-lg text-accent">
-                            <span className="font-medium">Govt. Registration Service</span>
+                          <div className="flex justify-between items-center text-xl text-accent">
+                            <span className="font-medium">Registration Facilitation</span>
                             <span className="font-black">₹ {pricing.registration}</span>
                           </div>
                         )}
-                        <Separator className="bg-white/10 my-6" />
-                        <div className="flex justify-between items-center text-4xl font-black">
-                          <span>Final Amount</span>
-                          <span className="text-primary">₹ {pricing.total}</span>
+                        <Separator className="bg-white/10 my-8" />
+                        <div className="flex justify-between items-center text-5xl font-black">
+                          <span>Total Payable</span>
+                          <span className="text-primary tracking-tighter">₹ {pricing.total}</span>
                         </div>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-6">
                     <Button 
                       variant="outline"
-                      className="w-full h-14 rounded-xl border-2 border-primary/20 text-primary font-black gap-2"
+                      className="w-full h-16 rounded-2xl border-2 border-primary/20 text-primary font-black gap-3 text-lg"
                       onClick={() => setIsPreviewOpen(true)}
                     >
-                      <Eye className="w-5 h-5" /> Review Draft Agreement (PDF)
+                      <Eye className="w-6 h-6" /> Review Final Legal Draft (PDF)
                     </Button>
                     <Button 
-                      className="w-full h-20 rounded-[2rem] text-2xl font-black gap-3 shadow-2xl shadow-primary/30" 
+                      className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-2xl shadow-primary/30 active:scale-95 transition-all" 
                       onClick={() => {
                         setIsPaymentComplete(true);
-                        toast({ title: "Payment Successful", description: "You can now submit your final agreement." });
+                        toast({ title: "Payment Verified", description: "You can now finalize your legal agreement." });
                       }}
                       disabled={isPaymentComplete}
                     >
-                      {isPaymentComplete ? <><Check className="w-8 h-8" /> Payment Verified</> : <><Banknote className="w-8 h-8" /> Proceed to Payment</>}
+                      {isPaymentComplete ? <><CheckCircle2 className="w-8 h-8" /> Transaction Verified</> : <><Banknote className="w-8 h-8" /> Secure Payment</>}
                     </Button>
-                    <p className="text-center text-[10px] text-muted-foreground uppercase font-black tracking-widest">* Secure payment via Navneet FinTech gateway</p>
                   </div>
                 </div>
               )}
@@ -498,7 +665,7 @@ export default function RentalAgreementPage() {
               <div className="pt-12 border-t flex gap-6">
                 <Button 
                   variant="outline" 
-                  className="flex-1 h-16 rounded-2xl text-lg font-black gap-2 border-2" 
+                  className="flex-1 h-16 rounded-2xl text-lg font-black gap-3 border-2" 
                   onClick={prevStep}
                   disabled={currentStep === 1}
                 >
@@ -506,19 +673,19 @@ export default function RentalAgreementPage() {
                 </Button>
                 {currentStep === STEPS.length ? (
                   <Button 
-                    className="flex-[2] h-16 rounded-2xl text-lg font-black gap-2 shadow-2xl shadow-primary/30 transition-all"
+                    className="flex-[2] h-16 rounded-2xl text-lg font-black gap-3 shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02]"
                     onClick={handleSubmit}
                     disabled={!isPaymentComplete}
                   >
-                    Generate Final Agreement <Sparkles className="w-6 h-6 ml-2" />
+                    Publish Verified Agreement <Sparkles className="w-6 h-6" />
                   </Button>
                 ) : (
                   <Button 
-                    className="flex-[2] h-16 rounded-2xl text-lg font-black gap-2 shadow-2xl shadow-primary/30 transition-all active:scale-95" 
+                    className="flex-[2] h-16 rounded-2xl text-lg font-black gap-3 shadow-2xl shadow-primary/30 transition-all active:scale-95" 
                     onClick={nextStep}
                     disabled={!isStepComplete(currentStep)}
                   >
-                    Continue to Next Step <ChevronRight className="w-5 h-5" />
+                    Proceed to Next Step <ChevronRight className="w-5 h-5" />
                   </Button>
                 )}
               </div>
@@ -527,28 +694,28 @@ export default function RentalAgreementPage() {
         </div>
 
         <aside className="lg:col-span-4 space-y-8 sticky top-32">
-          <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
+          <Card className="border-none shadow-2xl rounded-[3rem] bg-white overflow-hidden">
             <CardHeader className="bg-primary text-white p-8">
               <CardTitle className="text-xl font-black uppercase tracking-widest flex items-center gap-3">
-                <FileText className="w-6 h-6 text-accent" /> Drafting Status
+                <FileText className="w-6 h-6 text-accent" /> Agreement Live Summary
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-8 space-y-8">
+            <CardContent className="p-8 space-y-10">
               <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Total Cost</span>
+                <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl">
+                  <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Pricing Matrix</span>
                   <span className="text-2xl font-black text-primary">₹ {pricing.total}</span>
                 </div>
                 
                 <div className="space-y-4">
-                  <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Draft Verification Progress</p>
-                  <div className="space-y-2">
+                  <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter mb-4">Vetting Status</p>
+                  <div className="space-y-3">
                     {[1, 2, 3, 4, 6].map(s => (
                       <div key={s} className="flex items-center gap-3">
-                        <div className={`w-4 h-4 rounded-full flex items-center justify-center ${isStepComplete(s) ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-300'}`}>
-                          {isStepComplete(s) && <Check className="w-2.5 h-2.5" />}
+                        <div className={`w-5 h-5 rounded-full flex items-center justify-center ${isStepComplete(s) ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-300'}`}>
+                          {isStepComplete(s) ? <Check className="w-3 h-3" /> : <div className="w-1.5 h-1.5 rounded-full bg-slate-300" />}
                         </div>
-                        <span className={`text-[10px] font-bold uppercase tracking-widest ${isStepComplete(s) ? 'text-slate-900' : 'text-slate-400'}`}>
+                        <span className={`text-[10px] font-black uppercase tracking-widest ${isStepComplete(s) ? 'text-slate-900' : 'text-slate-400'}`}>
                           {STEPS.find(st => st.id === s)?.title}
                         </span>
                       </div>
@@ -556,42 +723,46 @@ export default function RentalAgreementPage() {
                   </div>
                 </div>
 
-                <div className="pt-6 border-t">
+                <div className="pt-8 border-t space-y-4">
                   <Button 
                     variant="outline" 
-                    className="w-full h-12 rounded-xl font-black text-primary border-primary/20 hover:bg-primary/5 gap-2"
+                    className="w-full h-14 rounded-2xl font-black text-primary border-primary/20 hover:bg-primary/5 gap-3"
                     onClick={() => setIsPreviewOpen(true)}
                   >
-                    <Eye className="w-4 h-4" /> Preview Agreement (PDF)
+                    <Eye className="w-5 h-5" /> Preview Draft
                   </Button>
+                  <div className="p-4 bg-emerald-50 rounded-2xl flex gap-3 items-center border border-emerald-100">
+                    <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                    <span className="text-[10px] font-black uppercase text-emerald-700 tracking-tighter">Legally Standardized Draft</span>
+                  </div>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-xl rounded-[2rem] p-8 bg-slate-900 text-white group overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-1000" />
+          <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-slate-900 text-white group overflow-hidden relative">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -mr-20 -mt-20 group-hover:scale-150 transition-transform duration-1000" />
             <div className="relative z-10">
-              <h4 className="text-xl font-black mb-4 flex items-center gap-3">
-                <Clock className="w-6 h-6 text-accent" /> Delivery Guarantee
+              <h4 className="text-xl font-black mb-6 flex items-center gap-3">
+                <Clock className="w-6 h-6 text-accent" /> Timeline Guarantee
               </h4>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-accent" />
+              <ul className="space-y-6">
+                <li className="flex items-start gap-4">
+                  <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
+                    <Check className="w-3.5 h-3.5 text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm font-black">AI Vetting</p>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Instant Generation</p>
+                    <p className="text-sm font-black">Digital Draft</p>
+                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Instant Availability</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-accent" />
+                <li className="flex items-start gap-4">
+                  <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
+                    <Check className="w-3.5 h-3.5 text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm font-black">Doorstep Delivery</p>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">3–5 Business Days</p>
+                    <p className="text-sm font-black">Vetted & Signed</p>
+                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">24–48 Business Hours</p>
                   </div>
                 </li>
               </ul>
@@ -602,86 +773,133 @@ export default function RentalAgreementPage() {
 
       {/* PDF Preview Dialog */}
       <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2.5rem] p-0 border-none shadow-2xl">
-          <div className="bg-slate-900 p-8 text-white sticky top-0 z-20 flex justify-between items-center">
+        <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto rounded-[3rem] p-0 border-none shadow-2xl">
+          <div className="bg-slate-900 p-10 text-white sticky top-0 z-20 flex justify-between items-center shadow-xl">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-black flex items-center gap-3">
-                <FileText className="w-8 h-8 text-accent" /> Document Preview Engine
+              <DialogTitle className="text-3xl font-black flex items-center gap-4">
+                <FileText className="w-10 h-10 text-accent" /> Legal Drafting Engine
               </DialogTitle>
-              <DialogDescription className="text-white/60">Professional legal draft based on current Indian rental laws.</DialogDescription>
+              <DialogDescription className="text-white/60 text-base">Standard Residential Lease Template - Revision 2024.1</DialogDescription>
             </DialogHeader>
-            <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 gap-2">
-              <Download className="w-4 h-4" /> Download PDF
+            <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 gap-3 h-12 rounded-xl">
+              <Download className="w-5 h-5" /> Export PDF
             </Button>
           </div>
           
-          <div className="p-12 bg-slate-50">
-            <div className="bg-white p-12 shadow-2xl rounded-sm min-h-[1000px] font-serif text-slate-800 space-y-10 border border-slate-200 mx-auto max-w-[800px]">
-              <div className="text-center space-y-2 border-b-4 border-slate-900 pb-10">
-                <h2 className="text-3xl font-black uppercase tracking-tighter">Residential Lease Agreement</h2>
-                <p className="text-sm font-bold uppercase tracking-widest">State of Indian Jurisdiction - 2024</p>
+          <div className="p-16 bg-slate-100">
+            <div className="bg-white p-16 shadow-2xl rounded-sm min-h-[1200px] font-serif text-slate-800 space-y-12 border border-slate-300 mx-auto max-w-[850px]">
+              <div className="text-center space-y-3 border-b-8 border-slate-900 pb-12">
+                <h2 className="text-4xl font-black uppercase tracking-tighter">Residential Lease Agreement</h2>
+                <p className="text-md font-bold uppercase tracking-[0.2em] text-slate-500">Government of India Standard Compliance</p>
               </div>
 
-              <div className="space-y-6 text-sm leading-relaxed text-justify">
+              <div className="space-y-8 text-md leading-relaxed text-justify">
                 <p>
-                  This Lease Agreement is made on this <span className="font-bold">{formData.terms.startDate ? new Date(formData.terms.startDate).toLocaleDateString() : new Date().toLocaleDateString()}</span>, by and between:
+                  This Lease Agreement ("Agreement") is executed on this <span className="font-bold border-b border-slate-400">{formData.terms.startDate ? new Date(formData.terms.startDate).toLocaleDateString() : "[DATE]"}</span>, between:
                 </p>
                 
-                <div className="p-6 bg-slate-50 border-l-4 border-primary italic">
-                  <p><strong>OWNER / LESSOR:</strong></p>
-                  <p>
-                    {formData.owner.name || "[NAME]"}, {formData.owner.relationshipType} of {formData.owner.relationshipName || "[RELATION]"}, 
-                    residing at <span className="font-bold">{formData.owner.address || "[OWNER PERMANENT ADDRESS]"}</span>, 
-                    Aadhaar: {formData.owner.aadhar || "[UID]"}.
+                <div className="p-8 bg-slate-50 border-l-8 border-primary rounded-r-2xl italic">
+                  <p className="font-black text-slate-900 not-italic mb-2 uppercase tracking-widest text-xs">Owner (Lessor):</p>
+                  <p className="text-lg">
+                    {formData.owner.name || "[LANDLORD NAME]"}, aged {formData.owner.age || "[AGE]"}, {formData.owner.relationshipType} of {formData.owner.relationshipName || "[RELATION]"}, 
+                    residing at <span className="font-bold">{formData.owner.address || "[PERMANENT ADDRESS]"}</span>, 
+                    holding Aadhaar No: {formData.owner.aadhar || "[UID]"}.
                   </p>
                 </div>
 
-                <p className="text-center font-bold">AND</p>
+                <p className="text-center font-black uppercase tracking-widest text-slate-400">AND</p>
 
-                <div className="p-6 bg-slate-50 border-l-4 border-primary italic">
-                  <p><strong>TENANT / LESSEE:</strong></p>
-                  <p>
-                    {formData.tenant.name || "[NAME]"}, {formData.tenant.relationshipType} of {formData.tenant.relationshipName || "[RELATION]"}, 
-                    currently residing at <span className="font-bold">{formData.tenant.address || "[TENANT CURRENT ADDRESS]"}</span>, 
-                    Aadhaar: {formData.tenant.aadhar || "[UID]"}, Occupation: {formData.tenant.occupation || "[OCCUPATION]"}.
+                <div className="p-8 bg-slate-50 border-l-8 border-primary rounded-r-2xl italic">
+                  <p className="font-black text-slate-900 not-italic mb-2 uppercase tracking-widest text-xs">Tenant (Lessee):</p>
+                  <p className="text-lg">
+                    {formData.tenant.name || "[TENANT NAME]"}, aged {formData.tenant.age || "[AGE]"}, {formData.tenant.relationshipType} of {formData.tenant.relationshipName || "[RELATION]"}, 
+                    currently residing at <span className="font-bold">{formData.tenant.address || "[CURRENT ADDRESS]"}</span>, 
+                    holding Aadhaar No: {formData.tenant.aadhar || "[UID]"}, Occupation: {formData.tenant.occupation || "[OCCUPATION]"}.
                   </p>
                 </div>
 
-                <div className="space-y-4">
-                  <h4 className="font-bold uppercase border-b pb-2">1. The Premises</h4>
-                  <p>The Lessor hereby leases to the Lessee the residential property located at <span className="font-bold">{formData.property.address || "[PROPERTY ADDRESS]"}</span>, city of {formData.property.city || "[CITY]"}, pincode {formData.property.pincode || "[PIN]"}.</p>
+                <div className="space-y-6">
+                  <h4 className="font-black uppercase border-b-2 border-slate-200 pb-3 text-lg">1. The Premises</h4>
+                  <p>The Lessor hereby leases to the Lessee the {formData.property.furnishing} {formData.property.type} property located at <span className="font-bold underline">{formData.property.address || "[PROPERTY ADDRESS]"}</span>, city of {formData.property.city || "[CITY]"}, pincode {formData.property.pincode || "[PIN]"}, with {formData.property.parking ? "included" : "no"} parking facility.</p>
                 </div>
 
-                <div className="space-y-4">
-                  <h4 className="font-bold uppercase border-b pb-2">2. Term and Rent</h4>
-                  <p>The lease term shall be for <span className="font-bold">{formData.terms.duration}</span> starting from <span className="font-bold">{formData.terms.startDate || "[DATE]"}</span>. The Lessee shall pay a monthly rent of <span className="font-bold">₹ {formData.terms.rent || "[RENT]"}</span> and a security deposit of ₹ {formData.terms.deposit || "[DEPOSIT]"}.</p>
+                <div className="space-y-6">
+                  <h4 className="font-black uppercase border-b-2 border-slate-200 pb-3 text-lg">2. Financial Schedule</h4>
+                  <div className="grid grid-cols-2 gap-8 p-6 bg-slate-50 rounded-2xl border">
+                    <div>
+                      <p className="text-xs font-black uppercase text-slate-400 mb-1">Monthly Rent</p>
+                      <p className="text-xl font-black text-primary">₹ {formData.terms.rent || "0"}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-black uppercase text-slate-400 mb-1">Security Deposit</p>
+                      <p className="text-xl font-black text-slate-900">₹ {formData.terms.deposit || "0"}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-black uppercase text-slate-400 mb-1">Payment Mode</p>
+                      <p className="text-lg font-bold">{formData.terms.paymentMode}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-black uppercase text-slate-400 mb-1">Rent Due Date</p>
+                      <p className="text-lg font-bold">{formData.terms.rentDueDate} of month</p>
+                    </div>
+                  </div>
+                  <p>Maintenance of ₹ {formData.terms.maintenance || "0"} shall be paid {formData.terms.paymentMode === 'Online' ? "electronically" : "via agreed mode"}. Advance amount received: ₹ {formData.terms.advance || "0"}.</p>
                 </div>
 
-                <div className="space-y-4">
-                  <h4 className="font-bold uppercase border-b pb-2">3. Legal Clauses & Conditions</h4>
-                  <ul className="list-decimal pl-5 space-y-3">
+                <div className="space-y-6">
+                  <h4 className="font-black uppercase border-b-2 border-slate-200 pb-3 text-lg">3. Terms of Occupation</h4>
+                  <ul className="list-disc pl-6 space-y-3">
+                    <li>The lease shall be for a duration of <span className="font-bold">{formData.terms.duration}</span>.</li>
+                    <li>The lock-in period for this agreement is <span className="font-bold">{formData.terms.lockIn}</span>.</li>
+                    <li>Notice period for termination shall be <span className="font-bold">{formData.terms.notice}</span> by either party.</li>
+                    <li>Rent shall increase by <span className="font-bold">{formData.terms.increaseClause}</span> upon renewal or as per schedule.</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-6">
+                  <h4 className="font-black uppercase border-b-2 border-slate-200 pb-3 text-lg">4. Statutory Clauses & Policies</h4>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 border rounded-xl flex justify-between items-center">
+                      <span className="text-sm font-bold">Subletting</span>
+                      <span className="text-xs font-black uppercase">{formData.policies.subletting ? "Allowed" : "Prohibited"}</span>
+                    </div>
+                    <div className="p-4 border rounded-xl flex justify-between items-center">
+                      <span className="text-sm font-bold">Pets</span>
+                      <span className="text-xs font-black uppercase">{formData.policies.pets ? "Allowed" : "Not Allowed"}</span>
+                    </div>
+                    <div className="p-4 border rounded-xl flex justify-between items-center">
+                      <span className="text-sm font-bold">Smoking</span>
+                      <span className="text-xs font-black uppercase">{formData.policies.smoking ? "Allowed" : "Prohibited"}</span>
+                    </div>
+                    <div className="p-4 border rounded-xl flex justify-between items-center">
+                      <span className="text-sm font-bold">Damage Liability</span>
+                      <span className="text-xs font-black uppercase">{formData.policies.damageLiability ? "Applicable" : "Standard"}</span>
+                    </div>
+                  </div>
+                  <p className="text-sm italic"><strong>Utilities:</strong> {formData.policies.utilities}</p>
+                  <ul className="list-decimal pl-6 space-y-3">
                     {formData.clauses.map((clause, idx) => (
                       <li key={idx} className="pl-2">{clause}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-20 grid grid-cols-2 gap-20">
-                  <div className="border-t border-slate-900 pt-4 text-center">
-                    <p className="font-bold">(Signature of Lessor)</p>
-                    <p className="text-[10px] text-muted-foreground uppercase">Landlord</p>
+                <div className="pt-24 grid grid-cols-2 gap-24">
+                  <div className="border-t-4 border-slate-900 pt-6 text-center">
+                    <p className="font-black text-lg">(Signature of Lessor)</p>
+                    <p className="text-xs text-muted-foreground uppercase font-black tracking-widest mt-1">Landlord / Owner</p>
                   </div>
-                  <div className="border-t border-slate-900 pt-4 text-center">
-                    <p className="font-bold">(Signature of Lessee)</p>
-                    <p className="text-[10px] text-muted-foreground uppercase">Tenant</p>
+                  <div className="border-t-4 border-slate-900 pt-6 text-center">
+                    <p className="font-black text-lg">(Signature of Lessee)</p>
+                    <p className="text-xs text-muted-foreground uppercase font-black tracking-widest mt-1">Tenant / Resident</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
           
-          <DialogFooter className="p-8 bg-slate-100 border-t sticky bottom-0 z-20">
-            <Button className="w-full h-14 rounded-2xl font-black text-lg" onClick={() => setIsPreviewOpen(false)}>
+          <DialogFooter className="p-10 bg-slate-100 border-t sticky bottom-0 z-20 shadow-2xl">
+            <Button className="w-full h-16 rounded-2xl font-black text-xl shadow-xl" onClick={() => setIsPreviewOpen(false)}>
               Back to Drafting Console
             </Button>
           </DialogFooter>
