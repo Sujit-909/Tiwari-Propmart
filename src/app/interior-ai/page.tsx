@@ -82,7 +82,7 @@ const DESIGNERS = [
     specialization: "Luxury Modern",
     rating: 4.9,
     reviews: 320,
-    priceRange: "₹ 1,800",
+    startingPrice: 1800,
     verified: true,
     styles: ["Modern", "Minimalist"],
     projectsCompleted: 240,
@@ -106,7 +106,7 @@ const DESIGNERS = [
     specialization: "Scandinavian Minimal",
     rating: 4.7,
     reviews: 180,
-    priceRange: "₹ 1,200",
+    startingPrice: 1200,
     verified: true,
     styles: ["Scandinavian", "Eco-friendly"],
     projectsCompleted: 115,
@@ -130,7 +130,7 @@ const DESIGNERS = [
     specialization: "Classic Traditional",
     rating: 4.8,
     reviews: 450,
-    priceRange: "₹ 2,500",
+    startingPrice: 2500,
     verified: true,
     styles: ["Traditional", "Luxury"],
     projectsCompleted: 380,
@@ -154,7 +154,7 @@ const DESIGNERS = [
     specialization: "Industrial Loft",
     rating: 4.6,
     reviews: 210,
-    priceRange: "₹ 1,500",
+    startingPrice: 1500,
     verified: true,
     styles: ["Industrial", "Modern"],
     projectsCompleted: 95,
@@ -367,154 +367,151 @@ export default function InteriorDesignPage() {
             </div>
           </div>
 
-          {/* Designer Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+          {/* Designer Grid (Redesigned to match dev/home-cleaning) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredDesigners.map((d) => (
-              <Card key={d.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white flex flex-col lg:flex-row h-auto lg:h-[280px]">
-                <div className="relative w-full lg:w-80 h-56 lg:h-auto overflow-hidden shrink-0">
-                  <Image src={d.projects[0]} fill alt={d.name} className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute top-4 left-4">
-                    <Badge className="bg-white/90 backdrop-blur-md text-primary border-none px-3 py-1 rounded-full font-bold shadow-sm text-[9px] uppercase">
-                       {d.specialization}
-                    </Badge>
+              <Card key={d.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white flex flex-col">
+                <div className="p-8 flex-1 space-y-6">
+                  <div className="flex justify-between items-start">
+                    <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center relative overflow-hidden border p-2">
+                      <Image src={d.logo} fill alt={d.name} className="object-contain" />
+                    </div>
+                    <div className="text-right">
+                      <div className="flex items-center gap-1 text-yellow-500 mb-1 justify-end">
+                        <Star className="w-4 h-4 fill-yellow-500" />
+                        <span className="font-black text-sm">{d.rating}</span>
+                      </div>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">{d.reviews} Reviews</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="text-2xl font-black text-slate-900 leading-tight group-hover:text-primary transition-colors">{d.name}</h3>
+                      <Badge className="bg-emerald-50 text-emerald-700 border-none text-[8px] font-black uppercase">Verified</Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground font-medium flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-primary" /> {d.areas.join(", ")}
+                    </p>
+                  </div>
+
+                  {/* Metadata Grid */}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
+                      <LayoutGrid className="w-3.5 h-3.5 text-primary" />
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase">Projects</span>
+                        <span className="text-xs font-bold">{d.projectsCompleted}+</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-black text-muted-foreground uppercase">Warranty</span>
+                        <span className="text-xs font-bold">{d.warranty ? 'Yes' : 'No'}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 italic font-light">"{d.description}"</p>
+
+                  <div className="grid grid-cols-2 gap-4 py-4 border-t border-b border-slate-50">
+                    <div className="space-y-1">
+                      <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Experience</p>
+                      <p className="font-bold text-sm">{d.experience}</p>
+                    </div>
+                    <div className="text-right space-y-1">
+                      <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Price Range</p>
+                      <p className="font-black text-primary text-sm">₹ {d.startingPrice}/sq.ft</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {d.styles.map(s => <Badge key={s} className="bg-slate-50 text-slate-600 border-none font-bold text-[9px] uppercase tracking-tighter">{s}</Badge>)}
                   </div>
                 </div>
-
-                <div className="p-8 flex-1 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="text-2xl font-black text-slate-900 leading-tight group-hover:text-primary transition-colors">{d.name}</h3>
-                          <Badge className="bg-emerald-50 text-emerald-700 border-none text-[8px] font-black uppercase">Verified</Badge>
-                        </div>
-                        <p className="text-xs text-muted-foreground font-medium flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-primary" /> {d.areas.join(", ")}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <div className="flex items-center gap-1 text-yellow-500 justify-end">
-                          <Star className="w-4 h-4 fill-yellow-500" />
-                          <span className="font-black text-sm">{d.rating}</span>
-                        </div>
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase">{d.reviews} Reviews</p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
-                        <LayoutGrid className="w-3.5 h-3.5 text-primary" />
-                        <div className="flex flex-col">
-                          <span className="text-[8px] font-black text-muted-foreground uppercase">Projects</span>
-                          <span className="text-xs font-bold">{d.projectsCompleted}+</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <div className="flex flex-col">
-                          <span className="text-[8px] font-black text-muted-foreground uppercase">Warranty</span>
-                          <span className="text-xs font-bold">{d.warranty ? 'Yes' : 'No'}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-sm text-slate-500 leading-relaxed line-clamp-2 italic font-light">"{d.description}"</p>
-                  </div>
-
-                  <div className="flex items-center justify-between py-4 border-t border-slate-50 mt-4">
-                    <div className="flex gap-6">
-                      <div className="space-y-0.5">
-                        <p className="text-[9px] text-muted-foreground font-black uppercase">Experience</p>
-                        <p className="font-bold text-sm">{d.experience}</p>
-                      </div>
-                      <div className="space-y-0.5">
-                        <p className="text-[9px] text-muted-foreground font-black uppercase">Price Range</p>
-                        <p className="font-black text-sm text-primary">{d.priceRange}/sq.ft</p>
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button variant="outline" className="rounded-xl h-11 font-bold" onClick={() => setSelectedDesigner(d)}>
-                            Portfolio
-                          </Button>
-                        </DialogTrigger>
-                        {selectedDesigner && (
-                          <DialogContent className="max-w-4xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
-                            <div className="bg-slate-900 p-8 text-white">
-                              <DialogHeader>
-                                <div className="flex items-center gap-6">
-                                  <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center p-3 relative overflow-hidden shrink-0">
-                                    <Image src={selectedDesigner.logo} fill alt={selectedDesigner.name} className="object-contain" />
-                                  </div>
-                                  <div className="flex-1">
-                                    <div className="flex justify-between items-start">
-                                      <div>
-                                        <DialogTitle className="text-3xl font-black">{selectedDesigner.name}</DialogTitle>
-                                        <div className="text-slate-400 text-lg flex items-center gap-2 pt-1">
-                                          <Badge className="bg-primary text-white border-none">{selectedDesigner.experience} Experience</Badge>
-                                          <span className="flex items-center gap-1 text-yellow-400"><Star className="w-4 h-4 fill-yellow-400" /> {selectedDesigner.rating}</span>
-                                        </div>
-                                      </div>
-                                      <div className="text-right">
-                                        <p className="text-[10px] font-black uppercase text-slate-500">Design Match</p>
-                                        <p className="text-2xl font-black text-accent">98%</p>
-                                      </div>
+                
+                <div className="px-8 pb-8 pt-0 flex gap-3">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" className="flex-1 rounded-xl h-12 font-bold" onClick={() => setSelectedDesigner(d)}>
+                        Portfolio
+                      </Button>
+                    </DialogTrigger>
+                    {selectedDesigner && (
+                      <DialogContent className="max-w-4xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
+                        <div className="bg-slate-900 p-8 text-white">
+                          <DialogHeader>
+                            <div className="flex items-center gap-6">
+                              <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center p-3 relative overflow-hidden shrink-0">
+                                <Image src={selectedDesigner.logo} fill alt={selectedDesigner.name} className="object-contain" />
+                              </div>
+                              <div className="flex-1">
+                                <div className="flex justify-between items-start">
+                                  <div>
+                                    <DialogTitle className="text-3xl font-black">{selectedDesigner.name}</DialogTitle>
+                                    <div className="text-slate-400 text-lg flex items-center gap-2 pt-1">
+                                      <Badge className="bg-primary text-white border-none">{selectedDesigner.experience} Experience</Badge>
+                                      <span className="flex items-center gap-1 text-yellow-400"><Star className="w-4 h-4 fill-yellow-400" /> {selectedDesigner.rating}</span>
                                     </div>
                                   </div>
-                                </div>
-                              </DialogHeader>
-                            </div>
-                            <div className="p-10 space-y-10 max-h-[70vh] overflow-y-auto">
-                              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                                <div className="col-span-2 space-y-8">
-                                  <section className="space-y-4">
-                                    <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">About Designer</h4>
-                                    <p className="text-slate-600 leading-relaxed">{selectedDesigner.description}</p>
-                                  </section>
-                                  <section className="space-y-4">
-                                    <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Signature Portfolio</h4>
-                                    <div className="grid grid-cols-2 gap-4">
-                                      {selectedDesigner.projects.map((p, i) => (
-                                        <div key={i} className="relative h-48 rounded-2xl overflow-hidden shadow-md">
-                                          <Image src={p} fill alt="Project" className="object-cover" />
-                                        </div>
-                                      ))}
-                                    </div>
-                                  </section>
-                                </div>
-                                <div className="space-y-6">
-                                  <Card className="bg-slate-50 p-6 rounded-[2.5rem] border space-y-6 shadow-none">
-                                    <h5 className="font-black text-xs uppercase tracking-widest text-slate-500 border-b pb-2">Business Data</h5>
-                                    <div className="space-y-4">
-                                      <div className="flex items-center gap-3">
-                                        <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                                        <span className="text-xs font-bold">GST & PAN Verified</span>
-                                      </div>
-                                      <div className="flex items-center gap-3">
-                                        <Award className="w-5 h-5 text-orange-500" />
-                                        <span className="text-xs font-bold">Award Winning Studio</span>
-                                      </div>
-                                      <div className="flex items-center gap-3">
-                                        <Clock className="w-5 h-5 text-blue-600" />
-                                        <span className="text-xs font-bold">Avg. Turnaround: 45 Days</span>
-                                      </div>
-                                    </div>
-                                  </Card>
-                                  <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => setView('quote')}>
-                                    Request Custom Quote
-                                  </Button>
+                                  <div className="text-right">
+                                    <p className="text-[10px] font-black uppercase text-slate-500">Design Match</p>
+                                    <p className="text-2xl font-black text-accent">98%</p>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </DialogContent>
-                        )}
-                      </Dialog>
-                      <Button className="rounded-xl h-11 font-bold shadow-lg shadow-primary/10" onClick={() => setView('quote')}>
-                        Get Quote
-                      </Button>
-                    </div>
-                  </div>
+                          </DialogHeader>
+                        </div>
+                        <div className="p-10 space-y-10 max-h-[70vh] overflow-y-auto">
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div className="col-span-2 space-y-8">
+                              <section className="space-y-4">
+                                <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">About Designer</h4>
+                                <p className="text-slate-600 leading-relaxed">{selectedDesigner.description}</p>
+                              </section>
+                              <section className="space-y-4">
+                                <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Signature Portfolio</h4>
+                                <div className="grid grid-cols-2 gap-4">
+                                  {selectedDesigner.projects.map((p, i) => (
+                                    <div key={i} className="relative h-48 rounded-2xl overflow-hidden shadow-md">
+                                      <Image src={p} fill alt="Project" className="object-cover" />
+                                    </div>
+                                  ))}
+                                </div>
+                              </section>
+                            </div>
+                            <div className="space-y-6">
+                              <Card className="bg-slate-50 p-6 rounded-[2.5rem] border space-y-6 shadow-none">
+                                <h5 className="font-black text-xs uppercase tracking-widest text-slate-500 border-b pb-2">Business Data</h5>
+                                <div className="space-y-4">
+                                  <div className="flex items-center gap-3">
+                                    <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                                    <span className="text-xs font-bold">GST & PAN Verified</span>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <Award className="w-5 h-5 text-orange-500" />
+                                    <span className="text-xs font-bold">Award Winning Studio</span>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <Clock className="w-5 h-5 text-blue-600" />
+                                    <span className="text-xs font-bold">Avg. Turnaround: 45 Days</span>
+                                  </div>
+                                </div>
+                              </Card>
+                              <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={() => setView('quote')}>
+                                Request Custom Quote
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    )}
+                  </Dialog>
+                  <Button className="flex-1 rounded-xl h-12 font-bold shadow-lg shadow-primary/10" onClick={() => setView('quote')}>
+                    Get Quote
+                  </Button>
                 </div>
               </Card>
             ))}
