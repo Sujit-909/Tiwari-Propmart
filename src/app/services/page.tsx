@@ -200,7 +200,9 @@ const ALL_SERVICES = [
     image: "https://picsum.photos/seed/construction/800/600",
     imageHint: "construction site",
     link: "#",
-    verifiedProviders: 185,
+    verifiedProviders: 540,
+    satisfiedCustomers: "15,400+",
+    yearlyGrowth: "28%",
     aspects: ["Vastu consulting", "Budget estimation", "Verified contractors", "Quality audits"]
   },
   {
@@ -295,7 +297,9 @@ const ALL_SERVICES = [
     image: "https://picsum.photos/seed/cleaning/800/600",
     imageHint: "clean interior",
     link: "#",
-    verifiedProviders: 420,
+    verifiedProviders: 540,
+    satisfiedCustomers: "15,400+",
+    yearlyGrowth: "28%",
     aspects: ["Full-home deep clean", "Move-in/out sanitization", "Pest control", "Eco-friendly materials"]
   },
   {
@@ -308,7 +312,9 @@ const ALL_SERVICES = [
     image: "https://picsum.photos/seed/interior/800/600",
     imageHint: "modern livingroom",
     link: "/interior-ai",
-    verifiedProviders: 280,
+    verifiedProviders: 540,
+    satisfiedCustomers: "15,400+",
+    yearlyGrowth: "28%",
     aspects: ["AI design concepts", "Budget-specific plans", "Verified contractors", "Post-renovation audit"]
   },
   {
