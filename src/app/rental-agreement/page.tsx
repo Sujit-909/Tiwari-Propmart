@@ -44,7 +44,8 @@ import {
   Download,
   Eye,
   CreditCard,
-  CheckCircle2
+  CheckCircle2,
+  Calendar as CalendarIcon
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import Image from 'next/image';
@@ -111,10 +112,10 @@ export default function RentalAgreementPage() {
   }, [formData.preferences]);
 
   const isStepComplete = (step: number) => {
-    if (step === 1) return !!(formData.owner.name && formData.owner.aadhar && formData.owner.relationshipName);
-    if (step === 2) return !!(formData.tenant.name && formData.tenant.aadhar && formData.tenant.relationshipName);
+    if (step === 1) return !!(formData.owner.name && formData.owner.aadhar && formData.owner.relationshipName && formData.owner.address);
+    if (step === 2) return !!(formData.tenant.name && formData.tenant.aadhar && formData.tenant.relationshipName && formData.tenant.address);
     if (step === 3) return !!(formData.property.address && formData.property.pincode);
-    if (step === 4) return formData.clauses.length > 0;
+    if (step === 4) return formData.clauses.length > 0 && !!formData.terms.startDate;
     if (step === 6) return !!(formData.uploads.aadhar && formData.uploads.pan);
     return true;
   };
@@ -214,69 +215,81 @@ export default function RentalAgreementPage() {
             </CardHeader>
             <CardContent className="p-10 space-y-8">
               {currentStep === 1 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-right-4">
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Owner Full Name</Label>
-                    <Input placeholder="Legal Name" value={formData.owner.name} onChange={(e) => setFormData({...formData, owner: {...formData.owner, name: e.target.value}})} className="h-14 rounded-2xl" />
+                <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Owner Full Name</Label>
+                      <Input placeholder="Legal Name" value={formData.owner.name} onChange={(e) => setFormData({...formData, owner: {...formData.owner, name: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Aadhaar Number</Label>
+                      <Input placeholder="12-digit UID" value={formData.owner.aadhar} onChange={(e) => setFormData({...formData, owner: {...formData.owner, aadhar: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relationship Type</Label>
+                      <Select onValueChange={(v) => setFormData({...formData, owner: {...formData.owner, relationshipType: v}})}>
+                        <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger>
+                        <SelectContent>
+                          {RELATIONSHIP_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relative's Name</Label>
+                      <Input placeholder="Father / Husband / Spouse Name" value={formData.owner.relationshipName} onChange={(e) => setFormData({...formData, owner: {...formData.owner, relationshipName: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile (OTP Verified)</Label>
+                      <Input placeholder="+91 XXXXX XXXXX" value={formData.owner.mobile} onChange={(e) => setFormData({...formData, owner: {...formData.owner, mobile: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Age</Label>
+                      <Input type="number" placeholder="Years" value={formData.owner.age} onChange={(e) => setFormData({...formData, owner: {...formData.owner, age: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
                   </div>
                   <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Aadhaar Number</Label>
-                    <Input placeholder="12-digit UID" value={formData.owner.aadhar} onChange={(e) => setFormData({...formData, owner: {...formData.owner, aadhar: e.target.value}})} className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relationship Type</Label>
-                    <Select onValueChange={(v) => setFormData({...formData, owner: {...formData.owner, relationshipType: v}})}>
-                      <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger>
-                      <SelectContent>
-                        {RELATIONSHIP_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relative's Name</Label>
-                    <Input placeholder="Father / Husband / Spouse Name" value={formData.owner.relationshipName} onChange={(e) => setFormData({...formData, owner: {...formData.owner, relationshipName: e.target.value}})} className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile (OTP Verified)</Label>
-                    <Input placeholder="+91 XXXXX XXXXX" value={formData.owner.mobile} onChange={(e) => setFormData({...formData, owner: {...formData.owner, mobile: e.target.value}})} className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Age</Label>
-                    <Input type="number" placeholder="Years" value={formData.owner.age} onChange={(e) => setFormData({...formData, owner: {...formData.owner, age: e.target.value}})} className="h-14 rounded-2xl" />
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Permanent Address</Label>
+                    <Textarea placeholder="Full residential address of the owner" value={formData.owner.address} onChange={(e) => setFormData({...formData, owner: {...formData.owner, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
                   </div>
                 </div>
               )}
 
               {currentStep === 2 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-right-4">
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Tenant Full Name</Label>
-                    <Input placeholder="Legal Name" value={formData.tenant.name} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, name: e.target.value}})} className="h-14 rounded-2xl" />
+                <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Tenant Full Name</Label>
+                      <Input placeholder="Legal Name" value={formData.tenant.name} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, name: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Aadhaar Number</Label>
+                      <Input placeholder="12-digit UID" value={formData.tenant.aadhar} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, aadhar: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relationship Type</Label>
+                      <Select onValueChange={(v) => setFormData({...formData, tenant: {...formData.tenant, relationshipType: v}})}>
+                        <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger>
+                        <SelectContent>
+                          {RELATIONSHIP_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relative's Name</Label>
+                      <Input placeholder="Father / Husband / Spouse Name" value={formData.tenant.relationshipName} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, relationshipName: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile (OTP Verified)</Label>
+                      <Input placeholder="+91 XXXXX XXXXX" value={formData.tenant.mobile} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, mobile: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Occupation</Label>
+                      <Input placeholder="e.g. Software Engineer" value={formData.tenant.occupation} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, occupation: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
                   </div>
                   <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Aadhaar Number</Label>
-                    <Input placeholder="12-digit UID" value={formData.tenant.aadhar} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, aadhar: e.target.value}})} className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relationship Type</Label>
-                    <Select onValueChange={(v) => setFormData({...formData, tenant: {...formData.tenant, relationshipType: v}})}>
-                      <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select" /></SelectTrigger>
-                      <SelectContent>
-                        {RELATIONSHIP_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Relative's Name</Label>
-                    <Input placeholder="Father / Husband / Spouse Name" value={formData.tenant.relationshipName} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, relationshipName: e.target.value}})} className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile (OTP Verified)</Label>
-                    <Input placeholder="+91 XXXXX XXXXX" value={formData.tenant.mobile} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, mobile: e.target.value}})} className="h-14 rounded-2xl" />
-                  </div>
-                  <div className="space-y-3">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Occupation</Label>
-                    <Input placeholder="e.g. Software Engineer" value={formData.tenant.occupation} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, occupation: e.target.value}})} className="h-14 rounded-2xl" />
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Current Residential Address</Label>
+                    <Textarea placeholder="Address where the tenant is currently residing" value={formData.tenant.address} onChange={(e) => setFormData({...formData, tenant: {...formData.tenant, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
                   </div>
                 </div>
               )}
@@ -284,7 +297,7 @@ export default function RentalAgreementPage() {
               {currentStep === 3 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-right-4">
                   <div className="space-y-3 col-span-2">
-                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Property Full Address</Label>
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Leased Property Full Address</Label>
                     <Textarea placeholder="Unit No, Building, Street, Area" value={formData.property.address} onChange={(e) => setFormData({...formData, property: {...formData.property, address: e.target.value}})} className="rounded-2xl p-4 min-h-[100px]" />
                   </div>
                   <div className="space-y-3">
@@ -300,6 +313,20 @@ export default function RentalAgreementPage() {
 
               {currentStep === 4 && (
                 <div className="space-y-10 animate-in fade-in slide-in-from-right-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Agreement Start Date</Label>
+                      <div className="relative">
+                        <CalendarIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                        <Input type="date" value={formData.terms.startDate} onChange={(e) => setFormData({...formData, terms: {...formData.terms, startDate: e.target.value}})} className="h-14 rounded-2xl pl-12" />
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Monthly Rent (₹)</Label>
+                      <Input type="number" placeholder="Rent Amount" value={formData.terms.rent} onChange={(e) => setFormData({...formData, terms: {...formData.terms, rent: e.target.value}})} className="h-14 rounded-2xl" />
+                    </div>
+                  </div>
+
                   <div className="p-8 bg-primary/5 rounded-[2.5rem] border border-primary/10">
                     <h4 className="font-black text-xl mb-6 flex items-center gap-2"><Sparkles className="w-6 h-6 text-primary" /> Select Standard Clauses</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -309,8 +336,8 @@ export default function RentalAgreementPage() {
                             id={`clause-${i}`} 
                             checked={formData.clauses.includes(clause)} 
                             onCheckedChange={(checked) => {
-                              if (checked) setFormData(prev => ({...prev, clauses: [...prev.clauses, clause]}));
-                              else setFormData(prev => ({...prev, clauses: prev.clauses.filter(c => c !== clause)}));
+                              if (checked) setFormData(p => ({...p, clauses: [...p.clauses, clause]}));
+                              else setFormData(p => ({...p, clauses: p.clauses.filter(c => c !== clause)}));
                             }}
                           />
                           <Label htmlFor={`clause-${i}`} className="text-xs leading-relaxed cursor-pointer font-medium">{clause}</Label>
@@ -446,6 +473,13 @@ export default function RentalAgreementPage() {
                   </div>
                   
                   <div className="flex flex-col gap-4">
+                    <Button 
+                      variant="outline"
+                      className="w-full h-14 rounded-xl border-2 border-primary/20 text-primary font-black gap-2"
+                      onClick={() => setIsPreviewOpen(true)}
+                    >
+                      <Eye className="w-5 h-5" /> Review Draft Agreement (PDF)
+                    </Button>
                     <Button 
                       className="w-full h-20 rounded-[2rem] text-2xl font-black gap-3 shadow-2xl shadow-primary/30" 
                       onClick={() => {
@@ -590,19 +624,27 @@ export default function RentalAgreementPage() {
 
               <div className="space-y-6 text-sm leading-relaxed text-justify">
                 <p>
-                  This Lease Agreement is made on this <span className="font-bold">{new Date().toLocaleDateString()}</span>, by and between:
+                  This Lease Agreement is made on this <span className="font-bold">{formData.terms.startDate ? new Date(formData.terms.startDate).toLocaleDateString() : new Date().toLocaleDateString()}</span>, by and between:
                 </p>
                 
                 <div className="p-6 bg-slate-50 border-l-4 border-primary italic">
                   <p><strong>OWNER / LESSOR:</strong></p>
-                  <p>{formData.owner.name || "[NAME]"}, {formData.owner.relationshipType} of {formData.owner.relationshipName || "[RELATION]"}, residing at {formData.owner.address || "[ADDRESS]"}, PAN: {formData.owner.pan || "[PAN]"}, Aadhaar: {formData.owner.aadhar || "[UID]"}.</p>
+                  <p>
+                    {formData.owner.name || "[NAME]"}, {formData.owner.relationshipType} of {formData.owner.relationshipName || "[RELATION]"}, 
+                    residing at <span className="font-bold">{formData.owner.address || "[OWNER PERMANENT ADDRESS]"}</span>, 
+                    Aadhaar: {formData.owner.aadhar || "[UID]"}.
+                  </p>
                 </div>
 
                 <p className="text-center font-bold">AND</p>
 
                 <div className="p-6 bg-slate-50 border-l-4 border-primary italic">
                   <p><strong>TENANT / LESSEE:</strong></p>
-                  <p>{formData.tenant.name || "[NAME]"}, {formData.tenant.relationshipType} of {formData.tenant.relationshipName || "[RELATION]"}, currently residing at {formData.tenant.address || "[ADDRESS]"}, Aadhaar: {formData.tenant.aadhar || "[UID]"}, Occupation: {formData.tenant.occupation || "[OCCUPATION]"}.</p>
+                  <p>
+                    {formData.tenant.name || "[NAME]"}, {formData.tenant.relationshipType} of {formData.tenant.relationshipName || "[RELATION]"}, 
+                    currently residing at <span className="font-bold">{formData.tenant.address || "[TENANT CURRENT ADDRESS]"}</span>, 
+                    Aadhaar: {formData.tenant.aadhar || "[UID]"}, Occupation: {formData.tenant.occupation || "[OCCUPATION]"}.
+                  </p>
                 </div>
 
                 <div className="space-y-4">
@@ -612,7 +654,7 @@ export default function RentalAgreementPage() {
 
                 <div className="space-y-4">
                   <h4 className="font-bold uppercase border-b pb-2">2. Term and Rent</h4>
-                  <p>The lease term shall be for <span className="font-bold">{formData.terms.duration}</span> starting from {formData.terms.startDate || "[DATE]"}. The Lessee shall pay a monthly rent of <span className="font-bold">₹ {formData.terms.rent || "[RENT]"}</span> and a security deposit of ₹ {formData.terms.deposit || "[DEPOSIT]"}.</p>
+                  <p>The lease term shall be for <span className="font-bold">{formData.terms.duration}</span> starting from <span className="font-bold">{formData.terms.startDate || "[DATE]"}</span>. The Lessee shall pay a monthly rent of <span className="font-bold">₹ {formData.terms.rent || "[RENT]"}</span> and a security deposit of ₹ {formData.terms.deposit || "[DEPOSIT]"}.</p>
                 </div>
 
                 <div className="space-y-4">
