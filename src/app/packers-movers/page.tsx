@@ -52,7 +52,8 @@ import {
   MessageSquare,
   FileText,
   MessageCircle,
-  ExternalLink
+  ExternalLink,
+  ChevronLeft
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -213,6 +214,45 @@ const PARTNERS = [
     services: ["Flat Shifting", "Bike Transport"],
     basePrice: "₹ 3,200",
     description: "Fast-paced moving service catering to IT professionals in corporate hubs."
+  },
+  {
+    id: 13,
+    name: "Om Sai Ram Logistics",
+    logo: "https://picsum.photos/seed/p13/100/100",
+    areas: ["Mumbai", "Navi Mumbai", "Pune"],
+    rating: 4.7,
+    reviews: 540,
+    experience: "10+ Years",
+    verified: true,
+    services: ["Household Shifting", "Car Transport"],
+    basePrice: "₹ 4,200",
+    description: "Reliable and fast moving service with dedicated customer support and verified labor."
+  },
+  {
+    id: 14,
+    name: "Agrawal Packers Group",
+    logo: "https://picsum.photos/seed/p14/100/100",
+    areas: ["Pan India"],
+    rating: 4.9,
+    reviews: 4500,
+    experience: "30+ Years",
+    verified: true,
+    services: ["International Shifting", "Corporate Relocation"],
+    basePrice: "₹ 8,000",
+    description: "India's largest moving company with a massive fleet and state-of-the-art warehouses."
+  },
+  {
+    id: 15,
+    name: "V-Trans Moving Solutions",
+    logo: "https://picsum.photos/seed/p15/100/100",
+    areas: ["Ahmedabad", "Rajkot", "Surat"],
+    rating: 4.6,
+    reviews: 280,
+    experience: "5+ Years",
+    verified: true,
+    services: ["Local Moving", "Packing Help"],
+    basePrice: "₹ 3,000",
+    description: "Young and energetic team providing efficient local shifting solutions in Gujarat."
   }
 ];
 
@@ -387,10 +427,22 @@ export default function PackersMoversPage() {
                 
                 <div className="px-8 pb-8 pt-0 space-y-4">
                   <div className="flex gap-2">
-                    <Button variant="outline" size="icon" className="rounded-xl h-12 w-12 border-emerald-100 text-emerald-600 hover:bg-emerald-50" title="WhatsApp Chat">
+                    <Button 
+                      variant="outline" 
+                      size="icon" 
+                      className="rounded-xl h-12 w-12 border-emerald-100 text-emerald-600 hover:bg-emerald-50" 
+                      title="WhatsApp Chat"
+                      onClick={() => toast({ title: "WhatsApp Chat", description: `Starting chat with ${p.name}...` })}
+                    >
                       <MessageCircle className="w-5 h-5 fill-emerald-600/10" />
                     </Button>
-                    <Button variant="outline" size="icon" className="rounded-xl h-12 w-12 border-primary/10 text-primary hover:bg-primary/5" title="Call Partner">
+                    <Button 
+                      variant="outline" 
+                      size="icon" 
+                      className="rounded-xl h-12 w-12 border-primary/10 text-primary hover:bg-primary/5" 
+                      title="Call Partner"
+                      onClick={() => toast({ title: "Connecting Call", description: `Dialing ${p.name} support...` })}
+                    >
                       <Phone className="w-5 h-5" />
                     </Button>
                     <Button className="flex-1 rounded-xl h-12 font-bold shadow-lg shadow-primary/10" onClick={() => setView('quote')}>
@@ -454,7 +506,7 @@ export default function PackersMoversPage() {
             className="mb-8 font-bold gap-2 text-primary" 
             onClick={() => setView('marketplace')}
           >
-            <ChevronLeftIcon className="w-4 h-4" /> Back to Marketplace
+            <ChevronLeft className="w-4 h-4" /> Back to Marketplace
           </Button>
 
           <div className="text-center mb-12">
@@ -730,21 +782,5 @@ export default function PackersMoversPage() {
         </DialogContent>
       </Dialog>
     </div>
-  );
-}
-
-function ChevronLeftIcon({ className }: { className?: string }) {
-  return (
-    <svg 
-      className={className} 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round"
-    >
-      <path d="m15 18-6-6 6-6"/>
-    </svg>
   );
 }
