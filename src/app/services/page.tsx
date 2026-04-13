@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -371,8 +372,10 @@ const ALL_SERVICES = [
     color: "bg-red-50 text-red-600",
     image: "https://picsum.photos/seed/support/800/600",
     imageHint: "customer support",
-    link: "#",
+    link: "/grievance",
     verifiedProviders: 10,
+    satisfiedCustomers: "98% Resolution",
+    yearlyGrowth: "40% Reduced Complaints",
     aspects: ["Ticket raising system", "Real-time tracking", "Dedicated SLAs", "Dispute mediation"]
   },
   {
@@ -453,7 +456,7 @@ export default function ServicesPage() {
                 <button 
                   key={cat.id} 
                   onClick={() => setActiveTab(cat.id)}
-                  className={`w-full text-left px-5 py-4 rounded-2xl transition-all flex items-center gap-4 font-bold text-sm mb-2 ${activeTab === cat.id ? 'bg-primary text-white shadow-xl' : 'hover:bg-slate-100 text-slate-600'}`}
+                  className={`w-full text-left px-5 py-4 rounded-2xl transition-all flex items-center gap-4 font-bold text-sm mb-2 ${activeTab === link.id || (activeTab === 'all' && cat.id === 'all') ? 'bg-primary text-white shadow-xl' : 'hover:bg-slate-100 text-slate-600'}`}
                 >
                   <cat.icon className={`w-5 h-5 ${activeTab === cat.id ? 'text-white' : 'text-primary'}`} />
                   {cat.label}
@@ -509,12 +512,12 @@ export default function ServicesPage() {
                           )}
                           {s.satisfiedCustomers && (
                             <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-none font-bold text-[10px]">
-                               <UserCheck className="w-3 h-3 mr-1" /> {s.satisfiedCustomers} Satisfied
+                               <UserCheck className="w-3 h-3 mr-1" /> {s.satisfiedCustomers}
                             </Badge>
                           )}
                           {s.yearlyGrowth && (
                             <Badge variant="secondary" className="bg-primary/10 text-primary border-none font-bold text-[10px]">
-                               <TrendingUp className="w-3 h-3 mr-1" /> {s.yearlyGrowth} Growth
+                               <TrendingUp className="w-3 h-3 mr-1" /> {s.yearlyGrowth}
                             </Badge>
                           )}
                         </div>
