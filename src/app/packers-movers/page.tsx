@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -131,6 +130,14 @@ export default function PackersMoversPage() {
       description: "Our compliance team will review your license and GST documents. Verification takes 48 hours.",
     });
     setIsPartnerDialogOpen(false);
+  };
+
+  const handleExpertConsultSubmit = () => {
+    toast({
+      title: "Consultation Request Received",
+      description: "A Navneet Group relocation specialist will contact you shortly to assist with your move.",
+    });
+    setIsExpertDialogOpen(false);
   };
 
   return (
@@ -498,43 +505,85 @@ export default function PackersMoversPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Expert Consultation Dialog */}
+      {/* Standardized Expert Consultation Dialog */}
       <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="bg-primary p-8 text-white">
             <DialogHeader>
               <DialogTitle className="text-3xl font-black flex items-center gap-3">
-                <Headphones className="w-8 h-8 text-white" /> Relocation Concierge
+                <Headphones className="w-8 h-8 text-white" /> Service Expert Consultation
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Complex move? Get expert guidance on inter-state shifting and commercial logistics.
+                Speak with a verified Navneet Group specialist for expert relocation guidance.
               </DialogDescription>
             </DialogHeader>
           </div>
-          <div className="p-10 space-y-8">
+          
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+                <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
+              </div>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">Relocation & Moving Services</Badge>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
-                <Input placeholder="Enter your name" className="rounded-xl h-12" />
+                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
               </div>
               <div className="space-y-2">
-                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile</Label>
-                <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+                <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
               </div>
             </div>
-            <div className="space-y-2">
-              <Label className="font-bold flex items-center gap-2"><MessageSquare className="w-3.5 h-3.5" /> Requirement</Label>
-              <Textarea placeholder="Tell us about your complex moving needs..." className="rounded-xl min-h-[100px] p-4" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Slot</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-            <Button 
-              onClick={() => {
-                toast({ title: "Concierge Assigned", description: "A relocation expert will call you within 15 minutes." });
-                setIsExpertDialogOpen(false);
-              }}
-              className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20"
-            >
-              Request Expert Callback
-            </Button>
+
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Specific Requirement</Label>
+              <Textarea placeholder="Describe your moving needs or any specific items requiring special care..." className="rounded-xl min-h-[100px] p-4" required />
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="expert-consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="expert-consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to be contacted by an expert regarding the requested moving services.
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleExpertConsultSubmit}>
+                Submit Expert Request
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
