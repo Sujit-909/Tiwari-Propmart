@@ -46,7 +46,10 @@ import {
   CreditCard,
   CheckCircle2,
   Calendar as CalendarIcon,
-  ShieldAlert
+  ShieldAlert,
+  Headphones,
+  Mail,
+  Phone
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import Image from 'next/image';
@@ -79,6 +82,7 @@ export default function RentalAgreementPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isPaymentComplete, setIsPaymentComplete] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
   
   const [formData, setFormData] = useState({
     owner: { name: '', mobile: '', email: '', address: '', pan: '', age: '', relationshipType: '', relationshipName: '', aadhar: '' },
@@ -172,6 +176,14 @@ export default function RentalAgreementPage() {
     });
   };
 
+  const handleExpertConsultSubmit = () => {
+    toast({
+      title: "Expert Assistance Requested",
+      description: "Our legal panel advisor will contact you within the selected time slot.",
+    });
+    setIsExpertDialogOpen(false);
+  };
+
   if (isSubmitted) {
     return (
       <div className="container py-40 px-4 max-w-4xl text-center">
@@ -198,14 +210,23 @@ export default function RentalAgreementPage() {
 
   return (
     <div className="container py-32 px-4 max-w-7xl">
-      <div className="text-center mb-16">
-        <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-           Navneet Legal Document Ecosystem
-        </Badge>
-        <h1 className="text-5xl font-black font-headline mb-2 text-slate-900 tracking-tight">Create Your <span className="text-primary">Rental Agreement</span></h1>
-        <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light">
-          Fast, legally compliant agreements with expert assistance and digital signature integration.
-        </p>
+      <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-8">
+        <div className="text-center md:text-left">
+          <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
+             Navneet Legal Document Ecosystem
+          </Badge>
+          <h1 className="text-5xl font-black font-headline mb-2 text-slate-900 tracking-tight">Create Your <span className="text-primary">Rental Agreement</span></h1>
+          <p className="text-muted-foreground text-xl max-w-2xl font-light">
+            Fast, legally compliant agreements with expert assistance and digital signature integration.
+          </p>
+        </div>
+        <Button 
+          variant="outline" 
+          className="h-14 px-8 rounded-2xl font-black text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-3"
+          onClick={() => setIsExpertDialogOpen(true)}
+        >
+          <Headphones className="w-5 h-5" /> Consult with Expert
+        </Button>
       </div>
 
       <div className="flex justify-between items-center mb-16 max-w-5xl mx-auto relative px-4 overflow-x-auto pb-4 sm:pb-0">
@@ -805,32 +826,19 @@ export default function RentalAgreementPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-slate-900 text-white group overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -mr-20 -mt-20 group-hover:scale-150 transition-transform duration-1000" />
-            <div className="relative z-10">
-              <h4 className="text-xl font-black mb-6 flex items-center gap-3">
-                <Clock className="w-6 h-6 text-accent" /> Timeline Guarantee
-              </h4>
-              <ul className="space-y-6">
-                <li className="flex items-start gap-4">
-                  <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
-                    <Check className="w-3.5 h-3.5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-black">Digital Draft</p>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Instant Availability</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-1">
-                    <Check className="w-3.5 h-3.5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-black">Vetted & Signed</p>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">24–48 Business Hours</p>
-                  </div>
-                </li>
-              </ul>
+          <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-primary/5 border-2 border-dashed border-primary/20">
+            <div className="flex flex-col items-center text-center space-y-4">
+              <Headphones className="w-12 h-12 text-primary" />
+              <h4 className="text-xl font-black text-slate-900">Need Expert Help?</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Consult with our senior legal panel if you have complex requirements or multiple owners.
+              </p>
+              <Button 
+                className="w-full h-12 rounded-xl font-bold bg-slate-900 text-white hover:bg-slate-800"
+                onClick={() => setIsExpertDialogOpen(true)}
+              >
+                Talk to Legal Advisor
+              </Button>
             </div>
           </Card>
         </aside>
@@ -973,6 +981,89 @@ export default function RentalAgreementPage() {
               Back to Drafting Console
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Expert Consultation Dialog */}
+      <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
+        <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-primary p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Headphones className="w-8 h-8 text-white" /> Legal Advisor
+              </DialogTitle>
+              <DialogDescription className="text-white/80 text-base pt-2">
+                Speak with a Navneet Group panel advocate for expert rental agreement assistance.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+                <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
+              </div>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">Rental Agreement Portal</Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Slot</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Specific Requirement</Label>
+              <Textarea placeholder="Describe any custom clauses or specific property issues you need help with..." className="rounded-xl min-h-[100px] p-4" required />
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="rental-expert-consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="rental-expert-consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to be contacted by an advisor regarding Rental Agreement legal services.
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleExpertConsultSubmit}>
+                Request Expert Callback
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

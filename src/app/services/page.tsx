@@ -57,7 +57,10 @@ import {
   Filter,
   Users,
   Phone,
-  Mail
+  Mail,
+  Headphones,
+  Clock,
+  User
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -249,6 +252,7 @@ const ALL_SERVICES = [
     verifiedProviders: 110,
     satisfiedCustomers: "12,500+",
     yearlyGrowth: "22%",
+    showExpertConsult: true,
     hideExpertBadges: true,
     aspects: ["Automated drafting", "Stamp duty calculator", "E-sign option", "Safe cloud storage"]
   },
@@ -375,6 +379,7 @@ export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
   const [regType, setRegType] = useState('individual');
 
   const filteredServices = ALL_SERVICES.filter(service => {
@@ -391,6 +396,14 @@ export default function ServicesPage() {
       description: "Our compliance team will review your PAN/Aadhar documents and contact you within 24 hours.",
     });
     setIsDialogOpen(false);
+  };
+
+  const handleExpertConsultSubmit = () => {
+    toast({
+      title: "Consultation Request Received",
+      description: "A legal expert from Navneet Group will contact you to assist with your rental agreement.",
+    });
+    setIsExpertDialogOpen(false);
   };
 
   return (
@@ -451,7 +464,7 @@ export default function ServicesPage() {
                      src={s.image} 
                      fill 
                      alt={s.title} 
-                     data-ai-hint={s.imageHint}
+                     data-ai-hint={s.imageHint || "service image"}
                      className="object-cover group-hover:scale-110 transition-transform duration-700" 
                    />
                    <div className={`absolute top-6 left-6 w-12 h-12 ${s.color} rounded-xl flex items-center justify-center shadow-xl border-4 border-white`}>
@@ -519,11 +532,22 @@ export default function ServicesPage() {
                          <div className="h-4" />
                        )}
                     </div>
-                    <Link href={s.link} className="w-full sm:w-auto">
-                      <Button className="w-full sm:w-auto px-8 h-12 rounded-xl font-bold text-sm gap-2 group/btn shadow-lg shadow-primary/10">
-                        Explore service <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
+                    <div className="flex gap-3 w-full sm:w-auto">
+                      {(s as any).showExpertConsult && (
+                        <Button 
+                          variant="outline" 
+                          className="flex-1 sm:flex-initial h-12 rounded-xl font-bold text-sm gap-2 text-primary border-primary/20 hover:bg-primary/5"
+                          onClick={() => setIsExpertDialogOpen(true)}
+                        >
+                          <Headphones className="w-4 h-4" /> Consult with expert
+                        </Button>
+                      )}
+                      <Link href={s.link} className="flex-1 sm:flex-initial">
+                        <Button className="w-full px-8 h-12 rounded-xl font-bold text-sm gap-2 group/btn shadow-lg shadow-primary/10">
+                          Explore service <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 </CardContent>
               </div>
@@ -542,6 +566,218 @@ export default function ServicesPage() {
         </div>
       )}
 
+      {/* Service Partner Registration Dialog */}
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent className="sm:max-w-[700px] rounded-3xl p-8 max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="mb-6">
+            <DialogTitle className="text-3xl font-headline font-bold">Service Partner Registration</DialogTitle>
+            <DialogDescription className="text-base">
+              Join India's most trusted real estate ecosystem. Please provide accurate business details for verification.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleRegisterSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="fullName" className="font-bold">Full Name</Label>
+                <Input id="fullName" placeholder="Enter your legal name" required className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="serviceType" className="font-bold">Primary Service</Label>
+                <Select required>
+                  <SelectTrigger className="rounded-xl h-12">
+                    <SelectValue placeholder="Select service" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl">
+                    {REGISTRATION_SERVICES.map(s => (
+                      <SelectItem key={s} value={s}>{s}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="font-bold">Email ID</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input id="email" type="email" placeholder="name@company.com" required className="rounded-xl h-12 pl-10" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone" className="font-bold">Phone Number</Label>
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input id="phone" type="tel" placeholder="+91 XXXXX XXXXX" required className="rounded-xl h-12 pl-10" />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4 p-4 bg-slate-50 rounded-2xl border">
+              <Label className="font-bold">Registration Type</Label>
+              <RadioGroup defaultValue="individual" className="flex gap-8" onValueChange={setRegType}>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="individual" id="individual" />
+                  <Label htmlFor="individual" className="cursor-pointer">Individual / Freelancer</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="organization" id="organization" />
+                  <Label htmlFor="organization" className="cursor-pointer">Organization / Company</Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            {regType === 'organization' && (
+              <div className="space-y-2 animate-in fade-in duration-300">
+                <Label htmlFor="companyName" className="font-bold">Company Name (as per GST)</Label>
+                <Input id="companyName" placeholder="Enter registered organization name" className="rounded-xl h-12" />
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="pan" className="font-bold">PAN Card</Label>
+                  <span className="text-[10px] text-green-600 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Auto-Verified</span>
+                </div>
+                <Input id="pan" placeholder="ABCDE1234F" required className="rounded-xl h-12 uppercase" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="aadhar" className="font-bold">Aadhar Card</Label>
+                  <span className="text-[10px] text-green-600 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Auto-Verified</span>
+                </div>
+                <Input id="aadhar" placeholder="XXXX XXXX XXXX" required className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="gst" className="font-bold">GST Number</Label>
+                <Input id="gst" placeholder="27XXXXX..." className="rounded-xl h-12 uppercase" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="experience" className="font-bold">Experience (Years)</Label>
+                <Input id="experience" type="number" placeholder="e.g. 5" required className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="customers" className="font-bold">Total Customers Served</Label>
+                <Input id="customers" type="number" placeholder="e.g. 1500" required className="rounded-xl h-12" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="about" className="font-bold">About Company / Professional Profile</Label>
+              <Textarea id="about" placeholder="Detail your core competencies and area of operations..." className="rounded-xl min-h-[100px] p-4" required />
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="callback" className="mt-1" />
+              <div className="grid gap-1.5 leading-none">
+                <label
+                  htmlFor="callback"
+                  className="text-sm font-bold leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                >
+                  Want us to call/connect you back?
+                </label>
+                <p className="text-xs text-muted-foreground">
+                  Get a callback from our customer service team.
+                </p>
+              </div>
+            </div>
+
+            <DialogFooter className="pt-4">
+              <Button type="submit" className="w-full h-14 rounded-xl text-lg font-bold shadow-xl shadow-primary/20">
+                Apply to Join Network
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Expert Consultation Dialog (For Rental Agreement & Others) */}
+      <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
+        <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-primary p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Headphones className="w-8 h-8 text-white" /> Legal Expert Consultation
+              </DialogTitle>
+              <DialogDescription className="text-white/80 text-base pt-2">
+                Speak with a verified Navneet Group Legal Panel advocate for expert vetting.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+                <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
+              </div>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">Rental Agreement Drafting</Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Slot</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Message / Requirement</Label>
+              <Textarea placeholder="Describe your property or specific clauses you need expert advice on..." className="rounded-xl min-h-[100px] p-4" required />
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="expert-consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="expert-consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to be contacted by an expert via call or email regarding Rental Agreement services.
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleExpertConsultSubmit}>
+                Submit Request
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Call to Action Section */}
       <div className="bg-slate-950 rounded-[3rem] p-12 md:p-20 text-white relative overflow-hidden mt-8">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/20 rounded-full -mr-48 -mt-48 blur-[100px] opacity-30" />
@@ -553,138 +789,12 @@ export default function ServicesPage() {
              Join India's most advanced property ecosystem. Reach millions of pre-qualified buyers and manage your operations with AI-driven lead intelligence.
            </p>
            
-           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="bg-primary hover:bg-primary/90 h-14 px-12 rounded-xl font-bold text-lg shadow-2xl transition-transform hover:scale-105">
-                Register as service provider
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[700px] rounded-3xl p-8 max-h-[90vh] overflow-y-auto">
-              <DialogHeader className="mb-6">
-                <DialogTitle className="text-3xl font-headline font-bold">Service Partner Registration</DialogTitle>
-                <DialogDescription className="text-base">
-                  Join India's most trusted real estate ecosystem. Please provide accurate business details for verification.
-                </DialogDescription>
-              </DialogHeader>
-              <form onSubmit={handleRegisterSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="fullName" className="font-bold">Full Name</Label>
-                    <Input id="fullName" placeholder="Enter your legal name" required className="rounded-xl h-12" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="serviceType" className="font-bold">Primary Service</Label>
-                    <Select required>
-                      <SelectTrigger className="rounded-xl h-12">
-                        <SelectValue placeholder="Select service" />
-                      </SelectTrigger>
-                      <SelectContent className="rounded-xl">
-                        {REGISTRATION_SERVICES.map(s => (
-                          <SelectItem key={s} value={s}>{s}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="font-bold">Email ID</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="email" type="email" placeholder="name@company.com" required className="rounded-xl h-12 pl-10" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone" className="font-bold">Phone Number</Label>
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input id="phone" type="tel" placeholder="+91 XXXXX XXXXX" required className="rounded-xl h-12 pl-10" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-4 p-4 bg-slate-50 rounded-2xl border">
-                  <Label className="font-bold">Registration Type</Label>
-                  <RadioGroup defaultValue="individual" className="flex gap-8" onValueChange={setRegType}>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="individual" id="individual" />
-                      <Label htmlFor="individual" className="cursor-pointer">Individual / Freelancer</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="organization" id="organization" />
-                      <Label htmlFor="organization" className="cursor-pointer">Organization / Company</Label>
-                    </div>
-                  </RadioGroup>
-                </div>
-
-                {regType === 'organization' && (
-                  <div className="space-y-2 animate-in fade-in duration-300">
-                    <Label htmlFor="companyName" className="font-bold">Company Name (as per GST)</Label>
-                    <Input id="companyName" placeholder="Enter registered organization name" className="rounded-xl h-12" />
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label htmlFor="pan" className="font-bold">PAN Card</Label>
-                      <span className="text-[10px] text-green-600 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Auto-Verified</span>
-                    </div>
-                    <Input id="pan" placeholder="ABCDE1234F" required className="rounded-xl h-12 uppercase" />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label htmlFor="aadhar" className="font-bold">Aadhar Card</Label>
-                      <span className="text-[10px] text-green-600 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Auto-Verified</span>
-                    </div>
-                    <Input id="aadhar" placeholder="XXXX XXXX XXXX" required className="rounded-xl h-12" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="gst" className="font-bold">GST Number</Label>
-                    <Input id="gst" placeholder="27XXXXX..." className="rounded-xl h-12 uppercase" />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="experience" className="font-bold">Experience (Years)</Label>
-                    <Input id="experience" type="number" placeholder="e.g. 5" required className="rounded-xl h-12" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="customers" className="font-bold">Total Customers Served</Label>
-                    <Input id="customers" type="number" placeholder="e.g. 1500" required className="rounded-xl h-12" />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="about" className="font-bold">About Company / Professional Profile</Label>
-                  <Textarea id="about" placeholder="Detail your core competencies and area of operations..." className="rounded-xl min-h-[100px] p-4" required />
-                </div>
-
-                <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                  <Checkbox id="callback" className="mt-1" />
-                  <div className="grid gap-1.5 leading-none">
-                    <label
-                      htmlFor="callback"
-                      className="text-sm font-bold leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
-                    >
-                      Want us to call/connect you back?
-                    </label>
-                    <p className="text-xs text-muted-foreground">
-                      Get a callback from our customer service team.
-                    </p>
-                  </div>
-                </div>
-
-                <DialogFooter className="pt-4">
-                  <Button type="submit" className="w-full h-14 rounded-xl text-lg font-bold shadow-xl shadow-primary/20">
-                    Apply to Join Network
-                  </Button>
-                </DialogFooter>
-              </form>
-            </DialogContent>
-           </Dialog>
+           <Button 
+             className="bg-primary hover:bg-primary/90 h-14 px-12 rounded-xl font-bold text-lg shadow-2xl transition-transform hover:scale-105"
+             onClick={() => setIsDialogOpen(true)}
+           >
+             Register as service provider
+           </Button>
         </div>
       </div>
     </div>
