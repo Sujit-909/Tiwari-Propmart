@@ -50,7 +50,9 @@ import {
   Info,
   TrendingUp,
   MessageSquare,
-  FileText
+  FileText,
+  MessageCircle,
+  ExternalLink
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -94,6 +96,123 @@ const PARTNERS = [
     services: ["Eco-friendly Packing", "House Shifting", "Pet Moving"],
     basePrice: "₹ 5,200",
     description: "Sustainable moving solutions using 100% recycled packaging materials."
+  },
+  {
+    id: 4,
+    name: "Classic Movers & Packers",
+    logo: "https://picsum.photos/seed/p4/100/100",
+    areas: ["Chennai", "Coimbatore", "Madurai"],
+    rating: 4.6,
+    reviews: 620,
+    experience: "10+ Years",
+    verified: true,
+    services: ["House Shifting", "Furniture Assembly"],
+    basePrice: "₹ 4,200",
+    description: "Traditional moving expertise with a focus on delicate item handling and south India reach."
+  },
+  {
+    id: 5,
+    name: "BlueSky Relocations",
+    logo: "https://picsum.photos/seed/p5/100/100",
+    areas: ["Kolkata", "Howrah", "Bhubaneswar"],
+    rating: 4.5,
+    reviews: 430,
+    experience: "6+ Years",
+    verified: true,
+    services: ["Local Shifting", "Packing Only"],
+    basePrice: "₹ 3,500",
+    description: "Affordable and efficient local shifting services across Eastern India."
+  },
+  {
+    id: 6,
+    name: "Metro Transit Hub",
+    logo: "https://picsum.photos/seed/p6/100/100",
+    areas: ["Ahmedabad", "Surat", "Vadodara"],
+    rating: 4.7,
+    reviews: 980,
+    experience: "9+ Years",
+    verified: true,
+    services: ["Office Relocation", "Warehouse Storage"],
+    basePrice: "₹ 6,000",
+    description: "Gujarat's leading commercial relocation expert with specialized moving equipment."
+  },
+  {
+    id: 7,
+    name: "Reliable Cargo India",
+    logo: "https://picsum.photos/seed/p7/100/100",
+    areas: ["Jaipur", "Jodhpur", "Udaipur"],
+    rating: 4.8,
+    reviews: 750,
+    experience: "11+ Years",
+    verified: true,
+    services: ["Interstate Shifting", "Car Transport"],
+    basePrice: "₹ 7,500",
+    description: "Extensive network for interstate moves with guaranteed delivery timelines."
+  },
+  {
+    id: 8,
+    name: "Smart Move Solutions",
+    logo: "https://picsum.photos/seed/p8/100/100",
+    areas: ["Chandigarh", "Ludhiana", "Amritsar"],
+    rating: 4.6,
+    reviews: 510,
+    experience: "7+ Years",
+    verified: true,
+    services: ["Home Shifting", "Packing Supplies"],
+    basePrice: "₹ 4,000",
+    description: "Tech-enabled moving with automated inventory tracking and digital billing."
+  },
+  {
+    id: 9,
+    name: "Elite Global Movers",
+    logo: "https://picsum.photos/seed/p9/100/100",
+    areas: ["Mumbai", "Delhi", "Bangalore"],
+    rating: 4.9,
+    reviews: 1560,
+    experience: "20+ Years",
+    verified: true,
+    services: ["International Shifting", "Luxury Handling"],
+    basePrice: "₹ 15,000",
+    description: "India's top-tier relocation company for international moves and ultra-luxury villas."
+  },
+  {
+    id: 10,
+    name: "Rapid Relocators",
+    logo: "https://picsum.photos/seed/p10/100/100",
+    areas: ["Pune", "Nashik", "Nagpur"],
+    rating: 4.4,
+    reviews: 320,
+    experience: "5+ Years",
+    verified: true,
+    services: ["Quick Move", "Labor Only"],
+    basePrice: "₹ 2,800",
+    description: "On-demand moving services for small apartments and bachelor pads."
+  },
+  {
+    id: 11,
+    name: "Heritage Cargo Services",
+    logo: "https://picsum.photos/seed/p11/100/100",
+    areas: ["Lucknow", "Kanpur", "Varanasi"],
+    rating: 4.7,
+    reviews: 890,
+    experience: "14+ Years",
+    verified: true,
+    services: ["House Shifting", "Antique Moving"],
+    basePrice: "₹ 4,800",
+    description: "Specialized in moving heavy wooden furniture and traditional Indian antiques."
+  },
+  {
+    id: 12,
+    name: "Zippy Shifting",
+    logo: "https://picsum.photos/seed/p12/100/100",
+    areas: ["Hyderabad", "Secunderabad", "Vizag"],
+    rating: 4.5,
+    reviews: 410,
+    experience: "4+ Years",
+    verified: true,
+    services: ["Flat Shifting", "Bike Transport"],
+    basePrice: "₹ 3,200",
+    description: "Fast-paced moving service catering to IT professionals in corporate hubs."
   }
 ];
 
@@ -265,9 +384,22 @@ export default function PackersMoversPage() {
                     {p.services.map(s => <Badge key={s} className="bg-slate-100 text-slate-600 border-none font-bold text-[9px] uppercase tracking-tighter">{s}</Badge>)}
                   </div>
                 </div>
-                <div className="p-8 pt-0 flex gap-3">
-                  <Button onClick={() => setView('quote')} className="flex-1 rounded-xl h-12 font-bold shadow-lg shadow-primary/10">Get Quote</Button>
-                  <Button variant="outline" className="flex-1 rounded-xl h-12 font-bold border-slate-200">Call Now</Button>
+                
+                <div className="px-8 pb-8 pt-0 space-y-4">
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="icon" className="rounded-xl h-12 w-12 border-emerald-100 text-emerald-600 hover:bg-emerald-50" title="WhatsApp Chat">
+                      <MessageCircle className="w-5 h-5 fill-emerald-600/10" />
+                    </Button>
+                    <Button variant="outline" size="icon" className="rounded-xl h-12 w-12 border-primary/10 text-primary hover:bg-primary/5" title="Call Partner">
+                      <Phone className="w-5 h-5" />
+                    </Button>
+                    <Button className="flex-1 rounded-xl h-12 font-bold shadow-lg shadow-primary/10" onClick={() => setView('quote')}>
+                      Get Quote
+                    </Button>
+                  </div>
+                  <Button variant="ghost" className="w-full text-xs font-bold text-slate-400 hover:text-primary gap-2 h-10 rounded-lg">
+                    Know Company Profile <ExternalLink className="w-3 h-3" />
+                  </Button>
                 </div>
               </Card>
             ))}
