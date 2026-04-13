@@ -51,7 +51,9 @@ import {
   LayoutGrid,
   Quote,
   Zap,
-  HardHat
+  HardHat,
+  Maximize,
+  Image as ImageIcon
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -78,11 +80,11 @@ const DESIGNERS = [
     verified: true,
     styles: ["Modern", "Minimalist"],
     projects: [
-      "https://picsum.photos/seed/dp1/400/300",
-      "https://picsum.photos/seed/dp2/400/300",
-      "https://picsum.photos/seed/dp3/400/300"
+      "https://picsum.photos/seed/dp1/800/600",
+      "https://picsum.photos/seed/dp2/800/600",
+      "https://picsum.photos/seed/dp3/800/600"
     ],
-    description: "Specialized in creating high-end, functional spaces that blend aesthetics with ergonomics."
+    description: "Specialized in creating high-end, functional spaces that blend aesthetics with ergonomics. Our team of 25+ designers ensures each project is a unique masterpiece."
   },
   {
     id: 2,
@@ -97,11 +99,11 @@ const DESIGNERS = [
     verified: true,
     styles: ["Scandinavian", "Eco-friendly"],
     projects: [
-      "https://picsum.photos/seed/dp4/400/300",
-      "https://picsum.photos/seed/dp5/400/300",
-      "https://picsum.photos/seed/dp6/400/300"
+      "https://picsum.photos/seed/dp4/800/600",
+      "https://picsum.photos/seed/dp5/800/600",
+      "https://picsum.photos/seed/dp6/800/600"
     ],
-    description: "Affordable luxury designs for urban apartments focusing on light and space."
+    description: "Affordable luxury designs for urban apartments focusing on light and space. We prioritize sustainable materials without compromising on style."
   },
   {
     id: 3,
@@ -116,11 +118,11 @@ const DESIGNERS = [
     verified: true,
     styles: ["Traditional", "Luxury"],
     projects: [
-      "https://picsum.photos/seed/dp7/400/300",
-      "https://picsum.photos/seed/dp8/400/300",
-      "https://picsum.photos/seed/dp9/400/300"
+      "https://picsum.photos/seed/dp7/800/600",
+      "https://picsum.photos/seed/dp8/800/600",
+      "https://picsum.photos/seed/dp9/800/600"
     ],
-    description: "Bringing timeless elegance to modern bungalows and independent floors."
+    description: "Bringing timeless elegance to modern bungalows and independent floors. We specialize in intricate woodwork and traditional Indian aesthetics."
   },
   {
     id: 4,
@@ -135,16 +137,17 @@ const DESIGNERS = [
     verified: true,
     styles: ["Industrial", "Modern"],
     projects: [
-      "https://picsum.photos/seed/dp10/400/300",
-      "https://picsum.photos/seed/dp11/400/300",
-      "https://picsum.photos/seed/dp12/400/300"
+      "https://picsum.photos/seed/dp10/800/600",
+      "https://picsum.photos/seed/dp11/800/600",
+      "https://picsum.photos/seed/dp12/800/600"
     ],
-    description: "Cutting-edge architectural design for commercial spaces and modern studios."
+    description: "Cutting-edge architectural design for commercial spaces and modern studios. Known for using raw materials and bold structural elements."
   }
 ];
 
 const TESTIMONIALS = [
   {
+    id: 1,
     name: "Sunita Reddy",
     location: "Hyderabad",
     text: "The 3D visualizations were so accurate. The final outcome was exactly like the renders. Professional team and timely delivery.",
@@ -153,12 +156,22 @@ const TESTIMONIALS = [
     photo: "https://picsum.photos/seed/u1/100/100"
   },
   {
+    id: 2,
     name: "Karan Johar",
     location: "Mumbai",
     text: "Canvas Interiors transformed our 4BHK into a luxury oasis. Their attention to detail in material selection is unmatched.",
     rating: 5,
     designer: "Canvas Interiors",
     photo: "https://picsum.photos/seed/u2/100/100"
+  },
+  {
+    id: 3,
+    name: "Meera Malhotra",
+    location: "Bangalore",
+    text: "Urban Nest Studios did a fantastic job with our modular kitchen. Space optimization was key and they delivered beyond expectations.",
+    rating: 4,
+    designer: "Urban Nest Studios",
+    photo: "https://picsum.photos/seed/u3/100/100"
   }
 ];
 
@@ -166,6 +179,7 @@ export default function InteriorDesignPage() {
   const [view, setView] = useState<'marketplace' | 'quote'>('marketplace');
   const [searchCity, setSearchCity] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
+  const [activeStyle, setActiveStyle] = useState('all');
   const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
   const [selectedDesigner, setSelectedDesigner] = useState<typeof DESIGNERS[0] | null>(null);
 
@@ -173,9 +187,10 @@ export default function InteriorDesignPage() {
     return DESIGNERS.filter(d => {
       const cityMatch = !searchCity || d.areas.some(a => a.toLowerCase().includes(searchCity.toLowerCase()));
       const categoryMatch = activeCategory === 'all' || d.specialization.toLowerCase().includes(activeCategory.toLowerCase());
-      return cityMatch && categoryMatch;
+      const styleMatch = activeStyle === 'all' || d.styles.some(s => s.toLowerCase() === activeStyle.toLowerCase());
+      return cityMatch && categoryMatch && styleMatch;
     });
-  }, [searchCity, activeCategory]);
+  }, [searchCity, activeCategory, activeStyle]);
 
   const handleQuoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -199,12 +214,17 @@ export default function InteriorDesignPage() {
       {view === 'marketplace' ? (
         <div className="animate-in fade-in duration-700">
           {/* Landing Section */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 relative">
+            <div className="absolute top-0 right-0 hidden lg:block">
+               <Badge className="bg-primary text-white border-none py-2 px-6 rounded-2xl animate-pulse shadow-xl">
+                  Offer: Get 10% Discount on Furniture!
+               </Badge>
+            </div>
             <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
                Visual Design Intelligence
             </Badge>
             <h1 className="text-5xl md:text-6xl font-black font-headline mb-4 text-slate-900 tracking-tight">
-              Transform Your Space with <span className="text-primary">Expert Designers</span>
+              Transform Your Space with <span className="text-primary">Expert Interior Designers</span>
             </h1>
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light leading-relaxed">
               Modern, customized, and budget-friendly interior solutions powered by India's top design talent and AI concepts.
@@ -212,9 +232,9 @@ export default function InteriorDesignPage() {
             
             <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
               {[
-                { label: "Projects Done", val: "5000+", icon: LayoutGrid },
+                { label: "Projects Completed", val: "5000+", icon: LayoutGrid },
                 { label: "Expert Designers", val: "200+", icon: Users },
-                { label: "Avg. Rating", val: "4.7★", icon: Star },
+                { label: "Avg. Client Rating", val: "4.7★", icon: Star },
                 { label: "Verified Partners", val: "100%", icon: ShieldCheck }
               ].map((stat, i) => (
                 <div key={i} className="flex flex-col items-center">
@@ -265,22 +285,59 @@ export default function InteriorDesignPage() {
           </div>
 
           {/* Search & Filters */}
-          <div className="mb-12 bg-white p-8 rounded-[3rem] shadow-xl border flex flex-col lg:flex-row gap-8 items-center">
-            <div className="flex-1 w-full relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
-              <Input 
-                placeholder="Search by city (e.g. Mumbai, Bangalore)..." 
-                className="pl-12 h-14 rounded-2xl border-none bg-slate-50 font-medium text-lg"
-                value={searchCity}
-                onChange={(e) => setSearchCity(e.target.value)}
-              />
+          <div className="mb-12 bg-white p-10 rounded-[3rem] shadow-xl border space-y-8">
+            <div className="flex flex-col lg:flex-row gap-8 items-center">
+              <div className="flex-1 w-full relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+                <Input 
+                  placeholder="Search by city (e.g. Mumbai, Bangalore)..." 
+                  className="pl-12 h-14 rounded-2xl border-none bg-slate-50 font-medium text-lg"
+                  value={searchCity}
+                  onChange={(e) => setSearchCity(e.target.value)}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto">
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Design Style</Label>
+                  <Select value={activeStyle} onValueChange={setActiveStyle}>
+                    <SelectTrigger className="h-14 rounded-2xl bg-slate-50 border-none font-bold">
+                      <SelectValue placeholder="Style" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Styles</SelectItem>
+                      <SelectItem value="modern">Modern</SelectItem>
+                      <SelectItem value="minimalist">Minimalist</SelectItem>
+                      <SelectItem value="traditional">Traditional</SelectItem>
+                      <SelectItem value="luxury">Luxury</SelectItem>
+                      <SelectItem value="scandinavian">Scandinavian</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Experience</Label>
+                  <Select defaultValue="all">
+                    <SelectTrigger className="h-14 rounded-2xl bg-slate-50 border-none font-bold">
+                      <SelectValue placeholder="Experience" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Any Experience</SelectItem>
+                      <SelectItem value="5">5+ Years</SelectItem>
+                      <SelectItem value="10">10+ Years</SelectItem>
+                      <SelectItem value="15">15+ Years</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
             </div>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4 pt-4 border-t border-slate-50">
                <Badge className="bg-emerald-50 text-emerald-700 border-none px-4 py-2 rounded-full font-bold">
-                  <Check className="w-3.5 h-3.5 mr-2" /> Verified Designers
+                  <Check className="w-3.5 h-3.5 mr-2" /> Verified Only
                </Badge>
                <Badge variant="outline" className="px-4 py-2 rounded-full font-bold border-primary/20 bg-primary/5 text-primary">
                   <Star className="w-3.5 h-3.5 mr-2" /> 4.5+ Rated
+               </Badge>
+               <Badge variant="outline" className="px-4 py-2 rounded-full font-bold border-slate-200 bg-slate-50 text-slate-600">
+                  <ImageIcon className="w-3.5 h-3.5 mr-2" /> Portfolios Available
                </Badge>
             </div>
           </div>
@@ -296,6 +353,11 @@ export default function InteriorDesignPage() {
                     <Badge className="bg-white/90 backdrop-blur-md text-primary border-none px-4 py-1.5 rounded-full font-bold shadow-lg text-[10px] uppercase tracking-wider">
                        {d.specialization}
                     </Badge>
+                  </div>
+                  <div className="absolute bottom-6 right-6">
+                    <div className="bg-slate-900/80 backdrop-blur-md text-white px-3 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5">
+                      <ImageIcon className="w-3 h-3" /> {d.projects.length} Photos
+                    </div>
                   </div>
                 </div>
 
@@ -413,6 +475,14 @@ export default function InteriorDesignPage() {
                                     </div>
                                   </div>
                                 </Card>
+
+                                <Card className="bg-slate-900 p-8 rounded-[2.5rem] text-white space-y-4">
+                                   <div className="flex items-center gap-3">
+                                      <ShieldCheck className="w-6 h-6 text-accent" />
+                                      <h5 className="font-bold">Project Guarantee</h5>
+                                   </div>
+                                   <p className="text-xs text-slate-400 leading-relaxed">All projects via Navneet Group include professional quality audits and payment escrow protection.</p>
+                                </Card>
                               </div>
                             </div>
                           </div>
@@ -441,9 +511,9 @@ export default function InteriorDesignPage() {
               <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-6" />
             </div>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {TESTIMONIALS.map((t, i) => (
-                <Card key={i} className="border-none shadow-2xl rounded-[3rem] bg-white overflow-hidden group hover:-translate-y-2 transition-all duration-500">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {TESTIMONIALS.map((t) => (
+                <Card key={t.id} className="border-none shadow-2xl rounded-[3rem] bg-white overflow-hidden group hover:-translate-y-2 transition-all duration-500">
                   <div className="p-10 space-y-8 flex flex-col h-full">
                     <div className="flex justify-between items-start">
                       <div className="flex gap-1">
@@ -552,7 +622,7 @@ export default function InteriorDesignPage() {
         </div>
       )}
 
-      {/* Synchronized Service Expert Consultation Dialog */}
+      {/* Expert Consultation Dialog */}
       <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="bg-primary p-8 text-white">
