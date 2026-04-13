@@ -60,7 +60,8 @@ import {
   Mail,
   Headphones,
   Clock,
-  User
+  User,
+  MessageCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -301,6 +302,7 @@ const ALL_SERVICES = [
     verifiedProviders: 540,
     satisfiedCustomers: "15,400+",
     yearlyGrowth: "28%",
+    showExpertConsult: true,
     aspects: ["Full-home deep clean", "Move-in/out sanitization", "Pest control", "Eco-friendly materials"]
   },
   {
@@ -316,6 +318,7 @@ const ALL_SERVICES = [
     verifiedProviders: 540,
     satisfiedCustomers: "15,400+",
     yearlyGrowth: "28%",
+    showExpertConsult: true,
     aspects: ["AI design concepts", "Budget-specific plans", "Verified contractors", "Post-renovation audit"]
   },
   {
