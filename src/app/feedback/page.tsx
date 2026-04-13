@@ -32,6 +32,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const SERVICE_TYPES = [
   "Packers & Movers",

@@ -23,7 +23,8 @@ import {
   UserCheck,
   ShieldCheck,
   Zap,
-  Loader2
+  Loader2,
+  Phone
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
@@ -372,7 +373,7 @@ export default function GrievancePage() {
               <TrendingUp className="w-12 h-12 text-primary" />
             </div>
             <div className="flex-1 text-center md:text-left space-y-4">
-              <h3 className="text-4xl font-black font-headline tracking-tight">Need Urgent Assistance?</h3>
+              h3 className="text-4xl font-black font-headline tracking-tight">Need Urgent Assistance?</h3>
               <p className="text-slate-400 text-lg font-light leading-relaxed max-w-2xl">
                 If your booking is within the next 24 hours and you face critical issues, use our priority hotline.
               </p>
