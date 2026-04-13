@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -376,6 +375,7 @@ const ALL_SERVICES = [
     verifiedProviders: 10,
     satisfiedCustomers: "98% Resolution",
     yearlyGrowth: "40% Reduced Complaints",
+    hideExpertBadges: true,
     aspects: ["Ticket raising system", "Real-time tracking", "Dedicated SLAs", "Dispute mediation"]
   },
   {
