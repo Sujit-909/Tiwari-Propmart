@@ -11,6 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Textarea } from '@/components/ui/textarea';
 import { 
   Accordion,
   AccordionItem,
@@ -49,7 +50,9 @@ import {
   AlertTriangle,
   UserPlus,
   MessageSquare,
-  Headphones
+  Headphones,
+  Calendar,
+  User
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -188,7 +191,7 @@ export default function HomeInsurancePage() {
   const handleCallbackRequest = () => {
     toast({
       title: "Callback Request Received",
-      description: "A Navneet Insurance Expert will call you within 15 minutes.",
+      description: "A Navneet Insurance Expert will call you within the requested time slot.",
     });
     setIsContactDialogOpen(false);
   };
@@ -212,48 +215,13 @@ export default function HomeInsurancePage() {
               >
                 Get Professional Quote <ArrowRight className="w-6 h-6 ml-2" />
               </Button>
-              <Dialog open={isContactDialogOpen} onOpenChange={setIsContactDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button 
-                    variant="outline"
-                    className="h-16 px-12 rounded-2xl text-xl font-black border-2 border-primary/20 text-primary hover:bg-primary/5"
-                  >
-                    Consult with Expert <Phone className="w-6 h-6 ml-2" />
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-md rounded-[2.5rem] p-10">
-                  <DialogHeader>
-                    <DialogTitle className="text-3xl font-black flex items-center gap-3">
-                      <Headphones className="w-8 h-8 text-primary" /> Talk to Advisor
-                    </DialogTitle>
-                    <DialogDescription className="text-base pt-2">
-                      Get expert guidance on complex property risks and custom coverage.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="space-y-6 mt-6">
-                    <div className="space-y-2">
-                      <Label className="font-bold">Full Name</Label>
-                      <Input placeholder="Enter your name" className="rounded-xl h-12" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="font-bold">Mobile Number</Label>
-                      <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
-                    </div>
-                    <div className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                      <div className="space-y-0.5">
-                        <Label className="font-black text-xs text-primary uppercase">Urgent Response</Label>
-                        <p className="text-[10px] text-slate-500">Call me within 15 minutes</p>
-                      </div>
-                      <Switch />
-                    </div>
-                  </div>
-                  <DialogFooter className="mt-8">
-                    <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={handleCallbackRequest}>
-                      Request Priority Callback
-                    </Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
+              <Button 
+                variant="outline"
+                className="h-16 px-12 rounded-2xl text-xl font-black border-2 border-primary/20 text-primary hover:bg-primary/5"
+                onClick={() => setIsContactDialogOpen(true)}
+              >
+                Consult with Expert <Phone className="w-6 h-6 ml-2" />
+              </Button>
             </div>
           </div>
 
@@ -698,38 +666,94 @@ export default function HomeInsurancePage() {
 
       {/* Global Contact Agent Dialog */}
       <Dialog open={isContactDialogOpen} onOpenChange={setIsContactDialogOpen}>
-        <DialogContent className="max-w-md rounded-[2.5rem] p-10">
-          <DialogHeader>
-            <DialogTitle className="text-3xl font-black flex items-center gap-3">
-              <Headphones className="w-8 h-8 text-primary" /> Contact Agent
-            </DialogTitle>
-            <DialogDescription className="text-base pt-2">
-              Speak with a verified Navneet Group Insurance Specialist for expert advice.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-6 mt-6">
-            <div className="space-y-2">
-              <Label className="font-bold">Full Name</Label>
-              <Input placeholder="Enter your name" className="rounded-xl h-12" />
-            </div>
-            <div className="space-y-2">
-              <Label className="font-bold">Mobile Number</Label>
-              <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
-            </div>
-            <div className="p-4 bg-slate-50 rounded-2xl border flex items-center gap-4">
-              <MessageSquare className="w-5 h-5 text-primary" />
-              <div>
-                <p className="text-xs font-bold">Direct WhatsApp</p>
-                <p className="text-[10px] text-muted-foreground">Chat with an expert instantly</p>
+        <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-primary p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Headphones className="w-8 h-8 text-white" /> Contact Advisor
+              </DialogTitle>
+              <DialogDescription className="text-white/80 text-base pt-2">
+                Speak with a verified Navneet Group Insurance Specialist for expert advice.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            {/* Service Identifier */}
+            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+                <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
               </div>
-              <Button variant="ghost" size="sm" className="ml-auto text-primary font-bold">Chat Now</Button>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">Home Insurance Solutions</Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Time</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Message / Requirement</Label>
+              <Textarea placeholder="Tell us about your property or specific insurance needs..." className="rounded-xl min-h-[100px] p-4" required />
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to be contacted by an agent via call, SMS, or email regarding Home Insurance Solutions.
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleCallbackRequest}>
+                Submit Request
+              </Button>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-primary border-primary/20">
+                  <Phone className="w-4 h-4" /> Call Now
+                </Button>
+                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-emerald-600 border-emerald-100 bg-emerald-50">
+                  <MessageSquare className="w-4 h-4" /> Chat Now
+                </Button>
+              </div>
             </div>
           </div>
-          <DialogFooter className="mt-8">
-            <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={handleCallbackRequest}>
-              Request Priority Callback
-            </Button>
-          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
