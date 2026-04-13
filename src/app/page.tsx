@@ -1,9 +1,30 @@
 
+"use client";
+
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
 import { 
   Search, 
   MapPin, 
@@ -23,12 +44,29 @@ import {
   Globe,
   MessageSquare,
   Video,
-  CheckCircle
+  CheckCircle,
+  Headphones,
+  User,
+  Mail,
+  Phone,
+  Clock,
+  MessageCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { toast } from '@/hooks/use-toast';
 
 export default function LandingPage() {
+  const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
+
+  const handleContactSubmit = () => {
+    toast({
+      title: "Request Received",
+      description: "A Navneet Group specialist will contact you shortly regarding your selected service.",
+    });
+    setIsContactDialogOpen(false);
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
@@ -69,7 +107,25 @@ export default function LandingPage() {
                 </div>
               </Tabs>
             </div>
-            <p className="mt-6 text-white/60 text-sm flex items-center justify-center gap-2">
+            
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => setIsContactDialogOpen(true)}
+                className="h-14 px-8 rounded-2xl font-black text-lg bg-accent hover:bg-accent/90 shadow-2xl shadow-accent/20"
+              >
+                <Headphones className="w-5 h-5 mr-2" /> Talk to Advisor
+              </Button>
+              <Link href="/services">
+                <Button 
+                  variant="outline"
+                  className="h-14 px-8 rounded-2xl font-black text-lg border-2 border-white/20 text-white hover:bg-white/10"
+                >
+                  Explore Ecosystem
+                </Button>
+              </Link>
+            </div>
+
+            <p className="mt-8 text-white/60 text-sm flex items-center justify-center gap-2">
                <ShieldCheck className="w-4 h-4 text-accent" /> 100% RERA Verified & Authentic Listings
             </p>
           </div>
@@ -232,14 +288,106 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Positioning Statement */}
-      <section className="py-24 bg-accent text-white">
-        <div className="container px-4 text-center">
-          <p className="text-3xl md:text-4xl font-headline font-bold max-w-5xl mx-auto leading-tight italic">
-            "Navneet Group is committed to transforming real estate through innovation, trust, and intelligence—delivering a smarter, safer, and more transparent property experience for every user."
-          </p>
-        </div>
-      </section>
+      {/* Global Contact Advisor Dialog */}
+      <Dialog open={isContactDialogOpen} onOpenChange={setIsContactDialogOpen}>
+        <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-primary p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Headphones className="w-8 h-8 text-white" /> Contact Advisor
+              </DialogTitle>
+              <DialogDescription className="text-white/80 text-base pt-2">
+                Get expert guidance from the Navneet Group ecosystem. Our specialists are here to assist you.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2 uppercase tracking-widest text-[10px] text-muted-foreground">Select Required Service</Label>
+              <Select defaultValue="all">
+                <SelectTrigger className="h-14 rounded-2xl border-2">
+                  <SelectValue placeholder="Select Service" />
+                </SelectTrigger>
+                <SelectContent className="rounded-2xl">
+                  <SelectItem value="all">All Services Inquiry</SelectItem>
+                  <SelectItem value="registration">Registration & Legal</SelectItem>
+                  <SelectItem value="rent">For Rent Assistance</SelectItem>
+                  <SelectItem value="sell">For Sale Assistance</SelectItem>
+                  <SelectItem value="agent">Agent Registration</SelectItem>
+                  <SelectItem value="partner">Partner Program</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                <Input placeholder="Your legal name" className="rounded-xl h-12" required />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Time</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl border-2">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl">
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><MessageSquare className="w-3.5 h-3.5" /> Message / Requirement</Label>
+              <Textarea placeholder="Tell us about your specific property or business requirement..." className="rounded-xl min-h-[100px] p-4 border-2" required />
+            </div>
+
+            <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <Checkbox id="consent" className="mt-1" required />
+              <div className="grid gap-1 leading-none">
+                <label
+                  htmlFor="consent"
+                  className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                >
+                  I agree to be contacted by an agent via call, SMS, or email regarding the requested service from Navneet Group.
+                </label>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleContactSubmit}>
+                Submit Request
+              </Button>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-primary border-primary/20">
+                  <Phone className="w-4 h-4" /> Call Now
+                </Button>
+                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-emerald-600 border-emerald-100 bg-emerald-50">
+                  <MessageCircle className="w-4 h-4" /> Chat Now
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Footer */}
       <footer className="bg-slate-950 text-white py-24">
