@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -372,10 +373,10 @@ const ALL_SERVICES = [
     image: "https://picsum.photos/seed/support/800/600",
     imageHint: "customer support",
     link: "/grievance",
-    verifiedProviders: 10,
+    verifiedProviders: 0,
+    hideExpertBadges: true,
     satisfiedCustomers: "98% Resolution",
     yearlyGrowth: "40% Reduced Complaints",
-    hideExpertBadges: true,
     aspects: ["Ticket raising system", "Real-time tracking", "Dedicated SLAs", "Dispute mediation"]
   },
   {
@@ -387,8 +388,11 @@ const ALL_SERVICES = [
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/feedback/800/600",
     imageHint: "feedback stars",
-    link: "#",
-    verifiedProviders: 15,
+    link: "/feedback",
+    verifiedProviders: 0,
+    hideExpertBadges: true,
+    satisfiedCustomers: "15,000+ Received",
+    yearlyGrowth: "25% Growth",
     aspects: ["Rating & reviews", "Verified user data", "Public leaderboards", "Direct feedback channel"]
   }
 ];
