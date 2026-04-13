@@ -297,7 +297,7 @@ const ALL_SERVICES = [
     color: "bg-yellow-50 text-yellow-600",
     image: "https://picsum.photos/seed/cleaning/800/600",
     imageHint: "clean interior",
-    link: "#",
+    link: "/home-cleaning",
     verifiedProviders: 540,
     satisfiedCustomers: "15,400+",
     yearlyGrowth: "28%",
@@ -711,7 +711,7 @@ export default function ServicesPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Expert Consultation Dialog (For Rental Agreement & Others) */}
+      {/* Expert Consultation Dialog */}
       <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="bg-primary p-8 text-white">
@@ -769,7 +769,7 @@ export default function ServicesPage() {
             </div>
 
             <div className="space-y-2">
-              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Message / Requirement</Label>
+              <Label className="font-bold flex items-center gap-2"><MessageSquareText className="w-3.5 h-3.5" /> Message / Requirement</Label>
               <Textarea placeholder="Describe your specific requirements or any questions you have for our expert..." className="rounded-xl min-h-[100px] p-4" required />
             </div>
 
