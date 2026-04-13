@@ -456,7 +456,7 @@ export default function ServicesPage() {
                 <button 
                   key={cat.id} 
                   onClick={() => setActiveTab(cat.id)}
-                  className={`w-full text-left px-5 py-4 rounded-2xl transition-all flex items-center gap-4 font-bold text-sm mb-2 ${activeTab === link.id || (activeTab === 'all' && cat.id === 'all') ? 'bg-primary text-white shadow-xl' : 'hover:bg-slate-100 text-slate-600'}`}
+                  className={`w-full text-left px-5 py-4 rounded-2xl transition-all flex items-center gap-4 font-bold text-sm mb-2 ${activeTab === cat.id ? 'bg-primary text-white shadow-xl' : 'hover:bg-slate-100 text-slate-600'}`}
                 >
                   <cat.icon className={`w-5 h-5 ${activeTab === cat.id ? 'text-white' : 'text-primary'}`} />
                   {cat.label}
