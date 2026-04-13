@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { User, Menu, PlusCircle, Sparkles } from 'lucide-react';
+import { User, Menu, PlusCircle, Sparkles, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import {
   DropdownMenu,
@@ -42,14 +42,33 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-8 text-sm font-bold tracking-wider">
-          <Link href="/search" className="hover:text-primary transition-colors">Buy/Rent</Link>
-          <Link href="/new-projects" className="hover:text-primary transition-colors">Projects</Link>
+        <div className="hidden lg:flex items-center gap-6 text-[11px] font-black uppercase tracking-[0.15em]">
+          <Link href="/search?type=buy" className="hover:text-primary transition-colors">For Buyers</Link>
+          <Link href="/search?type=rent" className="hover:text-primary transition-colors">For Tenants</Link>
+          
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors outline-none">
+              For Sellers <ChevronDown className="w-3 h-3" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-48 p-2 rounded-2xl shadow-2xl border-none">
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
+                <Link href="/post?as=developer">Developer</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
+                <Link href="/post?as=agent">Agent</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
+                <Link href="/post?as=owner">Owner</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link>
           <Link href="/agents" className="hover:text-primary transition-colors">Experts</Link>
-          <Link href="/loan-assistance" className="hover:text-primary transition-colors">Loans</Link>
+          <Link href="/loan-assistance" className="hover:text-primary transition-colors">Hotlist</Link>
           <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
           <Link href="/insights" className="hover:text-primary transition-colors">Insights</Link>
-          <Link href="/ai-valuation" className="text-primary font-black hover:opacity-80 transition-opacity">
+          <Link href="/ai-valuation" className="text-primary font-black hover:opacity-80 transition-opacity border-b-2 border-primary/20">
             AI valuation
           </Link>
         </div>
