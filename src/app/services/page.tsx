@@ -199,10 +199,11 @@ const ALL_SERVICES = [
     color: "bg-slate-50 text-slate-600",
     image: "https://picsum.photos/seed/construction/800/600",
     imageHint: "construction site",
-    link: "#",
+    link: "/home-construction",
     verifiedProviders: 540,
     satisfiedCustomers: "15,400+",
     yearlyGrowth: "28%",
+    showExpertConsult: true,
     aspects: ["Vastu consulting", "Budget estimation", "Verified contractors", "Quality audits"]
   },
   {
