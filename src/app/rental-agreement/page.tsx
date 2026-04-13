@@ -43,7 +43,8 @@ import {
   Trash2,
   Download,
   Eye,
-  CreditCard
+  CreditCard,
+  CheckCircle2
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import Image from 'next/image';
@@ -308,8 +309,8 @@ export default function RentalAgreementPage() {
                             id={`clause-${i}`} 
                             checked={formData.clauses.includes(clause)} 
                             onCheckedChange={(checked) => {
-                              if (checked) setFormData(p => ({...prev, clauses: [...p.clauses, clause]}));
-                              else setFormData(p => ({...prev, clauses: p.clauses.filter(c => c !== clause)}));
+                              if (checked) setFormData(prev => ({...prev, clauses: [...prev.clauses, clause]}));
+                              else setFormData(prev => ({...prev, clauses: prev.clauses.filter(c => c !== clause)}));
                             }}
                           />
                           <Label htmlFor={`clause-${i}`} className="text-xs leading-relaxed cursor-pointer font-medium">{clause}</Label>
