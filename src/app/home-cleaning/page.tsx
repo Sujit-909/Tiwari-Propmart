@@ -54,20 +54,21 @@ import {
   User,
   CreditCard,
   Check,
-  Plus
+  Plus,
+  Quote
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
 
 const CATEGORIES = [
-  { id: 'deep', label: 'Deep Cleaning', icon: Sparkles },
-  { id: 'sofa', label: 'Sofa/Carpet', icon: Droplets },
-  { id: 'bathroom', label: 'Bathroom', icon: Droplets },
-  { id: 'kitchen', label: 'Kitchen', icon: Wind },
-  { id: 'electrician', label: 'Electrician', icon: Zap },
-  { id: 'plumber', label: 'Plumber', icon: Wrench },
-  { id: 'ac', label: 'AC Repair', icon: Wind },
-  { id: 'carpentry', label: 'Carpentry', icon: Hammer }
+  { id: 'deep', label: 'Deep Cleaning', icon: Sparkles, basePrice: 1499 },
+  { id: 'sofa', label: 'Sofa/Carpet', icon: Droplets, basePrice: 799 },
+  { id: 'bathroom', label: 'Bathroom', icon: Droplets, basePrice: 499 },
+  { id: 'kitchen', label: 'Kitchen', icon: Wind, basePrice: 899 },
+  { id: 'electrician', label: 'Electrician', icon: Zap, basePrice: 299 },
+  { id: 'plumber', label: 'Plumber', icon: Wrench, basePrice: 299 },
+  { id: 'ac', label: 'AC Repair', icon: Wind, basePrice: 499 },
+  { id: 'carpentry', label: 'Carpentry', icon: Hammer, basePrice: 399 }
 ];
 
 const PROVIDERS = [
@@ -143,6 +144,39 @@ const PROVIDERS = [
   }
 ];
 
+const TESTIMONIALS = [
+  {
+    id: 1,
+    name: "Sanjana Rao",
+    location: "Indiranagar, Bangalore",
+    text: "The deep cleaning was incredible. They even reached spots I didn't know existed. Very professional and polite crew.",
+    rating: 5,
+    service: "Full Home Deep Cleaning",
+    date: "2 days ago",
+    photo: "https://picsum.photos/seed/u1/100/100"
+  },
+  {
+    id: 2,
+    name: "Amitabh K.",
+    location: "Powai, Mumbai",
+    text: "Had a plumbing emergency on a Sunday. Expert Maintenance Hub sent someone within 2 hours. Pricing was transparent and fixed.",
+    rating: 5,
+    service: "Emergency Plumbing",
+    date: "1 week ago",
+    photo: "https://picsum.photos/seed/u2/100/100"
+  },
+  {
+    id: 3,
+    name: "Priya Sharma",
+    location: "Gurgaon, Sector 45",
+    text: "Used their AC repair service. The technician was certified and explained everything clearly. Great experience!",
+    rating: 4,
+    service: "AC Servicing",
+    date: "3 days ago",
+    photo: "https://picsum.photos/seed/u3/100/100"
+  }
+];
+
 export default function HomeCleaningPage() {
   const [view, setView] = useState<'marketplace' | 'booking' | 'confirmation'>('marketplace');
   const [activeCategory, setActiveCategory] = useState('all');
@@ -152,25 +186,54 @@ export default function HomeCleaningPage() {
   const [selectedProvider, setSelectedProvider] = useState<typeof PROVIDERS[0] | null>(null);
 
   const [bookingData, setBookingData] = useState({
-    service: 'Deep Cleaning',
+    services: ['Deep Cleaning'],
     size: '2BHK',
     date: '',
     time: '',
     address: '',
     name: '',
     mobile: '',
-    email: ''
+    email: '',
+    consent: false
   });
 
   const estimatedCost = useMemo(() => {
-    const basePrices: Record<string, number> = {
-      '1BHK': 1499,
-      '2BHK': 2499,
-      '3BHK': 3499,
-      'Villa': 5999
+    let total = 0;
+    
+    // Base prices from selected services
+    bookingData.services.forEach(serviceLabel => {
+      const cat = CATEGORIES.find(c => c.label === serviceLabel);
+      if (cat) total += cat.basePrice;
+    });
+
+    // Multiplier for property size
+    const sizeMultiplier: Record<string, number> = {
+      '1BHK': 1,
+      '2BHK': 1.5,
+      '3BHK': 2,
+      'Villa': 3.5
     };
-    return basePrices[bookingData.size] || 1499;
-  }, [bookingData.size]);
+    
+    const multiplier = sizeMultiplier[bookingData.size] || 1;
+    
+    // Apply multiplier only to cleaning services, maintenance is usually fixed
+    const cleaningLabels = ['Deep Cleaning', 'Kitchen', 'Bathroom', 'Sofa/Carpet'];
+    let cleaningCost = 0;
+    let maintenanceCost = 0;
+
+    bookingData.services.forEach(serviceLabel => {
+      const cat = CATEGORIES.find(c => c.label === serviceLabel);
+      if (cat) {
+        if (cleaningLabels.includes(serviceLabel)) {
+          cleaningCost += cat.basePrice;
+        } else {
+          maintenanceCost += cat.basePrice;
+        }
+      }
+    });
+
+    return Math.round((cleaningCost * multiplier) + maintenanceCost);
+  }, [bookingData.services, bookingData.size]);
 
   const filteredProviders = useMemo(() => {
     return PROVIDERS.filter(p => {
@@ -182,6 +245,10 @@ export default function HomeCleaningPage() {
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!bookingData.consent) {
+      toast({ variant: "destructive", title: "Consent Required", description: "Please agree to the terms to proceed." });
+      return;
+    }
     setView('confirmation');
     toast({
       title: "Booking Received",
@@ -195,6 +262,15 @@ export default function HomeCleaningPage() {
       description: "A Navneet Group service specialist will contact you shortly.",
     });
     setIsExpertDialogOpen(false);
+  };
+
+  const toggleService = (label: string) => {
+    setBookingData(prev => {
+      const services = prev.services.includes(label)
+        ? prev.services.filter(s => s !== label)
+        : [...prev.services, label];
+      return { ...prev, services };
+    });
   };
 
   return (
@@ -346,6 +422,54 @@ export default function HomeCleaningPage() {
             ))}
           </div>
 
+          {/* Testimonials Section */}
+          <div className="mt-32 space-y-16">
+            <div className="text-center">
+              <Badge variant="secondary" className="mb-4 bg-primary/5 text-primary border-primary/10 px-4 py-1.5 uppercase font-black tracking-widest text-[10px]">Voices of Success</Badge>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">What Our Users <span className="text-primary">Say</span></h3>
+              <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-6" />
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {TESTIMONIALS.map((t) => (
+                <Card key={t.id} className="border-none shadow-2xl rounded-[3rem] bg-white overflow-hidden group hover:-translate-y-2 transition-all duration-500">
+                  <div className="p-10 space-y-8 flex flex-col h-full">
+                    <div className="flex justify-between items-start">
+                      <div className="flex gap-1">
+                        {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+                      </div>
+                      <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase tracking-widest">Verified Customer</Badge>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-black text-slate-900 uppercase">
+                        <Sparkles className="w-4 h-4 text-primary" /> {t.service}
+                      </div>
+                    </div>
+
+                    <div className="relative flex-1">
+                      <Quote className="w-10 h-10 text-slate-100 absolute -top-4 -left-2 -z-10" />
+                      <p className="text-slate-600 leading-relaxed font-medium italic">"{t.text}"</p>
+                    </div>
+
+                    <div className="pt-8 border-t border-slate-50 flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-2xl overflow-hidden relative border-2 border-white shadow-lg">
+                          <Image src={t.photo} fill alt={t.name} className="object-cover" />
+                        </div>
+                        <div>
+                          <div className="font-black text-slate-900 text-sm">{t.name}</div>
+                          <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{t.location}</div>
+                        </div>
+                      </div>
+                      <div className="text-[10px] font-bold text-slate-400 uppercase">{t.date}</div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+
           {/* Become a Partner Section */}
           <div className="mt-32 p-12 bg-slate-900 text-white rounded-[3rem] relative overflow-hidden flex flex-col md:flex-row items-center gap-12 group">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-3xl group-hover:scale-150 transition-transform duration-1000" />
@@ -379,8 +503,8 @@ export default function HomeCleaningPage() {
           </Button>
 
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Book Your Professional Service</h2>
-            <p className="text-muted-foreground text-lg mt-2">Enter your requirements for an instant estimate and slot confirmation.</p>
+            <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Book Professional Services</h2>
+            <p className="text-muted-foreground text-lg mt-2">Bundle your home requirements for an optimized maintenance schedule.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -393,16 +517,24 @@ export default function HomeCleaningPage() {
                 </CardHeader>
                 <CardContent className="p-10 space-y-8">
                   <form onSubmit={handleBookingSubmit} className="space-y-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="space-y-3">
-                        <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Select Service</Label>
-                        <Select defaultValue={bookingData.service} onValueChange={(v) => setBookingData({...bookingData, service: v})}>
-                          <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
-                          <SelectContent>
-                            {CATEGORIES.map(c => <SelectItem key={c.id} value={c.label}>{c.label}</SelectItem>)}
-                          </SelectContent>
-                        </Select>
+                    <div className="space-y-4">
+                      <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Select Services (Multiple Allowed)</Label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {CATEGORIES.map(c => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => toggleService(c.label)}
+                            className={`flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all gap-2 ${bookingData.services.includes(c.label) ? 'border-primary bg-primary/5 text-primary' : 'border-slate-50 bg-white hover:border-slate-200'}`}
+                          >
+                            <c.icon className="w-5 h-5" />
+                            <span className="text-[10px] font-bold uppercase text-center leading-tight">{c.label}</span>
+                          </button>
+                        ))}
                       </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Property Size</Label>
                         <Select defaultValue={bookingData.size} onValueChange={(v) => setBookingData({...bookingData, size: v})}>
@@ -415,16 +547,16 @@ export default function HomeCleaningPage() {
                           </SelectContent>
                         </Select>
                       </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Preferred Date</Label>
+                        <Input type="date" required className="h-14 rounded-2xl" value={bookingData.date} onChange={(e) => setBookingData({...bookingData, date: e.target.value})} />
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="space-y-3">
-                        <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Preferred Date</Label>
-                        <Input type="date" required className="h-14 rounded-2xl" />
-                      </div>
-                      <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Time Slot</Label>
-                        <Select>
+                        <Select onValueChange={(v) => setBookingData({...bookingData, time: v})}>
                           <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select Slot" /></SelectTrigger>
                           <SelectContent>
                             <SelectItem value="morning">Morning (9 AM - 12 PM)</SelectItem>
@@ -433,29 +565,46 @@ export default function HomeCleaningPage() {
                           </SelectContent>
                         </Select>
                       </div>
+                      <div className="space-y-3">
+                        <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                        <Input placeholder="Enter name" required className="h-14 rounded-2xl" value={bookingData.name} onChange={(e) => setBookingData({...bookingData, name: e.target.value})} />
+                      </div>
                     </div>
 
                     <div className="space-y-3">
                       <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Address</Label>
-                      <Textarea placeholder="House No, Society, Area, Landmark" required className="min-h-[100px] rounded-2xl p-4" />
+                      <Textarea placeholder="House No, Society, Area, Landmark" required className="min-h-[100px] rounded-2xl p-4" value={bookingData.address} onChange={(e) => setBookingData({...bookingData, address: e.target.value})} />
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t">
-                      <div className="space-y-3">
-                        <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
-                        <Input placeholder="Enter name" required className="h-14 rounded-2xl" />
-                      </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t">
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
-                        <Input placeholder="+91 XXXXX XXXXX" required className="h-14 rounded-2xl" />
+                        <Input placeholder="+91 XXXXX XXXXX" required className="h-14 rounded-2xl" value={bookingData.mobile} onChange={(e) => setBookingData({...bookingData, mobile: e.target.value})} />
                       </div>
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email ID</Label>
-                        <Input type="email" placeholder="Email" required className="h-14 rounded-2xl" />
+                        <Input type="email" placeholder="Email" required className="h-14 rounded-2xl" value={bookingData.email} onChange={(e) => setBookingData({...bookingData, email: e.target.value})} />
                       </div>
                     </div>
 
-                    <Button type="submit" className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-2xl">
+                    <div className="flex items-start space-x-3 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                      <Checkbox 
+                        id="booking-consent" 
+                        className="mt-1" 
+                        checked={bookingData.consent}
+                        onCheckedChange={(c) => setBookingData({...bookingData, consent: !!c})}
+                      />
+                      <div className="grid gap-1 leading-none">
+                        <label
+                          htmlFor="booking-consent"
+                          className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                        >
+                          I agree to be contacted by an agent via call, SMS, or email regarding the services enquired. I consent to my data being shared with verified partners for service fulfillment.
+                        </label>
+                      </div>
+                    </div>
+
+                    <Button type="submit" className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-2xl transition-all hover:scale-[1.02]">
                       Confirm & Pay Deposit <ArrowRight className="w-8 h-8" />
                     </Button>
                   </form>
@@ -473,20 +622,28 @@ export default function HomeCleaningPage() {
                     <span className="text-slate-400">Total</span>
                     <span className="text-primary">₹ {estimatedCost}</span>
                   </div>
-                  <div className="space-y-3 pt-4 border-t border-white/10">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-400">Service Fee</span>
-                      <span className="font-bold">₹ {estimatedCost - 200}</span>
+                  
+                  <div className="space-y-4 pt-4 border-t border-white/10">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Service Summary</p>
+                    {bookingData.services.map(s => {
+                      const cat = CATEGORIES.find(c => c.label === s);
+                      return (
+                        <div key={s} className="flex justify-between text-xs font-medium">
+                          <span className="text-slate-400">{s}</span>
+                          <span className="text-slate-200">₹ {cat?.basePrice} (Base)</span>
+                        </div>
+                      );
+                    })}
+                    <div className="flex justify-between text-xs font-bold pt-2 border-t border-white/5">
+                      <span className="text-slate-400">Size Adjustment ({bookingData.size})</span>
+                      <span className="text-primary">Applied</span>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-400">Consumables</span>
-                      <span className="font-bold">₹ 200</span>
-                    </div>
-                    <div className="flex justify-between text-sm text-accent">
+                    <div className="flex justify-between text-xs text-accent">
                       <span className="font-bold">GST (18%)</span>
                       <span className="font-bold">Included</span>
                     </div>
                   </div>
+
                   <div className="p-4 bg-white/5 rounded-2xl border border-white/10 space-y-2">
                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Selected Provider</p>
                     <div className="flex items-center gap-3">
