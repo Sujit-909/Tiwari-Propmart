@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -330,7 +329,7 @@ const ALL_SERVICES = [
     color: "bg-emerald-50 text-emerald-600",
     image: "https://picsum.photos/seed/management/800/600",
     imageHint: "apartment complex",
-    link: "#",
+    link: "/property-management",
     verifiedProviders: 540,
     satisfiedCustomers: "15,400+",
     yearlyGrowth: "28%",
