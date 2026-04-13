@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
@@ -5,7 +6,7 @@ import PropBot from '@/components/ai/PropBot';
 import {Toaster} from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'PropVerse AI | India\'s Smartest Real Estate Portal',
+  title: 'PropNavX AI | India\'s Smartest Real Estate Portal',
   description: 'AI-powered property search, valuation, and legal checks for a smarter real estate experience in India.',
 };
 

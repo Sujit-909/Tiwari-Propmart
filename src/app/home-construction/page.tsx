@@ -231,7 +231,7 @@ const TESTIMONIALS = [
     contractor: "Apex Luxury Builders",
     rating: 5,
     date: "Jan 2024",
-    text: "Apex delivered our dream villa exactly as promised. The transparency in material procurement and the quality of finish is superior. Navneet Group's oversight gave us peace of mind.",
+    text: "Apex delivered our dream villa exactly as promised. The transparency in material procurement and the quality of finish is superior. PropNavX oversight gave us peace of mind.",
     highlights: ["Superior finish", "Material transparency", "Timely delivery"],
     photo: "https://picsum.photos/seed/u1/100/100"
   },
@@ -286,7 +286,7 @@ export default function HomeConstructionPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A Navneet Group construction advisor will contact you shortly.",
+      description: "A PropNavX construction advisor will contact you shortly.",
     });
     setIsExpertDialogOpen(false);
   };
@@ -303,7 +303,7 @@ export default function HomeConstructionPage() {
                </Badge>
             </div>
             <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-               Build with Navneet Intelligence
+               Build with PropNavX Intelligence
             </Badge>
             <h1 className="text-5xl md:text-6xl font-black font-headline mb-4 text-slate-900 tracking-tight">
               Build Your Dream Home with <span className="text-primary">Trusted Experts</span>
@@ -600,14 +600,14 @@ export default function HomeConstructionPage() {
           {/* Why Choose Us Section */}
           <div className="mt-32 py-24 bg-white rounded-[3rem] shadow-sm border mb-24 px-12">
             <div className="text-center mb-16">
-              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">Navneet Construction</span></h3>
+              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">PropNavX Construction</span></h3>
               <p className="text-muted-foreground mt-2">Setting the gold standard for residential building in India.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
               {[
                 { title: "Verified Professionals", desc: "Every contractor undergoes a 5-step background check and license verification.", icon: UserCheck },
                 { title: "Transparent Pricing", desc: "Detailed line-item billing with zero hidden costs. Fixed per-sq.ft rates available.", icon: Banknote },
-                { title: "Quality Assurance", desc: "Navneet Group engineers perform mandatory quality audits at 8 construction stages.", icon: ShieldCheck },
+                { title: "Quality Assurance", desc: "PropNavX engineers perform mandatory quality audits at 8 construction stages.", icon: ShieldCheck },
                 { title: "On-time Delivery", desc: "Penalty-backed timelines. If we're late, you get compensated.", icon: Clock }
               ].map((item, i) => (
                 <div key={i} className="space-y-4">
@@ -690,7 +690,7 @@ export default function HomeConstructionPage() {
             <div className="flex-1 text-center md:text-left space-y-4">
               <h3 className="text-4xl font-black font-headline tracking-tight">Join Our Expert Panel</h3>
               <p className="text-slate-400 text-lg font-light leading-relaxed max-w-2xl">
-                Are you a licensed contractor or building firm? Join the Navneet Construction panel and access high-value turnkey projects.
+                Are you a licensed contractor or building firm? Join the PropNavX Construction panel and access high-value turnkey projects.
               </p>
             </div>
             <Button 
@@ -883,7 +883,7 @@ export default function HomeConstructionPage() {
                   htmlFor="vendor-consent"
                   className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
                 >
-                  I agree to the Navneet Group vendor terms and conditions. I consent to be contacted by an expert regarding onboarding and verification.
+                  I agree to the PropNavX vendor terms and conditions. I consent to be contacted by an expert regarding onboarding and verification.
                 </label>
               </div>
             </div>
@@ -904,7 +904,7 @@ export default function HomeConstructionPage() {
                 <Headphones className="w-8 h-8 text-white" /> Construction Advisory
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a Navneet Group construction specialist for expert guidance on your building project.
+                Speak with a PropNavX construction specialist for expert guidance on your building project.
               </DialogDescription>
             </DialogHeader>
           </div>

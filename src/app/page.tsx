@@ -62,7 +62,7 @@ export default function LandingPage() {
   const handleContactSubmit = () => {
     toast({
       title: "Request Received",
-      description: "A Navneet Group specialist will contact you shortly regarding your selected service.",
+      description: "A PropNavX specialist will contact you shortly regarding your selected service.",
     });
     setIsContactDialogOpen(false);
   };
@@ -75,13 +75,13 @@ export default function LandingPage() {
         <div className="container relative z-10 px-4 text-center">
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-8 animate-in fade-in slide-in-from-top-4 duration-1000">
             <Sparkles className="w-4 h-4 text-accent" />
-            <span>Smart Real Estate. Powered by Navneet Group</span>
+            <span>Smart Real Estate. Powered by PropNavX</span>
           </div>
           <h1 className="text-6xl md:text-8xl font-bold font-headline text-white mb-6 leading-tight max-w-5xl mx-auto tracking-tight">
             Find Smarter. <span className="text-accent">Live Better.</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
-            Navneet Group ensures transparency, authenticity, and intelligent property solutions. Powered by AI-driven insights, verified listings, and a legacy of trust.
+            PropNavX ensures transparency, authenticity, and intelligent property solutions. Powered by AI-driven insights, verified listings, and a legacy of trust.
           </p>
 
           <div className="max-w-4xl mx-auto">
@@ -201,7 +201,7 @@ export default function LandingPage() {
         <div className="container px-4">
           <div className="text-center mb-20">
             <Badge variant="outline" className="mb-6 py-2 px-6 bg-primary/5 text-primary border-primary/20 text-sm font-bold uppercase tracking-widest">
-              Why Choose Navneet Group
+              Why Choose PropNavX
             </Badge>
             <h2 className="text-5xl md:text-6xl font-bold font-headline mb-6 tracking-tight">Our Key <span className="text-primary">Differentiators</span></h2>
             <p className="text-muted-foreground text-xl max-w-3xl mx-auto font-light">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
@@ -263,7 +263,7 @@ export default function LandingPage() {
       <section className="py-32 bg-slate-900 text-white">
         <div className="container px-4">
           <div className="max-w-4xl mb-20">
-            <h2 className="text-5xl font-bold font-headline mb-8">Why Choose <span className="text-accent">Navneet Group</span></h2>
+            <h2 className="text-5xl font-bold font-headline mb-8">Why Choose <span className="text-accent">PropNavX</span></h2>
             <p className="text-xl text-slate-400 font-light">We are committed to delivering a smarter, safer, and more transparent property experience for every user.</p>
           </div>
 
@@ -297,7 +297,7 @@ export default function LandingPage() {
                 <Headphones className="w-8 h-8 text-white" /> Contact Advisor
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Get expert guidance from the Navneet Group ecosystem. Our specialists are here to assist you.
+                Get expert guidance from the PropNavX ecosystem. Our specialists are here to assist you.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -366,7 +366,7 @@ export default function LandingPage() {
                   htmlFor="consent"
                   className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
                 >
-                  I agree to be contacted by an agent via call, SMS, or email regarding the requested service from Navneet Group.
+                  I agree to be contacted by an agent via call, SMS, or email regarding the requested service from PropNavX.
                 </label>
               </div>
             </div>
@@ -399,11 +399,11 @@ export default function LandingPage() {
                   <Sparkles className="text-white w-7 h-7" />
                 </div>
                 <span className="text-3xl font-bold font-headline">
-                  Navneet<span className="text-accent">Group</span>
+                  PropNavX
                 </span>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed mb-8">
-                PropVerse AI, a Navneet Group initiative, is India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
+                PropVerse AI, a PropNavX initiative, is India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
               </p>
             </div>
             <div>
@@ -416,7 +416,7 @@ export default function LandingPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-xl mb-8">Navneet Solutions</h4>
+              <h4 className="font-bold text-xl mb-8">PropNavX Solutions</h4>
               <ul className="space-y-4 text-slate-400 text-base">
                 <li><Link href="/agents" className="hover:text-white transition-colors">Verified Agents</Link></li>
                 <li><Link href="/services" className="hover:text-white transition-colors">Service Marketplace</Link></li>
@@ -434,7 +434,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="pt-10 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-sm">
-            <p>© 2024 Navneet Group Real Estate. Built with Trust & Intelligence.</p>
+            <p>© 2024 PropNavX Real Estate. Built with Trust & Intelligence.</p>
             <div className="flex gap-10">
               <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white">Terms of Service</Link>

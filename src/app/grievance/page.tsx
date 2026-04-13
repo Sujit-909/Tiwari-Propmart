@@ -60,8 +60,8 @@ export default function GrievancePage() {
   const [view, setView] = useState<'landing' | 'form' | 'tracking'>('landing');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [tickets, setTickets] = useState<Ticket[]>([
-    { id: 'NAV-GR-8429', status: 'In Progress', category: 'Delay in Service', date: '2024-10-20', service: 'Packers & Movers' },
-    { id: 'NAV-GR-7150', status: 'Resolved', category: 'Damage / Loss', date: '2024-09-15', service: 'Home Construction' }
+    { id: 'PNX-GR-8429', status: 'In Progress', category: 'Delay in Service', date: '2024-10-20', service: 'Packers & Movers' },
+    { id: 'PNX-GR-7150', status: 'Resolved', category: 'Damage / Loss', date: '2024-09-15', service: 'Home Construction' }
   ]);
 
   const [formData, setFormData] = useState({
@@ -83,7 +83,7 @@ export default function GrievancePage() {
     // Simulate API Call
     setTimeout(() => {
       const newTicket: Ticket = {
-        id: `NAV-GR-${Math.floor(1000 + Math.random() * 9000)}`,
+        id: `PNX-GR-${Math.floor(1000 + Math.random() * 9000)}`,
         status: 'Submitted',
         category: formData.category,
         service: formData.serviceType,
@@ -237,7 +237,7 @@ export default function GrievancePage() {
                     </div>
                     <div className="space-y-3">
                       <Label className="font-bold">Booking / Reference ID</Label>
-                      <Input placeholder="e.g. NAV-12345" required value={formData.bookingId} onChange={(e) => setFormData({...formData, bookingId: e.target.value})} className="h-14 rounded-2xl" />
+                      <Input placeholder="e.g. PNX-12345" required value={formData.bookingId} onChange={(e) => setFormData({...formData, bookingId: e.target.value})} className="h-14 rounded-2xl" />
                     </div>
                   </div>
                   <div className="space-y-3">
@@ -298,7 +298,7 @@ export default function GrievancePage() {
                     {isSubmitting ? <><Loader2 className="w-8 h-8 animate-spin" /> Processing...</> : <><ShieldCheck className="w-8 h-8" /> Register Formal Complaint</>}
                   </Button>
                   <p className="text-center text-[10px] text-muted-foreground font-bold uppercase tracking-widest leading-relaxed">
-                    * Misleading or false complaints are subject to legal scrutiny under Navneet Group platform terms.
+                    * Misleading or false complaints are subject to legal scrutiny under PropNavX platform terms.
                   </p>
                 </div>
               </form>
@@ -379,7 +379,7 @@ export default function GrievancePage() {
               </p>
             </div>
             <Button className="h-16 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-lg shrink-0 flex gap-3">
-              <Phone className="w-6 h-6" /> 1800-NAV-CARE
+              <Phone className="w-6 h-6" /> 1800-PNX-CARE
             </Button>
           </div>
         </div>

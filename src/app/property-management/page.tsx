@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -176,7 +177,7 @@ export default function PropertyManagementPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A Navneet Group senior advisor will contact you within the requested time slot.",
+      description: "A PropNavX senior advisor will contact you within the requested time slot.",
     });
     setIsExpertDialogOpen(false);
   };
@@ -520,7 +521,7 @@ export default function PropertyManagementPage() {
             <div className="flex-1 text-center md:text-left space-y-4">
               <h3 className="text-4xl font-black font-headline tracking-tight">Join as a Property Manager</h3>
               <p className="text-slate-400 text-lg font-light leading-relaxed max-w-2xl">
-                Are you a licensed property manager or management firm? Join the Navneet Verified network and scale your operations.
+                Are you a licensed property manager or management firm? Join the PropNavX Verified network and scale your operations.
               </p>
             </div>
             <Button 
@@ -639,7 +640,7 @@ export default function PropertyManagementPage() {
                 <Headphones className="w-8 h-8 text-white" /> Management Advisory
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a Navneet Group senior advisor for expert guidance on your real estate portfolio.
+                Speak with a PropNavX senior advisor for expert guidance on your real estate portfolio.
               </DialogDescription>
             </DialogHeader>
           </div>

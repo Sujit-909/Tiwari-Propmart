@@ -191,7 +191,7 @@ export default function HomeInsurancePage() {
   const handleCallbackRequest = () => {
     toast({
       title: "Callback Request Received",
-      description: "A Navneet Insurance Expert will call you within the requested time slot.",
+      description: "A PropNavX Insurance Expert will call you within the requested time slot.",
     });
     setIsContactDialogOpen(false);
   };
@@ -421,7 +421,7 @@ export default function HomeInsurancePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
                     <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Building Name / Society</Label>
-                    <Input placeholder="e.g. Navneet Residency" className="h-14 rounded-2xl" />
+                    <Input placeholder="e.g. PropNavX Residency" className="h-14 rounded-2xl" />
                   </div>
                   <div className="space-y-3">
                     <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Floor Number (if any)</Label>
@@ -673,7 +673,7 @@ export default function HomeInsurancePage() {
                 <Headphones className="w-8 h-8 text-white" /> Contact Advisor
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a verified Navneet Group Insurance Specialist for expert advice.
+                Speak with a verified PropNavX Insurance Specialist for expert advice.
               </DialogDescription>
             </DialogHeader>
           </div>

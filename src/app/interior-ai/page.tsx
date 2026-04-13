@@ -234,7 +234,7 @@ export default function InteriorDesignPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A Navneet Group design specialist will contact you shortly.",
+      description: "A PropNavX design specialist will contact you shortly.",
     });
     setIsExpertDialogOpen(false);
   };
@@ -367,7 +367,7 @@ export default function InteriorDesignPage() {
             </div>
           </div>
 
-          {/* Designer Grid (Redesigned to match dev/home-cleaning) */}
+          {/* Designer Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredDesigners.map((d) => (
               <Card key={d.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white flex flex-col">
@@ -520,14 +520,14 @@ export default function InteriorDesignPage() {
           {/* Why Choose Us Section */}
           <div className="mt-32 py-24 bg-white rounded-[3rem] shadow-sm border mb-24 px-12">
             <div className="text-center mb-16">
-              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">Navneet Interiors</span></h3>
+              <h3 className="text-3xl font-black font-headline text-slate-900">Why Choose <span className="text-primary">PropNavX Interiors</span></h3>
               <p className="text-muted-foreground mt-2">Elite visual design intelligence at your service.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
               {[
                 { title: "Verified Professionals", desc: "Every designer undergoes a rigorous 5-step background check and portfolio verification.", icon: UserCheck },
                 { title: "Transparent Pricing", desc: "Detailed breakdown of material and labor costs with zero hidden charges.", icon: Banknote },
-                { title: "Quality Assurance", desc: "Navneet Group engineers perform quality audits at 5 design execution stages.", icon: ShieldCheck },
+                { title: "Quality Assurance", desc: "PropNavX engineers perform quality audits at 5 design execution stages.", icon: ShieldCheck },
                 { title: "On-time Delivery", desc: "Project timelines backed by performance penalties. If we're late, you get compensated.", icon: Clock }
               ].map((item, i) => (
                 <div key={i} className="space-y-4">
@@ -698,7 +698,7 @@ export default function InteriorDesignPage() {
                 <Headphones className="w-8 h-8 text-white" /> Design Advisory
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a Navneet Group design specialist for expert guidance on your interior project.
+                Speak with a PropNavX design specialist for expert guidance on your interior project.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -841,7 +841,7 @@ export default function InteriorDesignPage() {
                   htmlFor="vendor-consent"
                   className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
                 >
-                  I agree to the Navneet Group vendor terms and conditions. I consent to be contacted by an expert regarding onboarding and verification.
+                  I agree to the PropNavX vendor terms and conditions. I consent to be contacted by an expert regarding onboarding and verification.
                 </label>
               </div>
             </div>

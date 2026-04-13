@@ -69,7 +69,7 @@ export default function AgentsPage() {
     <div className="container py-32 px-4 max-w-7xl">
       <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
         <div className="max-w-3xl">
-          <Badge className="mb-4 bg-primary px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">Navneet Verified Experts</Badge>
+          <Badge className="mb-4 bg-primary px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">PropNavX Verified Experts</Badge>
           <h1 className="text-5xl font-bold font-headline mb-4">Find a <span className="text-primary">Trusted Expert</span></h1>
           <p className="text-muted-foreground text-xl font-light">
             With over a million agents from top brokerages, a local expert helps you navigate your real estate journey from start to finish.
@@ -117,7 +117,7 @@ export default function AgentsPage() {
           <Card className="bg-primary text-white border-none shadow-xl rounded-3xl p-8 group overflow-hidden relative">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform" />
             <h4 className="text-xl font-bold mb-3 relative z-10">Premium Visibility</h4>
-            <p className="text-white/80 text-sm mb-6 relative z-10 leading-relaxed">Are you an agent? List with Navneet Group to get 10x more leads.</p>
+            <p className="text-white/80 text-sm mb-6 relative z-10 leading-relaxed">Are you an agent? List with PropNavX to get 10x more leads.</p>
             <Button variant="outline" className="w-full bg-white/10 border-white/20 text-white hover:bg-white hover:text-primary rounded-xl font-bold relative z-10 transition-colors">Register as Agent</Button>
           </Card>
         </aside>
@@ -151,7 +151,7 @@ export default function AgentsPage() {
                         <h3 className="text-2xl font-bold mb-1 group-hover:text-primary transition-colors">{agent.name}</h3>
                         <div className="flex items-center gap-1.5 text-muted-foreground text-sm">
                           <ShieldCheck className="w-4 h-4 text-green-600" />
-                          <span className="font-medium">Navneet Verified Partner</span>
+                          <span className="font-medium">PropNavX Verified Partner</span>
                         </div>
                       </div>
                     </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -15,7 +16,7 @@ export default function DashboardPage() {
       <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-12">
         <div>
           <h1 className="text-3xl font-bold font-headline mb-2">Welcome back, Rahul!</h1>
-          <p className="text-muted-foreground">Here's what's happening with your property search in the Navneet Ecosystem.</p>
+          <p className="text-muted-foreground">Here's what's happening with your property search in the PropNavX Ecosystem.</p>
         </div>
         <div className="flex gap-4">
           <Link href="/loan-eligibility">

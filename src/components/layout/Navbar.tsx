@@ -38,7 +38,7 @@ export default function Navbar() {
             <Sparkles className="text-white w-6 h-6" />
           </div>
           <span className="text-2xl font-bold font-headline text-foreground">
-            Navneet<span className="text-primary">Group</span>
+            PropNavX
           </span>
         </Link>
 

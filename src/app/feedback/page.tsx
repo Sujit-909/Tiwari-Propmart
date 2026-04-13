@@ -374,7 +374,7 @@ export default function FeedbackPage() {
                     />
                     <div className="grid gap-1 leading-none">
                       <label htmlFor="consent" className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer">
-                        I agree to publish my feedback as a verified testimonial on the Navneet Group platform to help other users.
+                        I agree to publish my feedback as a verified testimonial on the PropNavX platform to help other users.
                       </label>
                     </div>
                   </div>

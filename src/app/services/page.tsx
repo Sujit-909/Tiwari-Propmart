@@ -150,7 +150,7 @@ const ALL_SERVICES = [
     id: 5,
     category: 'maintenance',
     title: "Packers & movers services",
-    description: "Relocate without the stress. Navneet-verified logistics partners ensure safe handling and insurance.",
+    description: "Relocate without the stress. PropNavX-verified logistics partners ensure safe handling and insurance.",
     icon: Truck,
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/moving/800/600",
@@ -424,7 +424,7 @@ export default function ServicesPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: `A legal or service expert from Navneet Group will contact you to assist with ${expertServiceContext}.`,
+      description: `A legal or service expert from PropNavX will contact you to assist with ${expertServiceContext}.`,
     });
     setIsExpertDialogOpen(false);
   };
@@ -438,7 +438,7 @@ export default function ServicesPage() {
     <div className="container py-32 px-4 max-w-7xl">
       <div className="text-center mb-16">
         <Badge variant="outline" className="mb-6 py-2 px-6 bg-primary/5 text-primary border-primary/20 font-bold uppercase tracking-widest text-xs">
-          Navneet Group Expert Ecosystem
+          PropNavX Expert Ecosystem
         </Badge>
         <h1 className="text-5xl md:text-6xl font-bold font-headline mb-6 tracking-tight">Professional <span className="text-primary">service marketplace</span></h1>
         <p className="text-muted-foreground text-xl max-w-3xl mx-auto font-light leading-relaxed">
@@ -554,7 +554,7 @@ export default function ServicesPage() {
                        {!(s as any).hideExpertBadges ? (
                          <>
                            <ShieldCheck className="w-4 h-4 text-primary" />
-                           Navneet Verified Expert Guarantee
+                           PropNavX Verified Expert Guarantee
                          </>
                        ) : (
                          <div className="h-4" />
@@ -732,7 +732,7 @@ export default function ServicesPage() {
                 <Headphones className="w-8 h-8 text-white" /> Service Expert Consultation
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a verified Navneet Group specialist for expert guidance.
+                Speak with a verified PropNavX specialist for expert guidance.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -811,7 +811,7 @@ export default function ServicesPage() {
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/20 rounded-full -mr-48 -mt-48 blur-[100px] opacity-30" />
         
         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
-           <Badge className="bg-primary text-white border-none mb-6 px-4 py-1.5 rounded-full font-bold">Navneet Partners Program</Badge>
+           <Badge className="bg-primary text-white border-none mb-6 px-4 py-1.5 rounded-full font-bold">PropNavX Partners Program</Badge>
            <h2 className="text-4xl md:text-5xl font-bold font-headline mb-6 leading-tight tracking-tight">Expand your <span className="text-primary">service reach</span></h2>
            <p className="text-lg text-slate-400 mb-10 font-light leading-relaxed">
              Join India's most advanced property ecosystem. Reach millions of pre-qualified buyers and manage your operations with AI-driven lead intelligence.

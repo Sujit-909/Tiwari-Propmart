@@ -259,7 +259,7 @@ export default function HomeCleaningPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A Navneet Group service specialist will contact you shortly.",
+      description: "A PropNavX service specialist will contact you shortly.",
     });
     setIsExpertDialogOpen(false);
   };
@@ -661,7 +661,7 @@ export default function HomeCleaningPage() {
                   <ShieldCheck className="w-12 h-12 text-primary" />
                   <h4 className="text-xl font-black text-slate-900">100% Satisfaction Guarantee</h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Not happy with the service? We'll re-do it for free within 24 hours. Navneet Verified professionals only.
+                    Not happy with the service? We'll re-do it for free within 24 hours. PropNavX Verified professionals only.
                   </p>
                 </div>
               </Card>
@@ -692,7 +692,7 @@ export default function HomeCleaningPage() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="font-black text-xs uppercase text-slate-500">Service ID</span>
-                <span className="font-black text-primary">NAV-S-12459</span>
+                <span className="font-black text-primary">PNX-S-12459</span>
               </div>
             </Card>
 
@@ -717,7 +717,7 @@ export default function HomeCleaningPage() {
                 <Headphones className="w-8 h-8 text-white" /> Service Expert Consultation
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a verified Navneet Group specialist for complex home maintenance guidance.
+                Speak with a verified PropNavX specialist for complex home maintenance guidance.
               </DialogDescription>
             </DialogHeader>
           </div>

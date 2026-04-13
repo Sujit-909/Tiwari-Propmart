@@ -23,7 +23,7 @@ export default function PostPropertyPage() {
     <div className="container py-32 px-4 max-w-4xl">
       <div className="text-center mb-16">
         <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-           Navneet Verified Listings
+           PropNavX Verified Listings
         </Badge>
         <h1 className="text-5xl font-bold font-headline mb-4">Sell or Rent with <span className="text-primary">AI Confidence</span></h1>
         <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light">

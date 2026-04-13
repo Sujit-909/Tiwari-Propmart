@@ -245,7 +245,7 @@ export default function RentalAgreementPage() {
       <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-8">
         <div className="text-center md:text-left">
           <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-             Navneet Legal Document Ecosystem
+             PropNavX Legal Document Ecosystem
           </Badge>
           <h1 className="text-5xl font-black font-headline mb-2 text-slate-900 tracking-tight">Create Your <span className="text-primary">Rental Agreement</span></h1>
           <p className="text-muted-foreground text-xl max-w-2xl font-light">
@@ -1077,7 +1077,7 @@ export default function RentalAgreementPage() {
                 <Headphones className="w-8 h-8 text-white" /> Legal Advisor
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a Navneet Group panel advocate for expert rental agreement assistance.
+                Speak with a PropNavX panel advocate for expert rental agreement assistance.
               </DialogDescription>
             </DialogHeader>
           </div>
