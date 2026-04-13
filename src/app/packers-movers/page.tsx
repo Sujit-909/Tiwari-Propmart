@@ -59,7 +59,8 @@ import {
   Globe,
   Plus,
   ShieldAlert,
-  CreditCard
+  CreditCard,
+  Quote
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -263,8 +264,45 @@ const PARTNERS = [
 ];
 
 const TESTIMONIALS = [
-  { name: "Ananya Iyer", role: "Moved 3BHK in Mumbai", text: "SafeGlide was exceptional. Not a single glass item broke. The AI quote was very close to final price." },
-  { name: "Rahul Deshmukh", role: "Office Relocation", text: "SwiftShift moved our 20-person office in a single weekend. Minimal downtime, highly professional." }
+  { 
+    name: "Ananya Iyer", 
+    location: "Mumbai",
+    role: "Verified Customer",
+    service: "House Shifting",
+    partner: "SafeGlide Logistics",
+    route: "Bandra → Worli",
+    rating: 5,
+    date: "Oct 24, 2024",
+    text: "SafeGlide was exceptional. Not a single glass item broke. The AI quote was very close to final price.",
+    highlights: ["On-time delivery", "Safe handling", "Professional staff"],
+    photo: "https://picsum.photos/seed/user1/100/100"
+  },
+  { 
+    name: "Rahul Sharma", 
+    location: "Mumbai",
+    role: "Verified Customer",
+    service: "House Shifting",
+    partner: "SafeMove Packers",
+    route: "Mumbai → Pune",
+    rating: 5,
+    date: "Nov 12, 2024",
+    text: "Excellent service from start to finish. The packing was done very professionally, and all my items were delivered safely without any damage. The team was punctual and very cooperative. Highly recommended!",
+    highlights: ["On-time delivery", "Safe handling", "Professional staff"],
+    photo: "https://picsum.photos/seed/user2/100/100"
+  },
+  { 
+    name: "Vikram Malhotra", 
+    location: "Gurgaon",
+    role: "Verified Customer",
+    service: "Office Relocation",
+    partner: "EcoMove Packers",
+    route: "DLF Phase 3 → Cyber City",
+    rating: 5,
+    date: "Dec 05, 2024",
+    text: "SwiftShift moved our 20-person office in a single weekend. Minimal downtime, highly professional handling of expensive IT equipment.",
+    highlights: ["Swift setup", "IT equipment handling", "Weekend service"],
+    photo: "https://picsum.photos/seed/user3/100/100"
+  }
 ];
 
 export default function PackersMoversPage() {
@@ -463,21 +501,64 @@ export default function PackersMoversPage() {
             ))}
           </div>
 
-          {/* Testimonials */}
-          <div className="mt-24 space-y-12">
+          {/* What Our Users Say Section */}
+          <div className="mt-32 space-y-16">
             <div className="text-center">
-              <h3 className="text-3xl font-black font-headline text-slate-900">What Our Users Say</h3>
-              <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-4" />
+              <Badge variant="secondary" className="mb-4 bg-primary/5 text-primary border-primary/10 px-4 py-1.5 uppercase font-black tracking-widest text-[10px]">Voices of Success</Badge>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">What Our Users <span className="text-primary">Say</span></h3>
+              <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-6" />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {TESTIMONIALS.map((t, i) => (
-                <Card key={i} className="p-8 border-none shadow-xl rounded-[2rem] bg-slate-50 italic">
-                  <p className="text-slate-600 mb-6 font-medium leading-relaxed">"{t.text}"</p>
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center font-black text-primary border shadow-sm">{t.name[0]}</div>
-                    <div>
-                      <div className="font-black text-sm">{t.name}</div>
-                      <div className="text-[10px] font-bold text-muted-foreground uppercase">{t.role}</div>
+                <Card key={i} className="border-none shadow-2xl rounded-[3rem] bg-white overflow-hidden group hover:-translate-y-2 transition-all duration-500">
+                  <div className="p-10 space-y-8 flex flex-col h-full">
+                    {/* Header: Stars & Route */}
+                    <div className="flex justify-between items-start">
+                      <div className="flex gap-1">
+                        {[...Array(t.rating)].map((_, idx) => <Star key={idx} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+                      </div>
+                      <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase tracking-widest">{t.role}</Badge>
+                    </div>
+
+                    {/* Service & Route Badge */}
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-xs font-black text-slate-900 uppercase">
+                        <Truck className="w-4 h-4 text-primary" /> {t.service}
+                      </div>
+                      <div className="p-3 bg-slate-50 rounded-2xl border flex items-center justify-between gap-4">
+                        <div className="text-[10px] font-black text-slate-500 uppercase tracking-tighter shrink-0">Route</div>
+                        <div className="text-xs font-bold text-primary truncate">{t.route}</div>
+                      </div>
+                    </div>
+
+                    {/* Testimonial Text */}
+                    <div className="relative flex-1">
+                      <Quote className="w-10 h-10 text-slate-100 absolute -top-4 -left-2 -z-10" />
+                      <p className="text-slate-600 leading-relaxed font-medium italic">"{t.text}"</p>
+                    </div>
+
+                    {/* Highlights */}
+                    <div className="flex flex-wrap gap-2 pt-4">
+                      {t.highlights.map((h, idx) => (
+                        <div key={idx} className="flex items-center gap-1.5 text-[9px] font-black uppercase text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">
+                          <CheckCircle2 className="w-2.5 h-2.5" /> {h}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* User Profile Footer */}
+                    <div className="pt-8 border-t border-slate-50 flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-2xl overflow-hidden relative border-2 border-white shadow-lg">
+                          <Image src={t.photo} fill alt={t.name} className="object-cover" />
+                        </div>
+                        <div>
+                          <div className="font-black text-slate-900 text-sm">{t.name}</div>
+                          <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{t.location}</div>
+                        </div>
+                      </div>
+                      <div className="text-[10px] font-bold text-slate-400 uppercase">{t.date}</div>
                     </div>
                   </div>
                 </Card>
