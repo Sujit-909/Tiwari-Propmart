@@ -154,8 +154,11 @@ const ALL_SERVICES = [
     color: "bg-blue-50 text-blue-600",
     image: "https://picsum.photos/seed/moving/800/600",
     imageHint: "delivery truck",
-    link: "#",
+    link: "/packers-movers",
     verifiedProviders: 540,
+    satisfiedCustomers: "15,400+",
+    yearlyGrowth: "28%",
+    showExpertConsult: true,
     aspects: ["End-to-end logistics", "Digital inventory list", "Fixed pricing", "Transit insurance"]
   },
   {
@@ -380,6 +383,7 @@ export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
+  const [expertServiceContext, setExpertServiceContext] = useState('General Marketplace');
   const [regType, setRegType] = useState('individual');
 
   const filteredServices = ALL_SERVICES.filter(service => {
@@ -401,9 +405,14 @@ export default function ServicesPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A legal expert from Navneet Group will contact you to assist with your rental agreement.",
+      description: `A legal or service expert from Navneet Group will contact you to assist with ${expertServiceContext}.`,
     });
     setIsExpertDialogOpen(false);
+  };
+
+  const openExpertDialog = (context: string) => {
+    setExpertServiceContext(context);
+    setIsExpertDialogOpen(true);
   };
 
   return (
@@ -537,7 +546,7 @@ export default function ServicesPage() {
                         <Button 
                           variant="outline" 
                           className="flex-1 sm:flex-initial h-12 rounded-xl font-bold text-sm gap-2 text-primary border-primary/20 hover:bg-primary/5"
-                          onClick={() => setIsExpertDialogOpen(true)}
+                          onClick={() => openExpertDialog(s.title)}
                         >
                           <Headphones className="w-4 h-4" /> Consult with expert
                         </Button>
@@ -701,10 +710,10 @@ export default function ServicesPage() {
           <div className="bg-primary p-8 text-white">
             <DialogHeader>
               <DialogTitle className="text-3xl font-black flex items-center gap-3">
-                <Headphones className="w-8 h-8 text-white" /> Legal Expert Consultation
+                <Headphones className="w-8 h-8 text-white" /> Service Expert Consultation
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a verified Navneet Group Legal Panel advocate for expert vetting.
+                Speak with a verified Navneet Group specialist for expert guidance.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -715,7 +724,7 @@ export default function ServicesPage() {
                 <ShieldCheck className="w-5 h-5 text-primary" />
                 <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
               </div>
-              <Badge className="bg-primary/10 text-primary border-none font-bold">Rental Agreement Drafting</Badge>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">{expertServiceContext}</Badge>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -754,7 +763,7 @@ export default function ServicesPage() {
 
             <div className="space-y-2">
               <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Message / Requirement</Label>
-              <Textarea placeholder="Describe your property or specific clauses you need expert advice on..." className="rounded-xl min-h-[100px] p-4" required />
+              <Textarea placeholder="Describe your specific requirements or any questions you have for our expert..." className="rounded-xl min-h-[100px] p-4" required />
             </div>
 
             <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
@@ -764,14 +773,14 @@ export default function ServicesPage() {
                   htmlFor="expert-consent"
                   className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
                 >
-                  I agree to be contacted by an expert via call or email regarding Rental Agreement services.
+                  I agree to be contacted by an expert regarding the requested services.
                 </label>
               </div>
             </div>
 
             <div className="flex flex-col gap-4">
               <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20" onClick={handleExpertConsultSubmit}>
-                Submit Request
+                Submit Expert Request
               </Button>
             </div>
           </div>

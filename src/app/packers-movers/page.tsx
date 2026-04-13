@@ -1,0 +1,559 @@
+
+"use client";
+
+import { useState, useMemo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from '@/components/ui/select';
+import { 
+  Truck, 
+  ShieldCheck, 
+  Star, 
+  Search, 
+  ArrowRight, 
+  MapPin, 
+  Calendar, 
+  Building2, 
+  Clock, 
+  CheckCircle2, 
+  Phone, 
+  Sparkles, 
+  Users, 
+  Filter, 
+  Briefcase, 
+  Car, 
+  Home, 
+  Check, 
+  Upload, 
+  User, 
+  Mail, 
+  Headphones, 
+  Info,
+  TrendingUp,
+  MessageSquare
+} from 'lucide-react';
+import Image from 'next/image';
+import { toast } from '@/hooks/use-toast';
+
+const PARTNERS = [
+  {
+    id: 1,
+    name: "SafeGlide Logistics",
+    logo: "https://picsum.photos/seed/p1/100/100",
+    areas: ["Mumbai", "Thane", "Navi Mumbai"],
+    rating: 4.8,
+    reviews: 1240,
+    experience: "12+ Years",
+    verified: true,
+    services: ["House Shifting", "Office Shifting", "Storage"],
+    basePrice: "₹ 4,500",
+    description: "Premium safe handling with multi-layer bubble wrap technology and ISO certified staff."
+  },
+  {
+    id: 2,
+    name: "SwiftShift Express",
+    logo: "https://picsum.photos/seed/p2/100/100",
+    areas: ["Bangalore", "Pune", "Hyderabad"],
+    rating: 4.7,
+    reviews: 850,
+    experience: "8+ Years",
+    verified: true,
+    services: ["House Shifting", "Vehicle Transport"],
+    basePrice: "₹ 3,800",
+    description: "Specialized in inter-city long distance moves with real-time GPS container tracking."
+  },
+  {
+    id: 3,
+    name: "EcoMove Packers",
+    logo: "https://picsum.photos/seed/p3/100/100",
+    areas: ["Delhi NCR", "Gurgaon", "Noida"],
+    rating: 4.9,
+    reviews: 2100,
+    experience: "15+ Years",
+    verified: true,
+    services: ["Eco-friendly Packing", "House Shifting", "Pet Moving"],
+    basePrice: "₹ 5,200",
+    description: "Sustainable moving solutions using 100% recycled packaging materials."
+  }
+];
+
+const TESTIMONIALS = [
+  { name: "Ananya Iyer", role: "Moved 3BHK in Mumbai", text: "SafeGlide was exceptional. Not a single glass item broke. The AI quote was very close to final price." },
+  { name: "Rahul Deshmukh", role: "Office Relocation", text: "SwiftShift moved our 20-person office in a single weekend. Minimal downtime, highly professional." }
+];
+
+export default function PackersMoversPage() {
+  const [view, setView] = useState<'marketplace' | 'quote'>('marketplace');
+  const [isPartnerDialogOpen, setIsPartnerDialogOpen] = useState(false);
+  const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
+  const [activeFilter, setActiveTab] = useState('all');
+  const [searchCity, setSearchCity] = useState('');
+
+  const filteredPartners = useMemo(() => {
+    return PARTNERS.filter(p => {
+      const cityMatch = !searchCity || p.areas.some(a => a.toLowerCase().includes(searchCity.toLowerCase()));
+      const serviceMatch = activeFilter === 'all' || p.services.some(s => s.toLowerCase().includes(activeFilter.toLowerCase()));
+      return cityMatch && serviceMatch;
+    });
+  }, [searchCity, activeFilter]);
+
+  const handleQuoteSubmit = () => {
+    toast({
+      title: "Quote Request Sent",
+      description: "We've shared your requirements with 3 verified partners. You'll receive estimates within 30 minutes.",
+    });
+    setView('marketplace');
+  };
+
+  const handlePartnerSubmit = () => {
+    toast({
+      title: "Application Received",
+      description: "Our compliance team will review your license and GST documents. Verification takes 48 hours.",
+    });
+    setIsPartnerDialogOpen(false);
+  };
+
+  return (
+    <div className="container py-32 px-4 max-w-7xl">
+      {view === 'marketplace' ? (
+        <div className="animate-in fade-in duration-700">
+          {/* Landing Section */}
+          <div className="text-center mb-16 relative">
+            <div className="absolute top-0 right-0 hidden lg:block">
+               <Badge className="bg-primary text-white border-none py-2 px-6 rounded-2xl animate-bounce shadow-xl">
+                  Limited Offer: Get 20% OFF!
+               </Badge>
+            </div>
+            <Badge variant="outline" className="mb-4 py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
+               Navneet Logistics Ecosystem
+            </Badge>
+            <h1 className="text-5xl md:text-6xl font-black font-headline mb-4 text-slate-900 tracking-tight">
+              Trusted <span className="text-primary">Packers & Movers</span> Near You
+            </h1>
+            <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light leading-relaxed">
+              Safe, affordable, and fully insured relocation services powered by India's most verified logistics network.
+            </p>
+            
+            <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+              {[
+                { label: "Moves Completed", val: "1000+", icon: Truck },
+                { label: "Verified Partners", val: "500+", icon: Users },
+                { label: "Avg. User Rating", val: "4.8★", icon: Star },
+                { label: "Safe & Insured", val: "100%", icon: ShieldCheck }
+              ].map((stat, i) => (
+                <div key={i} className="flex flex-col items-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-3">
+                    <stat.icon className="w-6 h-6" />
+                  </div>
+                  <div className="font-black text-2xl text-slate-900">{stat.val}</div>
+                  <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-16 flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => setView('quote')}
+                className="h-16 px-12 rounded-2xl text-xl font-black shadow-2xl shadow-primary/30"
+              >
+                Request Free Quote <ArrowRight className="w-6 h-6 ml-2" />
+              </Button>
+              <Button 
+                variant="outline"
+                className="h-16 px-12 rounded-2xl text-xl font-black border-2 border-primary/20 text-primary hover:bg-primary/5"
+                onClick={() => setIsExpertDialogOpen(true)}
+              >
+                Consult with Expert <Headphones className="w-6 h-6 ml-2" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Advanced Filters */}
+          <div className="mb-12 bg-white p-8 rounded-[3rem] shadow-xl border flex flex-col lg:flex-row gap-8 items-center">
+            <div className="flex-1 w-full relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
+              <Input 
+                placeholder="Search by city or pincode (e.g. Mumbai, 400053)..." 
+                className="pl-12 h-14 rounded-2xl border-none bg-slate-50 font-medium"
+                value={searchCity}
+                onChange={(e) => setSearchCity(e.target.value)}
+              />
+            </div>
+            <div className="flex gap-2 overflow-x-auto w-full lg:w-auto pb-2 sm:pb-0">
+              {['all', 'house', 'office', 'vehicle'].map(f => (
+                <button 
+                  key={f}
+                  onClick={() => setActiveTab(f)}
+                  className={`px-6 h-12 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeFilter === f ? 'bg-primary text-white shadow-lg' : 'bg-slate-50 text-slate-500 hover:bg-slate-100'}`}
+                >
+                  {f} Shifting
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Partner Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredPartners.map((p) => (
+              <Card key={p.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white flex flex-col">
+                <div className="p-8 flex-1 space-y-6">
+                  <div className="flex justify-between items-start">
+                    <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center relative overflow-hidden border p-2">
+                      <Image src={p.logo} fill alt={p.name} className="object-contain" />
+                    </div>
+                    <div className="text-right">
+                      <div className="flex items-center gap-1 text-yellow-500 mb-1 justify-end">
+                        <Star className="w-4 h-4 fill-yellow-500" />
+                        <span className="font-black text-sm">{p.rating}</span>
+                      </div>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">{p.reviews} Reviews</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="text-2xl font-black text-slate-900 leading-tight">{p.name}</h3>
+                      <Badge className="bg-emerald-50 text-emerald-700 border-none text-[8px] font-black uppercase">Verified</Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground font-medium flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-primary" /> {p.areas.join(", ")}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 italic font-light">"{p.description}"</p>
+
+                  <div className="grid grid-cols-2 gap-4 py-4 border-t border-b border-slate-50">
+                    <div className="space-y-1">
+                      <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Experience</p>
+                      <p className="font-bold text-sm">{p.experience}</p>
+                    </div>
+                    <div className="text-right space-y-1">
+                      <p className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">Starts From</p>
+                      <p className="font-black text-primary text-sm">{p.basePrice}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {p.services.map(s => <Badge key={s} className="bg-slate-100 text-slate-600 border-none font-bold text-[9px] uppercase tracking-tighter">{s}</Badge>)}
+                  </div>
+                </div>
+                <div className="p-8 pt-0 flex gap-3">
+                  <Button onClick={() => setView('quote')} className="flex-1 rounded-xl h-12 font-bold shadow-lg shadow-primary/10">Get Quote</Button>
+                  <Button variant="outline" className="flex-1 rounded-xl h-12 font-bold border-slate-200">Call Now</Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Testimonials */}
+          <div className="mt-24 space-y-12">
+            <div className="text-center">
+              <h3 className="text-3xl font-black font-headline text-slate-900">What Our Users Say</h3>
+              <div className="w-20 h-1.5 bg-primary mx-auto rounded-full mt-4" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {TESTIMONIALS.map((t, i) => (
+                <Card key={i} className="p-8 border-none shadow-xl rounded-[2rem] bg-slate-50 italic">
+                  <p className="text-slate-600 mb-6 font-medium leading-relaxed">"{t.text}"</p>
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center font-black text-primary border shadow-sm">{t.name[0]}</div>
+                    <div>
+                      <div className="font-black text-sm">{t.name}</div>
+                      <div className="text-[10px] font-bold text-muted-foreground uppercase">{t.role}</div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Partner CTA */}
+          <div className="mt-32 p-12 bg-slate-900 text-white rounded-[3rem] relative overflow-hidden flex flex-col md:flex-row items-center gap-12 group">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-3xl group-hover:scale-150 transition-transform duration-1000" />
+            <div className="w-24 h-24 bg-white/10 rounded-3xl flex items-center justify-center shrink-0 border border-white/20">
+              <Briefcase className="w-12 h-12 text-primary" />
+            </div>
+            <div className="flex-1 text-center md:text-left space-y-4">
+              <h3 className="text-4xl font-black font-headline tracking-tight">Expand Your Fleet with Us</h3>
+              <p className="text-slate-400 text-lg font-light leading-relaxed max-w-2xl">
+                Are you a professional relocation company? Join the Navneet Verified Partner program and get 10x more high-intent moving inquiries.
+              </p>
+            </div>
+            <Button 
+              onClick={() => setIsPartnerDialogOpen(true)}
+              className="h-16 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-lg shrink-0"
+            >
+              Join as a Partner
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="max-w-4xl mx-auto animate-in slide-in-from-bottom-10 duration-500">
+          <Button 
+            variant="ghost" 
+            className="mb-8 font-bold gap-2 text-primary" 
+            onClick={() => setView('marketplace')}
+          >
+            <ArrowPin className="w-4 h-4" /> Back to Marketplace
+          </Button>
+
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Request Relocation Quote</h2>
+            <p className="text-muted-foreground text-lg mt-2">Provide your moving details for an AI-generated price estimate and partner match.</p>
+          </div>
+
+          <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
+            <CardHeader className="bg-slate-50 p-10 border-b">
+              <CardTitle className="flex items-center gap-3 text-xl">
+                <Truck className="w-6 h-6 text-primary" /> Moving Specifications
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-10 space-y-10">
+              {/* Route */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Pickup Location</Label>
+                  <div className="relative">
+                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                    <Input placeholder="City, Area, Building" className="h-14 rounded-2xl pl-12" />
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Drop Location</Label>
+                  <div className="relative">
+                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
+                    <Input placeholder="City, Area, Building" className="h-14 rounded-2xl pl-12" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Date & Type */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Moving Date</Label>
+                  <div className="relative">
+                    <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
+                    <Input type="date" className="h-14 rounded-2xl pl-12" />
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Property Configuration</Label>
+                  <Select>
+                    <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select Type" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1bhk">1 BHK</SelectItem>
+                      <SelectItem value="2bhk">2 BHK</SelectItem>
+                      <SelectItem value="3bhk">3 BHK+</SelectItem>
+                      <SelectItem value="villa">Independent Villa</SelectItem>
+                      <SelectItem value="office">Commercial Office</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-3">
+                  <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Service Level</Label>
+                  <Select defaultValue="standard">
+                    <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="standard">Standard Move</SelectItem>
+                      <SelectItem value="premium">Premium (White-Glove)</SelectItem>
+                      <SelectItem value="economy">Economy (Packing Only)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Items Inventory */}
+              <div className="space-y-3">
+                <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Brief Inventory / Major Items</Label>
+                <Textarea placeholder="e.g. 1 Fridge, 2 ACs, 1 King Size Bed, 10-12 medium boxes..." className="min-h-[120px] rounded-2xl p-6" />
+              </div>
+
+              {/* Contact */}
+              <div className="pt-6 border-t space-y-8">
+                <h4 className="font-black text-slate-900 flex items-center gap-2">
+                  <User className="w-5 h-5 text-primary" /> Contact Details
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                    <Input placeholder="Enter your name" className="h-14 rounded-2xl" />
+                  </div>
+                  <div className="space-y-3">
+                    <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
+                    <div className="relative">
+                      <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                      <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-3 p-6 bg-primary/5 rounded-[2rem] border border-primary/10">
+                <Checkbox id="pm-consent" className="mt-1" required />
+                <div className="grid gap-1 leading-none">
+                  <label
+                    htmlFor="pm-consent"
+                    className="text-xs font-bold leading-relaxed text-slate-600 cursor-pointer"
+                  >
+                    I agree to be contacted by an agent via call, SMS, or email regarding the moving services enquired. I consent to my data being shared with verified partners for quote generation.
+                  </label>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-6">
+                <Button 
+                  onClick={handleQuoteSubmit}
+                  className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-2xl shadow-primary/30"
+                >
+                  Request Multi-Partner Quotes <Sparkles className="w-8 h-8" />
+                </Button>
+                <p className="text-center text-muted-foreground text-[10px] font-bold uppercase tracking-widest">
+                  * Final pricing is subject to physical survey or inventory video call.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Join as Partner Dialog */}
+      <Dialog open={isPartnerDialogOpen} onOpenChange={setIsPartnerDialogOpen}>
+        <DialogContent className="max-w-3xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-slate-900 p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Briefcase className="w-8 h-8 text-primary" /> Vendor Onboarding
+              </DialogTitle>
+              <DialogDescription className="text-slate-400 text-base pt-2">
+                Join India's most trusted real estate ecosystem. Verification is mandatory for all partners.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Company Name</Label>
+                <Input placeholder="Enter registered name" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Owner Name</Label>
+                <Input placeholder="Enter owner name" className="rounded-xl h-12" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold">Mobile Number</Label>
+                <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Experience (Years)</Label>
+                <Input type="number" placeholder="e.g. 5" className="rounded-xl h-12" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label className="font-bold">Primary Service Areas (Cities)</Label>
+              <Input placeholder="e.g. Mumbai, Pune, Thane" className="rounded-xl h-12" />
+            </div>
+            <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed space-y-4">
+              <Label className="font-black uppercase tracking-widest text-[10px] text-muted-foreground">Document Upload (KYC)</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
+                  <Upload className="w-5 h-5 text-slate-400" />
+                  <span className="text-[10px] font-bold">Business License</span>
+                </div>
+                <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
+                  <Upload className="w-5 h-5 text-slate-400" />
+                  <span className="text-[10px] font-bold">GST Certificate</span>
+                </div>
+                <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
+                  <Upload className="w-5 h-5 text-slate-400" />
+                  <span className="text-[10px] font-bold">Identity Proof</span>
+                </div>
+              </div>
+            </div>
+            <Button onClick={handlePartnerSubmit} className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20">
+              Submit for Verification
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Expert Consultation Dialog */}
+      <Dialog open={isExpertDialogOpen} onOpenChange={setIsExpertDialogOpen}>
+        <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-primary p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Headphones className="w-8 h-8 text-white" /> Relocation Concierge
+              </DialogTitle>
+              <DialogDescription className="text-white/80 text-base pt-2">
+                Complex move? Get expert guidance on inter-state shifting and commercial logistics.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          <div className="p-10 space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                <Input placeholder="Enter your name" className="rounded-xl h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile</Label>
+                <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><MessageSquare className="w-3.5 h-3.5" /> Requirement</Label>
+              <Textarea placeholder="Tell us about your complex moving needs..." className="rounded-xl min-h-[100px] p-4" />
+            </div>
+            <Button 
+              onClick={() => {
+                toast({ title: "Concierge Assigned", description: "A relocation expert will call you within 15 minutes." });
+                setIsExpertDialogOpen(false);
+              }}
+              className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20"
+            >
+              Request Expert Callback
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function ArrowPin({ className }: { className?: string }) {
+  return (
+    <svg 
+      className={className} 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      strokeWidth="2" 
+      strokeLinecap="round" 
+      strokeLinejoin="round"
+    >
+      <path d="m15 18-6-6 6-6"/>
+    </svg>
+  );
+}
