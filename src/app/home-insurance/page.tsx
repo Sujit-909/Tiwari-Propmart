@@ -18,6 +18,15 @@ import {
   AccordionContent
 } from "@/components/ui/accordion";
 import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger,
+  DialogDescription,
+  DialogFooter
+} from '@/components/ui/dialog';
+import { 
   ShieldCheck, 
   Sparkles, 
   TrendingUp, 
@@ -37,7 +46,10 @@ import {
   ArrowLeft,
   Check,
   Clock,
-  AlertTriangle
+  AlertTriangle,
+  UserPlus,
+  MessageSquare,
+  Headphones
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -79,6 +91,7 @@ export default function HomeInsurancePage() {
   const [showQuoteForm, setShowQuoteForm] = useState(false);
   const [isMobileVerified, setIsMobileVerified] = useState(false);
   const [isEmailVerified, setIsEmailVerified] = useState(false);
+  const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     property: {
@@ -172,6 +185,14 @@ export default function HomeInsurancePage() {
     setShowQuoteForm(false);
   };
 
+  const handleCallbackRequest = () => {
+    toast({
+      title: "Callback Request Received",
+      description: "A Navneet Insurance Expert will call you within 15 minutes.",
+    });
+    setIsContactDialogOpen(false);
+  };
+
   return (
     <div className="container py-32 px-4 max-w-7xl">
       {!showQuoteForm ? (
@@ -184,13 +205,55 @@ export default function HomeInsurancePage() {
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-light leading-relaxed">
               Comprehensive protection for your home and assets with India's highest-rated insurance partners.
             </p>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 onClick={() => setShowQuoteForm(true)}
                 className="h-16 px-12 rounded-2xl text-xl font-black shadow-2xl shadow-primary/30"
               >
                 Get Professional Quote <ArrowRight className="w-6 h-6 ml-2" />
               </Button>
+              <Dialog open={isContactDialogOpen} onOpenChange={setIsContactDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button 
+                    variant="outline"
+                    className="h-16 px-12 rounded-2xl text-xl font-black border-2 border-primary/20 text-primary hover:bg-primary/5"
+                  >
+                    Consult with Expert <Phone className="w-6 h-6 ml-2" />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-md rounded-[2.5rem] p-10">
+                  <DialogHeader>
+                    <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                      <Headphones className="w-8 h-8 text-primary" /> Talk to Advisor
+                    </DialogTitle>
+                    <DialogDescription className="text-base pt-2">
+                      Get expert guidance on complex property risks and custom coverage.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="space-y-6 mt-6">
+                    <div className="space-y-2">
+                      <Label className="font-bold">Full Name</Label>
+                      <Input placeholder="Enter your name" className="rounded-xl h-12" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="font-bold">Mobile Number</Label>
+                      <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+                    </div>
+                    <div className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                      <div className="space-y-0.5">
+                        <Label className="font-black text-xs text-primary uppercase">Urgent Response</Label>
+                        <p className="text-[10px] text-slate-500">Call me within 15 minutes</p>
+                      </div>
+                      <Switch />
+                    </div>
+                  </div>
+                  <DialogFooter className="mt-8">
+                    <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={handleCallbackRequest}>
+                      Request Priority Callback
+                    </Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
 
@@ -291,13 +354,23 @@ export default function HomeInsurancePage() {
         </div>
       ) : (
         <div className="max-w-5xl mx-auto animate-in slide-in-from-bottom-10 duration-500">
-          <Button 
-            variant="ghost" 
-            className="mb-8 font-bold gap-2 text-primary" 
-            onClick={() => setShowQuoteForm(false)}
-          >
-            <ArrowLeft className="w-4 h-4" /> Return to Overview
-          </Button>
+          <div className="flex justify-between items-center mb-8">
+            <Button 
+              variant="ghost" 
+              className="font-bold gap-2 text-primary" 
+              onClick={() => setShowQuoteForm(false)}
+            >
+              <ArrowLeft className="w-4 h-4" /> Return to Overview
+            </Button>
+            
+            <Button 
+              variant="outline" 
+              className="font-bold gap-2 text-primary border-primary/20 bg-primary/5 rounded-xl"
+              onClick={() => setIsContactDialogOpen(true)}
+            >
+              <Headphones className="w-4 h-4" /> Contact Advisor
+            </Button>
+          </div>
 
           <div className="text-center mb-12">
             <h2 className="text-4xl font-black font-headline text-slate-900">Home Insurance Application</h2>
@@ -602,9 +675,63 @@ export default function HomeInsurancePage() {
                 * By submitting, you agree to our premium modeling terms. Our AI-backed quote is subject to physical verification of construction quality and asset documentation.
               </p>
             </div>
+
+            {/* Sticky Expert Help Section */}
+            <div className="mt-12 p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/20 flex flex-col md:flex-row items-center gap-10">
+              <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
+                <Headphones className="w-10 h-10" />
+              </div>
+              <div className="flex-1 space-y-2 text-center md:text-left">
+                <h4 className="text-2xl font-black text-slate-900">Need help with valuation?</h4>
+                <p className="text-slate-600 font-medium">Our senior insurance advisors can help you calculate the correct reconstruction cost for your villa or complex apartment.</p>
+              </div>
+              <Button 
+                onClick={() => setIsContactDialogOpen(true)}
+                className="h-14 px-8 rounded-2xl font-black bg-slate-900 text-white hover:bg-slate-800"
+              >
+                Talk to Advisor <UserPlus className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
           </div>
         </div>
       )}
+
+      {/* Global Contact Agent Dialog */}
+      <Dialog open={isContactDialogOpen} onOpenChange={setIsContactDialogOpen}>
+        <DialogContent className="max-w-md rounded-[2.5rem] p-10">
+          <DialogHeader>
+            <DialogTitle className="text-3xl font-black flex items-center gap-3">
+              <Headphones className="w-8 h-8 text-primary" /> Contact Agent
+            </DialogTitle>
+            <DialogDescription className="text-base pt-2">
+              Speak with a verified Navneet Group Insurance Specialist for expert advice.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-6 mt-6">
+            <div className="space-y-2">
+              <Label className="font-bold">Full Name</Label>
+              <Input placeholder="Enter your name" className="rounded-xl h-12" />
+            </div>
+            <div className="space-y-2">
+              <Label className="font-bold">Mobile Number</Label>
+              <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+            </div>
+            <div className="p-4 bg-slate-50 rounded-2xl border flex items-center gap-4">
+              <MessageSquare className="w-5 h-5 text-primary" />
+              <div>
+                <p className="text-xs font-bold">Direct WhatsApp</p>
+                <p className="text-[10px] text-muted-foreground">Chat with an expert instantly</p>
+              </div>
+              <Button variant="ghost" size="sm" className="ml-auto text-primary font-bold">Chat Now</Button>
+            </div>
+          </div>
+          <DialogFooter className="mt-8">
+            <Button className="w-full h-14 rounded-xl text-lg font-black" onClick={handleCallbackRequest}>
+              Request Priority Callback
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
