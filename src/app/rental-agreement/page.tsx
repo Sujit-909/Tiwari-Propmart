@@ -502,28 +502,55 @@ export default function RentalAgreementPage() {
                   </div>
 
                   {/* Standard Clauses Selection */}
-                  <div className="space-y-6">
-                    <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
-                      <Sparkles className="w-6 h-6 text-primary" /> Select Standard Clauses
-                    </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {STANDARD_CLAUSES.map((clause, i) => (
-                        <div key={i} className="flex items-start space-x-3 p-4 bg-white rounded-2xl border hover:border-primary transition-all cursor-pointer">
-                          <Checkbox 
-                            id={`clause-${i}`} 
-                            checked={formData.clauses.includes(clause)} 
-                            onCheckedChange={(checked) => {
-                              if (checked) setFormData(prev => ({...prev, clauses: [...prev.clauses, clause]}));
-                              else setFormData(prev => ({...prev, clauses: prev.clauses.filter(c => c !== clause)}));
-                            }}
-                          />
-                          <Label htmlFor={`clause-${i}`} className="text-xs leading-relaxed cursor-pointer font-medium">{clause}</Label>
-                        </div>
-                      ))}
+                  <div className="space-y-10">
+                    <div className="space-y-6">
+                      <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
+                        <Sparkles className="w-6 h-6 text-primary" /> Select Standard Clauses
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {STANDARD_CLAUSES.map((clause, i) => (
+                          <div key={i} className="flex items-start space-x-3 p-4 bg-white rounded-2xl border hover:border-primary transition-all cursor-pointer">
+                            <Checkbox 
+                              id={`clause-${i}`} 
+                              checked={formData.clauses.includes(clause)} 
+                              onCheckedChange={(checked) => {
+                                if (checked) setFormData(prev => ({...prev, clauses: [...prev.clauses, clause]}));
+                                else setFormData(prev => ({...prev, clauses: prev.clauses.filter(c => c !== clause)}));
+                              }}
+                            />
+                            <Label htmlFor={`clause-${i}`} className="text-xs leading-relaxed cursor-pointer font-medium">{clause}</Label>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex gap-4">
+                        <Input placeholder="Type custom clause..." value={formData.customClause} onChange={(e) => setFormData({...formData, customClause: e.target.value})} className="h-12 rounded-xl" />
+                        <Button onClick={addCustomClause} size="icon" className="h-12 w-12 rounded-xl"><Plus /></Button>
+                      </div>
                     </div>
-                    <div className="flex gap-4">
-                      <Input placeholder="Type custom clause..." value={formData.customClause} onChange={(e) => setFormData({...formData, customClause: e.target.value})} className="h-12 rounded-xl" />
-                      <Button onClick={addCustomClause} size="icon" className="h-12 w-12 rounded-xl"><Plus /></Button>
+
+                    {/* Active Clauses List (Dynamic Review) */}
+                    <div className="p-8 bg-slate-50 rounded-[2rem] border-2 border-dashed space-y-6">
+                      <h4 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                        <FileText className="w-5 h-5 text-primary" /> Active Clauses Review
+                      </h4>
+                      <div className="space-y-3">
+                        {formData.clauses.map((clause, idx) => (
+                          <div key={idx} className="flex items-start justify-between p-4 bg-white border rounded-2xl group animate-in fade-in zoom-in-95">
+                            <div className="flex gap-3">
+                              <span className="w-5 h-5 rounded-full bg-primary/10 text-primary text-[10px] flex items-center justify-center shrink-0 font-bold mt-0.5">{idx + 1}</span>
+                              <p className="text-xs text-slate-600 leading-relaxed pr-4 font-medium">{clause}</p>
+                            </div>
+                            <Button variant="ghost" size="icon" onClick={() => removeClause(idx)} className="h-8 w-8 text-slate-300 hover:text-destructive hover:bg-destructive/10 shrink-0">
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        ))}
+                        {formData.clauses.length === 0 && (
+                          <div className="text-center py-6">
+                            <p className="text-sm text-muted-foreground italic">No clauses selected. Add from above to populate agreement.</p>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -532,34 +559,72 @@ export default function RentalAgreementPage() {
               {currentStep === 5 && (
                 <div className="space-y-10 animate-in fade-in slide-in-from-right-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Stamp Paper Preferences */}
                     <div className="p-10 border-2 rounded-[3rem] bg-slate-50 space-y-8">
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-black text-2xl">Stamp Paper</h4>
-                        <Switch checked={formData.preferences.stampRequired} onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, stampRequired: c}})} />
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-black text-2xl text-slate-900">Stamp Paper</h4>
+                          <Switch 
+                            checked={formData.preferences.stampRequired} 
+                            onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, stampRequired: c}})} 
+                          />
+                        </div>
+                        <p className="text-xs text-muted-foreground font-medium">Required for legal enforceability and registration.</p>
                       </div>
+
                       {formData.preferences.stampRequired && (
-                        <div className="space-y-6 animate-in fade-in">
-                          <div className="flex items-center justify-between p-4 bg-white rounded-2xl border">
-                            <Label className="font-bold">Type: {formData.preferences.stampType}</Label>
-                            <Button variant="ghost" size="sm" onClick={() => setFormData({...formData, preferences: {...formData.preferences, stampType: formData.preferences.stampType === 'E-stamp' ? 'Physical' : 'E-stamp'}})} className="text-primary font-bold">Switch</Button>
+                        <div className="space-y-6 animate-in slide-in-from-top-2 duration-300">
+                          <div className="space-y-3">
+                            <Label className="text-xs font-black uppercase tracking-widest text-slate-500">Select Stamp Type</Label>
+                            <div className="grid grid-cols-2 gap-4">
+                              <button 
+                                onClick={() => setFormData({...formData, preferences: {...formData.preferences, stampType: 'E-stamp'}})}
+                                className={`p-4 rounded-2xl border-2 transition-all text-left ${formData.preferences.stampType === 'E-stamp' ? 'border-primary bg-primary/5' : 'bg-white border-slate-100 opacity-60'}`}
+                              >
+                                <p className="font-black text-sm">E-stamp</p>
+                                <p className="text-[10px] opacity-70">Instant Digital</p>
+                              </button>
+                              <button 
+                                onClick={() => setFormData({...formData, preferences: {...formData.preferences, stampType: 'Physical'}})}
+                                className={`p-4 rounded-2xl border-2 transition-all text-left ${formData.preferences.stampType === 'Physical' ? 'border-primary bg-primary/5' : 'bg-white border-slate-100 opacity-60'}`}
+                              >
+                                <p className="font-black text-sm">Physical</p>
+                                <p className="text-[10px] opacity-70">Doorstep Delivery</p>
+                              </button>
+                            </div>
                           </div>
+                          
                           {formData.preferences.stampType === 'Physical' && (
                             <div className="p-4 bg-amber-50 text-amber-700 rounded-2xl border border-amber-100 flex gap-3 items-center">
                               <Clock className="w-5 h-5 shrink-0" />
-                              <p className="text-xs font-bold leading-tight uppercase">Physical stamps delivered in 3–5 business days</p>
+                              <p className="text-[10px] font-black leading-tight uppercase">Physical delivery in 3–5 business days</p>
                             </div>
                           )}
                         </div>
                       )}
                     </div>
+
+                    {/* Registration Preferences */}
                     <div className="p-10 border-2 rounded-[3rem] bg-slate-50 flex flex-col justify-between">
-                      <div className="flex items-center justify-between mb-6">
-                        <h4 className="font-black text-2xl text-slate-600">Govt. Registration</h4>
-                        <Switch checked={formData.preferences.registration} onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, registration: c}})} />
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between mb-6">
+                          <h4 className="font-black text-2xl text-slate-900">Govt. Registration</h4>
+                          <Switch 
+                            checked={formData.preferences.registration} 
+                            onCheckedChange={(c) => setFormData({...formData, preferences: {...formData.preferences, registration: c}})} 
+                          />
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed italic font-medium">
+                          Registration provides the highest legal security. It is mandatory for residential leases exceeding 11 months in most Indian states.
+                        </p>
                       </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed italic font-medium">
-                        Registration provides higher legal admissibility in courts. Highly recommended for longer lease periods.
-                      </p>
+                      
+                      {formData.preferences.registration && (
+                        <div className="mt-8 p-4 bg-blue-50 border border-blue-100 rounded-2xl flex items-center gap-3">
+                          <ShieldCheck className="w-5 h-5 text-primary" />
+                          <p className="text-[10px] font-black text-primary uppercase">Expert Assistance Included</p>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -877,7 +942,12 @@ export default function RentalAgreementPage() {
                     </div>
                   </div>
                   <p className="text-sm italic"><strong>Utilities:</strong> {formData.policies.utilities}</p>
-                  <ul className="list-decimal pl-6 space-y-3">
+                  <p className="text-sm font-bold mt-4">Agreement Preferences:</p>
+                  <div className="flex gap-4 text-xs font-medium">
+                    <span>Stamp Duty: {formData.preferences.stampRequired ? `Yes (${formData.preferences.stampType})` : 'No'}</span>
+                    <span>Registration: {formData.preferences.registration ? 'Yes' : 'No'}</span>
+                  </div>
+                  <ul className="list-decimal pl-6 space-y-3 mt-6">
                     {formData.clauses.map((clause, idx) => (
                       <li key={idx} className="pl-2">{clause}</li>
                     ))}
