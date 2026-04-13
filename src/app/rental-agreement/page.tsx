@@ -49,10 +49,13 @@ import {
   ShieldAlert,
   Headphones,
   Mail,
-  Phone
+  Phone,
+  Loader2,
+  Bot
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import { generateRentalClauses } from '@/ai/flows/generate-rental-clauses';
 
 const STEPS = [
   { id: 1, title: 'Owner Details', icon: User },
@@ -84,6 +87,11 @@ export default function RentalAgreementPage() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isExpertDialogOpen, setIsExpertDialogOpen] = useState(false);
   
+  // AI Clause states
+  const [aiQuery, setAiQuery] = useState('');
+  const [isGeneratingClauses, setIsGeneratingClauses] = useState(false);
+  const [suggestedClauses, setSuggestedClauses] = useState<string[]>([]);
+
   const [formData, setFormData] = useState({
     owner: { name: '', mobile: '', email: '', address: '', pan: '', age: '', relationshipType: '', relationshipName: '', aadhar: '' },
     tenant: { name: '', mobile: '', email: '', address: '', occupation: '', age: '', relationshipType: '', relationshipName: '', aadhar: '' },
@@ -166,6 +174,30 @@ export default function RentalAgreementPage() {
       ...prev,
       clauses: prev.clauses.filter((_, i) => i !== index)
     }));
+  };
+
+  const handleAiGenerate = async () => {
+    if (!aiQuery.trim()) return;
+    setIsGeneratingClauses(true);
+    try {
+      const result = await generateRentalClauses({ query: aiQuery });
+      setSuggestedClauses(result.suggestedClauses);
+      toast({ title: "Clauses Generated", description: "AI has drafted suggested terms for your review." });
+    } catch (error) {
+      console.error(error);
+      toast({ variant: "destructive", title: "Generation Failed", description: "Could not generate clauses at this time." });
+    } finally {
+      setIsGeneratingClauses(false);
+    }
+  };
+
+  const addAiClause = (clause: string) => {
+    setFormData(prev => ({
+      ...prev,
+      clauses: [...prev.clauses, clause]
+    }));
+    setSuggestedClauses(prev => prev.filter(c => c !== clause));
+    toast({ title: "Clause Added", description: "AI suggestion added to your agreement." });
   };
 
   const handleSubmit = () => {
@@ -522,11 +554,63 @@ export default function RentalAgreementPage() {
                     </div>
                   </div>
 
+                  {/* AI Clause Generator */}
+                  <div className="space-y-6 p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/10 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 p-6 opacity-10">
+                      <Bot className="w-24 h-24 text-primary" />
+                    </div>
+                    <div className="relative z-10 space-y-6">
+                      <div className="flex items-center gap-3">
+                        <Sparkles className="w-6 h-6 text-primary" />
+                        <h4 className="text-xl font-black text-slate-900">AI Clause Generator</h4>
+                      </div>
+                      <p className="text-sm text-slate-600 font-medium">Describe any specific house rules or conditions, and our AI will draft professional clauses for you.</p>
+                      
+                      <div className="flex gap-4">
+                        <Input 
+                          placeholder="e.g. Restrictions on loud music after 10 PM and terrace access..." 
+                          value={aiQuery}
+                          onChange={(e) => setAiQuery(e.target.value)}
+                          className="h-14 rounded-2xl text-base shadow-sm"
+                        />
+                        <Button 
+                          onClick={handleAiGenerate} 
+                          disabled={isGeneratingClauses || !aiQuery.trim()}
+                          className="h-14 px-8 rounded-2xl font-bold gap-2"
+                        >
+                          {isGeneratingClauses ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
+                          Draft Clauses
+                        </Button>
+                      </div>
+
+                      {suggestedClauses.length > 0 && (
+                        <div className="space-y-4 animate-in slide-in-from-top-4 duration-500">
+                          <p className="text-[10px] font-black uppercase text-primary tracking-widest">Suggested AI Clauses</p>
+                          <div className="space-y-3">
+                            {suggestedClauses.map((clause, i) => (
+                              <Card key={i} className="p-4 border-none shadow-sm bg-white rounded-2xl flex items-start justify-between gap-4 group">
+                                <p className="text-sm text-slate-700 leading-relaxed italic">"{clause}"</p>
+                                <Button 
+                                  variant="ghost" 
+                                  size="sm" 
+                                  onClick={() => addAiClause(clause)}
+                                  className="text-primary font-bold hover:bg-primary/10 rounded-xl"
+                                >
+                                  Add to Agreement
+                                </Button>
+                              </Card>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
                   {/* Standard Clauses Selection */}
                   <div className="space-y-10">
                     <div className="space-y-6">
                       <h4 className="text-xl font-black text-slate-900 flex items-center gap-2 border-l-4 border-primary pl-4">
-                        <Sparkles className="w-6 h-6 text-primary" /> Select Standard Clauses
+                        <PenTool className="w-6 h-6 text-primary" /> Select Standard Clauses
                       </h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {STANDARD_CLAUSES.map((clause, i) => (
@@ -550,7 +634,7 @@ export default function RentalAgreementPage() {
                     </div>
 
                     {/* Active Clauses List (Dynamic Review) */}
-                    <div className="p-8 bg-slate-50 rounded-[2rem] border-2 border-dashed space-y-6">
+                    <div className="p-8 bg-slate-50 rounded-[2.5rem] border-2 border-dashed space-y-6">
                       <h4 className="text-lg font-black text-slate-900 flex items-center gap-2">
                         <FileText className="w-5 h-5 text-primary" /> Active Clauses Review
                       </h4>
