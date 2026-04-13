@@ -331,7 +331,10 @@ const ALL_SERVICES = [
     image: "https://picsum.photos/seed/management/800/600",
     imageHint: "apartment complex",
     link: "#",
-    verifiedProviders: 55,
+    verifiedProviders: 540,
+    satisfiedCustomers: "15,400+",
+    yearlyGrowth: "28%",
+    showExpertConsult: true,
     aspects: ["Tenant management", "Rent ledger tracking", "Utility bill payment", "Routine inspections"]
   },
   {
