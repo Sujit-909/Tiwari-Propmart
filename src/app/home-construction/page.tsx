@@ -58,7 +58,9 @@ import {
   Quote,
   ShieldAlert,
   HardHat,
-  Trophy
+  Trophy,
+  UserCheck,
+  Banknote
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -247,8 +249,7 @@ export default function HomeConstructionPage() {
               ].map((item, i) => (
                 <div key={i} className="space-y-4">
                   <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                    {/* Simplified Icons for brevity */}
-                    <CheckCircle2 className="w-6 h-6" />
+                    <item.icon className="w-6 h-6" />
                   </div>
                   <h4 className="font-black text-lg text-slate-900 leading-tight">{item.title}</h4>
                   <p className="text-sm text-slate-500 leading-relaxed font-medium">{item.desc}</p>
