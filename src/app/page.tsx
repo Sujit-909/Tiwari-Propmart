@@ -62,7 +62,8 @@ import {
   Facebook,
   Instagram,
   Youtube,
-  MessageCircle
+  MessageCircle,
+  Maximize
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -512,38 +513,16 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 24 X 7 SUPPORT & SOCIAL BAR */}
+      {/* 24 X 7 SUPPORT BAR */}
       <section className="py-10 bg-slate-50 border-t border-slate-100">
         <div className="container px-4 mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-10">
-            {/* 24x7 Support */}
-            <div className="flex items-center gap-6">
-              <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10 bg-white">
-                <Clock className="w-8 h-8" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-4xl font-black text-primary tracking-tighter leading-none">24 X 7</span>
-                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mt-1">Availability</span>
-              </div>
+          <div className="flex items-center justify-center gap-6">
+            <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10 bg-white">
+              <Clock className="w-8 h-8" />
             </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-4 sm:gap-8">
-              {[
-                { icon: Facebook, label: 'Facebook' },
-                { icon: MessageCircle, label: 'WhatsApp' },
-                { icon: Instagram, label: 'Instagram' },
-                { icon: Youtube, label: 'YouTube' }
-              ].map((social, i) => (
-                <Link 
-                  key={i} 
-                  href="#" 
-                  className="w-14 h-14 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all duration-300 group shadow-sm"
-                  aria-label={social.label}
-                >
-                  <social.icon className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </Link>
-              ))}
+            <div className="flex flex-col">
+              <span className="text-4xl font-black text-primary tracking-tighter leading-none">24 X 7</span>
+              <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mt-1">Availability</span>
             </div>
           </div>
         </div>
@@ -629,11 +608,32 @@ export default function LandingPage() {
         <div className="container px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-20">
             <div className="space-y-8">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-xl shadow-primary/20">
-                  <Sparkles className="text-white w-6 h-6" />
+              <div className="flex flex-col gap-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-xl shadow-primary/20">
+                    <Sparkles className="text-white w-6 h-6" />
+                  </div>
+                  <span className="text-3xl font-black font-headline tracking-tighter">PropNavX</span>
                 </div>
-                <span className="text-3xl font-black font-headline tracking-tighter">PropNavX</span>
+                
+                {/* Social Buttons Next to Brand Identity */}
+                <div className="flex items-center gap-3">
+                  {[
+                    { icon: Facebook, label: 'Facebook' },
+                    { icon: MessageCircle, label: 'WhatsApp' },
+                    { icon: Instagram, label: 'Instagram' },
+                    { icon: Youtube, label: 'YouTube' }
+                  ].map((social, i) => (
+                    <Link 
+                      key={i} 
+                      href="#" 
+                      className="w-10 h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-slate-400 hover:text-primary hover:bg-white/10 hover:border-primary/20 transition-all duration-300 group"
+                      aria-label={social.label}
+                    >
+                      <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                    </Link>
+                  ))}
+                </div>
               </div>
               <p className="text-slate-400 text-base leading-relaxed font-light">
                 India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
