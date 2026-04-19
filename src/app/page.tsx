@@ -163,22 +163,22 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full bg-background">
-        <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative">
+        <div className="h-[50vh] md:h-[55vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 -mt-12 px-4 pb-20">
+        <div className="container relative z-40 -mt-20 md:-mt-16 px-4 pb-20">
           <div className="max-w-7xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
-              <div className="bg-white/50 border-b px-8">
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden">
+              <div className="bg-white/50 border-b px-4 md:px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-16 gap-10 justify-start">
+                  <TabsList className="bg-transparent p-0 h-14 md:h-16 gap-6 md:gap-10 justify-start overflow-x-auto no-scrollbar">
                     {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 font-bold capitalize text-sm tracking-tight transition-all text-slate-500 data-[state=active]:text-slate-900"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 font-bold capitalize text-xs md:text-sm tracking-tight transition-all text-slate-500 data-[state=active]:text-slate-900 shrink-0"
                       >
                         {tab === 'yeida' ? (
                           <div className="flex items-center gap-2">
@@ -191,72 +191,75 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-8 lg:p-10 space-y-10">
-                <div className="flex flex-col lg:flex-row items-end gap-8">
+              <div className="p-6 md:p-8 lg:p-10 space-y-8">
+                {/* Inputs Grid/Flex */}
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-6 lg:gap-8">
                   {/* Primary Location */}
-                  <div className="flex-1 w-full space-y-3">
+                  <div className="flex-1 space-y-3">
                     <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Input 
-                        placeholder="Search City, Locality, Pro" 
-                        className="h-16 pl-12 pr-28 rounded-2xl border border-slate-100 bg-slate-50/30 font-medium text-base shadow-sm focus:bg-white transition-all" 
+                        placeholder="Search City, Locality, Project..." 
+                        className="h-14 md:h-16 pl-12 pr-28 rounded-2xl border border-slate-100 bg-slate-50/30 font-medium text-sm md:text-base shadow-sm focus:bg-white transition-all" 
                       />
                       <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-4">
                         <button onClick={handleMicClick} className="text-slate-400 hover:text-primary transition-colors">
                           <Mic className="w-5 h-5" />
                         </button>
                         <button onClick={handleLocateClick} className="text-slate-400 hover:text-primary transition-colors">
-                          <Navigation className="w-5 h-5" />
+                          <Target className="w-5 h-5" />
                         </button>
                       </div>
                     </div>
                   </div>
 
-                  {/* Property Type */}
-                  <div className="w-full lg:w-72 space-y-3">
-                    <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Property Type</Label>
-                    <Select defaultValue="apartment">
-                      <SelectTrigger className="h-16 rounded-2xl border border-slate-100 bg-slate-50/30 font-bold text-base px-5">
-                        <div className="flex items-center gap-3">
-                          <Building2 className="w-5 h-5 text-primary" />
-                          <SelectValue placeholder="Type" />
-                        </div>
-                      </SelectTrigger>
-                      <SelectContent className="rounded-2xl">
-                        <SelectItem value="apartment">Apartment / Flat</SelectItem>
-                        <SelectItem value="villa">Luxury Villa</SelectItem>
-                        <SelectItem value="independent_house">Independent House</SelectItem>
-                        <SelectItem value="plot">Residential Plot</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  {/* Budget Slider */}
-                  <div className="w-full lg:w-80 space-y-3">
-                    <div className="flex justify-between items-center px-1">
-                      <Label className="text-[10px] font-black uppercase text-slate-400 tracking-[0.1em]">Budget</Label>
-                      <span className="text-[11px] font-black text-primary bg-primary/5 px-3 py-1 rounded-full border border-primary/10">
-                        ₹ {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
-                      </span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-6">
+                    {/* Property Type */}
+                    <div className="space-y-3 lg:w-72">
+                      <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Property Type</Label>
+                      <Select defaultValue="apartment">
+                        <SelectTrigger className="h-14 md:h-16 rounded-2xl border border-slate-100 bg-slate-50/30 font-bold text-sm md:text-base px-5">
+                          <div className="flex items-center gap-3">
+                            <Building2 className="w-5 h-5 text-primary" />
+                            <SelectValue placeholder="Type" />
+                          </div>
+                        </SelectTrigger>
+                        <SelectContent className="rounded-2xl">
+                          <SelectItem value="apartment">Apartment / Flat</SelectItem>
+                          <SelectItem value="villa">Luxury Villa</SelectItem>
+                          <SelectItem value="independent_house">Independent House</SelectItem>
+                          <SelectItem value="plot">Residential Plot</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
-                    <div className="h-16 flex items-center px-2">
-                      <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
+
+                    {/* Budget Slider */}
+                    <div className="space-y-3 lg:w-80">
+                      <div className="flex justify-between items-center px-1">
+                        <Label className="text-[10px] font-black uppercase text-slate-400 tracking-[0.1em]">Budget</Label>
+                        <span className="text-[11px] font-black text-primary bg-primary/5 px-3 py-1 rounded-full border border-primary/10">
+                          ₹ {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
+                        </span>
+                      </div>
+                      <div className="h-14 md:h-16 flex items-center px-2">
+                        <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
+                      </div>
                     </div>
                   </div>
 
                   {/* Search Button */}
-                  <Button className="h-16 w-full lg:w-48 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 flex gap-3 group">
+                  <Button className="h-14 md:h-16 w-full lg:w-48 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 flex gap-3 group shrink-0">
                     <Search className="w-5 h-5" /> Search
                   </Button>
                 </div>
 
                 {/* Quick Filters Row */}
-                <div className="flex flex-col sm:flex-row items-center gap-6 pt-4 border-t border-slate-50">
-                  <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0">Quick:</span>
-                  <div className="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar -mx-1 px-1 w-full">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-6 pt-4 border-t border-slate-50">
+                  <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0">Quick Filters:</span>
+                  <div className="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar -mx-1 px-1 w-full">
                     {QUICK_FILTERS.map((filter) => (
-                      <button key={filter.label} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-100 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0">
+                      <button key={filter.label} className="flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-full border border-slate-100 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0">
                         <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
                         <span className="text-[10px] font-black text-slate-500 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
                       </button>
@@ -270,17 +273,17 @@ export default function LandingPage() {
       </section>
 
       {/* STATS SECTION */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white border-b border-slate-50">
         <div className="container px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
               { val: "35L+", label: "Verified Listings" },
               { val: "850+", label: "Cities Covered" },
               { val: "2.1Cr+", label: "Trusted Users" },
               { val: "100%", label: "Transparency" }
             ].map((stat, i) => (
-              <div key={i} className="text-center group border-r last:border-0 border-slate-100 px-4">
-                <div className="text-4xl md:text-5xl font-black font-headline text-slate-900 mb-2 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
+              <div key={i} className="text-center group md:border-r last:border-0 border-slate-100 px-2 md:px-4">
+                <div className="text-3xl md:text-5xl font-black font-headline text-slate-900 mb-2 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
                 <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
               </div>
             ))}
@@ -290,53 +293,51 @@ export default function LandingPage() {
 
       {/* VISION SECTION */}
       <section className="py-24 bg-slate-950 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-primary/20 rounded-full blur-[160px] opacity-40 animate-pulse" />
-        <div className="container px-4 relative z-10">
-          <div className="max-w-5xl mx-auto text-center space-y-8">
-            <Badge variant="outline" className="py-1.5 px-6 border-white/10 text-white/40 text-[9px] font-black uppercase tracking-[0.3em]">
-              Our Vision
-            </Badge>
-            <h2 className="text-4xl md:text-6xl font-black font-headline text-white tracking-tighter leading-[1.1]">
-              Redefining real estate through <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient">intelligence & trust.</span>
-            </h2>
-            <p className="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
-              Creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
-            </p>
-            <div className="pt-8">
-              <div className="h-16 w-[1px] bg-gradient-to-b from-primary to-transparent mx-auto" />
-            </div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[1000px] h-[600px] bg-primary/20 rounded-full blur-[160px] opacity-40 animate-pulse" />
+        <div className="container px-4 relative z-10 text-center">
+          <Badge variant="outline" className="py-1.5 px-6 border-white/10 text-white/40 text-[9px] font-black uppercase tracking-[0.3em] mb-8">
+            Our Vision
+          </Badge>
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black font-headline text-white tracking-tighter leading-[1.1] mb-8">
+            Redefining real estate through <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient">intelligence & trust.</span>
+          </h2>
+          <p className="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
+            Creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
+          </p>
+          <div className="pt-12">
+            <div className="h-16 w-[1px] bg-gradient-to-b from-primary to-transparent mx-auto" />
           </div>
         </div>
       </section>
 
-      {/* MISSION SECTION */}
+      {/* STRATEGIC MISSION SECTION */}
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="container px-4">
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-            <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[10px]">Our Strategic Mission</Badge>
+            <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[10px]">Strategic Mission</Badge>
             <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
               The Path to <span className="text-primary">Clarity.</span>
             </h3>
             <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto">
-              Architecting a new standard in Indian real estate through five mission-critical pillars of innovation.
+              Architecting a new standard in Indian real estate through mission-critical pillars of innovation.
             </p>
           </div>
           
           <div className="relative max-w-4xl mx-auto">
-            <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 -translate-x-1/2 hidden md:block" />
+            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 md:-translate-x-1/2" />
             <div className="space-y-12">
               {MISSION_PILLARS.map((pillar, i) => (
-                <div key={i} className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                  <div className="flex-1 w-full md:w-auto px-0 md:px-12 text-center md:text-left">
+                <div key={i} className={`relative flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+                  <div className="flex-1 w-full md:w-auto px-12 text-left">
                     <div className="space-y-3">
-                      <div className={`w-14 h-14 ${pillar.color} rounded-2xl flex items-center justify-center mx-auto md:mx-0 shadow-md`}>
+                      <div className={`w-14 h-14 ${pillar.color} rounded-2xl flex items-center justify-center shadow-md`}>
                         <pillar.icon className="w-6 h-6" />
                       </div>
                       <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
-                      <p className="text-base text-slate-500 font-light leading-relaxed max-w-sm mx-auto md:mx-0">{pillar.desc}</p>
+                      <p className="text-base text-slate-500 font-light leading-relaxed max-w-sm">{pillar.desc}</p>
                     </div>
                   </div>
-                  <div className="relative z-10 shrink-0 w-5 h-5 rounded-full bg-white border-[4px] border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] hidden md:block" />
+                  <div className="absolute left-4 md:static md:left-auto md:z-10 md:shrink-0 w-3 md:w-5 h-3 md:h-5 rounded-full bg-white border-[3px] md:border-[4px] border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] translate-x-[-7px] md:translate-x-0" />
                   <div className="flex-1 hidden md:block" />
                 </div>
               ))}
@@ -356,8 +357,8 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {KEY_DIFFERENTIATORS.map((item, i) => (
-              <Card key={i} className="group border-slate-100 bg-white shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] overflow-hidden hover:-translate-y-2 hover:border-primary/20">
-                <div className="p-10 space-y-6">
+              <Card key={i} className="group border-slate-100 bg-white shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2rem] md:rounded-[2.5rem] overflow-hidden hover:-translate-y-2 hover:border-primary/20">
+                <div className="p-8 md:p-10 space-y-6">
                   <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-primary group-hover:text-white transition-colors duration-500">
                     <item.icon className="w-6 h-6" />
                   </div>
@@ -379,7 +380,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US SECTION */}
+      {/* WHY CHOOSE US SECTION - DARK REFERENCE THEME */}
       <section className="py-24 bg-slate-950 text-white overflow-hidden">
         <div className="container px-4">
           <div className="max-w-4xl mb-20 space-y-4">
@@ -391,17 +392,17 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-16 max-w-6xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-12 md:gap-y-16 max-w-6xl">
             {WHY_CHOOSE_US.map((item, i) => (
-              <div key={i} className="flex gap-8 group">
-                <div className="text-2xl font-black text-primary tracking-tighter shrink-0 pt-1">
+              <div key={i} className="flex gap-6 md:gap-8 group">
+                <div className="text-2xl md:text-3xl font-black text-primary tracking-tighter shrink-0 pt-1">
                   {item.id}
                 </div>
                 <div className="space-y-3">
                   <h4 className="text-2xl font-black font-headline text-white tracking-tight group-hover:text-primary transition-colors">
                     {item.title}
                   </h4>
-                  <p className="text-lg text-slate-400 font-medium leading-relaxed">
+                  <p className="text-base md:text-lg text-slate-400 font-medium leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -412,10 +413,10 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-slate-950 text-white py-24">
+      <footer className="bg-slate-950 text-white py-24 border-t border-white/5">
         <div className="container px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
-            <div className="col-span-1 md:col-span-1 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-20">
+            <div className="space-y-8">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-xl shadow-primary/20">
                   <Sparkles className="text-white w-6 h-6" />
