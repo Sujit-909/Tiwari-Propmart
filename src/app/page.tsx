@@ -145,8 +145,8 @@ export default function LandingPage() {
   const [budgetRange, setBudgetRange] = useState([20, 500]);
 
   const formatPrice = (val: number) => {
-    if (val >= 100) return `${(val / 100).toFixed(1)} Cr`;
-    return `${val} L`;
+    if (val >= 100) return `₹ ${(val / 100).toFixed(1)} Cr`;
+    return `₹ ${val} L`;
   };
 
   const handleMicClick = () => {
