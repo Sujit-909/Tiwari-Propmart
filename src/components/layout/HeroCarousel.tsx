@@ -117,11 +117,10 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                {/* Refined subtle top-down overlay for legibility without bottom shadow */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-transparent" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-36 px-4 md:px-20">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-20 md:pt-32 px-4 md:px-20">
                 <div className="max-w-2xl animate-in fade-in slide-in-from-left-4 duration-1000">
                   <h1 className="text-2xl md:text-3xl lg:text-4xl font-black font-headline text-white mb-3 leading-[1.1] tracking-tight">
                     {slide.headline}
@@ -131,7 +130,7 @@ export default function HeroCarousel() {
                     {slide.subtext}
                   </p>
 
-                  {/* Minimalist Dot Navigation - Integrated near text */}
+                  {/* Minimalist Dot Navigation */}
                   <div className="flex gap-2 mb-6 pointer-events-auto">
                     {SLIDES.map((_, i) => (
                       <button

@@ -162,12 +162,12 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full bg-background">
-        <div className="h-[50vh] md:h-[60vh] w-full overflow-hidden relative">
+        <div className="h-[55vh] md:h-[65vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* FLOATING SEARCH CONSOLE - Pushed down to avoid overlap */}
-        <div className="container relative z-40 mt-12 md:mt-20 px-4 pb-20">
+        {/* FLOATING SEARCH CONSOLE */}
+        <div className="container relative z-40 mt-2 md:mt-4 px-4 pb-20">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.25rem] md:rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
               {/* TABS ROW */}
@@ -200,7 +200,7 @@ export default function LandingPage() {
                     <div className="relative">
                       <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
-                        placeholder="Search City, Locality, Project..." 
+                        placeholder="Search City, Locality, Project, or Landmark..." 
                         className="h-12 md:h-14 pl-10 pr-20 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-xs md:text-sm shadow-none focus:bg-white focus:ring-1 transition-all" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
