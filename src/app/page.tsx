@@ -64,13 +64,13 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full">
-        {/* Hero Section - Compact Viewport Control */}
-        <div className="h-[50vh] md:h-[60vh] w-full overflow-hidden relative">
+        {/* Hero Section - Viewport Control */}
+        <div className="h-[60vh] md:h-[60vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* COMPACT SEARCH CONSOLE */}
-        <div className="container relative z-40 mt-12 px-4 pb-20">
+        {/* FLOATING SEARCH CONSOLE */}
+        <div className="container relative z-40 -mt-24 px-4 pb-20">
           <div className="max-w-5xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[3rem] shadow-[0_48px_100px_-16px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
               {/* Intent Categorization */}
