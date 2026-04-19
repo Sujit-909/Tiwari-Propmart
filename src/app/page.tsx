@@ -513,16 +513,50 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 24 X 7 SUPPORT BAR */}
-      <section className="py-10 bg-slate-50 border-t border-slate-100">
+      {/* 24 X 7 SUPPORT & ADDRESS BAR */}
+      <section className="py-12 bg-slate-50 border-t border-slate-100">
         <div className="container px-4 mx-auto">
-          <div className="flex items-center justify-center gap-6">
-            <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10 bg-white">
-              <Clock className="w-8 h-8" />
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="flex items-center gap-6 shrink-0">
+              <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10 bg-white">
+                <Clock className="w-8 h-8" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-4xl font-black text-primary tracking-tighter leading-none">24 X 7</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mt-1">Availability</span>
+              </div>
             </div>
-            <div className="flex flex-col">
-              <span className="text-4xl font-black text-primary tracking-tighter leading-none">24 X 7</span>
-              <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mt-1">Availability</span>
+
+            <div className="h-px lg:h-12 w-full lg:w-px bg-slate-200" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 flex-1">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3 text-slate-900">
+                  <Phone className="w-4 h-4 text-primary" />
+                  <span className="font-black text-lg tracking-tight">0120 4456 969</span>
+                </div>
+                <div className="flex items-center gap-3 text-slate-600">
+                  <Mail className="w-4 h-4 text-primary" />
+                  <span className="font-bold text-sm">tiwaripropmart@gmail.com</span>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <MapPin className="w-4 h-4 text-primary shrink-0 mt-1" />
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Head Office</span>
+                    <span className="text-xs font-bold text-slate-700">F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Gr. Noida</span>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <MapPin className="w-4 h-4 text-accent shrink-0 mt-1" />
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Branch Office</span>
+                    <span className="text-xs font-bold text-slate-700">C-204, Techzone - 4, Opp. Cherry Country, Gr. Noida West</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -679,4 +713,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
