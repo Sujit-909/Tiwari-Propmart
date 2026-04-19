@@ -34,8 +34,7 @@ import {
   LineChart,
   Target,
   Users,
-  Mic,
-  Navigation
+  Mic
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -168,7 +167,7 @@ export default function LandingPage() {
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 -mt-20 md:-mt-16 px-4 pb-20">
+        <div className="container relative z-40 -mt-10 px-4 pb-20">
           <div className="max-w-7xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden">
               <div className="bg-white/50 border-b px-4 md:px-8">
@@ -191,11 +190,11 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-6 md:p-8 lg:p-10 space-y-8">
+              <div className="p-6 md:p-8 space-y-6">
                 {/* Inputs Grid/Flex */}
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-6 lg:gap-8">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-6 md:gap-8">
                   {/* Primary Location */}
-                  <div className="flex-1 space-y-3">
+                  <div className="flex-1 space-y-1.5">
                     <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
@@ -216,7 +215,7 @@ export default function LandingPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-6">
                     {/* Property Type */}
-                    <div className="space-y-3 lg:w-72">
+                    <div className="space-y-1.5 lg:w-72">
                       <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Property Type</Label>
                       <Select defaultValue="apartment">
                         <SelectTrigger className="h-14 md:h-16 rounded-2xl border border-slate-100 bg-slate-50/30 font-bold text-sm md:text-base px-5">
@@ -235,7 +234,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Budget Slider */}
-                    <div className="space-y-3 lg:w-80">
+                    <div className="space-y-1.5 lg:w-80">
                       <div className="flex justify-between items-center px-1">
                         <Label className="text-[10px] font-black uppercase text-slate-400 tracking-[0.1em]">Budget</Label>
                         <span className="text-[11px] font-black text-primary bg-primary/5 px-3 py-1 rounded-full border border-primary/10">
@@ -255,7 +254,7 @@ export default function LandingPage() {
                 </div>
 
                 {/* Quick Filters Row */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-6 pt-4 border-t border-slate-50">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4 border-t border-slate-50">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0">Quick Filters:</span>
                   <div className="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar -mx-1 px-1 w-full">
                     {QUICK_FILTERS.map((filter) => (
