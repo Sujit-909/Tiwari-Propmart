@@ -192,8 +192,8 @@ export default function LandingPage() {
 
               {/* INPUTS AREA - MAX DENSITY */}
               <div className="p-3 md:p-4 space-y-2.5">
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-center">
-                  {/* Primary Location - Shortened for alignment */}
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-start">
+                  {/* Primary Location - Fixed compact width */}
                   <div className="lg:w-80 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
                     <div className="relative">
