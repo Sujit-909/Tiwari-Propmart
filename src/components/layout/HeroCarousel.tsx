@@ -15,7 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-const AUTOPLAY_DELAY = 8000;
+const AUTOPLAY_DELAY = 6000;
 
 const SLIDES = [
   {
@@ -117,7 +117,6 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                {/* Subtle overall darkening for text readability without creating "lines" */}
                 <div className="absolute inset-0 bg-black/20" />
               </div>
 
@@ -127,18 +126,35 @@ export default function HeroCarousel() {
                     {slide.headline}
                   </h1>
 
-                  <p className="text-xs md:text-sm lg:text-base text-white/90 mb-5 max-w-lg font-light leading-relaxed">
+                  <p className="text-xs md:text-sm lg:text-base text-white/90 mb-6 max-w-lg font-light leading-relaxed">
                     {slide.subtext}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  {/* Minimalist Dot Navigation - Integrated near text */}
+                  <div className="flex gap-2 mb-6 pointer-events-auto">
+                    {SLIDES.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => handleNavClick(i)}
+                        className={cn(
+                          "transition-all duration-500 rounded-full",
+                          current === i 
+                            ? "w-6 h-1.5 bg-primary" 
+                            : "w-1.5 h-1.5 bg-white/40 hover:bg-white/60"
+                        )}
+                        aria-label={`Go to slide ${i + 1}`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 mb-4 pointer-events-auto">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary border-none text-white shadow-xl transition-none">
+                      <Button className="h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary border-none text-white shadow-xl">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-primary/30 text-white bg-primary/20 backdrop-blur-md transition-none">
+                      <Button variant="outline" className="h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-primary/30 text-white bg-primary/20 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
@@ -154,45 +170,6 @@ export default function HeroCarousel() {
           ))}
         </CarouselContent>
       </Carousel>
-
-      {/* MINIMALIST PROGRESS INDICATORS - Bottom Row */}
-      <div className="absolute bottom-6 left-0 right-0 z-30 container px-4 md:px-20">
-        <div className="flex gap-2 max-w-[240px] md:max-w-sm">
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => handleNavClick(i)}
-              className="group relative h-1 flex-1 bg-white/30 rounded-full overflow-hidden transition-all"
-              aria-label={`Go to slide ${i + 1}`}
-            >
-              <div 
-                className={cn(
-                  "absolute inset-0 bg-primary/40 transition-opacity duration-300",
-                  current === i ? "opacity-100" : "opacity-0"
-                )} 
-              />
-              {current === i && (
-                <div 
-                  className="absolute inset-y-0 left-0 bg-primary animate-progress-timer"
-                  style={{ animationDuration: `${AUTOPLAY_DELAY}ms` }}
-                />
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <style jsx global>{`
-        @keyframes progress-timer {
-          from { width: 0%; }
-          to { width: 100%; }
-        }
-        .animate-progress-timer {
-          animation-name: progress-timer;
-          animation-timing-function: linear;
-          animation-fill-mode: forwards;
-        }
-      `}</style>
     </div>
   );
 }
