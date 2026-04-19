@@ -113,12 +113,26 @@ const KEY_DIFFERENTIATORS = [
 ];
 
 const WHY_CHOOSE_US = [
-  { id: "01", title: "100% Verified Listings", desc: "No more ghost properties or fake leads.", icon: ShieldCheck },
-  { id: "02", title: "AI-Driven Decisions", desc: "Predictive market analytics for smarter growth.", icon: Brain },
-  { id: "03", title: "Seamless Journey", desc: "Optimized for speed and frictionless closure.", icon: Zap },
-  { id: "04", title: "Secure Platform", desc: "Advanced encryption and privacy by default.", icon: Lock },
-  { id: "05", title: "Verified Experts", desc: "Access to an elite panel of legal and real estate partners.", icon: Users },
-  { id: "06", title: "Advanced Experience", desc: "Future-ready digital interface for the modern user.", icon: Smartphone }
+  { 
+    id: "01", 
+    title: "100% Verified Listings", 
+    desc: "No fake or misleading properties—only authentic and validated listings." 
+  },
+  { 
+    id: "02", 
+    title: "Smarter Decisions with AI", 
+    desc: "Get insights on pricing, demand, and property value before making a move." 
+  },
+  { 
+    id: "03", 
+    title: "Faster & Easier Journey", 
+    desc: "From search to site visit to closure—all managed seamlessly." 
+  },
+  { 
+    id: "04", 
+    title: "Transparent & Secure", 
+    desc: "Clear information, verified documents, and safe communication channels." 
+  }
 ];
 
 export default function LandingPage() {
@@ -334,31 +348,31 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US: MODERN TECH-TILE GRID */}
-      <section className="py-24 bg-white overflow-hidden">
+      {/* WHY CHOOSE US: REDESIGNED TO MATCH REFERENCE IMAGE */}
+      <section className="py-24 bg-slate-950 text-white overflow-hidden">
         <div className="container px-4">
-          <div className="text-center mb-20 space-y-4">
-            <Badge className="bg-slate-900 text-white border-none py-1.5 px-6 font-black uppercase text-[10px] tracking-widest">Why PropNavX</Badge>
-            <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
-              Excellence <span className="text-primary">Quantified.</span>
+          <div className="max-w-4xl mb-20 space-y-4">
+            <h2 className="text-5xl font-black font-headline tracking-tighter leading-tight">
+              Why Choose <span className="text-primary">PropNavX</span>
             </h2>
-            <p className="text-slate-500 text-lg max-w-2xl mx-auto">The benchmark for trust and technology in the Indian property market.</p>
+            <p className="text-slate-400 text-xl font-light leading-relaxed max-w-2xl">
+              We are committed to delivering a smarter, safer, and more transparent property experience for every user.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-16 max-w-6xl">
             {WHY_CHOOSE_US.map((item, i) => (
-              <div key={i} className="group relative p-10 rounded-[2.5rem] bg-slate-50/50 border border-slate-100 hover:bg-white hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                <div className="absolute top-6 right-8 text-6xl font-black text-slate-100 group-hover:text-primary/5 transition-colors select-none">
+              <div key={i} className="flex gap-8 group">
+                <div className="text-2xl font-black text-primary tracking-tighter shrink-0 pt-1">
                   {item.id}
                 </div>
-                <div className="relative z-10 space-y-6">
-                  <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border group-hover:bg-primary group-hover:text-white transition-colors duration-500">
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-3">
-                    <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
-                    <p className="text-base text-slate-500 font-medium leading-relaxed">{item.desc}</p>
-                  </div>
+                <div className="space-y-3">
+                  <h4 className="text-2xl font-black font-headline text-white tracking-tight group-hover:text-primary transition-colors">
+                    {item.title}
+                  </h4>
+                  <p className="text-lg text-slate-400 font-medium leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               </div>
             ))}
