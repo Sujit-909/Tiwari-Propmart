@@ -17,6 +17,7 @@ import Link from "next/link";
 const SLIDES = [
   {
     id: "brand",
+    label: "PropNavX",
     headline: "Zero Fake Listings. Zero Spam Calls. Full Trust.",
     subtext: "India’s smartest real estate platform with AI matching and verified properties—no upsell, no tricks.",
     primaryCTA: "Explore Properties",
@@ -29,6 +30,7 @@ const SLIDES = [
   },
   {
     id: "buyer",
+    label: "For Buyers",
     headline: "Find Real Homes. Not Fake Listings.",
     subtext: "Search verified properties with AI-powered matching, explore in 360°, and book site visits instantly.",
     primaryCTA: "Search Verified Homes",
@@ -41,6 +43,7 @@ const SLIDES = [
   },
   {
     id: "seller",
+    label: "For Sellers",
     headline: "Stop Paying for Fake Leads. Get Real Buyers.",
     subtext: "List your property with verified buyer leads and zero upsell traps—built for real outcomes.",
     primaryCTA: "List Your Property",
@@ -53,6 +56,7 @@ const SLIDES = [
   },
   {
     id: "nri",
+    label: "For NRIs",
     headline: "Invest in India. Without Being in India.",
     subtext: "Explore verified properties, track price trends, and manage documents remotely—100% digital and secure.",
     primaryCTA: "Explore Investments",
@@ -65,6 +69,7 @@ const SLIDES = [
   },
   {
     id: "services",
+    label: "Services",
     headline: "Everything You Need. Beyond Just Listings.",
     subtext: "From property search to legal verification, home loans, and management—get complete support.",
     primaryCTA: "Explore Services",
@@ -115,7 +120,6 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                {/* Advanced Gradient Overlay: Left-aligned and Bottom-heavy for search contrast */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
@@ -159,17 +163,29 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      {/* Navigation Indicators */}
-      <div className="absolute top-1/2 right-12 -translate-y-1/2 z-30 flex flex-col items-center gap-3 bg-black/20 backdrop-blur-xl p-3 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
-        {SLIDES.map((_, i) => (
+      {/* Quick Navigation Tabs - Positioned at bottom right of hero */}
+      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-2 bg-black/20 backdrop-blur-xl p-1.5 rounded-2xl border border-white/10">
+        {SLIDES.map((slide, i) => (
           <button
-            key={i}
+            key={slide.id}
             onClick={() => api?.scrollTo(i)}
-            className={`transition-all duration-500 rounded-full ${
-              current === i ? "h-8 w-1.5 bg-primary shadow-[0_0_10px_rgba(var(--primary),0.5)]" : "h-1.5 w-1.5 bg-white/30"
+            className={`px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
+              current === i 
+                ? "bg-primary text-white shadow-xl scale-105" 
+                : "text-white/60 hover:text-white hover:bg-white/5"
             }`}
-          />
+          >
+            {slide.label}
+          </button>
         ))}
+      </div>
+
+      {/* Progress Line */}
+      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/10 z-30">
+        <div 
+          className="h-full bg-primary transition-all duration-300 ease-linear" 
+          style={{ width: `${((current + 1) / SLIDES.length) * 100}%` }}
+        />
       </div>
     </div>
   );
