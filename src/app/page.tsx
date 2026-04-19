@@ -33,7 +33,8 @@ import {
   LineChart,
   Target,
   Users,
-  Mic
+  Mic,
+  Headphones
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -157,6 +158,10 @@ export default function LandingPage() {
     toast({ title: "Hyperlocal Search", description: "Detecting your current location..." });
   };
 
+  const handleAdvisorClick = () => {
+    toast({ title: "Advisor Connected", description: "A property expert will call you shortly." });
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
@@ -247,10 +252,29 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Search Button - Compact */}
-                  <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
-                    <Search className="w-3 h-3" /> Search
-                  </Button>
+                  {/* Actions Group */}
+                  <div className="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
+                    <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
+                      <Search className="w-3 h-3" /> Search
+                    </Button>
+                    
+                    <Button 
+                      variant="outline" 
+                      onClick={handleAdvisorClick}
+                      className="h-10 md:h-11 w-full lg:w-32 rounded-xl font-black text-[9px] uppercase tracking-[0.1em] border-primary/20 text-primary hover:bg-primary/5 shrink-0 whitespace-nowrap flex gap-1.5"
+                    >
+                      <Headphones className="w-3 h-3" /> Talk to Advisor
+                    </Button>
+
+                    <Link href="/services">
+                      <Button 
+                        variant="outline" 
+                        className="h-10 md:h-11 w-full lg:w-36 rounded-xl font-black text-[9px] uppercase tracking-[0.1em] border-accent/20 text-accent hover:bg-accent/5 shrink-0 whitespace-nowrap flex gap-1.5"
+                      >
+                        <Globe className="w-3 h-3" /> Explore Ecosystem
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Quick Filters Row - Streamlined */}
