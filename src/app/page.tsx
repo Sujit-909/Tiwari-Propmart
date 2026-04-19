@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -26,26 +25,17 @@ import {
   CheckCircle,
   BadgeCheck,
   TrendingUp,
-  FileSearch,
   ArrowRight,
-  ShieldAlert,
   Zap,
   Globe,
   Fingerprint,
-  CheckCircle2,
   Brain,
   LineChart,
   Target,
   Lock,
   Users,
-  Smartphone,
   Mic,
-  Locate,
-  Train,
-  Bus,
-  GraduationCap,
-  Hospital,
-  Briefcase
+  Locate
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -57,14 +47,6 @@ const QUICK_FILTERS = [
   { label: "RERA Approved", icon: ShieldCheck },
   { label: "Verified Only", icon: BadgeCheck },
   { label: "No Brokerage", icon: Sparkles }
-];
-
-const NEARBY_OPTIONS = [
-  { label: "Near Metro", icon: Train },
-  { label: "Near Bus Stop", icon: Bus },
-  { label: "Near School", icon: GraduationCap },
-  { label: "Near Hospital", icon: Hospital },
-  { label: "Near Office Hub", icon: Briefcase }
 ];
 
 const MISSION_PILLARS = [
@@ -273,20 +255,6 @@ export default function LandingPage() {
                 </div>
                 
                 <div className="space-y-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-3 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1">
-                    <span className="text-[9px] font-black uppercase text-muted-foreground whitespace-nowrap mr-2">Nearby:</span>
-                    {NEARBY_OPTIONS.map((opt) => (
-                      <button 
-                        key={opt.label} 
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
-                        onClick={() => toast({ title: opt.label, description: `Filtering properties near ${opt.label.split(' ')[1]}...` })}
-                      >
-                        <opt.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[9px] font-bold text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{opt.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                  
                   <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1 opacity-60">
                     <span className="text-[9px] font-black uppercase text-muted-foreground whitespace-nowrap mr-2">Quick:</span>
                     {QUICK_FILTERS.map((filter) => (
