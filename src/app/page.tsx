@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -55,30 +54,37 @@ const QUICK_FILTERS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetValue, setBudgetValue] = useState(2);
+  const [budgetRange, setBudgetRange] = useState([20, 500]); // 20L to 500L (5Cr)
+
+  const formatPrice = (val: number) => {
+    if (val >= 100) {
+      return `₹ ${(val / 100).toFixed(1)} Cr`;
+    }
+    return `₹ ${val} L`;
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full">
         {/* Hero Section */}
-        <div className="h-[65vh] md:h-[75vh] w-full overflow-hidden relative">
+        <div className="h-[75vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* Compact Floating Search Section - Pushed down just below focal area */}
-        <div className="container relative z-40 -mt-12 px-4 pb-12">
+        {/* Compact Search Section - Positioned below focal point */}
+        <div className="container relative z-40 mt-12 px-4 pb-20">
           <div className="max-w-6xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.14)] border border-slate-100 overflow-hidden">
               {/* Category Tabs */}
               <div className="bg-slate-50/80 border-b px-6 md:px-10">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
+                  <TabsList className="bg-transparent p-0 h-14 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black uppercase tracking-widest text-[10px] transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-bold capitalize text-[13px] transition-all"
                       >
                         {tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -87,10 +93,10 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-5 md:p-6 space-y-5">
+              <div className="p-6 md:p-8 space-y-6">
                 {/* Primary Search Inputs */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-                  <div className="lg:col-span-4 space-y-2">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                  <div className="lg:col-span-4 space-y-2.5">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
@@ -101,26 +107,27 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Price Selection Scroll (Slider) */}
-                  <div className="lg:col-span-4 space-y-3 px-2">
+                  {/* Range Slider for Budget in Lakhs */}
+                  <div className="lg:col-span-4 space-y-4 px-2">
                     <div className="flex justify-between items-center">
                       <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Budget Range</Label>
-                      <span className="text-[11px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10">
-                        Up to ₹ {budgetValue >= 10 ? '10 Cr+' : `${budgetValue} Cr`}
+                      <span className="text-[11px] font-black text-primary bg-primary/5 px-3 py-1 rounded-lg border border-primary/10">
+                        {formatPrice(budgetRange[0])} – {budgetRange[1] >= 1000 ? '₹ 10 Cr+' : formatPrice(budgetRange[1])}
                       </span>
                     </div>
                     <div className="pt-2 pb-2">
                       <Slider 
-                        defaultValue={[2]} 
-                        max={10} 
-                        step={0.1} 
-                        onValueChange={(v) => setBudgetValue(v[0])}
+                        value={budgetRange} 
+                        min={0}
+                        max={1000} // Up to 10Cr
+                        step={5} 
+                        onValueChange={setBudgetRange}
                         className="cursor-pointer"
                       />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-2 space-y-2">
+                  <div className="lg:col-span-2 space-y-2.5">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Type</Label>
                     <div className="relative">
                       <Select>
@@ -145,15 +152,15 @@ export default function LandingPage() {
                 </div>
                 
                 {/* Quick Filters */}
-                <div className="space-y-3">
+                <div className="space-y-4 pt-2">
                   <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] ml-1">Trust Markers</p>
                   <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-1 px-1">
                     {QUICK_FILTERS.map((filter) => (
                       <button 
                         key={filter.label}
-                        className="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-100 bg-white hover:border-primary/40 hover:bg-primary/5 transition-all group shrink-0"
+                        className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-100 bg-white hover:border-primary/40 hover:bg-primary/5 transition-all group shrink-0"
                       >
-                        <filter.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
+                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
                         <span className="text-[10px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap">{filter.label}</span>
                       </button>
                     ))}
