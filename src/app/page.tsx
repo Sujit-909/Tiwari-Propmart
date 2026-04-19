@@ -235,7 +235,7 @@ export default function LandingPage() {
 
               {/* INPUTS AREA */}
               <div className="p-3 md:p-4 space-y-2.5">
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-start">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-between">
                   {/* Primary Location */}
                   <div className="lg:w-80 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
@@ -256,77 +256,75 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-2">
-                    {/* Property Type */}
-                    <div className="space-y-1 lg:w-32">
-                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
-                      <Select defaultValue="apartment">
-                        <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
-                          <div className="flex items-center gap-1.5">
-                            <Building2 className="w-3.5 h-3.5 text-primary" />
-                            <SelectValue placeholder="Type" />
-                          </div>
-                        </SelectTrigger>
-                        <SelectContent className="rounded-xl">
-                          <SelectItem value="apartment" className="text-xs font-bold">Apartment</SelectItem>
-                          <SelectItem value="villa" className="text-xs font-bold">Luxury Villa</SelectItem>
-                          <SelectItem value="independent_house" className="text-xs font-bold">House</SelectItem>
-                          <SelectItem value="plot" className="text-xs font-bold">Plot</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                  {/* Property Type */}
+                  <div className="space-y-1 lg:w-32">
+                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
+                    <Select defaultValue="apartment">
+                      <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
+                        <div className="flex items-center gap-1.5">
+                          <Building2 className="w-3.5 h-3.5 text-primary" />
+                          <SelectValue placeholder="Type" />
+                        </div>
+                      </SelectTrigger>
+                      <SelectContent className="rounded-xl">
+                        <SelectItem value="apartment" className="text-xs font-bold">Apartment</SelectItem>
+                        <SelectItem value="villa" className="text-xs font-bold">Luxury Villa</SelectItem>
+                        <SelectItem value="independent_house" className="text-xs font-bold">House</SelectItem>
+                        <SelectItem value="plot" className="text-xs font-bold">Plot</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-                    {/* Budget Slider */}
-                    <div className="space-y-1 lg:w-40">
-                      <div className="flex justify-between items-center px-1">
-                        <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
-                        <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
-                          {formatPrice(budgetRange[0])}-{formatPrice(budgetRange[1])}
-                        </span>
-                      </div>
-                      <div className="h-10 md:h-11 flex items-center px-2">
-                        <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
-                      </div>
+                  {/* Budget Slider - Expanded Space */}
+                  <div className="space-y-1 lg:w-64">
+                    <div className="flex justify-between items-center px-1">
+                      <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
+                      <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
+                        {formatPrice(budgetRange[0])}-{formatPrice(budgetRange[1])}
+                      </span>
                     </div>
-
-                    {/* Nearby Landmarks Field */}
-                    <div className="space-y-1 lg:w-40">
-                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Nearby</Label>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <Button variant="outline" className="h-10 md:h-11 w-full rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase justify-start gap-2 overflow-hidden">
-                            <MapIcon className="w-3.5 h-3.5 text-primary shrink-0" />
-                            <span className="truncate">
-                              {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Select Landmarks'}
-                            </span>
-                          </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-56 p-3 rounded-xl border-slate-100 shadow-2xl" align="start">
-                          <div className="space-y-2.5">
-                            <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1"> Landmark Proximity</p>
-                            {NEARBY_OPTIONS.map((option) => (
-                              <div key={option.id} className="flex items-center space-x-2.5">
-                                <Checkbox 
-                                  id={option.id} 
-                                  checked={selectedNearby.includes(option.id)}
-                                  onCheckedChange={() => toggleNearby(option.id)}
-                                  className="h-3.5 w-3.5 rounded-sm border-slate-200"
-                                />
-                                <label 
-                                  htmlFor={option.id}
-                                  className="text-[10px] font-bold text-slate-600 cursor-pointer select-none uppercase tracking-tight"
-                                >
-                                  {option.label}
-                                </label>
-                              </div>
-                            ))}
-                          </div>
-                        </PopoverContent>
-                      </Popover>
+                    <div className="h-10 md:h-11 flex items-center px-2">
+                      <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                     </div>
                   </div>
 
-                  {/* Search Action */}
+                  {/* Nearby Landmarks - Expanded Space */}
+                  <div className="space-y-1 lg:w-64">
+                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Nearby</Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button variant="outline" className="h-10 md:h-11 w-full rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase justify-start gap-2 overflow-hidden">
+                          <MapIcon className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span className="truncate">
+                            {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Select Landmarks'}
+                          </span>
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-56 p-3 rounded-xl border-slate-100 shadow-2xl" align="start">
+                        <div className="space-y-2.5">
+                          <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1"> Landmark Proximity</p>
+                          {NEARBY_OPTIONS.map((option) => (
+                            <div key={option.id} className="flex items-center space-x-2.5">
+                              <Checkbox 
+                                id={option.id} 
+                                checked={selectedNearby.includes(option.id)}
+                                onCheckedChange={() => toggleNearby(option.id)}
+                                className="h-3.5 w-3.5 rounded-sm border-slate-200"
+                              />
+                              <label 
+                                htmlFor={option.id}
+                                className="text-[10px] font-bold text-slate-600 cursor-pointer select-none uppercase tracking-tight"
+                              >
+                                {option.label}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+
+                  {/* Search Action - Now docked to right edge */}
                   <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
                     <Search className="w-3 h-3" /> Search
                   </Button>
