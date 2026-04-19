@@ -38,7 +38,14 @@ import {
   Target,
   Lock,
   Users,
-  Smartphone
+  Smartphone,
+  Mic,
+  Locate,
+  Train,
+  Bus,
+  GraduationCap,
+  Hospital,
+  Briefcase
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -50,6 +57,14 @@ const QUICK_FILTERS = [
   { label: "RERA Approved", icon: ShieldCheck },
   { label: "Verified Only", icon: BadgeCheck },
   { label: "No Brokerage", icon: Sparkles }
+];
+
+const NEARBY_OPTIONS = [
+  { label: "Near Metro", icon: Train },
+  { label: "Near Bus Stop", icon: Bus },
+  { label: "Near School", icon: GraduationCap },
+  { label: "Near Hospital", icon: Hospital },
+  { label: "Near Office Hub", icon: Briefcase }
 ];
 
 const MISSION_PILLARS = [
@@ -154,6 +169,14 @@ export default function LandingPage() {
     return `₹ ${val} L`;
   };
 
+  const handleMicClick = () => {
+    toast({ title: "Voice Search", description: "Listening for your property requirements..." });
+  };
+
+  const handleLocateClick = () => {
+    toast({ title: "Hyperlocal Search", description: "Detecting your current location..." });
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
@@ -169,13 +192,17 @@ export default function LandingPage() {
               <div className="bg-slate-50/50 border-b px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-10 gap-8 justify-start">
-                    {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
+                    {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
                         className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[10px] tracking-widest transition-all"
                       >
-                        {tab.replace('-', ' ')}
+                        {tab === 'yeida' ? (
+                          <div className="flex items-center gap-1.5">
+                            YEIDA <Badge className="bg-accent text-white h-3.5 px-1 text-[7px] border-none">HOT</Badge>
+                          </div>
+                        ) : tab.replace('-', ' ')}
                       </TabsTrigger>
                     ))}
                   </TabsList>
@@ -188,7 +215,24 @@ export default function LandingPage() {
                     <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
-                      <Input placeholder="City, Area or Society..." className="h-11 pl-11 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm shadow-sm" />
+                      <Input 
+                        placeholder="Search City, Locality, Project, or Landmark..." 
+                        className="h-11 pl-11 pr-20 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm shadow-sm" 
+                      />
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                        <button 
+                          onClick={handleMicClick}
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
+                        >
+                          <Mic className="w-4 h-4" />
+                        </button>
+                        <button 
+                          onClick={handleLocateClick}
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
+                        >
+                          <Locate className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <div className="lg:col-span-3 space-y-1.5">
@@ -225,8 +269,24 @@ export default function LandingPage() {
                     </Button>
                   </div>
                 </div>
-                <div className="space-y-3 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-hide flex-nowrap -mx-1 px-1">
+                
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                  <div className="flex items-center gap-3 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1">
+                    <span className="text-[9px] font-black uppercase text-muted-foreground whitespace-nowrap mr-2">Nearby:</span>
+                    {NEARBY_OPTIONS.map((opt) => (
+                      <button 
+                        key={opt.label} 
+                        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
+                        onClick={() => toast({ title: opt.label, description: `Filtering properties near ${opt.label.split(' ')[1]}...` })}
+                      >
+                        <opt.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[9px] font-bold text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{opt.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  
+                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1 opacity-60">
+                    <span className="text-[9px] font-black uppercase text-muted-foreground whitespace-nowrap mr-2">Quick:</span>
                     {QUICK_FILTERS.map((filter) => (
                       <button key={filter.label} className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
                         <filter.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
