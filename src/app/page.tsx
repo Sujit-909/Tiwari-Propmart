@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -8,6 +9,12 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { 
   Select, 
   SelectContent, 
@@ -34,7 +41,8 @@ import {
   Target,
   Users,
   Mic,
-  Headphones
+  Headphones,
+  Map as MapIcon
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -46,6 +54,14 @@ const QUICK_FILTERS = [
   { label: "RERA Approved", icon: ShieldCheck },
   { label: "Verified Only", icon: BadgeCheck },
   { label: "No Brokerage", icon: Sparkles }
+];
+
+const NEARBY_OPTIONS = [
+  { id: 'station', label: 'Near by Station' },
+  { id: 'airport', label: 'Near by Airport' },
+  { id: 'mall', label: 'Near by Mall' },
+  { id: 'hospital', label: 'Nearby Hospital' },
+  { id: 'school', label: 'Near by School' }
 ];
 
 const MISSION_PILLARS = [
@@ -144,6 +160,7 @@ const WHY_CHOOSE_US = [
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
   const [budgetRange, setBudgetRange] = useState([20, 500]);
+  const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
 
   const formatPrice = (val: number) => {
     if (val >= 100) return `${(val / 100).toFixed(1)} Cr`;
@@ -162,6 +179,12 @@ export default function LandingPage() {
     toast({ title: "Advisor Connected", description: "A property expert will call you shortly." });
   };
 
+  const toggleNearby = (id: string) => {
+    setSelectedNearby(prev => 
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
@@ -170,11 +193,11 @@ export default function LandingPage() {
           <HeroCarousel />
         </div>
 
-        {/* FLOATING SEARCH CONSOLE - COMPRESSED WIDTH */}
+        {/* FLOATING SEARCH CONSOLE */}
         <div className="container relative z-40 mt-2 md:mt-4 px-4 pb-12">
           <div className="max-w-5xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.25rem] md:rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
-              {/* TABS ROW - TIGHTER */}
+              {/* TABS ROW */}
               <div className="bg-white/50 border-b px-4">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-8 md:h-9 gap-3 md:gap-6 justify-start overflow-x-auto no-scrollbar">
@@ -195,16 +218,16 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              {/* INPUTS AREA - MAX DENSITY */}
+              {/* INPUTS AREA */}
               <div className="p-3 md:p-4 space-y-2.5">
                 <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-start">
-                  {/* Primary Location - Fixed compact width */}
+                  {/* Primary Location */}
                   <div className="lg:w-80 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
                       <Input 
-                        placeholder="Search City, Locality, Project..." 
+                        placeholder="Search City, Locality..." 
                         className="h-10 md:h-11 pl-9 pr-16 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[11px] md:text-xs shadow-none focus:bg-white focus:ring-1 transition-all" 
                       />
                       <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
@@ -219,8 +242,8 @@ export default function LandingPage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-2">
-                    {/* Property Type - Compact */}
-                    <div className="space-y-1 lg:w-36">
+                    {/* Property Type */}
+                    <div className="space-y-1 lg:w-32">
                       <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
                       <Select defaultValue="apartment">
                         <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
@@ -230,37 +253,71 @@ export default function LandingPage() {
                           </div>
                         </SelectTrigger>
                         <SelectContent className="rounded-xl">
-                          <SelectItem value="apartment" className="text-xs font-bold">Apartment / Flat</SelectItem>
+                          <SelectItem value="apartment" className="text-xs font-bold">Apartment</SelectItem>
                           <SelectItem value="villa" className="text-xs font-bold">Luxury Villa</SelectItem>
-                          <SelectItem value="independent_house" className="text-xs font-bold">Independent House</SelectItem>
-                          <SelectItem value="plot" className="text-xs font-bold">Residential Plot</SelectItem>
+                          <SelectItem value="independent_house" className="text-xs font-bold">House</SelectItem>
+                          <SelectItem value="plot" className="text-xs font-bold">Plot</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
 
-                    {/* Budget Slider - Precise Range */}
-                    <div className="space-y-1 lg:w-44">
+                    {/* Budget Slider */}
+                    <div className="space-y-1 lg:w-40">
                       <div className="flex justify-between items-center px-1">
                         <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
-                        <span className="text-[9px] font-black text-primary bg-primary/5 px-1.5 rounded-sm">
-                          ₹ {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
+                        <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
+                          {formatPrice(budgetRange[0])}-{formatPrice(budgetRange[1])}
                         </span>
                       </div>
                       <div className="h-10 md:h-11 flex items-center px-2">
                         <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                       </div>
                     </div>
+
+                    {/* Nearby Landmarks Field */}
+                    <div className="space-y-1 lg:w-40">
+                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Nearby</Label>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button variant="outline" className="h-10 md:h-11 w-full rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase justify-start gap-2 overflow-hidden">
+                            <MapIcon className="w-3.5 h-3.5 text-primary shrink-0" />
+                            <span className="truncate">
+                              {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Select Landmarks'}
+                            </span>
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-56 p-3 rounded-xl border-slate-100 shadow-2xl" align="start">
+                          <div className="space-y-2.5">
+                            <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1"> Landmark Proximity</p>
+                            {NEARBY_OPTIONS.map((option) => (
+                              <div key={option.id} className="flex items-center space-x-2.5">
+                                <Checkbox 
+                                  id={option.id} 
+                                  checked={selectedNearby.includes(option.id)}
+                                  onCheckedChange={() => toggleNearby(option.id)}
+                                  className="h-3.5 w-3.5 rounded-sm border-slate-200"
+                                />
+                                <label 
+                                  htmlFor={option.id}
+                                  className="text-[10px] font-bold text-slate-600 cursor-pointer select-none uppercase tracking-tight"
+                                >
+                                  {option.label}
+                                </label>
+                              </div>
+                            ))}
+                          </div>
+                        </PopoverContent>
+                      </Popover>
+                    </div>
                   </div>
 
-                  {/* Actions Group */}
-                  <div className="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
-                    <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
-                      <Search className="w-3 h-3" /> Search
-                    </Button>
-                  </div>
+                  {/* Search Action */}
+                  <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
+                    <Search className="w-3 h-3" /> Search
+                  </Button>
                 </div>
 
-                {/* Quick Filters Row - Streamlined */}
+                {/* Quick Filters Row */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50">
                   <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
                   <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar -mx-1 px-1 w-full">
@@ -271,7 +328,6 @@ export default function LandingPage() {
                       </button>
                     ))}
                     
-                    {/* Extra strategic actions as small boxes */}
                     <button 
                       onClick={handleAdvisorClick}
                       className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-primary/10 bg-primary/5 hover:border-primary/20 hover:bg-primary/10 transition-all group shrink-0 shadow-sm"
@@ -402,7 +458,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US SECTION - DARK REFERENCE THEME */}
+      {/* WHY CHOOSE US SECTION */}
       <section className="py-24 bg-slate-950 text-white overflow-hidden">
         <div className="container px-4">
           <div className="max-w-4xl mb-20 space-y-4">
