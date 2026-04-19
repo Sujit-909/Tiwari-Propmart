@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -162,7 +161,7 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full bg-background">
-        <div className="h-[55vh] md:h-[65vh] w-full overflow-hidden relative">
+        <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
