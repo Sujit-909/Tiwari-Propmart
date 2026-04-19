@@ -64,8 +64,8 @@ export default function LandingPage() {
           <HeroCarousel />
         </div>
 
-        {/* Compact Floating Search Section */}
-        <div className="container relative z-40 -mt-24 md:-mt-32 px-4 pb-12">
+        {/* Compact Floating Search Section - Pushed down slightly */}
+        <div className="container relative z-40 -mt-20 px-4 pb-12">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
               {/* Category Tabs - Compact Height */}
