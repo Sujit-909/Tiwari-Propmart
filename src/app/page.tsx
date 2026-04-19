@@ -57,7 +57,8 @@ import {
   Mail,
   Phone,
   Clock,
-  FileText
+  FileText,
+  Home
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -112,66 +113,6 @@ const MISSION_PILLARS = [
   }
 ];
 
-const KEY_DIFFERENTIATORS = [
-  {
-    title: "Intelligence First",
-    desc: "Our AI scoring and predictive pricing models give you the data advantage before you invest.",
-    icon: Brain,
-    visual: "AI Scoring"
-  },
-  {
-    title: "Trust & Transparency",
-    desc: "Multi-layer document verification and fraud detection are baked into every listing.",
-    icon: ShieldCheck,
-    visual: "Verification"
-  },
-  {
-    title: "Data Decisions",
-    desc: "Access institutional-grade analytics, market trends, and verified rental yield data.",
-    icon: LineChart,
-    visual: "Analytics"
-  },
-  {
-    title: "Complete Ecosystem",
-    desc: "One platform for agents, legal, finance, and design—integrated through your Unified ID.",
-    icon: Globe,
-    visual: "Ecosystem"
-  }
-];
-
-const WHY_CHOOSE_US = [
-  { 
-    id: "01", 
-    title: "100% Verified Listings", 
-    desc: "No fake or misleading properties—only authentic and validated listings." 
-  },
-  { 
-    id: "02", 
-    title: "Smarter Decisions with AI", 
-    desc: "Get insights on pricing, demand, and property value before making a move." 
-  },
-  { 
-    id: "03", 
-    title: "Faster & Easier Journey", 
-    desc: "From search to site visit to closure—all managed seamlessly." 
-  },
-  { 
-    id: "04", 
-    title: "Transparent & Secure", 
-    desc: "Clear information, verified documents, and safe communication channels." 
-  },
-  { 
-    id: "05", 
-    title: "Access to Verified Experts", 
-    desc: "Connect with trusted agents, builders, and property managers." 
-  },
-  { 
-    id: "06", 
-    title: "Advanced Experience", 
-    desc: "AI search, map-based exploration, and intelligent recommendations." 
-  }
-];
-
 const ADVISOR_SERVICES = [
   "Rental Agreement Portal",
   "Legal Document Verification",
@@ -187,8 +128,6 @@ const ADVISOR_SERVICES = [
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
   const [budgetRange, setBudgetRange] = useState([20, 500]);
-  const [minArea, setMinArea] = useState('');
-  const [maxArea, setMaxArea] = useState('');
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
   const [isAdvisorDialogOpen, setIsAdvisorDialogOpen] = useState(false);
 
@@ -203,10 +142,6 @@ export default function LandingPage() {
 
   const handleLocateClick = () => {
     toast({ title: "Hyperlocal Search", description: "Detecting your current location..." });
-  };
-
-  const handleAdvisorClick = () => {
-    setIsAdvisorDialogOpen(true);
   };
 
   const handleExpertConsultSubmit = () => {
@@ -325,34 +260,25 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Area Min Input */}
-                  <div className="space-y-1 lg:w-24">
-                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Min Area</Label>
-                    <div className="relative">
-                      <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3 h-3" />
-                      <Input 
-                        type="number"
-                        placeholder="Min"
-                        value={minArea}
-                        onChange={(e) => setMinArea(e.target.value)}
-                        className="h-10 md:h-11 pl-8 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[10px] md:text-xs shadow-none focus:bg-white" 
-                      />
-                    </div>
-                  </div>
-
-                  {/* Area Max Input */}
-                  <div className="space-y-1 lg:w-24">
-                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Max Area</Label>
-                    <div className="relative">
-                      <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3 h-3" />
-                      <Input 
-                        type="number"
-                        placeholder="Max"
-                        value={maxArea}
-                        onChange={(e) => setMaxArea(e.target.value)}
-                        className="h-10 md:h-11 pl-8 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[10px] md:text-xs shadow-none focus:bg-white" 
-                      />
-                    </div>
+                  {/* Bedrooms Selection */}
+                  <div className="space-y-1 lg:w-28">
+                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Bedrooms</Label>
+                    <Select defaultValue="any">
+                      <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
+                        <div className="flex items-center gap-1.5">
+                          <Home className="w-3.5 h-3.5 text-primary" />
+                          <SelectValue placeholder="BHK" />
+                        </div>
+                      </SelectTrigger>
+                      <SelectContent className="rounded-xl">
+                        <SelectItem value="any" className="text-xs font-bold">Any BHK</SelectItem>
+                        <SelectItem value="1" className="text-xs font-bold">1 BHK</SelectItem>
+                        <SelectItem value="2" className="text-xs font-bold">2 BHK</SelectItem>
+                        <SelectItem value="3" className="text-xs font-bold">3 BHK</SelectItem>
+                        <SelectItem value="4" className="text-xs font-bold">4 BHK</SelectItem>
+                        <SelectItem value="5" className="text-xs font-bold">5+ BHK</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
 
                   <Button className="h-10 md:h-11 w-full lg:w-28 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
@@ -407,7 +333,7 @@ export default function LandingPage() {
 
                   <div className="flex items-center gap-1 shrink-0 ml-auto pt-2 sm:pt-0">
                     <button 
-                      onClick={handleAdvisorClick}
+                      onClick={() => setIsAdvisorDialogOpen(true)}
                       className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-primary/10 bg-primary/5 hover:border-primary/20 hover:bg-primary/10 transition-all group shrink-0 shadow-sm"
                     >
                       <Headphones className="w-2.5 h-2.5 text-primary" />
@@ -415,7 +341,7 @@ export default function LandingPage() {
                     </button>
                     
                     <Link href="/services">
-                      <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-accent/10 bg-accent/5 hover:border-accent/20 hover:bg-accent/10 transition-all group w-full shadow-sm">
+                      <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-accent/10 bg-accent/5 hover:border-accent/20 hover:bg-accent/10 transition-all group shrink-0 shadow-sm">
                         <Globe className="w-2.5 h-2.5 text-accent" />
                         <span className="text-[8px] font-black text-accent tracking-tighter whitespace-nowrap uppercase">Explore Ecosystem</span>
                       </button>
