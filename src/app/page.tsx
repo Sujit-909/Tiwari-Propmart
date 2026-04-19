@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -32,16 +33,13 @@ import {
   Brain,
   LineChart,
   Target,
-  Lock,
   Users,
   Mic,
-  Locate,
   Navigation
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
 import HeroCarousel from '@/components/layout/HeroCarousel';
-import Image from 'next/image';
 
 const QUICK_FILTERS = [
   { label: "Under ₹50L", icon: CircleDollarSign },
@@ -68,7 +66,7 @@ const MISSION_PILLARS = [
     title: "Frictionless Journey", 
     desc: "Simplify the property journey from initial search to final closure.",
     icon: Zap,
-    color: "text-orange-600 bg-orange-50"
+    color: "text-orange-600 bg-orange-600/10"
   },
   { 
     title: "Unified Synergy", 
@@ -149,8 +147,8 @@ export default function LandingPage() {
   const [budgetRange, setBudgetRange] = useState([20, 500]);
 
   const formatPrice = (val: number) => {
-    if (val >= 100) return `₹ ${(val / 100).toFixed(1)} Cr`;
-    return `₹ ${val} L`;
+    if (val >= 100) return `${(val / 100).toFixed(1)} Cr`;
+    return `${val} L`;
   };
 
   const handleMicClick = () => {
@@ -165,26 +163,26 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full bg-background">
-        <div className="h-[50vh] md:h-[60vh] w-full overflow-hidden relative">
+        <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 -mt-8 px-4 pb-20">
-          <div className="max-w-6xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100/50 overflow-hidden">
-              <div className="bg-slate-50/50 border-b px-8">
+        <div className="container relative z-40 -mt-12 px-4 pb-20">
+          <div className="max-w-7xl mx-auto">
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
+              <div className="bg-white/50 border-b px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
+                  <TabsList className="bg-transparent p-0 h-16 gap-10 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[11px] tracking-widest transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 font-bold capitalize text-sm tracking-tight transition-all text-slate-500 data-[state=active]:text-slate-900"
                       >
                         {tab === 'yeida' ? (
-                          <div className="flex items-center gap-1.5">
-                            YEIDA <Badge className="bg-accent text-white h-4 px-1.5 text-[8px] border-none">HOT</Badge>
+                          <div className="flex items-center gap-2">
+                            YEIDA <Badge className="bg-accent text-white h-5 px-1.5 text-[9px] border-none font-black uppercase tracking-tighter">HOT</Badge>
                           </div>
                         ) : tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -193,74 +191,74 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-8 space-y-8">
-                <div className="grid grid-cols-1 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
+              <div className="p-8 lg:p-10 space-y-10">
+                <div className="flex flex-col lg:flex-row items-end gap-8">
+                  {/* Primary Location */}
+                  <div className="flex-1 w-full space-y-3">
+                    <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Input 
-                        placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-14 pl-12 pr-28 rounded-2xl border-2 bg-white border-slate-100 font-bold text-base shadow-sm focus:border-primary/30" 
+                        placeholder="Search City, Locality, Pro" 
+                        className="h-16 pl-12 pr-28 rounded-2xl border border-slate-100 bg-slate-50/30 font-medium text-base shadow-sm focus:bg-white transition-all" 
                       />
-                      <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
-                        <button 
-                          onClick={handleMicClick}
-                          className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
-                        >
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-4">
+                        <button onClick={handleMicClick} className="text-slate-400 hover:text-primary transition-colors">
                           <Mic className="w-5 h-5" />
                         </button>
-                        <button 
-                          onClick={handleLocateClick}
-                          className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
-                        >
-                          <Locate className="w-5 h-5" />
+                        <button onClick={handleLocateClick} className="text-slate-400 hover:text-primary transition-colors">
+                          <Navigation className="w-5 h-5" />
                         </button>
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Property Type</Label>
-                      <Select defaultValue="apartment">
-                        <SelectTrigger className="h-14 rounded-2xl border-2 bg-white border-slate-100 font-bold text-base">
-                          <div className="flex items-center gap-3">
-                            <Building2 className="w-5 h-5 text-primary" />
-                            <SelectValue placeholder="Type" />
-                          </div>
-                        </SelectTrigger>
-                        <SelectContent className="rounded-2xl">
-                          <SelectItem value="apartment">Apartment / Flat</SelectItem>
-                          <SelectItem value="villa">Luxury Villa</SelectItem>
-                          <SelectItem value="independent_house">Independent House</SelectItem>
-                          <SelectItem value="plot">Residential Plot</SelectItem>
-                        </SelectContent>
-                      </Select>
+                  {/* Property Type */}
+                  <div className="w-full lg:w-72 space-y-3">
+                    <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Property Type</Label>
+                    <Select defaultValue="apartment">
+                      <SelectTrigger className="h-16 rounded-2xl border border-slate-100 bg-slate-50/30 font-bold text-base px-5">
+                        <div className="flex items-center gap-3">
+                          <Building2 className="w-5 h-5 text-primary" />
+                          <SelectValue placeholder="Type" />
+                        </div>
+                      </SelectTrigger>
+                      <SelectContent className="rounded-2xl">
+                        <SelectItem value="apartment">Apartment / Flat</SelectItem>
+                        <SelectItem value="villa">Luxury Villa</SelectItem>
+                        <SelectItem value="independent_house">Independent House</SelectItem>
+                        <SelectItem value="plot">Residential Plot</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Budget Slider */}
+                  <div className="w-full lg:w-80 space-y-3">
+                    <div className="flex justify-between items-center px-1">
+                      <Label className="text-[10px] font-black uppercase text-slate-400 tracking-[0.1em]">Budget</Label>
+                      <span className="text-[11px] font-black text-primary bg-primary/5 px-3 py-1 rounded-full border border-primary/10">
+                        ₹ {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
+                      </span>
                     </div>
-                    <div className="space-y-2 px-1">
-                      <div className="flex justify-between items-center mb-1">
-                        <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget Range</Label>
-                        <span className="text-[10px] font-black text-primary bg-primary/5 px-3 py-1 rounded-full border border-primary/10 tabular-nums">
-                          {formatPrice(budgetRange[0])} - {budgetRange[1] >= 1000 ? '10 Cr+' : formatPrice(budgetRange[1])}
-                        </span>
-                      </div>
-                      <div className="py-4">
-                        <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
-                      </div>
+                    <div className="h-16 flex items-center px-2">
+                      <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                     </div>
                   </div>
+
+                  {/* Search Button */}
+                  <Button className="h-16 w-full lg:w-48 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 flex gap-3 group">
+                    <Search className="w-5 h-5" /> Search
+                  </Button>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
-                  <Button className="h-14 flex-1 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 transition-all flex gap-3 group">
-                    <Search className="w-5 h-5 group-hover:scale-110 transition-transform" /> Start Search
-                  </Button>
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1">
+                {/* Quick Filters Row */}
+                <div className="flex flex-col sm:flex-row items-center gap-6 pt-4 border-t border-slate-50">
+                  <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest shrink-0">Quick:</span>
+                  <div className="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar -mx-1 px-1 w-full">
                     {QUICK_FILTERS.map((filter) => (
-                      <button key={filter.label} className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
-                        <filter.icon className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[9px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
+                      <button key={filter.label} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-100 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0">
+                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[10px] font-black text-slate-500 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
                       </button>
                     ))}
                   </div>
@@ -290,7 +288,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* VISION SECTION: IMMERSIVE HERO STATEMENT */}
+      {/* VISION SECTION */}
       <section className="py-24 bg-slate-950 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-primary/20 rounded-full blur-[160px] opacity-40 animate-pulse" />
         <div className="container px-4 relative z-10">
@@ -298,7 +296,7 @@ export default function LandingPage() {
             <Badge variant="outline" className="py-1.5 px-6 border-white/10 text-white/40 text-[9px] font-black uppercase tracking-[0.3em]">
               Our Vision
             </Badge>
-            <h2 className="text-4xl md:text-6xl font-black font-headline text-white tracking-tighter leading-[1.1] animate-in fade-in slide-in-from-bottom-6 duration-1000">
+            <h2 className="text-4xl md:text-6xl font-black font-headline text-white tracking-tighter leading-[1.1]">
               Redefining real estate through <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient">intelligence & trust.</span>
             </h2>
             <p className="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
@@ -311,7 +309,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* MISSION SECTION: CENTERED ROADMAP */}
+      {/* MISSION SECTION */}
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="container px-4">
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
@@ -325,15 +323,12 @@ export default function LandingPage() {
           </div>
           
           <div className="relative max-w-4xl mx-auto">
-            {/* The Central Path Line */}
             <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 -translate-x-1/2 hidden md:block" />
-            
             <div className="space-y-12">
               {MISSION_PILLARS.map((pillar, i) => (
                 <div key={i} className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                  {/* Content Block */}
                   <div className="flex-1 w-full md:w-auto px-0 md:px-12 text-center md:text-left">
-                    <div className={`space-y-3 animate-in fade-in slide-in-from-bottom-6 duration-700`}>
+                    <div className="space-y-3">
                       <div className={`w-14 h-14 ${pillar.color} rounded-2xl flex items-center justify-center mx-auto md:mx-0 shadow-md`}>
                         <pillar.icon className="w-6 h-6" />
                       </div>
@@ -341,11 +336,7 @@ export default function LandingPage() {
                       <p className="text-base text-slate-500 font-light leading-relaxed max-w-sm mx-auto md:mx-0">{pillar.desc}</p>
                     </div>
                   </div>
-
-                  {/* The Node */}
                   <div className="relative z-10 shrink-0 w-5 h-5 rounded-full bg-white border-[4px] border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] hidden md:block" />
-
-                  {/* Empty Spacer for Balance */}
                   <div className="flex-1 hidden md:block" />
                 </div>
               ))}
@@ -354,7 +345,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* THE CORE ADVANTAGE: PREMIUM FEATURE GRID */}
+      {/* CORE ADVANTAGE SECTION */}
       <section className="py-24 bg-slate-50">
         <div className="container px-4">
           <div className="text-center mb-16 space-y-4">
@@ -366,7 +357,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {KEY_DIFFERENTIATORS.map((item, i) => (
               <Card key={i} className="group border-slate-100 bg-white shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] overflow-hidden hover:-translate-y-2 hover:border-primary/20">
-                <CardContent className="p-10 space-y-6">
+                <div className="p-10 space-y-6">
                   <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-primary group-hover:text-white transition-colors duration-500">
                     <item.icon className="w-6 h-6" />
                   </div>
@@ -381,14 +372,14 @@ export default function LandingPage() {
                       Explore {item.visual} <ArrowRight className="ml-2 w-3.5 h-3.5 group-hover/btn:translate-x-1.5 transition-transform" />
                     </Button>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* WHY CHOOSE US: PREMIUM DARK GRID */}
+      {/* WHY CHOOSE US SECTION */}
       <section className="py-24 bg-slate-950 text-white overflow-hidden">
         <div className="container px-4">
           <div className="max-w-4xl mb-20 space-y-4">
