@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -21,19 +22,10 @@ import {
   MapPin, 
   CircleDollarSign,
   Sparkles,
-  MessageCircle,
-  Eye,
-  Target,
-  Cpu,
-  TrendingUp,
-  ShieldAlert,
-  BarChart3,
-  Globe,
-  MessageSquare,
-  Video,
+  Building2,
   CheckCircle,
-  FileSearch,
-  BadgeCheck
+  BadgeCheck,
+  TrendingUp
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -74,12 +66,12 @@ export default function LandingPage() {
               {/* Intent Categorization */}
               <div className="bg-slate-50/80 border-b px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
+                  <TabsList className="bg-transparent p-0 h-10 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[11px] tracking-widest transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[10px] tracking-widest transition-all"
                       >
                         {tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -88,29 +80,51 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-8 space-y-6">
+              <div className="p-6 space-y-6">
                 {/* Search Parameter Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-                  <div className="lg:col-span-5 space-y-2">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+                  {/* Location Field */}
+                  <div className="lg:col-span-4 space-y-1.5">
                     <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
-                        placeholder="Search City, Area or Society..." 
-                        className="h-12 pl-12 rounded-xl border-2 bg-white focus-visible:ring-primary/10 border-slate-100 font-bold text-sm shadow-sm"
+                        placeholder="City, Area or Society..." 
+                        className="h-11 pl-11 rounded-xl border-2 bg-white focus-visible:ring-primary/10 border-slate-100 font-bold text-sm shadow-sm"
                       />
                     </div>
                   </div>
 
-                  {/* Dual-Thumb Lakhs Range Slider */}
-                  <div className="lg:col-span-4 space-y-3 px-2">
-                    <div className="flex justify-between items-center">
-                      <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget Spectrum</Label>
-                      <span className="text-[10px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10 tabular-nums">
-                        {formatPrice(budgetRange[0])} – {budgetRange[1] >= 1000 ? '₹ 10 Cr+' : formatPrice(budgetRange[1])}
+                  {/* Property Type Field */}
+                  <div className="lg:col-span-3 space-y-1.5">
+                    <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Property Type</Label>
+                    <Select defaultValue="apartment">
+                      <SelectTrigger className="h-11 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm">
+                        <div className="flex items-center gap-2">
+                          <Building2 className="w-4 h-4 text-primary" />
+                          <SelectValue placeholder="Type" />
+                        </div>
+                      </SelectTrigger>
+                      <SelectContent className="rounded-xl">
+                        <SelectItem value="apartment">Apartment / Flat</SelectItem>
+                        <SelectItem value="villa">Luxury Villa</SelectItem>
+                        <SelectItem value="independent_house">Independent House</SelectItem>
+                        <SelectItem value="plot">Residential Plot</SelectItem>
+                        <SelectItem value="office">Commercial Office</SelectItem>
+                        <SelectItem value="shop">Retail Shop</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Budget Slider */}
+                  <div className="lg:col-span-3 space-y-1.5 px-1">
+                    <div className="flex justify-between items-center mb-0.5">
+                      <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget</Label>
+                      <span className="text-[9px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10 tabular-nums">
+                        {formatPrice(budgetRange[0])} - {budgetRange[1] >= 1000 ? '10 Cr+' : formatPrice(budgetRange[1])}
                       </span>
                     </div>
-                    <div className="py-1">
+                    <div className="py-2">
                       <Slider 
                         value={budgetRange} 
                         min={0}
@@ -122,22 +136,23 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-3">
-                    <Button className="h-12 w-full rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] flex gap-3">
-                      <Search className="w-4 h-4" /> Search Verified
+                  {/* Search Button */}
+                  <div className="lg:col-span-2">
+                    <Button className="h-11 w-full rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] flex gap-2">
+                      <Search className="w-4 h-4" /> Search
                     </Button>
                   </div>
                 </div>
                 
                 {/* Horizontal Quick Filter Strip */}
                 <div className="space-y-3 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-2 px-2">
+                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-hide flex-nowrap -mx-1 px-1">
                     {QUICK_FILTERS.map((filter) => (
                       <button 
                         key={filter.label}
-                        className="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
+                        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
                       >
-                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
+                        <filter.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
                         <span className="text-[9px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
                       </button>
                     ))}
@@ -176,7 +191,7 @@ export default function LandingPage() {
               <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full -mr-48 -mt-48 blur-[100px] group-hover:scale-150 transition-transform duration-1000" />
               <div className="relative z-10">
                 <div className="w-24 h-24 bg-white/5 backdrop-blur-md rounded-3xl flex items-center justify-center mb-10 border border-white/10">
-                  <Eye className="w-12 h-12 text-primary" />
+                  <Sparkles className="w-12 h-12 text-primary" />
                 </div>
                 <h2 className="text-5xl font-black font-headline mb-8 flex items-center gap-4 tracking-tight">
                   Our Vision <Sparkles className="text-accent animate-pulse" />
@@ -189,7 +204,7 @@ export default function LandingPage() {
 
             <Card className="border-none shadow-2xl bg-white p-12 rounded-[3.5rem] border border-slate-100">
               <div className="w-24 h-24 bg-primary/5 rounded-3xl flex items-center justify-center mb-10 text-primary border border-primary/10">
-                <Target className="w-12 h-12" />
+                <ShieldCheck className="w-12 h-12" />
               </div>
               <h2 className="text-5xl font-black font-headline mb-10 tracking-tight">
                 Our Mission
@@ -227,7 +242,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <Card className="border-none shadow-xl hover:shadow-3xl transition-all p-12 rounded-[3rem] group hover:-translate-y-4 bg-white border border-slate-50">
               <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center text-primary mb-10 group-hover:bg-primary group-hover:text-white transition-all shadow-inner">
-                <Cpu className="w-10 h-10" />
+                <Sparkles className="w-10 h-10" />
               </div>
               <h3 className="text-3xl font-black mb-4 tracking-tight">Intelligence First</h3>
               <p className="text-slate-500 mb-8 leading-relaxed text-lg">AI property scoring, price trends, and demand insights based on real-time behavior.</p>
@@ -244,31 +259,31 @@ export default function LandingPage() {
               <h3 className="text-3xl font-black mb-4 tracking-tight">Full Trust</h3>
               <p className="text-slate-500 mb-8 leading-relaxed text-lg">Verified listings and sellers with advanced document validation and risk scoring.</p>
               <ul className="text-sm text-slate-900 space-y-4 font-black uppercase tracking-widest">
-                <li className="flex items-center gap-3"><ShieldAlert className="w-5 h-5 text-green-600" /> Fraud Protect</li>
-                <li className="flex items-center gap-3"><FileSearch className="w-5 h-5 text-green-600" /> Doc Audit</li>
+                <li className="flex items-center gap-3"><ShieldCheck className="w-5 h-5 text-green-600" /> Fraud Protect</li>
+                <li className="flex items-center gap-3"><ShieldCheck className="w-5 h-5 text-green-600" /> Doc Audit</li>
               </ul>
             </Card>
 
             <Card className="border-none shadow-xl hover:shadow-3xl transition-all p-12 rounded-[3rem] group hover:-translate-y-4 bg-white border border-slate-50">
               <div className="w-20 h-20 bg-orange-50 rounded-3xl flex items-center justify-center text-orange-600 mb-10 group-hover:bg-orange-600 group-hover:text-white transition-all shadow-inner">
-                <BarChart3 className="w-10 h-10" />
+                <TrendingUp className="w-10 h-10" />
               </div>
               <h3 className="text-3xl font-black mb-4 tracking-tight">Data Strategy</h3>
               <p className="text-slate-500 mb-8 leading-relaxed text-lg">Locality insights, price history, and rental yield analytics for smart investors.</p>
               <ul className="text-sm text-slate-900 space-y-4 font-black uppercase tracking-widest">
-                <li className="flex items-center gap-3"><Globe className="w-5 h-5 text-orange-600" /> Market Data</li>
+                <li className="flex items-center gap-3"><ShieldCheck className="w-5 h-5 text-orange-600" /> Market Data</li>
                 <li className="flex items-center gap-3"><TrendingUp className="w-5 h-5 text-orange-600" /> ROI Predictor</li>
               </ul>
             </Card>
 
             <Card className="border-none shadow-xl hover:shadow-3xl transition-all p-12 rounded-[3rem] group hover:-translate-y-4 bg-white border border-slate-50">
               <div className="w-20 h-20 bg-purple-50 rounded-3xl flex items-center justify-center text-purple-600 mb-10 group-hover:bg-purple-600 group-hover:text-white transition-all shadow-inner">
-                <MessageSquare className="w-10 h-10" />
+                <Building2 className="w-10 h-10" />
               </div>
               <h3 className="text-3xl font-black mb-4 tracking-tight">Total Sync</h3>
               <p className="text-slate-500 mb-8 leading-relaxed text-lg">Agents, builders, and service providers integrated on one secure platform.</p>
               <ul className="text-sm text-slate-900 space-y-4 font-black uppercase tracking-widest">
-                <li className="flex items-center gap-3"><Video className="w-5 h-5 text-purple-600" /> 3D Tours</li>
+                <li className="flex items-center gap-3"><Building2 className="w-5 h-5 text-purple-600" /> 3D Tours</li>
                 <li className="flex items-center gap-3"><CheckCircle className="w-5 h-5 text-purple-600" /> Pure Support</li>
               </ul>
             </Card>
