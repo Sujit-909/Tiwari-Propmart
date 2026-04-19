@@ -99,8 +99,33 @@ export default function HeroCarousel() {
     });
   }, [api]);
 
+  const handleNavClick = (index: number) => {
+    api?.scrollTo(index);
+  };
+
   return (
-    <div className="relative w-full h-full group">
+    <div className="relative w-full h-full group bg-slate-900">
+      {/* MOBILE NAVIGATION - Top Horizontal Scroll */}
+      <div className="lg:hidden absolute top-4 left-0 right-0 z-30 px-4">
+        <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide">
+          {SLIDES.map((slide, i) => (
+            <button
+              key={slide.id}
+              onClick={() => handleNavClick(i)}
+              className={cn(
+                "flex items-center gap-2 px-5 py-2.5 rounded-full whitespace-nowrap text-[11px] font-black uppercase tracking-wider transition-all border",
+                current === i 
+                  ? "bg-primary border-primary text-white shadow-lg" 
+                  : "bg-black/40 backdrop-blur-md border-white/10 text-white/70"
+              )}
+            >
+              <slide.icon className="w-3.5 h-3.5" />
+              {slide.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <Carousel
         setApi={setApi}
         plugins={[plugin.current]}
@@ -125,7 +150,7 @@ export default function HeroCarousel() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-20 lg:pl-64">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-32 md:pt-40 px-4 md:px-20 lg:pl-[22rem]">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
                   <h1 className="text-3xl md:text-5xl lg:text-6xl font-black font-headline text-white mb-6 leading-tight tracking-tight drop-shadow-2xl">
                     {slide.headline}
@@ -159,33 +184,41 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      {/* VERTICAL QUICK NAVIGATION - LEFT ALIGNED (Match Reference Image) */}
-      <div className="absolute left-8 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col overflow-hidden bg-black/40 backdrop-blur-2xl rounded-[2.5rem] border border-white/10 shadow-2xl w-64">
+      {/* DESKTOP NAVIGATION - Left Side Pillar */}
+      <div className="absolute left-10 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col overflow-hidden bg-black/40 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] w-72 p-2">
         {SLIDES.map((slide, i) => (
           <button
             key={slide.id}
-            onClick={() => api?.scrollTo(i)}
+            onClick={() => handleNavClick(i)}
             className={cn(
-              "group flex items-center gap-4 px-6 py-5 transition-all duration-300 text-left border-b border-white/5 last:border-0",
+              "group flex items-center gap-5 px-6 py-5 transition-all duration-500 text-left rounded-[2.5rem] mb-1 last:mb-0",
               current === i 
-                ? "bg-primary text-white" 
-                : "text-white/70 hover:text-white hover:bg-white/5"
+                ? "bg-primary text-white shadow-xl" 
+                : "text-white/60 hover:text-white hover:bg-white/5"
             )}
           >
             <div className={cn(
-              "w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0",
-              current === i ? "bg-white/20" : "bg-white/10 group-hover:bg-white/20"
+              "w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-500 shrink-0",
+              current === i ? "bg-white/20 scale-110" : "bg-white/10 group-hover:bg-white/20"
             )}>
-              <slide.icon className="w-5 h-5" />
+              <slide.icon className={cn("w-5 h-5", current === i ? "animate-pulse" : "")} />
             </div>
-            <span className="text-[13px] font-black uppercase tracking-[0.1em] whitespace-nowrap">
-              {slide.label}
-            </span>
+            <div className="flex flex-col">
+              <span className="text-[13px] font-black uppercase tracking-[0.1em] whitespace-nowrap">
+                {slide.label}
+              </span>
+              <span className={cn(
+                "text-[9px] font-bold uppercase tracking-tighter opacity-0 transition-all duration-500",
+                current === i ? "opacity-60 translate-x-0" : "-translate-x-2"
+              )}>
+                Active Segment
+              </span>
+            </div>
           </button>
         ))}
       </div>
 
-      {/* Progress Indicator - Slimmer for better aesthetics */}
+      {/* Progress Indicator */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-white/5 z-30">
         <div 
           className="h-full bg-primary transition-all duration-300 ease-linear" 

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -20,10 +19,8 @@ import {
   Search, 
   ShieldCheck, 
   MapPin, 
-  Building2, 
   CircleDollarSign,
   Sparkles,
-  SearchCheck,
   MessageCircle,
   Eye,
   Target,
@@ -35,7 +32,6 @@ import {
   MessageSquare,
   Video,
   CheckCircle,
-  LayoutGrid,
   FileSearch,
   BadgeCheck
 } from 'lucide-react';
@@ -68,24 +64,24 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full">
-        {/* Hero Section - Balanced Dominance */}
-        <div className="h-[70vh] w-full overflow-hidden relative">
+        {/* Hero Section - Viewport Control */}
+        <div className="h-[60vh] md:h-[70vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* Compact Search Console - Positioned below focal point with focused width */}
+        {/* COMPACT SEARCH CONSOLE */}
         <div className="container relative z-40 mt-12 px-4 pb-20">
           <div className="max-w-5xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_48px_80px_-16px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[3rem] shadow-[0_48px_100px_-16px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
               {/* Intent Categorization */}
-              <div className="bg-slate-50/80 border-b px-8">
+              <div className="bg-slate-50/80 border-b px-10">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-14 gap-10 justify-start">
+                  <TabsList className="bg-transparent p-0 h-16 gap-12 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[12px] tracking-widest transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[13px] tracking-widest transition-all"
                       >
                         {tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -94,16 +90,16 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-8 md:p-10 space-y-8">
+              <div className="p-10 space-y-10">
                 {/* Search Parameter Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
                   <div className="lg:col-span-5 space-y-3">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
                         placeholder="Search City, Area or Society..." 
-                        className="h-14 pl-12 rounded-xl border-2 bg-white focus-visible:ring-primary/10 border-slate-100 font-bold text-base shadow-sm"
+                        className="h-14 pl-12 rounded-2xl border-2 bg-white focus-visible:ring-primary/10 border-slate-100 font-bold text-base shadow-sm"
                       />
                     </div>
                   </div>
@@ -129,22 +125,22 @@ export default function LandingPage() {
                   </div>
 
                   <div className="lg:col-span-3">
-                    <Button className="h-14 w-full rounded-xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] flex gap-3">
-                      <Search className="w-4 h-4" /> Search Verified Homes
+                    <Button className="h-14 w-full rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] flex gap-3">
+                      <Search className="w-4 h-4" /> Search Verified
                     </Button>
                   </div>
                 </div>
                 
                 {/* Horizontal Quick Filter Strip */}
-                <div className="space-y-4 pt-2 border-t border-slate-100/50">
-                  <div className="flex items-center gap-4 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-1 px-1">
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                  <div className="flex items-center gap-4 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-2 px-2">
                     <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap shrink-0">Trust Filters:</p>
                     {QUICK_FILTERS.map((filter) => (
                       <button 
                         key={filter.label}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
+                        className="flex items-center gap-2 px-6 py-3 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
                       >
-                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
+                        <filter.icon className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors" />
                         <span className="text-[10px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap">{filter.label}</span>
                       </button>
                     ))}
@@ -252,7 +248,7 @@ export default function LandingPage() {
               <p className="text-slate-500 mb-8 leading-relaxed text-lg">Verified listings and sellers with advanced document validation and risk scoring.</p>
               <ul className="text-sm text-slate-900 space-y-4 font-black uppercase tracking-widest">
                 <li className="flex items-center gap-3"><ShieldAlert className="w-5 h-5 text-green-600" /> Fraud Protect</li>
-                <li className="flex items-center gap-3"><SearchCheck className="w-5 h-5 text-green-600" /> Doc Audit</li>
+                <li className="flex items-center gap-3"><FileSearch className="w-5 h-5 text-green-600" /> Doc Audit</li>
               </ul>
             </Card>
 
