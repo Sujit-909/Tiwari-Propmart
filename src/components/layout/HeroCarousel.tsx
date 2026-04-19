@@ -117,34 +117,34 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-black/5 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-50" />
+                {/* Subtle overall darkening for text readability without creating "lines" */}
+                <div className="absolute inset-0 bg-black/20" />
               </div>
 
               <div className="container relative z-10 h-full flex flex-col justify-start pt-20 md:pt-24 px-4 md:px-20">
                 <div className="max-w-2xl animate-in fade-in slide-in-from-left-4 duration-1000">
-                  <h1 className="text-xl md:text-3xl lg:text-4xl font-black font-headline text-white mb-2 leading-[1.1] tracking-tight drop-shadow-2xl">
+                  <h1 className="text-xl md:text-3xl lg:text-4xl font-black font-headline text-white mb-2 leading-[1.1] tracking-tight">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-xs md:text-sm lg:text-base text-white/80 mb-5 max-w-lg font-light leading-relaxed drop-shadow-lg">
+                  <p className="text-xs md:text-sm lg:text-base text-white/90 mb-5 max-w-lg font-light leading-relaxed">
                     {slide.subtext}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-4">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary shadow-2xl border-none">
+                      <Button className="h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary border-none text-white shadow-xl transition-none">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-primary/30 text-white bg-primary/20 backdrop-blur-md">
+                      <Button variant="outline" className="h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-primary/30 text-white bg-primary/20 backdrop-blur-md transition-none">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
                   </div>
 
-                  <div className="flex items-center gap-2 text-white/60 text-[10px] font-bold italic border-l-2 border-accent pl-3 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-white/70 text-[10px] font-bold italic border-l-2 border-accent pl-3 uppercase tracking-wider">
                     <ShieldCheck className="w-3.5 h-3.5 text-accent" />
                     {slide.trustLine}
                   </div>
@@ -162,7 +162,7 @@ export default function HeroCarousel() {
             <button
               key={i}
               onClick={() => handleNavClick(i)}
-              className="group relative h-1 flex-1 bg-white/20 rounded-full overflow-hidden transition-all hover:h-1.5"
+              className="group relative h-1 flex-1 bg-white/30 rounded-full overflow-hidden transition-all"
               aria-label={`Go to slide ${i + 1}`}
             >
               <div 
