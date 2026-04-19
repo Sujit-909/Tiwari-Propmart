@@ -145,8 +145,8 @@ export default function LandingPage() {
   const [budgetRange, setBudgetRange] = useState([20, 500]);
 
   const formatPrice = (val: number) => {
-    if (val >= 100) return `₹ ${(val / 100).toFixed(1)} Cr`;
-    return `₹ ${val} L`;
+    if (val >= 100) return `${(val / 100).toFixed(1)} Cr`;
+    return `${val} L`;
   };
 
   const handleMicClick = () => {
@@ -165,14 +165,14 @@ export default function LandingPage() {
           <HeroCarousel />
         </div>
 
-        {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 mt-2 md:mt-4 px-4 pb-20">
+        {/* FLOATING SEARCH CONSOLE - COMPRESSED WIDTH */}
+        <div className="container relative z-40 mt-2 md:mt-4 px-4 pb-12">
           <div className="max-w-5xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.25rem] md:rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
-              {/* TABS ROW */}
+              {/* TABS ROW - TIGHTER */}
               <div className="bg-white/50 border-b px-4">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-9 md:h-10 gap-3 md:gap-6 justify-start overflow-x-auto no-scrollbar">
+                  <TabsList className="bg-transparent p-0 h-8 md:h-9 gap-3 md:gap-6 justify-start overflow-x-auto no-scrollbar">
                     {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
@@ -190,17 +190,17 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              {/* INPUTS AREA */}
-              <div className="p-3 space-y-2.5">
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2">
-                  {/* Primary Location */}
-                  <div className="flex-1 space-y-1">
+              {/* INPUTS AREA - MAX DENSITY */}
+              <div className="p-3 md:p-4 space-y-2.5">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-center">
+                  {/* Primary Location - Shortened for alignment */}
+                  <div className="lg:w-80 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
                       <Input 
                         placeholder="Search City, Locality, Project..." 
-                        className="h-11 md:h-12 pl-9 pr-16 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[11px] md:text-xs shadow-none focus:bg-white focus:ring-1 transition-all" 
+                        className="h-10 md:h-11 pl-9 pr-16 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[11px] md:text-xs shadow-none focus:bg-white focus:ring-1 transition-all" 
                       />
                       <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
                         <button onClick={handleMicClick} className="text-slate-400 hover:text-primary transition-colors p-1">
@@ -214,13 +214,13 @@ export default function LandingPage() {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-2">
-                    {/* Property Type */}
+                    {/* Property Type - Compact */}
                     <div className="space-y-1 lg:w-36">
                       <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
                       <Select defaultValue="apartment">
-                        <SelectTrigger className="h-11 md:h-12 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
+                        <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
                           <div className="flex items-center gap-1.5">
-                            <Building2 className="w-3 h-3 text-primary" />
+                            <Building2 className="w-3.5 h-3.5 text-primary" />
                             <SelectValue placeholder="Type" />
                           </div>
                         </SelectTrigger>
@@ -233,29 +233,29 @@ export default function LandingPage() {
                       </Select>
                     </div>
 
-                    {/* Budget Slider */}
+                    {/* Budget Slider - Precise Range */}
                     <div className="space-y-1 lg:w-44">
                       <div className="flex justify-between items-center px-1">
                         <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
                         <span className="text-[9px] font-black text-primary bg-primary/5 px-1.5 rounded-sm">
-                          {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
+                          ₹ {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
                         </span>
                       </div>
-                      <div className="h-11 md:h-12 flex items-center px-2">
+                      <div className="h-10 md:h-11 flex items-center px-2">
                         <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                       </div>
                     </div>
                   </div>
 
-                  {/* Search Button */}
-                  <Button className="h-11 md:h-12 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
+                  {/* Search Button - Compact */}
+                  <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
                     <Search className="w-3 h-3" /> Search
                   </Button>
                 </div>
 
-                {/* Quick Filters Row */}
+                {/* Quick Filters Row - Streamlined */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50">
-                  <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">Quick:</span>
+                  <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
                   <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar -mx-1 px-1 w-full">
                     {QUICK_FILTERS.map((filter) => (
                       <button key={filter.label} className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
