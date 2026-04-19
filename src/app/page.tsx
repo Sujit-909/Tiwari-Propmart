@@ -33,113 +33,141 @@ import {
   Globe,
   MessageSquare,
   Video,
-  CheckCircle
+  CheckCircle,
+  LayoutGrid,
+  FileSearch,
+  BadgeCheck
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 
+const QUICK_FILTERS = [
+  { label: "Under ₹50L", icon: CircleDollarSign },
+  { label: "Ready to Move", icon: CheckCircle },
+  { label: "100% RERA Verified", icon: ShieldCheck },
+  { label: "AI Document Audits", icon: FileSearch },
+  { label: "Zero Spam Policy", icon: MessageCircle },
+  { label: "Verified Only", icon: BadgeCheck },
+  { label: "No Brokerage", icon: Sparkles }
+];
+
 export default function LandingPage() {
-  const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
+  const [activeIntent, setActiveIntent] = useState('buy');
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* HERO & SEARCH SECTION - Controlled Overlap Layout */}
+      {/* HERO & SEARCH SECTION - Redesigned for Clarity */}
       <section className="relative w-full">
-        {/* Hero Section - Height 65vh */}
-        <div className="h-[60vh] md:h-[65vh] w-full overflow-hidden relative">
+        {/* Hero Section - Height 60vh max to ensure search is visible */}
+        <div className="h-[55vh] md:h-[60vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* Floating Search Section - Controlled Overlap (Bottom 20%) */}
-        <div className="container relative z-40 -mt-24 md:-mt-32 px-4 pb-12">
+        {/* Floating Search Section - Repositioned for Visibility */}
+        <div className="container relative z-40 -mt-16 md:-mt-24 px-4 pb-12">
           <div className="max-w-6xl mx-auto">
-            <Card className="bg-white/90 backdrop-blur-xl p-2.5 rounded-[2.5rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.15)] border border-white/20">
-              <div className="p-6 md:p-10 space-y-8">
-                {/* Search Header: Toggle + Chips */}
-                <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                  <Tabs defaultValue="buy" className="w-full md:w-auto">
-                    <TabsList className="bg-slate-200/50 p-1 rounded-2xl h-14 border border-slate-200/50">
-                      <TabsTrigger value="buy" className="rounded-xl px-10 h-12 data-[state=active]:bg-white data-[state=active]:shadow-sm font-black uppercase tracking-widest text-xs">Buy</TabsTrigger>
-                      <TabsTrigger value="rent" className="rounded-xl px-10 h-12 data-[state=active]:bg-white data-[state=active]:shadow-sm font-black uppercase tracking-widest text-xs">Rent</TabsTrigger>
-                    </TabsList>
-                  </Tabs>
-
-                  <div className="flex flex-wrap items-center justify-center gap-3">
-                    {["Under ₹50L", "Ready to Move", "Verified Only", "No Brokerage"].map((filter) => (
-                      <Badge key={filter} variant="outline" className="px-4 py-2 rounded-xl font-bold cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all border-slate-200 text-slate-600 bg-white/50">
-                        {filter}
-                      </Badge>
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
+              {/* Category Tabs */}
+              <div className="bg-slate-50/80 border-b px-6 md:px-10">
+                <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
+                  <TabsList className="bg-transparent p-0 h-16 gap-8 justify-start">
+                    {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
+                      <TabsTrigger 
+                        key={tab}
+                        value={tab} 
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black uppercase tracking-widest text-[11px] transition-all"
+                      >
+                        {tab.replace('-', ' ')}
+                      </TabsTrigger>
                     ))}
-                  </div>
-                </div>
+                  </TabsList>
+                </Tabs>
+              </div>
 
+              <div className="p-8 md:p-10 space-y-10">
                 {/* Primary Search Inputs */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-                  <div className="lg:col-span-4 space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Location</Label>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                  <div className="lg:col-span-4 space-y-2.5">
+                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2 tracking-[0.1em]">Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Input 
                         placeholder="Search City or Locality..." 
-                        className="h-16 pl-12 rounded-2xl border-2 bg-white/50 focus-visible:ring-primary/20 border-slate-100 font-bold"
+                        className="h-16 pl-12 rounded-2xl border-2 bg-white focus-visible:ring-primary/20 border-slate-100 font-bold text-lg"
                       />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-3 space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Budget Range</Label>
-                    <div className="relative">
-                      <CircleDollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
-                      <Select>
-                        <SelectTrigger className="h-16 pl-12 rounded-2xl border-2 bg-white/50 border-slate-100 font-bold">
-                          <SelectValue placeholder="Max Budget" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="50">Under 50 Lacs</SelectItem>
-                          <SelectItem value="100">50 Lacs - 1 Cr</SelectItem>
-                          <SelectItem value="200">1 Cr - 2 Cr</SelectItem>
-                          <SelectItem value="500">2 Cr - 5 Cr</SelectItem>
-                          <SelectItem value="plus">5 Cr+</SelectItem>
-                        </SelectContent>
-                      </Select>
+                  <div className="lg:col-span-4 space-y-2.5">
+                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2 tracking-[0.1em]">Budget Range</Label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="relative">
+                        <Select>
+                          <SelectTrigger className="h-16 rounded-2xl border-2 bg-white border-slate-100 font-bold">
+                            <SelectValue placeholder="Min Budget" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="0">Min</SelectItem>
+                            <SelectItem value="10">10L</SelectItem>
+                            <SelectItem value="50">50L</SelectItem>
+                            <SelectItem value="100">1Cr</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="relative">
+                        <Select>
+                          <SelectTrigger className="h-16 rounded-2xl border-2 bg-white border-slate-100 font-bold">
+                            <SelectValue placeholder="Max Budget" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="50">50L</SelectItem>
+                            <SelectItem value="100">1Cr</SelectItem>
+                            <SelectItem value="200">2Cr</SelectItem>
+                            <SelectItem value="500">5Cr+</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-3 space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Property Type</Label>
+                  <div className="lg:col-span-2 space-y-2.5">
+                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2 tracking-[0.1em]">Property Type</Label>
                     <div className="relative">
-                      <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Select>
-                        <SelectTrigger className="h-16 pl-12 rounded-2xl border-2 bg-white/50 border-slate-100 font-bold">
-                          <SelectValue placeholder="Apartment / Villa" />
+                        <SelectTrigger className="h-16 rounded-2xl border-2 bg-white border-slate-100 font-bold">
+                          <SelectValue placeholder="Apartment" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="apartment">Apartments</SelectItem>
-                          <SelectItem value="villa">Independent Villas</SelectItem>
-                          <SelectItem value="plot">Residential Plots</SelectItem>
-                          <SelectItem value="commercial">Commercial Space</SelectItem>
+                          <SelectItem value="apartment">Apartment</SelectItem>
+                          <SelectItem value="villa">Villa</SelectItem>
+                          <SelectItem value="plot">Plot</SelectItem>
+                          <SelectItem value="office">Office</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
 
                   <div className="lg:col-span-2">
-                    <Button className="h-16 w-full rounded-2xl font-black text-lg shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] active:scale-95 flex gap-2">
+                    <Button className="h-16 w-full rounded-2xl font-black text-sm uppercase tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] flex gap-2">
                       <Search className="w-5 h-5" /> Search
                     </Button>
                   </div>
                 </div>
                 
-                {/* Search Footer Trust Signals */}
-                <div className="pt-2 flex flex-col md:flex-row items-center justify-between gap-6">
-                  <div className="flex items-center gap-6 text-[10px] font-black text-muted-foreground uppercase tracking-widest">
-                    <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-green-600" /> 100% RERA Verified</span>
-                    <span className="flex items-center gap-2"><SearchCheck className="w-4 h-4 text-blue-600" /> AI Document Audits</span>
-                    <span className="flex items-center gap-2"><MessageCircle className="w-4 h-4 text-orange-600" /> Zero Spam Policy</span>
-                  </div>
-                  <div className="text-[10px] font-black text-primary uppercase tracking-widest flex items-center gap-2 cursor-pointer hover:underline group">
-                    <Sparkles className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" /> Try Natural Language Search
+                {/* Quick Filters - Chips */}
+                <div className="space-y-4">
+                  <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] ml-2">Quick Filters & Trust Markers</p>
+                  <div className="flex flex-wrap gap-3">
+                    {QUICK_FILTERS.map((filter) => (
+                      <button 
+                        key={filter.label}
+                        className="flex items-center gap-2.5 px-5 py-2.5 rounded-full border-2 border-slate-100 bg-white hover:border-primary/40 hover:bg-primary/5 transition-all group"
+                      >
+                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[11px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight">{filter.label}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -158,9 +186,9 @@ export default function LandingPage() {
               { val: "2.1Cr+", label: "Trusted Users" },
               { val: "100%", label: "Transparency" }
             ].map((stat, i) => (
-              <div key={i} className="text-center group border-r last:border-0 border-slate-100">
+              <div key={i} className="text-center group border-r last:border-0 border-slate-100 px-4">
                 <div className="text-5xl md:text-6xl font-black font-headline text-slate-900 mb-3 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
-                <div className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
+                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em]">{stat.label}</div>
               </div>
             ))}
           </div>

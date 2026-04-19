@@ -120,7 +120,7 @@ export default function HeroCarousel() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-center px-4 md:px-8">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-8">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
                     <slide.icon className="w-3.5 h-3.5 text-accent" />
@@ -137,12 +137,12 @@ export default function HeroCarousel() {
 
                   <div className="flex gap-4 mb-8">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-14 px-8 text-lg font-black rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
+                      <Button className="h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-14 px-8 text-lg font-black rounded-xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
+                      <Button variant="outline" className="h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
@@ -160,13 +160,13 @@ export default function HeroCarousel() {
       </Carousel>
 
       {/* Navigation Indicators */}
-      <div className="absolute bottom-32 right-12 z-30 flex items-center gap-2 bg-black/20 backdrop-blur-xl p-2 rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="absolute top-1/2 right-12 -translate-y-1/2 z-30 flex flex-col items-center gap-3 bg-black/20 backdrop-blur-xl p-3 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
         {SLIDES.map((_, i) => (
           <button
             key={i}
             onClick={() => api?.scrollTo(i)}
             className={`transition-all duration-500 rounded-full ${
-              current === i ? "w-8 h-1.5 bg-primary" : "w-1.5 h-1.5 bg-white/30"
+              current === i ? "h-8 w-1.5 bg-primary shadow-[0_0_10px_rgba(var(--primary),0.5)]" : "h-1.5 w-1.5 bg-white/30"
             }`}
           />
         ))}
