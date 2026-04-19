@@ -454,20 +454,32 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CORE BENEFITS SECTION */}
-      <section className="py-16 bg-white relative overflow-hidden">
+      {/* CORE BENEFITS SECTION - DARK THEME */}
+      <section className="py-24 bg-slate-950 relative overflow-hidden">
         <div className="container px-4">
-          <div className="text-center mb-12 space-y-4">
-            <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Why Choose PropNavX</h3>
-            <p className="text-slate-500 max-w-2xl mx-auto text-lg">We are committed to delivering a smarter, safer, and more transparent property experience for every user.</p>
+          <div className="mb-20 space-y-4">
+            <h3 className="text-5xl font-black font-headline text-white tracking-tight">
+              Why Choose <span className="text-accent">PropNavX</span>
+            </h3>
+            <p className="text-slate-400 max-w-2xl text-lg font-light leading-relaxed">
+              We are committed to delivering a smarter, safer, and more transparent property experience for every user.
+            </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-16">
             {BENEFITS.map((benefit) => (
-              <div key={benefit.id} className="relative group p-8 rounded-[2rem] hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100">
-                <div className="text-5xl font-black text-slate-100 mb-6 group-hover:text-primary/10 transition-colors">{benefit.id}</div>
-                <h4 className="text-2xl font-black font-headline mb-3 text-slate-900">{benefit.title}</h4>
-                <p className="text-slate-500 leading-relaxed font-light">{benefit.desc}</p>
+              <div key={benefit.id} className="flex gap-8 group">
+                <div className="text-2xl font-black text-accent tracking-tighter shrink-0 pt-1">
+                  {benefit.id}
+                </div>
+                <div className="space-y-3">
+                  <h4 className="text-2xl font-black font-headline text-white transition-colors">
+                    {benefit.title}
+                  </h4>
+                  <p className="text-slate-400 leading-relaxed font-light text-lg">
+                    {benefit.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
