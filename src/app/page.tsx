@@ -386,39 +386,42 @@ export default function LandingPage() {
       </section>
 
       {/* VISION & MISSION SECTION */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-white">
         <div className="container px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                 <span className="text-4xl">🌟</span>
-                 <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Our Vision</h2>
+          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+            <div className="flex-1 space-y-8">
+              <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/5 rounded-full text-primary font-black text-[10px] uppercase tracking-widest">
+                <Sparkles className="w-3 h-3" /> The PropNavX Vision
               </div>
-              <p className="text-xl text-slate-600 leading-relaxed font-light">
+              <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-[1.1]">
+                Redefining the <span className="text-primary">Real Estate</span> Ecosystem
+              </h2>
+              <p className="text-xl text-slate-600 leading-relaxed font-light max-w-xl">
                 To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
               </p>
             </div>
-            <div className="space-y-8 bg-slate-50 p-10 rounded-[3rem] border border-slate-100">
-              <div className="flex items-center gap-3">
-                 <span className="text-4xl">🎯</span>
-                 <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Our Mission</h2>
-              </div>
-              <ul className="space-y-4">
-                {[
-                  "Eliminate fake listings with a fully verified marketplace",
-                  "Empower users with AI-driven, data-backed decisions",
-                  "Simplify the property journey from search to closure",
-                  "Integrate professionals on a single unified platform",
-                  "Deliver a secure, technology-first experience"
-                ].map((item, i) => (
-                  <li key={i} className="flex gap-4 items-start group">
-                    <div className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-1">
-                      <CheckCircle2 className="w-4 h-4" />
-                    </div>
-                    <span className="text-lg font-medium text-slate-700 group-hover:text-primary transition-colors">{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex-1 space-y-10">
+               <div className="space-y-8">
+                 <h3 className="text-xl font-black text-slate-900 uppercase tracking-widest flex items-center gap-3">
+                   <Target className="w-6 h-6 text-primary" /> Our Mission
+                 </h3>
+                 <div className="grid grid-cols-1 gap-6">
+                   {[
+                     "Eliminate fake listings with a fully verified marketplace",
+                     "Empower users with AI-driven, data-backed decisions",
+                     "Simplify the property journey from search to closure",
+                     "Integrate professionals on a single unified platform",
+                     "Deliver a secure, technology-first experience"
+                   ].map((item, i) => (
+                     <div key={i} className="flex gap-5 items-start group">
+                        <div className="mt-1.5 flex-shrink-0 w-6 h-6 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </div>
+                        <span className="text-lg font-medium text-slate-700 leading-tight group-hover:text-primary transition-colors">{item}</span>
+                     </div>
+                   ))}
+                 </div>
+               </div>
             </div>
           </div>
         </div>
@@ -457,7 +460,7 @@ export default function LandingPage() {
       {/* CORE BENEFITS SECTION - DARK THEME */}
       <section className="py-24 bg-slate-950 relative overflow-hidden">
         <div className="container px-4">
-          <div className="mb-20 space-y-4">
+          <div className="mb-20 space-y-4 text-center md:text-left">
             <h3 className="text-5xl font-black font-headline text-white tracking-tight">
               Why Choose <span className="text-accent">PropNavX</span>
             </h3>
@@ -489,16 +492,16 @@ export default function LandingPage() {
       {/* STATS BAR */}
       <section className="py-12 bg-white border-y border-slate-50">
         <div className="container px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0">
             {[
               { val: "35L+", label: "Verified Listings" },
               { val: "850+", label: "Cities Covered" },
               { val: "2.1Cr+", label: "Trusted Users" },
               { val: "100%", label: "Transparency" }
             ].map((stat, i) => (
-              <div key={i} className="text-center group md:border-r last:border-0 border-slate-100 px-2 md:px-4">
-                <div className="text-3xl md:text-5xl font-black font-headline text-slate-900 mb-2 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
-                <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
+              <div key={i} className="text-center group md:border-r last:border-0 border-slate-100 px-4">
+                <div className="text-4xl md:text-6xl font-black font-headline text-slate-900 mb-2 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
+                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -514,7 +517,7 @@ export default function LandingPage() {
                 <Headphones className="w-8 h-8 text-white" /> Legal Advisor
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a PropNavX panel advocate for expert assistance.
+                Speak with a PropNavX panel advocate for expert rental agreement assistance.
               </DialogDescription>
             </DialogHeader>
           </div>
