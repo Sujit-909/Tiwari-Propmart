@@ -46,19 +46,16 @@ import {
   Globe,
   Fingerprint,
   Brain,
-  LineChart,
   Target,
-  Users,
   Mic,
   Headphones,
   Map as MapIcon,
-  Maximize,
+  Home,
   User,
   Mail,
   Phone,
   Clock,
-  FileText,
-  Home
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -207,7 +204,7 @@ export default function LandingPage() {
 
               {/* INPUTS AREA */}
               <div className="p-3 md:p-4 space-y-2.5">
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-between">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end lg:justify-between gap-2">
                   {/* Primary Location */}
                   <div className="lg:w-64 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
@@ -355,7 +352,7 @@ export default function LandingPage() {
       </section>
 
       {/* STATS SECTION */}
-      <section className="py-16 bg-white border-b border-slate-50">
+      <section className="py-12 bg-white border-b border-slate-50">
         <div className="container px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -374,9 +371,9 @@ export default function LandingPage() {
       </section>
 
       {/* STRATEGIC MISSION SECTION */}
-      <section className="py-24 bg-white relative overflow-hidden">
+      <section className="py-16 bg-white relative overflow-hidden">
         <div className="container px-4">
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <div className="max-w-3xl mx-auto text-center mb-10 space-y-4">
             <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[10px]">Strategic Mission</Badge>
             <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
               The Path to <span className="text-primary">Clarity.</span>
@@ -388,7 +385,7 @@ export default function LandingPage() {
           
           <div className="relative max-w-4xl mx-auto">
             <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 md:-translate-x-1/2" />
-            <div className="space-y-12">
+            <div className="space-y-8">
               {MISSION_PILLARS.map((pillar, i) => (
                 <div key={i} className={`relative flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                   <div className="flex-1 w-full md:w-auto px-12 text-left">
