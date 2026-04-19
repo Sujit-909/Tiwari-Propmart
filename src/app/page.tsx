@@ -58,7 +58,11 @@ import {
   FileText,
   LineChart,
   UserCheck,
-  CheckCircle2
+  CheckCircle2,
+  Facebook,
+  Instagram,
+  Youtube,
+  MessageCircle
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -504,6 +508,43 @@ export default function LandingPage() {
                 <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 24 X 7 SUPPORT & SOCIAL BAR */}
+      <section className="py-10 bg-white border-t border-slate-100">
+        <div className="container px-4 mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+            {/* 24x7 Support */}
+            <div className="flex items-center gap-6">
+              <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10">
+                <Clock className="w-8 h-8" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-4xl font-black text-primary tracking-tighter leading-none">24 X 7</span>
+                <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest mt-1">Availability</span>
+              </div>
+            </div>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-4 sm:gap-8">
+              {[
+                { icon: Facebook, label: 'Facebook' },
+                { icon: MessageCircle, label: 'WhatsApp' },
+                { icon: Instagram, label: 'Instagram' },
+                { icon: Youtube, label: 'YouTube' }
+              ].map((social, i) => (
+                <Link 
+                  key={i} 
+                  href="#" 
+                  className="w-12 h-12 rounded-full border-2 border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all duration-300 group shadow-sm"
+                  aria-label={social.label}
+                >
+                  <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
