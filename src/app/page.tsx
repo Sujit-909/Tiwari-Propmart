@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -55,7 +55,10 @@ import {
   Mail,
   Phone,
   Clock,
-  FileText
+  FileText,
+  LineChart,
+  UserCheck,
+  CheckCircle2
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -77,36 +80,67 @@ const NEARBY_OPTIONS = [
   { id: 'school', label: 'Near by School' }
 ];
 
-const MISSION_PILLARS = [
-  { 
-    title: "Market Cleansing", 
-    desc: "Eliminate fake listings with a 100% fully verified marketplace ecosystem.",
-    icon: ShieldCheck,
+const DIFFERENTIATORS = [
+  {
+    title: "Intelligence First",
+    desc: "AI property scoring, price trends, and demand insights based on real-time behavior.",
+    points: ["Smart behavior-based picks", "Predictive price trends"],
+    icon: Brain,
     color: "text-blue-600 bg-blue-50"
   },
-  { 
-    title: "Cognitive Empowerment", 
-    desc: "Empower users with AI-driven, data-backed decisions and predictive modeling.",
-    icon: Brain,
+  {
+    title: "Trust & Transparency",
+    desc: "Verified listings and sellers with advanced document validation and risk scoring.",
+    points: ["Fraud identification", "Document validation"],
+    icon: ShieldCheck,
     color: "text-emerald-600 bg-emerald-50"
   },
-  { 
-    title: "Frictionless Journey", 
-    desc: "Simplify the property journey from initial search to final closure.",
-    icon: Zap,
-    color: "text-orange-600 bg-orange-600/10"
+  {
+    title: "Data Decisions",
+    desc: "Locality insights, price trends, and rental yield analytics for smart investments.",
+    points: ["Historical property data", "Investment analytics"],
+    icon: LineChart,
+    color: "text-orange-600 bg-orange-50"
   },
-  { 
-    title: "Unified Synergy", 
-    desc: "Integrate professionals and services on a single, high-trust platform.",
+  {
+    title: "Complete Ecosystem",
+    desc: "Agents, builders, and service providers all integrated into one secure platform.",
+    points: ["Immersive virtual tours", "End-to-end journey"],
     icon: Target,
     color: "text-indigo-600 bg-indigo-50"
+  }
+];
+
+const BENEFITS = [
+  {
+    id: "01",
+    title: "100% Verified Listings",
+    desc: "No fake or misleading properties—only authentic and validated listings."
   },
-  { 
-    title: "Tech-First Safety", 
-    desc: "Deliver a secure, technology-first experience for every transaction.",
-    icon: Fingerprint,
-    color: "text-rose-600 bg-rose-50"
+  {
+    id: "02",
+    title: "Smarter Decisions with AI",
+    desc: "Get insights on pricing, demand, and property value before making a move."
+  },
+  {
+    id: "03",
+    title: "Faster & Easier Journey",
+    desc: "From search to site visit to closure—all managed seamlessly."
+  },
+  {
+    id: "04",
+    title: "Transparent & Secure",
+    desc: "Clear information, verified documents, and safe communication channels."
+  },
+  {
+    id: "05",
+    title: "Access to Verified Experts",
+    desc: "Connect with trusted agents, builders, and property managers."
+  },
+  {
+    id: "06",
+    title: "Advanced Experience",
+    desc: "AI search, map-based exploration, and intelligent recommendations."
   }
 ];
 
@@ -351,8 +385,97 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* STATS SECTION */}
-      <section className="py-12 bg-white border-b border-slate-50">
+      {/* VISION & MISSION SECTION */}
+      <section className="py-16 bg-white">
+        <div className="container px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div className="space-y-6">
+              <div className="flex items-center gap-3">
+                 <span className="text-4xl">🌟</span>
+                 <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Our Vision</h2>
+              </div>
+              <p className="text-xl text-slate-600 leading-relaxed font-light">
+                To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
+              </p>
+            </div>
+            <div className="space-y-8 bg-slate-50 p-10 rounded-[3rem] border border-slate-100">
+              <div className="flex items-center gap-3">
+                 <span className="text-4xl">🎯</span>
+                 <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Our Mission</h2>
+              </div>
+              <ul className="space-y-4">
+                {[
+                  "Eliminate fake listings with a fully verified marketplace",
+                  "Empower users with AI-driven, data-backed decisions",
+                  "Simplify the property journey from search to closure",
+                  "Integrate professionals on a single unified platform",
+                  "Deliver a secure, technology-first experience"
+                ].map((item, i) => (
+                  <li key={i} className="flex gap-4 items-start group">
+                    <div className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-1">
+                      <CheckCircle2 className="w-4 h-4" />
+                    </div>
+                    <span className="text-lg font-medium text-slate-700 group-hover:text-primary transition-colors">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* KEY DIFFERENTIATORS SECTION */}
+      <section className="py-16 bg-slate-50/50">
+        <div className="container px-4">
+          <div className="text-center mb-12 space-y-3">
+            <Badge className="bg-primary/5 text-primary border-none px-6 py-1 uppercase font-black tracking-widest text-[10px]">Why Choose PropNavX</Badge>
+            <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Our Key Differentiators</h3>
+            <p className="text-slate-500 max-w-xl mx-auto font-medium">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {DIFFERENTIATORS.map((item, i) => (
+              <Card key={i} className="border-none shadow-xl rounded-[2.5rem] p-8 bg-white hover:shadow-2xl transition-all group">
+                <div className={`w-14 h-14 ${item.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                  <item.icon className="w-6 h-6" />
+                </div>
+                <h4 className="text-xl font-black font-headline mb-3 text-slate-900">{item.title}</h4>
+                <p className="text-sm text-slate-500 mb-6 leading-relaxed font-light">{item.desc}</p>
+                <div className="space-y-2 border-t pt-4">
+                  {item.points.map((p, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400 group-hover:text-primary transition-colors">
+                      <div className="w-1 h-1 rounded-full bg-current" /> {p}
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CORE BENEFITS SECTION */}
+      <section className="py-16 bg-white relative overflow-hidden">
+        <div className="container px-4">
+          <div className="text-center mb-12 space-y-4">
+            <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">Why Choose PropNavX</h3>
+            <p className="text-slate-500 max-w-2xl mx-auto text-lg">We are committed to delivering a smarter, safer, and more transparent property experience for every user.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {BENEFITS.map((benefit) => (
+              <div key={benefit.id} className="relative group p-8 rounded-[2rem] hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100">
+                <div className="text-5xl font-black text-slate-100 mb-6 group-hover:text-primary/10 transition-colors">{benefit.id}</div>
+                <h4 className="text-2xl font-black font-headline mb-3 text-slate-900">{benefit.title}</h4>
+                <p className="text-slate-500 leading-relaxed font-light">{benefit.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STATS BAR */}
+      <section className="py-12 bg-white border-y border-slate-50">
         <div className="container px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {[
@@ -366,42 +489,6 @@ export default function LandingPage() {
                 <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* STRATEGIC MISSION SECTION */}
-      <section className="py-16 bg-white relative overflow-hidden">
-        <div className="container px-4">
-          <div className="max-w-3xl mx-auto text-center mb-10 space-y-4">
-            <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[10px]">Strategic Mission</Badge>
-            <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
-              The Path to <span className="text-primary">Clarity.</span>
-            </h3>
-            <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto">
-              Architecting a new standard in Indian real estate through mission-critical pillars of innovation.
-            </p>
-          </div>
-          
-          <div className="relative max-w-4xl mx-auto">
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 md:-translate-x-1/2" />
-            <div className="space-y-8">
-              {MISSION_PILLARS.map((pillar, i) => (
-                <div key={i} className={`relative flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                  <div className="flex-1 w-full md:w-auto px-12 text-left">
-                    <div className="space-y-3">
-                      <div className={`w-14 h-14 ${pillar.color} rounded-2xl flex items-center justify-center shadow-md`}>
-                        <pillar.icon className="w-6 h-6" />
-                      </div>
-                      <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
-                      <p className="text-base text-slate-500 font-light leading-relaxed max-sm">{pillar.desc}</p>
-                    </div>
-                  </div>
-                  <div className="absolute left-4 md:static md:left-auto md:z-10 md:shrink-0 w-3 md:w-5 h-3 md:h-5 rounded-full bg-white border-[3px] md:border-[4px] border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] translate-x-[-7px] md:translate-x-0" />
-                  <div className="flex-1 hidden md:block" />
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
