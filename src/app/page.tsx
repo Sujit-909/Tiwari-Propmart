@@ -35,7 +35,10 @@ import {
   CheckCircle2,
   Brain,
   LineChart,
-  Target
+  Target,
+  Lock,
+  Users,
+  Smartphone
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -110,12 +113,12 @@ const KEY_DIFFERENTIATORS = [
 ];
 
 const WHY_CHOOSE_US = [
-  { id: "01", title: "100% Verified Listings", desc: "No more ghost properties." },
-  { id: "02", title: "AI-Driven Smart Decisions", desc: "Predictive market analytics." },
-  { id: "03", title: "Faster & Seamless Journey", desc: "Optimized for speed." },
-  { id: "04", title: "Transparent & Secure Platform", desc: "Encryption by default." },
-  { id: "05", title: "Verified Experts Access", desc: "Elite panel of partners." },
-  { id: "06", title: "Advanced Digital Experience", desc: "Future-ready interface." }
+  { id: "01", title: "100% Verified Listings", desc: "No more ghost properties or fake leads.", icon: ShieldCheck },
+  { id: "02", title: "AI-Driven Decisions", desc: "Predictive market analytics for smarter growth.", icon: Brain },
+  { id: "03", title: "Seamless Journey", desc: "Optimized for speed and frictionless closure.", icon: Zap },
+  { id: "04", title: "Secure Platform", desc: "Advanced encryption and privacy by default.", icon: Lock },
+  { id: "05", title: "Verified Experts", desc: "Access to an elite panel of legal and real estate partners.", icon: Users },
+  { id: "06", title: "Advanced Experience", desc: "Future-ready digital interface for the modern user.", icon: Smartphone }
 ];
 
 export default function LandingPage() {
@@ -331,22 +334,28 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US: NUMBERED STORY GRID */}
+      {/* WHY CHOOSE US: MODERN TECH-TILE GRID */}
       <section className="py-24 bg-white overflow-hidden">
         <div className="container px-4">
-          <div className="max-w-2xl mb-24 space-y-4">
-            <Badge className="bg-slate-900 text-white border-none py-1 px-6 font-black uppercase text-[9px] tracking-widest">Why PropNavX</Badge>
-            <h2 className="text-5xl font-black font-headline text-slate-900 tracking-tighter leading-[0.95]">
-              Excellence <br/><span className="text-primary">Quantified.</span>
+          <div className="text-center mb-20 space-y-4">
+            <Badge className="bg-slate-900 text-white border-none py-1.5 px-6 font-black uppercase text-[10px] tracking-widest">Why PropNavX</Badge>
+            <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
+              Excellence <span className="text-primary">Quantified.</span>
             </h2>
+            <p className="text-slate-500 text-lg max-w-2xl mx-auto">The benchmark for trust and technology in the Indian property market.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-24 gap-x-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {WHY_CHOOSE_US.map((item, i) => (
-              <div key={i} className={`space-y-6 group ${i % 2 !== 0 ? 'lg:mt-16' : ''}`}>
-                <div className="relative">
-                  <span className="text-8xl font-black text-slate-50 absolute -top-10 -left-4 select-none group-hover:text-primary/5 transition-colors duration-500 z-0">{item.id}</span>
-                  <div className="relative z-10 space-y-3 pt-4 pl-4 border-l-4 border-slate-100 group-hover:border-primary transition-colors duration-500">
+              <div key={i} className="group relative p-10 rounded-[2.5rem] bg-slate-50/50 border border-slate-100 hover:bg-white hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                <div className="absolute top-6 right-8 text-6xl font-black text-slate-100 group-hover:text-primary/5 transition-colors select-none">
+                  {item.id}
+                </div>
+                <div className="relative z-10 space-y-6">
+                  <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-sm border group-hover:bg-primary group-hover:text-white transition-colors duration-500">
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-3">
                     <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
                     <p className="text-base text-slate-500 font-medium leading-relaxed">{item.desc}</p>
                   </div>
