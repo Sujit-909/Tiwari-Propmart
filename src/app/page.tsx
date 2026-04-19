@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -297,38 +297,35 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* KEY DIFFERENTIATORS: INTERACTIVE SCROLL STORY */}
+      {/* THE CORE ADVANTAGE: PREMIUM FEATURE GRID */}
       <section className="py-24 bg-slate-50">
         <div className="container px-4">
-          <div className="text-center mb-24 space-y-4">
-            <Badge variant="outline" className="py-1 px-6 border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest">The Core Advantage</Badge>
+          <div className="text-center mb-16 space-y-4">
+            <Badge variant="outline" className="py-1.5 px-6 border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest">The Core Advantage</Badge>
             <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter">Intelligence at the <span className="text-primary">Core.</span></h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Experience high-tier real estate analytics and trust-first systems.</p>
           </div>
 
-          <div className="space-y-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {KEY_DIFFERENTIATORS.map((item, i) => (
-              <div key={i} className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-24 items-center`}>
-                <div className="flex-1 space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
-                  <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-lg border border-slate-100">
-                    <item.icon className="w-6 h-6 text-primary" />
+              <Card key={i} className="group border-slate-100 bg-white shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] overflow-hidden hover:-translate-y-2 hover:border-primary/20">
+                <CardContent className="p-10 space-y-6">
+                  <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-primary group-hover:text-white transition-colors duration-500">
+                    <item.icon className="w-6 h-6" />
                   </div>
-                  <h4 className="text-4xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
-                  <p className="text-xl text-slate-500 font-light leading-relaxed">
-                    {item.desc}
-                  </p>
-                  <Button variant="ghost" className="p-0 text-primary font-black group hover:bg-transparent text-base">
-                    Learn more <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
-                  </Button>
-                </div>
-                <div className="flex-1 w-full aspect-square md:aspect-video lg:aspect-square bg-white rounded-[2.5rem] shadow-xl overflow-hidden relative group">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-slate-100 font-black text-7xl select-none group-hover:scale-110 transition-transform duration-1000 opacity-20">
-                      {item.visual}
-                    </div>
+                  <div className="space-y-3">
+                    <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
+                    <p className="text-sm text-slate-500 leading-relaxed font-medium">
+                      {item.desc}
+                    </p>
                   </div>
-                </div>
-              </div>
+                  <div className="pt-4 border-t border-slate-50">
+                    <Button variant="ghost" className="p-0 text-primary font-black group/btn hover:bg-transparent h-auto text-xs uppercase tracking-widest">
+                      Explore {item.visual} <ArrowRight className="ml-2 w-3.5 h-3.5 group-hover/btn:translate-x-1.5 transition-transform" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
