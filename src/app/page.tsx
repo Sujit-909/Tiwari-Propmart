@@ -167,12 +167,12 @@ export default function LandingPage() {
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 mt-0 md:-mt-4 px-4 pb-20">
+        <div className="container relative z-40 mt-12 md:mt-20 px-4 pb-20">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden">
               <div className="bg-white/50 border-b px-4 md:px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-12 md:h-14 gap-6 md:gap-10 justify-start overflow-x-auto no-scrollbar">
+                  <TabsList className="bg-transparent p-0 h-10 md:h-12 gap-6 md:gap-10 justify-start overflow-x-auto no-scrollbar">
                     {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
@@ -190,11 +190,11 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-5 md:p-6 space-y-4 md:space-y-5">
+              <div className="p-4 md:p-5 space-y-3 md:space-y-4">
                 {/* Inputs Grid/Flex */}
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-4 md:gap-6">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-3 md:gap-4">
                   {/* Primary Location */}
-                  <div className="flex-1 space-y-1">
+                  <div className="flex-1 space-y-0.5">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
@@ -213,9 +213,9 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-4 md:gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-3 md:gap-4">
                     {/* Property Type */}
-                    <div className="space-y-1 lg:w-64">
+                    <div className="space-y-0.5 lg:w-64">
                       <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-[0.1em]">Property Type</Label>
                       <Select defaultValue="apartment">
                         <SelectTrigger className="h-12 md:h-14 rounded-xl border border-slate-100 bg-slate-50/30 font-bold text-sm px-4">
@@ -234,7 +234,7 @@ export default function LandingPage() {
                     </div>
 
                     {/* Budget Slider */}
-                    <div className="space-y-1 lg:w-72">
+                    <div className="space-y-0.5 lg:w-72">
                       <div className="flex justify-between items-center px-1">
                         <Label className="text-[9px] font-black uppercase text-slate-400 tracking-[0.1em]">Budget</Label>
                         <span className="text-[10px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
@@ -254,7 +254,7 @@ export default function LandingPage() {
                 </div>
 
                 {/* Quick Filters Row */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-3 border-t border-slate-50">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2 border-t border-slate-50">
                   <span className="text-[9px] font-black uppercase text-slate-400 tracking-widest shrink-0">Quick Filters:</span>
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-1 px-1 w-full">
                     {QUICK_FILTERS.map((filter) => (
@@ -333,7 +333,7 @@ export default function LandingPage() {
                         <pillar.icon className="w-6 h-6" />
                       </div>
                       <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
-                      <p className="text-base text-slate-500 font-light leading-relaxed max-w-sm">{pillar.desc}</p>
+                      <p className="text-base text-slate-500 font-light leading-relaxed max-sm">{pillar.desc}</p>
                     </div>
                   </div>
                   <div className="absolute left-4 md:static md:left-auto md:z-10 md:shrink-0 w-3 md:w-5 h-3 md:h-5 rounded-full bg-white border-[3px] md:border-[4px] border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] translate-x-[-7px] md:translate-x-0" />
