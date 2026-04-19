@@ -8,6 +8,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
 import { 
   Select, 
   SelectContent, 
@@ -54,21 +55,22 @@ const QUICK_FILTERS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
+  const [budgetValue, setBudgetValue] = useState(2);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* HERO & SEARCH SECTION - Balanced Proportions */}
+      {/* HERO & SEARCH SECTION */}
       <section className="relative w-full">
-        {/* Hero Section - Increased for Dominance */}
+        {/* Hero Section */}
         <div className="h-[65vh] md:h-[75vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* Compact Floating Search Section - Pushed down slightly */}
-        <div className="container relative z-40 -mt-20 px-4 pb-12">
+        {/* Compact Floating Search Section - Pushed down just below focal area */}
+        <div className="container relative z-40 -mt-12 px-4 pb-12">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
-              {/* Category Tabs - Compact Height */}
+              {/* Category Tabs */}
               <div className="bg-slate-50/80 border-b px-6 md:px-10">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
@@ -86,7 +88,7 @@ export default function LandingPage() {
               </div>
 
               <div className="p-5 md:p-6 space-y-5">
-                {/* Primary Search Inputs - Compact Grid */}
+                {/* Primary Search Inputs */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
                   <div className="lg:col-span-4 space-y-2">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Location</Label>
@@ -99,35 +101,22 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Budget Range</Label>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <div className="relative">
-                        <Select>
-                          <SelectTrigger className="h-14 rounded-xl border-2 bg-white border-slate-100 font-bold">
-                            <SelectValue placeholder="Min Budget" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="0">Min</SelectItem>
-                            <SelectItem value="10">10L</SelectItem>
-                            <SelectItem value="50">50L</SelectItem>
-                            <SelectItem value="100">1Cr</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div className="relative">
-                        <Select>
-                          <SelectTrigger className="h-14 rounded-xl border-2 bg-white border-slate-100 font-bold">
-                            <SelectValue placeholder="Max Budget" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="50">50L</SelectItem>
-                            <SelectItem value="100">1Cr</SelectItem>
-                            <SelectItem value="200">2Cr</SelectItem>
-                            <SelectItem value="500">5Cr+</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
+                  {/* Price Selection Scroll (Slider) */}
+                  <div className="lg:col-span-4 space-y-3 px-2">
+                    <div className="flex justify-between items-center">
+                      <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Budget Range</Label>
+                      <span className="text-[11px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10">
+                        Up to ₹ {budgetValue >= 10 ? '10 Cr+' : `${budgetValue} Cr`}
+                      </span>
+                    </div>
+                    <div className="pt-2 pb-2">
+                      <Slider 
+                        defaultValue={[2]} 
+                        max={10} 
+                        step={0.1} 
+                        onValueChange={(v) => setBudgetValue(v[0])}
+                        className="cursor-pointer"
+                      />
                     </div>
                   </div>
 
@@ -155,7 +144,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 
-                {/* Quick Filters - Single Row Scrollable Strip */}
+                {/* Quick Filters */}
                 <div className="space-y-3">
                   <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] ml-1">Trust Markers</p>
                   <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-1 px-1">
