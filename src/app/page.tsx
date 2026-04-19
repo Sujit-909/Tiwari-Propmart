@@ -162,15 +162,15 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full bg-background">
-        <div className="h-[65vh] md:h-[75vh] w-full overflow-hidden relative">
+        <div className="h-[50vh] md:h-[60vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
         {/* FLOATING SEARCH CONSOLE - Pushed down to avoid overlap */}
-        <div className="container relative z-40 mt-12 md:mt-16 px-4 pb-20">
+        <div className="container relative z-40 mt-12 md:mt-20 px-4 pb-20">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.25rem] md:rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
-              {/* TABS ROW - Reduced Height */}
+              {/* TABS ROW */}
               <div className="bg-white/50 border-b px-4 md:px-6">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-10 md:h-11 gap-4 md:gap-8 justify-start overflow-x-auto no-scrollbar">
@@ -191,17 +191,17 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              {/* INPUTS AREA - High Density */}
-              <div className="p-3 md:p-5 space-y-2 md:space-y-3">
-                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 md:gap-3">
+              {/* INPUTS AREA */}
+              <div className="p-4 md:p-5 space-y-3 md:space-y-4">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-3 md:gap-4">
                   {/* Primary Location */}
-                  <div className="flex-1 space-y-0.5">
-                    <Label className="text-[8px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
+                  <div className="flex-1 space-y-1.5">
+                    <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
                         placeholder="Search City, Locality, Project..." 
-                        className="h-10 md:h-12 pl-10 pr-20 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-xs md:text-sm shadow-none focus:bg-white focus:ring-1 transition-all" 
+                        className="h-12 md:h-14 pl-10 pr-20 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-xs md:text-sm shadow-none focus:bg-white focus:ring-1 transition-all" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                         <button onClick={handleMicClick} className="text-slate-400 hover:text-primary transition-colors p-1.5">
@@ -214,12 +214,12 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-2 md:gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:contents gap-3 md:gap-4">
                     {/* Property Type */}
-                    <div className="space-y-0.5 lg:w-48">
-                      <Label className="text-[8px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
+                    <div className="space-y-1.5 lg:w-48">
+                      <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
                       <Select defaultValue="apartment">
-                        <SelectTrigger className="h-10 md:h-12 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[10px] px-3 uppercase">
+                        <SelectTrigger className="h-12 md:h-14 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[10px] px-3 uppercase">
                           <div className="flex items-center gap-2">
                             <Building2 className="w-3.5 h-3.5 text-primary" />
                             <SelectValue placeholder="Type" />
@@ -235,33 +235,33 @@ export default function LandingPage() {
                     </div>
 
                     {/* Budget Slider */}
-                    <div className="space-y-0.5 lg:w-56">
+                    <div className="space-y-1.5 lg:w-56">
                       <div className="flex justify-between items-center px-1">
-                        <Label className="text-[8px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
-                        <span className="text-[9px] font-black text-primary px-1.5 py-0.5 rounded-md">
+                        <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
+                        <span className="text-[10px] font-black text-primary px-1.5 py-0.5 rounded-md">
                           ₹ {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
                         </span>
                       </div>
-                      <div className="h-10 md:h-12 flex items-center px-2">
+                      <div className="h-12 md:h-14 flex items-center px-2">
                         <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                       </div>
                     </div>
                   </div>
 
                   {/* Search Button */}
-                  <Button className="h-10 md:h-12 w-full lg:w-36 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-2 group shrink-0">
+                  <Button className="h-12 md:h-14 w-full lg:w-36 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-2 group shrink-0">
                     <Search className="w-3.5 h-3.5" /> Search
                   </Button>
                 </div>
 
-                {/* Quick Filters Row - Tighter Spacing */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 pt-1.5 border-t border-slate-50">
-                  <span className="text-[8px] font-black uppercase text-slate-300 tracking-[0.2em] shrink-0">Quick:</span>
+                {/* Quick Filters Row */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 pt-2 border-t border-slate-50">
+                  <span className="text-[10px] font-black uppercase text-slate-300 tracking-[0.2em] shrink-0">Quick Filters:</span>
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar -mx-1 px-1 w-full">
                     {QUICK_FILTERS.map((filter) => (
-                      <button key={filter.label} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
-                        <filter.icon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
+                      <button key={filter.label} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
+                        <filter.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[9px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
                       </button>
                     ))}
                   </div>
