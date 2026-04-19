@@ -257,23 +257,6 @@ export default function LandingPage() {
                     <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
                       <Search className="w-3 h-3" /> Search
                     </Button>
-                    
-                    <Button 
-                      variant="outline" 
-                      onClick={handleAdvisorClick}
-                      className="h-10 md:h-11 w-full lg:w-32 rounded-xl font-black text-[9px] uppercase tracking-[0.1em] border-primary/20 text-primary hover:bg-primary/5 shrink-0 whitespace-nowrap flex gap-1.5"
-                    >
-                      <Headphones className="w-3 h-3" /> Talk to Advisor
-                    </Button>
-
-                    <Link href="/services">
-                      <Button 
-                        variant="outline" 
-                        className="h-10 md:h-11 w-full lg:w-36 rounded-xl font-black text-[9px] uppercase tracking-[0.1em] border-accent/20 text-accent hover:bg-accent/5 shrink-0 whitespace-nowrap flex gap-1.5"
-                      >
-                        <Globe className="w-3 h-3" /> Explore Ecosystem
-                      </Button>
-                    </Link>
                   </div>
                 </div>
 
@@ -287,6 +270,22 @@ export default function LandingPage() {
                         <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
                       </button>
                     ))}
+                    
+                    {/* Extra strategic actions as small boxes */}
+                    <button 
+                      onClick={handleAdvisorClick}
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-primary/10 bg-primary/5 hover:border-primary/20 hover:bg-primary/10 transition-all group shrink-0 shadow-sm"
+                    >
+                      <Headphones className="w-2.5 h-2.5 text-primary" />
+                      <span className="text-[8px] font-black text-primary tracking-tighter whitespace-nowrap uppercase">Talk to Advisor</span>
+                    </button>
+                    
+                    <Link href="/services" className="shrink-0">
+                      <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-accent/10 bg-accent/5 hover:border-accent/20 hover:bg-accent/10 transition-all group w-full shadow-sm">
+                        <Globe className="w-2.5 h-2.5 text-accent" />
+                        <span className="text-[8px] font-black text-accent tracking-tighter whitespace-nowrap uppercase">Explore Ecosystem</span>
+                      </button>
+                    </Link>
                   </div>
                 </div>
               </div>
