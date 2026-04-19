@@ -57,26 +57,26 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* HERO & SEARCH SECTION - Redesigned for Clarity */}
+      {/* HERO & SEARCH SECTION - Balanced Proportions */}
       <section className="relative w-full">
-        {/* Hero Section - Height 60vh max to ensure search is visible */}
-        <div className="h-[55vh] md:h-[60vh] w-full overflow-hidden relative">
+        {/* Hero Section - Increased to 65vh for Dominance */}
+        <div className="h-[60vh] md:h-[65vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
-        {/* Floating Search Section - Repositioned for Visibility */}
-        <div className="container relative z-40 -mt-16 md:-mt-24 px-4 pb-12">
+        {/* Compact Floating Search Section */}
+        <div className="container relative z-40 -mt-20 md:-mt-28 px-4 pb-12">
           <div className="max-w-6xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
-              {/* Category Tabs */}
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
+              {/* Category Tabs - Compact Height */}
               <div className="bg-slate-50/80 border-b px-6 md:px-10">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-16 gap-8 justify-start">
+                  <TabsList className="bg-transparent p-0 h-14 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black uppercase tracking-widest text-[11px] transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black uppercase tracking-widest text-[10px] transition-all"
                       >
                         {tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -85,26 +85,26 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-8 md:p-10 space-y-10">
-                {/* Primary Search Inputs */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-                  <div className="lg:col-span-4 space-y-2.5">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2 tracking-[0.1em]">Location</Label>
+              <div className="p-6 md:p-8 space-y-6">
+                {/* Primary Search Inputs - Compact Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+                  <div className="lg:col-span-4 space-y-2">
+                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Location</Label>
                     <div className="relative">
-                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
+                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
                         placeholder="Search City or Locality..." 
-                        className="h-16 pl-12 rounded-2xl border-2 bg-white focus-visible:ring-primary/20 border-slate-100 font-bold text-lg"
+                        className="h-14 pl-11 rounded-xl border-2 bg-white focus-visible:ring-primary/20 border-slate-100 font-bold text-base"
                       />
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 space-y-2.5">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2 tracking-[0.1em]">Budget Range</Label>
-                    <div className="grid grid-cols-2 gap-3">
+                  <div className="lg:col-span-4 space-y-2">
+                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Budget Range</Label>
+                    <div className="grid grid-cols-2 gap-2.5">
                       <div className="relative">
                         <Select>
-                          <SelectTrigger className="h-16 rounded-2xl border-2 bg-white border-slate-100 font-bold">
+                          <SelectTrigger className="h-14 rounded-xl border-2 bg-white border-slate-100 font-bold">
                             <SelectValue placeholder="Min Budget" />
                           </SelectTrigger>
                           <SelectContent>
@@ -117,7 +117,7 @@ export default function LandingPage() {
                       </div>
                       <div className="relative">
                         <Select>
-                          <SelectTrigger className="h-16 rounded-2xl border-2 bg-white border-slate-100 font-bold">
+                          <SelectTrigger className="h-14 rounded-xl border-2 bg-white border-slate-100 font-bold">
                             <SelectValue placeholder="Max Budget" />
                           </SelectTrigger>
                           <SelectContent>
@@ -131,11 +131,11 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-2 space-y-2.5">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2 tracking-[0.1em]">Property Type</Label>
+                  <div className="lg:col-span-2 space-y-2">
+                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Type</Label>
                     <div className="relative">
                       <Select>
-                        <SelectTrigger className="h-16 rounded-2xl border-2 bg-white border-slate-100 font-bold">
+                        <SelectTrigger className="h-14 rounded-xl border-2 bg-white border-slate-100 font-bold">
                           <SelectValue placeholder="Apartment" />
                         </SelectTrigger>
                         <SelectContent>
@@ -149,23 +149,23 @@ export default function LandingPage() {
                   </div>
 
                   <div className="lg:col-span-2">
-                    <Button className="h-16 w-full rounded-2xl font-black text-sm uppercase tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] flex gap-2">
-                      <Search className="w-5 h-5" /> Search
+                    <Button className="h-14 w-full rounded-xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] flex gap-2">
+                      <Search className="w-4 h-4" /> Search
                     </Button>
                   </div>
                 </div>
                 
-                {/* Quick Filters - Chips */}
-                <div className="space-y-4">
-                  <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] ml-2">Quick Filters & Trust Markers</p>
-                  <div className="flex flex-wrap gap-3">
+                {/* Quick Filters - Single Row Scrollable Strip */}
+                <div className="space-y-3">
+                  <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] ml-1">Trust Markers</p>
+                  <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-1 px-1">
                     {QUICK_FILTERS.map((filter) => (
                       <button 
                         key={filter.label}
-                        className="flex items-center gap-2.5 px-5 py-2.5 rounded-full border-2 border-slate-100 bg-white hover:border-primary/40 hover:bg-primary/5 transition-all group"
+                        className="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-100 bg-white hover:border-primary/40 hover:bg-primary/5 transition-all group shrink-0"
                       >
-                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[11px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight">{filter.label}</span>
+                        <filter.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[10px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap">{filter.label}</span>
                       </button>
                     ))}
                   </div>
