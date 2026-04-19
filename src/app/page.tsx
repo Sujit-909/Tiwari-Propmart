@@ -42,7 +42,8 @@ import {
   Users,
   Mic,
   Headphones,
-  Map as MapIcon
+  Map as MapIcon,
+  Maximize
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -160,6 +161,7 @@ const WHY_CHOOSE_US = [
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
   const [budgetRange, setBudgetRange] = useState([20, 500]);
+  const [areaRange, setAreaRange] = useState([500, 5000]);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
 
   const formatPrice = (val: number) => {
@@ -237,13 +239,13 @@ export default function LandingPage() {
               <div className="p-3 md:p-4 space-y-2.5">
                 <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-2 lg:justify-between">
                   {/* Primary Location */}
-                  <div className="lg:w-80 space-y-1">
+                  <div className="lg:w-64 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
                       <Input 
-                        placeholder="Search City, Locality..." 
-                        className="h-10 md:h-11 pl-9 pr-16 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[11px] md:text-xs shadow-none focus:bg-white focus:ring-1 transition-all" 
+                        placeholder="Location..." 
+                        className="h-10 md:h-11 pl-9 pr-14 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[11px] md:text-xs shadow-none focus:bg-white focus:ring-1 transition-all" 
                       />
                       <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
                         <button onClick={handleMicClick} className="text-slate-400 hover:text-primary transition-colors p-1">
@@ -257,7 +259,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* Property Type */}
-                  <div className="space-y-1 lg:w-32">
+                  <div className="space-y-1 lg:w-24">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
                     <Select defaultValue="apartment">
                       <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
@@ -275,8 +277,8 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* Budget Slider - Expanded Space */}
-                  <div className="space-y-1 lg:w-64">
+                  {/* Budget Slider */}
+                  <div className="space-y-1 lg:w-48">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
                       <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
@@ -288,15 +290,28 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Nearby Landmarks - Expanded Space */}
-                  <div className="space-y-1 lg:w-64">
+                  {/* Area Slider */}
+                  <div className="space-y-1 lg:w-48">
+                    <div className="flex justify-between items-center px-1">
+                      <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Area (Sq.Ft)</Label>
+                      <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
+                        {areaRange[0]}-{areaRange[1]}
+                      </span>
+                    </div>
+                    <div className="h-10 md:h-11 flex items-center px-2">
+                      <Slider value={areaRange} min={100} max={10000} step={50} onValueChange={setAreaRange} className="cursor-pointer" />
+                    </div>
+                  </div>
+
+                  {/* Nearby Landmarks */}
+                  <div className="space-y-1 lg:w-48">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Nearby</Label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button variant="outline" className="h-10 md:h-11 w-full rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase justify-start gap-2 overflow-hidden">
                           <MapIcon className="w-3.5 h-3.5 text-primary shrink-0" />
                           <span className="truncate">
-                            {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Select Landmarks'}
+                            {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Landmarks'}
                           </span>
                         </Button>
                       </PopoverTrigger>
@@ -324,7 +339,7 @@ export default function LandingPage() {
                     </Popover>
                   </div>
 
-                  {/* Search Action - Now docked to right edge */}
+                  {/* Search Action */}
                   <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
                     <Search className="w-3 h-3" /> Search
                   </Button>
