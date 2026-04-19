@@ -8,8 +8,6 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
 import { 
   Select, 
   SelectContent, 
@@ -18,37 +16,24 @@ import {
   SelectValue 
 } from '@/components/ui/select';
 import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogDescription,
-} from '@/components/ui/dialog';
-import { 
   Search, 
-  Sparkles, 
-  TrendingUp, 
   ShieldCheck, 
-  ArrowRight, 
-  Target, 
-  Eye, 
-  ShieldAlert, 
+  MapPin, 
+  Building2, 
+  CircleDollarSign,
+  Sparkles,
   SearchCheck,
+  MessageCircle,
+  Eye,
+  Target,
   Cpu,
+  TrendingUp,
+  ShieldAlert,
   BarChart3,
   Globe,
   MessageSquare,
   Video,
-  CheckCircle,
-  Headphones,
-  User,
-  Mail,
-  Phone,
-  Clock,
-  MessageCircle,
-  MapPin,
-  Building2,
-  CircleDollarSign
+  CheckCircle
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -57,62 +42,57 @@ import HeroCarousel from '@/components/layout/HeroCarousel';
 export default function LandingPage() {
   const [isContactDialogOpen, setIsContactDialogOpen] = useState(false);
 
-  const handleContactSubmit = () => {
-    toast({
-      title: "Request Received",
-      description: "A PropNavX specialist will contact you shortly regarding your selected service.",
-    });
-    setIsContactDialogOpen(false);
-  };
-
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero & Search Combined Section (100vh) */}
-      <section className="relative pt-20 h-auto xl:h-[calc(100vh-64px)] flex flex-col bg-slate-50">
-        <HeroCarousel />
-        
-        {/* Search Section - Overlapping & Highly Visible */}
+    <div className="flex flex-col min-h-screen bg-white">
+      {/* HERO & SEARCH SECTION - Controlled Overlap Layout */}
+      <section className="relative w-full">
+        {/* Hero Section - Height 65vh */}
+        <div className="h-[60vh] md:h-[65vh] w-full overflow-hidden relative">
+          <HeroCarousel />
+        </div>
+
+        {/* Floating Search Section - Controlled Overlap (Bottom 20%) */}
         <div className="container relative z-40 -mt-24 md:-mt-32 px-4 pb-12">
           <div className="max-w-6xl mx-auto">
-            <Card className="bg-white p-2.5 rounded-[2.5rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.15)] border-none">
+            <Card className="bg-white/90 backdrop-blur-xl p-2.5 rounded-[2.5rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.15)] border border-white/20">
               <div className="p-6 md:p-10 space-y-8">
+                {/* Search Header: Toggle + Chips */}
                 <div className="flex flex-col md:flex-row justify-between items-center gap-6">
                   <Tabs defaultValue="buy" className="w-full md:w-auto">
-                    <TabsList className="bg-slate-100 p-1 rounded-2xl h-14 border border-slate-200">
-                      <TabsTrigger value="buy" className="rounded-xl px-8 h-12 data-[state=active]:bg-white data-[state=active]:shadow-sm font-black uppercase tracking-widest text-xs">Buy</TabsTrigger>
-                      <TabsTrigger value="rent" className="rounded-xl px-8 h-12 data-[state=active]:bg-white data-[state=active]:shadow-sm font-black uppercase tracking-widest text-xs">Rent</TabsTrigger>
+                    <TabsList className="bg-slate-200/50 p-1 rounded-2xl h-14 border border-slate-200/50">
+                      <TabsTrigger value="buy" className="rounded-xl px-10 h-12 data-[state=active]:bg-white data-[state=active]:shadow-sm font-black uppercase tracking-widest text-xs">Buy</TabsTrigger>
+                      <TabsTrigger value="rent" className="rounded-xl px-10 h-12 data-[state=active]:bg-white data-[state=active]:shadow-sm font-black uppercase tracking-widest text-xs">Rent</TabsTrigger>
                     </TabsList>
                   </Tabs>
 
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     {["Under ₹50L", "Ready to Move", "Verified Only", "No Brokerage"].map((filter) => (
-                      <Badge key={filter} variant="outline" className="px-4 py-2 rounded-xl font-bold cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all border-slate-200 text-slate-600 bg-slate-50/50">
+                      <Badge key={filter} variant="outline" className="px-4 py-2 rounded-xl font-bold cursor-pointer hover:bg-primary/5 hover:border-primary/40 transition-all border-slate-200 text-slate-600 bg-white/50">
                         {filter}
                       </Badge>
                     ))}
                   </div>
                 </div>
 
+                {/* Primary Search Inputs */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-                  {/* Location */}
                   <div className="lg:col-span-4 space-y-2">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Input 
                         placeholder="Search City or Locality..." 
-                        className="h-16 pl-12 rounded-2xl border-2 bg-slate-50/50 focus-visible:ring-primary/20 border-slate-100 font-bold"
+                        className="h-16 pl-12 rounded-2xl border-2 bg-white/50 focus-visible:ring-primary/20 border-slate-100 font-bold"
                       />
                     </div>
                   </div>
 
-                  {/* Budget */}
                   <div className="lg:col-span-3 space-y-2">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Budget Range</Label>
                     <div className="relative">
                       <CircleDollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Select>
-                        <SelectTrigger className="h-16 pl-12 rounded-2xl border-2 bg-slate-50/50 border-slate-100 font-bold">
+                        <SelectTrigger className="h-16 pl-12 rounded-2xl border-2 bg-white/50 border-slate-100 font-bold">
                           <SelectValue placeholder="Max Budget" />
                         </SelectTrigger>
                         <SelectContent>
@@ -126,13 +106,12 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Property Type */}
                   <div className="lg:col-span-3 space-y-2">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-2">Property Type</Label>
                     <div className="relative">
                       <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Select>
-                        <SelectTrigger className="h-16 pl-12 rounded-2xl border-2 bg-slate-50/50 border-slate-100 font-bold">
+                        <SelectTrigger className="h-16 pl-12 rounded-2xl border-2 bg-white/50 border-slate-100 font-bold">
                           <SelectValue placeholder="Apartment / Villa" />
                         </SelectTrigger>
                         <SelectContent>
@@ -145,7 +124,6 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Search Button */}
                   <div className="lg:col-span-2">
                     <Button className="h-16 w-full rounded-2xl font-black text-lg shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] active:scale-95 flex gap-2">
                       <Search className="w-5 h-5" /> Search
@@ -153,14 +131,15 @@ export default function LandingPage() {
                   </div>
                 </div>
                 
+                {/* Search Footer Trust Signals */}
                 <div className="pt-2 flex flex-col md:flex-row items-center justify-between gap-6">
                   <div className="flex items-center gap-6 text-[10px] font-black text-muted-foreground uppercase tracking-widest">
                     <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-green-600" /> 100% RERA Verified</span>
                     <span className="flex items-center gap-2"><SearchCheck className="w-4 h-4 text-blue-600" /> AI Document Audits</span>
                     <span className="flex items-center gap-2"><MessageCircle className="w-4 h-4 text-orange-600" /> Zero Spam Policy</span>
                   </div>
-                  <div className="text-[10px] font-black text-primary uppercase tracking-widest flex items-center gap-2 cursor-pointer hover:underline">
-                    <Sparkles className="w-3.5 h-3.5" /> Try Natural Language Search
+                  <div className="text-[10px] font-black text-primary uppercase tracking-widest flex items-center gap-2 cursor-pointer hover:underline group">
+                    <Sparkles className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" /> Try Natural Language Search
                   </div>
                 </div>
               </div>
@@ -169,7 +148,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* STATS SECTION */}
       <section className="py-24 bg-white">
         <div className="container px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-16">
@@ -188,7 +167,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Vision & Mission Section */}
+      {/* VISION & MISSION SECTION */}
       <section className="py-32 bg-slate-50 relative overflow-hidden">
         <div className="container px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -233,7 +212,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Differentiators Section */}
+      {/* DIFFERENTIATORS SECTION */}
       <section className="py-32 bg-white">
         <div className="container px-4">
           <div className="text-center mb-24">
@@ -296,7 +275,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Why Choose Us - Features Grid */}
+      {/* WHY CHOOSE US - FEATURES GRID */}
       <section className="py-40 bg-slate-950 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full -mr-96 -mt-96 blur-[150px]" />
         <div className="container px-4 relative z-10">
@@ -326,7 +305,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* FOOTER */}
       <footer className="bg-slate-950 text-white py-32">
         <div className="container px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-20 mb-24">

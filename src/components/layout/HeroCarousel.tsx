@@ -10,7 +10,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ShieldCheck, PlayCircle, Globe, LayoutGrid, CheckCircle2 } from "lucide-react";
+import { Sparkles, ShieldCheck, PlayCircle, Globe, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -24,9 +24,7 @@ const SLIDES = [
     secondaryCTA: "How It Works",
     secondaryLink: "#",
     trustLine: "Built for transparency. Designed for real decisions.",
-    highlights: [],
     image: "https://picsum.photos/seed/p1x1/1920/1080",
-    imageHint: "futuristic indian real estate user browsing",
     icon: Sparkles
   },
   {
@@ -38,9 +36,7 @@ const SLIDES = [
     secondaryCTA: "Book Site Visit",
     secondaryLink: "/scheduled-visits",
     trustLine: "Every listing is verified. Every interaction is secure.",
-    highlights: ["Verified Listings Only", "AI Smart Matching", "360° Virtual Tours"],
     image: "https://picsum.photos/seed/p1x2/1920/1080",
-    imageHint: "indian couple apartment",
     icon: ShieldCheck
   },
   {
@@ -52,9 +48,7 @@ const SLIDES = [
     secondaryCTA: "View Pricing",
     secondaryLink: "/services",
     trustLine: "No hidden boosts. No fake leads. Just real results.",
-    highlights: ["Verified Buyer Leads", "No Fake Enquiries", "Smart Pricing Insights"],
     image: "https://picsum.photos/seed/p1x3/1920/1080",
-    imageHint: "indian agent dashboard",
     icon: PlayCircle
   },
   {
@@ -66,9 +60,7 @@ const SLIDES = [
     secondaryCTA: "Manage Documents",
     secondaryLink: "/legal-check",
     trustLine: "No fake listings. No dependency. Full control.",
-    highlights: ["Verified Listings", "Document Vault", "Price Prediction"],
     image: "https://picsum.photos/seed/p1x4/1920/1080",
-    imageHint: "nri professional browsing",
     icon: Globe
   },
   {
@@ -80,9 +72,7 @@ const SLIDES = [
     secondaryCTA: "Start Your Journey",
     secondaryLink: "/lifestyle-quiz",
     trustLine: "End-to-end solutions. One trusted platform.",
-    highlights: ["Legal Verification", "Home Loans", "Packers & Movers"],
     image: "https://picsum.photos/seed/p1x5/1920/1080",
-    imageHint: "home service icons",
     icon: LayoutGrid
   }
 ];
@@ -104,7 +94,7 @@ export default function HeroCarousel() {
   }, [api]);
 
   return (
-    <div className="relative w-full h-[60vh] md:h-[65vh] overflow-hidden">
+    <div className="relative w-full h-full group">
       <Carousel
         setApi={setApi}
         plugins={[plugin.current]}
@@ -114,7 +104,7 @@ export default function HeroCarousel() {
           align: "start",
         }}
       >
-        <CarouselContent className="h-[60vh] md:h-[65vh] ml-0">
+        <CarouselContent className="h-full ml-0">
           {SLIDES.map((slide, index) => (
             <CarouselItem key={slide.id} className="relative h-full w-full pl-0">
               <div className="absolute inset-0">
@@ -125,21 +115,23 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+                {/* Advanced Gradient Overlay: Left-aligned and Bottom-heavy for search contrast */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
 
               <div className="container relative z-10 h-full flex flex-col justify-center px-4 md:px-8">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
                     <slide.icon className="w-3.5 h-3.5 text-accent" />
-                    <span>PropNavX Premium</span>
+                    <span>PropNavX Premium Experience</span>
                   </div>
 
-                  <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-4 leading-tight tracking-tight">
+                  <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-4 leading-tight tracking-tight drop-shadow-2xl">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl font-light leading-relaxed">
+                  <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl font-light leading-relaxed drop-shadow-lg">
                     {slide.subtext}
                   </p>
 
@@ -156,7 +148,7 @@ export default function HeroCarousel() {
                     </Link>
                   </div>
 
-                  <div className="flex items-center gap-2 text-white/50 text-xs font-medium italic border-l-2 border-accent pl-4">
+                  <div className="flex items-center gap-2 text-white/60 text-xs font-medium italic border-l-2 border-accent pl-4">
                     <ShieldCheck className="w-4 h-4 text-accent" />
                     {slide.trustLine}
                   </div>
@@ -167,7 +159,8 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      <div className="absolute bottom-16 right-12 z-30 flex items-center gap-2 bg-black/20 backdrop-blur-xl p-2 rounded-xl border border-white/10">
+      {/* Navigation Indicators */}
+      <div className="absolute bottom-32 right-12 z-30 flex items-center gap-2 bg-black/20 backdrop-blur-xl p-2 rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
         {SLIDES.map((_, i) => (
           <button
             key={i}
