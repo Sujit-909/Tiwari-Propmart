@@ -42,9 +42,7 @@ import HeroCarousel from '@/components/layout/HeroCarousel';
 const QUICK_FILTERS = [
   { label: "Under ₹50L", icon: CircleDollarSign },
   { label: "Ready to Move", icon: CheckCircle },
-  { label: "100% RERA Verified", icon: ShieldCheck },
-  { label: "AI Document Audits", icon: FileSearch },
-  { label: "Zero Spam Policy", icon: MessageCircle },
+  { label: "RERA Approved", icon: ShieldCheck },
   { label: "Verified Only", icon: BadgeCheck },
   { label: "No Brokerage", icon: Sparkles }
 ];
@@ -134,7 +132,6 @@ export default function LandingPage() {
                 {/* Horizontal Quick Filter Strip */}
                 <div className="space-y-3 pt-4 border-t border-slate-100">
                   <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-2 px-2">
-                    <p className="text-[8px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap shrink-0">Trust Filters:</p>
                     {QUICK_FILTERS.map((filter) => (
                       <button 
                         key={filter.label}
