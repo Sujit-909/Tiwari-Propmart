@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -9,7 +10,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -116,28 +117,28 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/10 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-black/5 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-50" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-20">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-20 md:pt-24 px-4 md:px-20">
                 <div className="max-w-2xl animate-in fade-in slide-in-from-left-4 duration-1000">
-                  <h1 className="text-2xl md:text-4xl lg:text-5xl font-black font-headline text-white mb-4 leading-[1.1] tracking-tight drop-shadow-2xl">
+                  <h1 className="text-xl md:text-3xl lg:text-4xl font-black font-headline text-white mb-2 leading-[1.1] tracking-tight drop-shadow-2xl">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-sm md:text-base lg:text-lg text-white/80 mb-6 max-w-xl font-light leading-relaxed drop-shadow-lg">
+                  <p className="text-xs md:text-sm lg:text-base text-white/80 mb-5 max-w-lg font-light leading-relaxed drop-shadow-lg">
                     {slide.subtext}
                   </p>
 
-                  <div className="flex flex-wrap gap-3 mb-6">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-10 md:h-12 px-6 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
+                      <Button className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-10 md:h-12 px-6 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
+                      <Button variant="outline" className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
@@ -156,7 +157,7 @@ export default function HeroCarousel() {
 
       {/* MINIMALIST PROGRESS INDICATORS - Bottom Row */}
       <div className="absolute bottom-6 left-0 right-0 z-30 container px-4 md:px-20">
-        <div className="flex gap-2 max-w-sm">
+        <div className="flex gap-2 max-w-[240px] md:max-w-sm">
           {SLIDES.map((_, i) => (
             <button
               key={i}
@@ -164,14 +165,12 @@ export default function HeroCarousel() {
               className="group relative h-1 flex-1 bg-white/20 rounded-full overflow-hidden transition-all hover:h-1.5"
               aria-label={`Go to slide ${i + 1}`}
             >
-              {/* Progress Background */}
               <div 
                 className={cn(
                   "absolute inset-0 bg-primary/40 transition-opacity duration-300",
                   current === i ? "opacity-100" : "opacity-0"
                 )} 
               />
-              {/* Animated Timer Fill */}
               {current === i && (
                 <div 
                   className="absolute inset-y-0 left-0 bg-primary animate-progress-timer"
