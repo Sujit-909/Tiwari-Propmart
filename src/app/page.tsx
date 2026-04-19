@@ -198,8 +198,8 @@ export default function LandingPage() {
           <div className="max-w-5xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.25rem] md:rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
               {/* TABS ROW */}
-              <div className="bg-white/50 border-b px-4">
-                <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
+              <div className="bg-white/50 border-b px-4 flex items-center justify-between">
+                <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-8 md:h-9 gap-3 md:gap-6 justify-start overflow-x-auto no-scrollbar">
                     {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
@@ -216,6 +216,21 @@ export default function LandingPage() {
                     ))}
                   </TabsList>
                 </Tabs>
+
+                {/* TOP RIGHT SEARCH CTAS */}
+                <div className="hidden md:flex items-center gap-3">
+                  <Link href="/post" className="flex items-center">
+                    <Badge className="bg-emerald-50 text-emerald-700 border-none px-2 py-0.5 text-[8px] font-black uppercase tracking-tighter hover:bg-emerald-100 transition-colors shadow-sm">
+                      Free Property Post
+                    </Badge>
+                  </Link>
+                  <div className="h-3 w-[1px] bg-slate-200" />
+                  <Link href="/services">
+                    <span className="text-[8px] font-black uppercase text-slate-400 hover:text-primary tracking-widest transition-colors cursor-pointer">
+                      Choose Service Plan
+                    </span>
+                  </Link>
+                </div>
               </div>
 
               {/* INPUTS AREA */}
