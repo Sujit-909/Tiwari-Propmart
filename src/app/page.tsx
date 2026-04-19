@@ -161,7 +161,8 @@ const WHY_CHOOSE_US = [
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
   const [budgetRange, setBudgetRange] = useState([20, 500]);
-  const [areaRange, setAreaRange] = useState([500, 5000]);
+  const [minArea, setMinArea] = useState('');
+  const [maxArea, setMaxArea] = useState('');
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
 
   const formatPrice = (val: number) => {
@@ -259,7 +260,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* Property Type */}
-                  <div className="space-y-1 lg:w-24">
+                  <div className="space-y-1 lg:w-28">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
                     <Select defaultValue="apartment">
                       <SelectTrigger className="h-10 md:h-11 rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase">
@@ -290,30 +291,62 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Area Slider */}
-                  <div className="space-y-1 lg:w-48">
-                    <div className="flex justify-between items-center px-1">
-                      <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Area (Sq.Ft)</Label>
-                      <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
-                        {areaRange[0]}-{areaRange[1]}
-                      </span>
-                    </div>
-                    <div className="h-10 md:h-11 flex items-center px-2">
-                      <Slider value={areaRange} min={100} max={10000} step={50} onValueChange={setAreaRange} className="cursor-pointer" />
+                  {/* Area Min Input */}
+                  <div className="space-y-1 lg:w-24">
+                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Min Area</Label>
+                    <div className="relative">
+                      <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3 h-3" />
+                      <Input 
+                        type="number"
+                        placeholder="Min"
+                        value={minArea}
+                        onChange={(e) => setMinArea(e.target.value)}
+                        className="h-10 md:h-11 pl-8 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[10px] md:text-xs shadow-none focus:bg-white" 
+                      />
                     </div>
                   </div>
 
-                  {/* Nearby Landmarks */}
-                  <div className="space-y-1 lg:w-48">
-                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Nearby</Label>
+                  {/* Area Max Input */}
+                  <div className="space-y-1 lg:w-24">
+                    <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Max Area</Label>
+                    <div className="relative">
+                      <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3 h-3" />
+                      <Input 
+                        type="number"
+                        placeholder="Max"
+                        value={maxArea}
+                        onChange={(e) => setMaxArea(e.target.value)}
+                        className="h-10 md:h-11 pl-8 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[10px] md:text-xs shadow-none focus:bg-white" 
+                      />
+                    </div>
+                  </div>
+
+                  {/* Search Action */}
+                  <Button className="h-10 md:h-11 w-full lg:w-28 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
+                    <Search className="w-3 h-3" /> Search
+                  </Button>
+                </div>
+
+                {/* Quick Filters Row */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50">
+                  <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
+                  <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar -mx-1 px-1 w-full">
+                    {QUICK_FILTERS.map((filter) => (
+                      <button key={filter.label} className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
+                        <filter.icon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
+                      </button>
+                    ))}
+
+                    {/* Nearby Landmarks Filter (Moved Here) */}
                     <Popover>
                       <PopoverTrigger asChild>
-                        <Button variant="outline" className="h-10 md:h-11 w-full rounded-xl border-slate-100 bg-slate-50/50 font-black text-[9px] px-2.5 uppercase justify-start gap-2 overflow-hidden">
-                          <MapIcon className="w-3.5 h-3.5 text-primary shrink-0" />
-                          <span className="truncate">
-                            {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Landmarks'}
+                        <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
+                          <MapIcon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
+                          <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">
+                            {selectedNearby.length > 0 ? `Nearby Landmarks (${selectedNearby.length})` : 'Nearby Landmarks'}
                           </span>
-                        </Button>
+                        </button>
                       </PopoverTrigger>
                       <PopoverContent className="w-56 p-3 rounded-xl border-slate-100 shadow-2xl" align="start">
                         <div className="space-y-2.5">
@@ -337,24 +370,6 @@ export default function LandingPage() {
                         </div>
                       </PopoverContent>
                     </Popover>
-                  </div>
-
-                  {/* Search Action */}
-                  <Button className="h-10 md:h-11 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
-                    <Search className="w-3 h-3" /> Search
-                  </Button>
-                </div>
-
-                {/* Quick Filters Row */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50">
-                  <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
-                  <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar -mx-1 px-1 w-full">
-                    {QUICK_FILTERS.map((filter) => (
-                      <button key={filter.label} className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
-                        <filter.icon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
-                      </button>
-                    ))}
                     
                     <button 
                       onClick={handleAdvisorClick}
