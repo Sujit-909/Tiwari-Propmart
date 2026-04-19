@@ -126,7 +126,9 @@ const RECOMMENDED_PROPERTIES = [
     aiReason: "Matches your preference for high-floor sea views.",
     viewsToday: 142,
     unitsLeft: 3,
-    premium: true
+    premium: true,
+    addedBy: "Developer",
+    addedDaysAgo: 2
   },
   {
     id: "p2",
@@ -151,7 +153,9 @@ const RECOMMENDED_PROPERTIES = [
     aiReason: "Matches your search for smart-homes in Mumbai.",
     viewsToday: 85,
     unitsLeft: 12,
-    premium: false
+    premium: false,
+    addedBy: "Agent Siddharth",
+    addedDaysAgo: 5
   }
 ];
 
@@ -180,7 +184,9 @@ const RECOMMENDED_PROJECTS = [
     shortlistedBy: 850,
     bookedThisWeek: 14,
     image: "https://picsum.photos/seed/proj1/800/600",
-    premium: true
+    premium: true,
+    addedBy: "Developer Sales",
+    addedDaysAgo: 1
   },
   {
     id: "proj2",
@@ -206,7 +212,9 @@ const RECOMMENDED_PROJECTS = [
     shortlistedBy: 1200,
     bookedThisWeek: 25,
     image: "https://picsum.photos/seed/proj2/800/600",
-    premium: false
+    premium: false,
+    addedBy: "Channel Partner",
+    addedDaysAgo: 4
   }
 ];
 
@@ -227,7 +235,9 @@ const GOVERNMENT_PROJECTS = [
     compliance: "100% Govt Backed",
     transparencyScore: "9.8/10",
     aiReason: "Strategic entry point near India's largest upcoming airport hub.",
-    image: "https://picsum.photos/seed/gov1/800/600"
+    image: "https://picsum.photos/seed/gov1/800/600",
+    addedBy: "Authority Portal",
+    addedDaysAgo: 10
   },
   {
     id: "gov2",
@@ -245,7 +255,9 @@ const GOVERNMENT_PROJECTS = [
     compliance: "Authority Approved",
     transparencyScore: "9.5/10",
     aiReason: "Rare opportunity to own government-assured title in South Mumbai.",
-    image: "https://picsum.photos/seed/gov2/800/600"
+    image: "https://picsum.photos/seed/gov2/800/600",
+    addedBy: "Housing Board",
+    addedDaysAgo: 15
   }
 ];
 
@@ -263,7 +275,9 @@ const HIGH_DEMAND_PROJECTS = [
     startingPrice: "₹ 4.5 Cr",
     trend: "Fast Selling",
     aiReason: "High demand driven by unique botanical garden views and price stability.",
-    image: "https://picsum.photos/seed/hd1/800/600"
+    image: "https://picsum.photos/seed/hd1/800/600",
+    addedBy: "Lead Manager",
+    addedDaysAgo: 3
   },
   {
     id: "hd2",
@@ -278,7 +292,9 @@ const HIGH_DEMAND_PROJECTS = [
     startingPrice: "₹ 1.45 Cr",
     trend: "Rising",
     aiReason: "JVLR connectivity and lifestyle amenities attracting corporate professionals.",
-    image: "https://picsum.photos/seed/hd2/800/600"
+    image: "https://picsum.photos/seed/hd2/800/600",
+    addedBy: "Exclusive Agent",
+    addedDaysAgo: 2
   }
 ];
 
@@ -297,7 +313,9 @@ const READY_TO_MOVE = [
     liveability: "9.4/10",
     unitsLeft: 4,
     aiReason: "No construction risk. Ready for immediate rental yield of ₹2.5L/mo.",
-    image: "https://picsum.photos/seed/rtm1/800/600"
+    image: "https://picsum.photos/seed/rtm1/800/600",
+    addedBy: "Owner",
+    addedDaysAgo: 6
   },
   {
     id: "rtm2",
@@ -313,7 +331,9 @@ const READY_TO_MOVE = [
     liveability: "9.8/10",
     unitsLeft: 2,
     aiReason: "Recently viewed by 15 buyers. High holiday home demand.",
-    image: "https://picsum.photos/seed/rtm2/800/600"
+    image: "https://picsum.photos/seed/rtm2/800/600",
+    addedBy: "Developer Direct",
+    addedDaysAgo: 3
   }
 ];
 
@@ -355,7 +375,9 @@ const RECOMMENDED_PLOTS = [
     aiReason: "High appreciation corridor near upcoming international infrastructure.",
     urgency: "Only 8 plots left",
     demand: "High Demand",
-    image: "https://picsum.photos/seed/plot1/800/600"
+    image: "https://picsum.photos/seed/plot1/800/600",
+    addedBy: "Gated Hub",
+    addedDaysAgo: 8
   },
   {
     id: "plot2",
@@ -379,7 +401,9 @@ const RECOMMENDED_PLOTS = [
     aiReason: "Fits your investment pattern of gated community plots with branded trust.",
     urgency: "New Phase Launched",
     demand: "Trending",
-    image: "https://picsum.photos/seed/plot2/800/600"
+    image: "https://picsum.photos/seed/plot2/800/600",
+    addedBy: "Land Expert",
+    addedDaysAgo: 4
   }
 ];
 
@@ -685,7 +709,7 @@ export default function LandingPage() {
 
       {/* DISCOVERY HUB: PROPERTIES, PROJECTS, PLOTS, INTELLIGENCE */}
       <section className="py-16 bg-slate-50/50 space-y-24">
-        {/* VIEW MODE TOGGLE (GLOBAL FOR DISCOVERY) */}
+        {/* VIEW MODE TOGGLE */}
         <div className="container px-4 flex justify-end">
           <div className="bg-white p-1.5 rounded-2xl flex border border-slate-200 shadow-sm">
             <Button 
@@ -732,7 +756,7 @@ export default function LandingPage() {
                 <Card 
                   key={prop.id} 
                   className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
                   } ${prop.premium ? 'ring-2 ring-primary/20' : ''}`}
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
@@ -749,14 +773,17 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                  <CardContent className={`p-6 space-y-4 ${viewMode === 'compact' ? 'space-y-3' : 'space-y-6'}`}>
                     <div>
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <User className="w-2.5 h-2.5" /> Added by {prop.addedBy} • <Clock className="w-2.5 h-2.5" /> {prop.addedDaysAgo} days ago
+                      </div>
                       <div className="flex justify-between items-start mb-1.5">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1.5 text-[8px] font-black text-emerald-600 uppercase tracking-widest">
                             <ShieldCheck className="w-3 h-3" /> Verified • RERA {prop.rera}
                           </div>
-                          <h4 className={`font-black text-slate-900 group-hover/card:text-primary transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                          <h4 className={`font-black text-slate-900 group-hover/card:text-primary transition-colors leading-tight truncate ${viewMode === 'compact' ? 'text-base w-48' : 'text-2xl'}`}>
                             {prop.name}
                           </h4>
                         </div>
@@ -765,7 +792,7 @@ export default function LandingPage() {
                            <span className="font-black text-xs">{prop.rating}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium truncate">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-medium truncate">
                         <MapPin className="w-3 h-3 text-primary" /> {prop.address}
                       </div>
                     </div>
@@ -774,11 +801,11 @@ export default function LandingPage() {
                       <div className="flex justify-between items-center">
                         <div className="space-y-0.5">
                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Price</span>
-                           <p className={`${viewMode === 'compact' ? 'text-lg' : 'text-xl'} font-black text-primary`}>{prop.price}</p>
+                           <p className={`${viewMode === 'compact' ? 'text-base' : 'text-xl'} font-black text-primary`}>{prop.price}</p>
                         </div>
                         <div className="text-right">
                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Config</span>
-                           <p className="font-bold text-xs">{prop.config}</p>
+                           <p className="font-bold text-[10px]">{prop.config}</p>
                         </div>
                       </div>
                     </div>
@@ -827,7 +854,7 @@ export default function LandingPage() {
                 <Card 
                   key={proj.id} 
                   className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
                   }`}
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
@@ -844,12 +871,15 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                  <CardContent className={`p-6 space-y-4 ${viewMode === 'compact' ? 'space-y-3' : 'space-y-6'}`}>
                     <div className="space-y-1">
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <User className="w-2.5 h-2.5" /> Added by {proj.addedBy} • <Clock className="w-2.5 h-2.5" /> {proj.addedDaysAgo} days ago
+                      </div>
                       <div className="flex items-center gap-2 text-[8px] font-black text-primary uppercase tracking-widest">
                         <Award className="w-3 h-3" /> {proj.builder} • {proj.exp} Exp.
                       </div>
-                      <h4 className={`font-black text-slate-900 group-hover/card:text-accent transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-accent transition-colors leading-tight truncate ${viewMode === 'compact' ? 'text-base w-48' : 'text-2xl'}`}>
                         {proj.name}
                       </h4>
                       <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
@@ -928,7 +958,7 @@ export default function LandingPage() {
                 <Card 
                   key={gov.id} 
                   className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
                   }`}
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
@@ -940,10 +970,13 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                  <CardContent className={`p-6 space-y-4 ${viewMode === 'compact' ? 'space-y-3' : 'space-y-6'}`}>
                     <div>
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <User className="w-2.5 h-2.5" /> Added by {gov.addedBy} • <Clock className="w-2.5 h-2.5" /> {gov.addedDaysAgo} days ago
+                      </div>
                       <p className="text-[8px] font-black text-orange-600 uppercase tracking-widest mb-1">{gov.authority}</p>
-                      <h4 className={`font-black text-slate-900 group-hover/card:text-orange-600 transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-orange-600 transition-colors leading-tight truncate ${viewMode === 'compact' ? 'text-base w-48' : 'text-2xl'}`}>
                         {gov.name}
                       </h4>
                       <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
@@ -958,7 +991,7 @@ export default function LandingPage() {
                        </div>
                        <div className="flex justify-between items-end">
                          <p className="text-lg font-black text-slate-900">{gov.price}</p>
-                         <p className="font-bold text-xs text-orange-700">{gov.eligibility}</p>
+                         <p className="font-bold text-[10px] text-orange-700">{gov.eligibility}</p>
                        </div>
                     </div>
 
@@ -1018,7 +1051,7 @@ export default function LandingPage() {
                 <Card 
                   key={hd.id} 
                   className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
                   }`}
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
@@ -1030,10 +1063,13 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                  <CardContent className={`p-6 space-y-4 ${viewMode === 'compact' ? 'space-y-3' : 'space-y-6'}`}>
                     <div className="space-y-1">
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <User className="w-2.5 h-2.5" /> Added by {hd.addedBy} • <Clock className="w-2.5 h-2.5" /> {hd.addedDaysAgo} days ago
+                      </div>
                       <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest">{hd.developer}</p>
-                      <h4 className={`font-black text-slate-900 group-hover/card:text-red-600 transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-red-600 transition-colors leading-tight truncate ${viewMode === 'compact' ? 'text-base w-48' : 'text-2xl'}`}>
                         {hd.name}
                       </h4>
                       <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
@@ -1191,7 +1227,7 @@ export default function LandingPage() {
                 <Card 
                   key={rtm.id} 
                   className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
                   }`}
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
@@ -1208,12 +1244,15 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                  <CardContent className={`p-6 space-y-4 ${viewMode === 'compact' ? 'space-y-3' : 'space-y-6'}`}>
                     <div className="space-y-1">
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <User className="w-2.5 h-2.5" /> Added by {rtm.addedBy} • <Clock className="w-2.5 h-2.5" /> {rtm.addedDaysAgo} days ago
+                      </div>
                       <div className="flex items-center gap-2 text-[8px] font-black text-emerald-600 uppercase tracking-widest">
                         <BadgeCheck className="w-3 h-3" /> Zero Fake Listing • Fully Verified
                       </div>
-                      <h4 className={`font-black text-slate-900 group-hover/card:text-emerald-600 transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-emerald-600 transition-colors leading-tight truncate ${viewMode === 'compact' ? 'text-base w-48' : 'text-2xl'}`}>
                         {rtm.name}
                       </h4>
                       <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
@@ -1228,7 +1267,7 @@ export default function LandingPage() {
                       </div>
                       <div className="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
                         <span className="text-[8px] font-black text-emerald-700 uppercase tracking-widest block mb-1">Config</span>
-                        <p className="font-black text-slate-900 text-xs">{rtm.config}</p>
+                        <p className="font-black text-slate-900 text-[10px]">{rtm.config}</p>
                       </div>
                     </div>
 
@@ -1293,7 +1332,7 @@ export default function LandingPage() {
                 <Card 
                   key={plot.id} 
                   className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
                   }`}
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
@@ -1310,12 +1349,15 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                  <CardContent className={`p-6 space-y-4 ${viewMode === 'compact' ? 'space-y-3' : 'space-y-6'}`}>
                     <div className="space-y-1">
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest mb-1">
+                        <User className="w-2.5 h-2.5" /> Added by {plot.addedBy} • <Clock className="w-2.5 h-2.5" /> {plot.addedDaysAgo} days ago
+                      </div>
                       <div className="flex items-center gap-1.5 text-[8px] font-black text-emerald-600 uppercase tracking-widest">
                         <ShieldAlert className="w-3 h-3" /> {plot.legal} • {plot.title}
                       </div>
-                      <h4 className={`font-black text-slate-900 group-hover/card:text-emerald-600 transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-emerald-600 transition-colors leading-tight truncate ${viewMode === 'compact' ? 'text-base w-48' : 'text-2xl'}`}>
                         {plot.name}
                       </h4>
                       <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
@@ -1330,7 +1372,7 @@ export default function LandingPage() {
                        </div>
                        <div className="flex justify-between items-end">
                          <p className="text-xl font-black text-slate-900">{plot.totalPrice}</p>
-                         <p className="font-bold text-sm text-emerald-700">{plot.priceSqFt}</p>
+                         <p className="font-bold text-[10px] text-emerald-700">{plot.priceSqFt}</p>
                        </div>
                     </div>
 
