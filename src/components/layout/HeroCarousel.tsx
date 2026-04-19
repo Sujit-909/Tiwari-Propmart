@@ -10,7 +10,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ShieldCheck, PlayCircle, Globe, LayoutGrid, User, Building2 } from "lucide-react";
+import { Sparkles, ShieldCheck, Globe, LayoutGrid, Building2, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -125,24 +125,24 @@ export default function HeroCarousel() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-32 md:pt-40 px-4 md:px-20 lg:pl-48">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-20 lg:pl-64">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
-                  <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-6 leading-tight tracking-tight drop-shadow-2xl">
+                  <h1 className="text-3xl md:text-5xl lg:text-6xl font-black font-headline text-white mb-6 leading-tight tracking-tight drop-shadow-2xl">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl font-light leading-relaxed drop-shadow-lg">
+                  <p className="text-base md:text-lg lg:text-xl text-white/80 mb-8 max-w-2xl font-light leading-relaxed drop-shadow-lg">
                     {slide.subtext}
                   </p>
 
-                  <div className="flex gap-4 mb-10">
+                  <div className="flex flex-wrap gap-4 mb-8">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
+                      <Button className="h-12 md:h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
+                      <Button variant="outline" className="h-12 md:h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
@@ -159,26 +159,26 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      {/* VERTICAL QUICK NAVIGATION - LEFT ALIGNED */}
-      <div className="absolute left-8 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col gap-3 bg-black/20 backdrop-blur-2xl p-2 rounded-[2rem] border border-white/10 shadow-2xl">
+      {/* VERTICAL QUICK NAVIGATION - LEFT ALIGNED (Match Reference Image) */}
+      <div className="absolute left-8 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col overflow-hidden bg-black/40 backdrop-blur-2xl rounded-[2.5rem] border border-white/10 shadow-2xl w-64">
         {SLIDES.map((slide, i) => (
           <button
             key={slide.id}
             onClick={() => api?.scrollTo(i)}
             className={cn(
-              "group flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-500",
+              "group flex items-center gap-4 px-6 py-5 transition-all duration-300 text-left border-b border-white/5 last:border-0",
               current === i 
-                ? "bg-primary text-white shadow-xl scale-105" 
-                : "text-white/60 hover:text-white hover:bg-white/5"
+                ? "bg-primary text-white" 
+                : "text-white/70 hover:text-white hover:bg-white/5"
             )}
           >
             <div className={cn(
-              "w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300",
-              current === i ? "bg-white/20" : "bg-white/5 group-hover:bg-white/10"
+              "w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0",
+              current === i ? "bg-white/20" : "bg-white/10 group-hover:bg-white/20"
             )}>
-              <slide.icon className="w-4 h-4" />
+              <slide.icon className="w-5 h-5" />
             </div>
-            <span className="text-[11px] font-black uppercase tracking-[0.1em] whitespace-nowrap pr-2">
+            <span className="text-[13px] font-black uppercase tracking-[0.1em] whitespace-nowrap">
               {slide.label}
             </span>
           </button>
