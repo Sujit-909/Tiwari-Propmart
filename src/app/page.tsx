@@ -132,6 +132,16 @@ const WHY_CHOOSE_US = [
     id: "04", 
     title: "Transparent & Secure", 
     desc: "Clear information, verified documents, and safe communication channels." 
+  },
+  { 
+    id: "05", 
+    title: "Access to Verified Experts", 
+    desc: "Connect with trusted agents, builders, and property managers." 
+  },
+  { 
+    id: "06", 
+    title: "Advanced Experience", 
+    desc: "AI search, map-based exploration, and intelligent recommendations." 
   }
 ];
 
@@ -348,7 +358,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US: REDESIGNED TO MATCH REFERENCE IMAGE */}
+      {/* WHY CHOOSE US: PREMIUM DARK GRID */}
       <section className="py-24 bg-slate-950 text-white overflow-hidden">
         <div className="container px-4">
           <div className="max-w-4xl mb-20 space-y-4">
