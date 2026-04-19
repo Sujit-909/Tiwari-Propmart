@@ -25,7 +25,8 @@ import {
   Building2,
   CheckCircle,
   BadgeCheck,
-  TrendingUp
+  TrendingUp,
+  FileSearch
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -60,7 +61,7 @@ export default function LandingPage() {
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 -mt-24 px-4 pb-20">
+        <div className="container relative z-40 -mt-12 px-4 pb-20">
           <div className="max-w-5xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_48px_100px_-16px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
               {/* Intent Categorization */}
@@ -260,7 +261,7 @@ export default function LandingPage() {
               <p className="text-slate-500 mb-8 leading-relaxed text-lg">Verified listings and sellers with advanced document validation and risk scoring.</p>
               <ul className="text-sm text-slate-900 space-y-4 font-black uppercase tracking-widest">
                 <li className="flex items-center gap-3"><ShieldCheck className="w-5 h-5 text-green-600" /> Fraud Protect</li>
-                <li className="flex items-center gap-3"><ShieldCheck className="w-5 h-5 text-green-600" /> Doc Audit</li>
+                <li className="flex items-center gap-3"><FileSearch className="w-5 h-5 text-green-600" /> Doc Audit</li>
               </ul>
             </Card>
 
