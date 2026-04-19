@@ -254,32 +254,42 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* MISSION SECTION: THE FLOWING JOURNEY */}
-      <section className="py-40 bg-white relative">
+      {/* MISSION SECTION: CENTERED ROADMAP */}
+      <section className="py-40 bg-white relative overflow-hidden">
         <div className="container px-4">
-          <div className="flex flex-col lg:flex-row gap-24 items-start">
-            <div className="lg:w-1/3 sticky top-40">
-              <Badge className="bg-primary/5 text-primary border-none mb-6 px-4 py-1.5 uppercase font-black tracking-widest text-[10px]">Strategic Mission</Badge>
-              <h3 className="text-6xl font-black font-headline tracking-tighter leading-none mb-8 text-slate-900">
-                Architecting <br/><span className="text-primary">New Norms.</span>
-              </h3>
-              <p className="text-xl text-slate-500 font-medium leading-relaxed">
-                We are on a journey to dismantle property complexity through five cognitive pillars of execution.
-              </p>
-            </div>
+          <div className="max-w-3xl mx-auto text-center mb-24 space-y-6">
+            <Badge className="bg-primary/5 text-primary border-none px-6 py-2 uppercase font-black tracking-widest text-[10px]">Our Strategic Mission</Badge>
+            <h3 className="text-5xl md:text-6xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
+              The Path to <span className="text-primary">Clarity.</span>
+            </h3>
+            <p className="text-xl text-slate-500 font-medium">
+              We are architecting a new standard in Indian real estate through five mission-critical pillars of innovation.
+            </p>
+          </div>
+          
+          <div className="relative max-w-5xl mx-auto">
+            {/* The Central Path Line */}
+            <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 -translate-x-1/2 hidden md:block" />
             
-            <div className="lg:w-2/3 space-y-32 relative">
-              <div className="absolute left-6 top-10 bottom-10 w-[2px] bg-slate-100 hidden md:block" />
+            <div className="space-y-32">
               {MISSION_PILLARS.map((pillar, i) => (
-                <div key={i} className="relative pl-0 md:pl-20 group">
-                  <div className="absolute left-[18px] top-2 w-3 h-3 rounded-full bg-white border-2 border-primary hidden md:block group-hover:scale-150 transition-transform shadow-[0_0_15px_rgba(var(--primary),0.5)]" />
-                  <div className="space-y-6">
-                    <div className={`w-20 h-20 ${pillar.color} rounded-[2rem] flex items-center justify-center transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl`}>
-                      <pillar.icon className="w-10 h-10" />
+                <div key={i} className={`relative flex flex-col md:flex-row items-center gap-12 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+                  {/* Content Block */}
+                  <div className="flex-1 w-full md:w-auto px-0 md:px-16 text-center md:text-left">
+                    <div className={`space-y-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-[${i * 150}ms]`}>
+                      <div className={`w-16 h-16 ${pillar.color} rounded-2xl flex items-center justify-center mx-auto md:mx-0 shadow-lg`}>
+                        <pillar.icon className="w-8 h-8" />
+                      </div>
+                      <h4 className="text-3xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
+                      <p className="text-lg text-slate-500 font-light leading-relaxed max-w-sm mx-auto md:mx-0">{pillar.desc}</p>
                     </div>
-                    <h4 className="text-4xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
-                    <p className="text-2xl text-slate-500 font-light leading-relaxed max-w-2xl">{pillar.desc}</p>
                   </div>
+
+                  {/* The Node */}
+                  <div className="relative z-10 shrink-0 w-6 h-6 rounded-full bg-white border-[6px] border-primary shadow-[0_0_20px_rgba(var(--primary),0.3)] hidden md:block" />
+
+                  {/* Empty Spacer for Balance */}
+                  <div className="flex-1 hidden md:block" />
                 </div>
               ))}
             </div>
