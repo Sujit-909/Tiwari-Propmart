@@ -513,12 +513,12 @@ export default function LandingPage() {
       </section>
 
       {/* 24 X 7 SUPPORT & SOCIAL BAR */}
-      <section className="py-10 bg-white border-t border-slate-100">
+      <section className="py-10 bg-slate-50 border-t border-slate-100">
         <div className="container px-4 mx-auto">
           <div className="flex flex-col md:flex-row items-center justify-between gap-10">
             {/* 24x7 Support */}
             <div className="flex items-center gap-6">
-              <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10">
+              <div className="w-16 h-16 rounded-full border-4 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/10 bg-white">
                 <Clock className="w-8 h-8" />
               </div>
               <div className="flex flex-col">
@@ -538,10 +538,10 @@ export default function LandingPage() {
                 <Link 
                   key={i} 
                   href="#" 
-                  className="w-12 h-12 rounded-full border-2 border-slate-100 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all duration-300 group shadow-sm"
+                  className="w-14 h-14 rounded-full border-2 border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all duration-300 group shadow-sm"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <social.icon className="w-6 h-6 group-hover:scale-110 transition-transform" />
                 </Link>
               ))}
             </div>
@@ -679,3 +679,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
