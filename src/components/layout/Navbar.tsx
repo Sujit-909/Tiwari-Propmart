@@ -42,13 +42,13 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-6 text-[11px] font-black uppercase tracking-[0.15em]">
+        <div className="hidden lg:flex items-center gap-7 text-[15px] font-bold tracking-tight">
           <Link href="/search?type=buy" className="hover:text-primary transition-colors">For Buyers</Link>
           <Link href="/search?type=rent" className="hover:text-primary transition-colors">For Tenants</Link>
           
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors outline-none">
-              For Sellers <ChevronDown className="w-3 h-3" />
+              For Sellers <ChevronDown className="w-4 h-4 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48 p-2 rounded-2xl shadow-2xl border-none">
               <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
