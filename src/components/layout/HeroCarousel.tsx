@@ -10,10 +10,12 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ShieldCheck, Globe, LayoutGrid, Building2, ChevronRight } from "lucide-react";
+import { Sparkles, ShieldCheck, Globe, LayoutGrid, Building2, Shield } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+
+const AUTOPLAY_DELAY = 8000;
 
 const SLIDES = [
   {
@@ -40,7 +42,7 @@ const SLIDES = [
     secondaryLink: "/scheduled-visits",
     trustLine: "Every listing is verified. Every interaction is secure.",
     image: "https://picsum.photos/seed/p1x2/1920/1080",
-    icon: ShieldCheck
+    icon: Shield
   },
   {
     id: "seller",
@@ -88,7 +90,7 @@ export default function HeroCarousel() {
   const [current, setCurrent] = React.useState(0);
 
   const plugin = React.useRef(
-    Autoplay({ delay: 8000, stopOnInteraction: true })
+    Autoplay({ delay: AUTOPLAY_DELAY, stopOnInteraction: true })
   );
 
   React.useEffect(() => {
@@ -105,7 +107,7 @@ export default function HeroCarousel() {
 
   return (
     <div className="relative w-full h-full group bg-slate-900">
-      {/* MOBILE NAVIGATION - Top Horizontal Scroll */}
+      {/* MOBILE NAVIGATION - Top Horizontal Scroll with Timer Dots */}
       <div className="lg:hidden absolute top-4 left-0 right-0 z-30 px-4">
         <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-hide">
           {SLIDES.map((slide, i) => (
@@ -113,13 +115,38 @@ export default function HeroCarousel() {
               key={slide.id}
               onClick={() => handleNavClick(i)}
               className={cn(
-                "flex items-center gap-2 px-5 py-2.5 rounded-full whitespace-nowrap text-[11px] font-black uppercase tracking-wider transition-all border",
+                "flex items-center gap-3 px-5 py-2.5 rounded-full whitespace-nowrap text-[11px] font-black uppercase tracking-wider transition-all border",
                 current === i 
                   ? "bg-primary border-primary text-white shadow-lg" 
-                  : "bg-black/40 backdrop-blur-md border-white/10 text-white/70"
+                  : "bg-black/60 backdrop-blur-md border-white/10 text-white/70"
               )}
             >
-              <slide.icon className="w-3.5 h-3.5" />
+              <div className="relative w-4 h-4 shrink-0">
+                <svg className="w-4 h-4 rotate-[-90deg]">
+                  <circle
+                    cx="8"
+                    cy="8"
+                    r="7"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    fill="transparent"
+                    className="opacity-20"
+                  />
+                  {current === i && (
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="7"
+                      stroke="white"
+                      strokeWidth="2"
+                      fill="transparent"
+                      strokeDasharray="44"
+                      strokeDashoffset="44"
+                      className="animate-timer-fill"
+                    />
+                  )}
+                </svg>
+              </div>
               {slide.label}
             </button>
           ))}
@@ -150,7 +177,7 @@ export default function HeroCarousel() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-32 md:pt-40 px-4 md:px-20 lg:pl-[22rem]">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-32 md:pt-48 px-4 md:px-20 lg:pl-[24rem]">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
                   <h1 className="text-3xl md:text-5xl lg:text-6xl font-black font-headline text-white mb-6 leading-tight tracking-tight drop-shadow-2xl">
                     {slide.headline}
@@ -184,47 +211,87 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      {/* DESKTOP NAVIGATION - Left Side Pillar */}
-      <div className="absolute left-10 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col overflow-hidden bg-black/40 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] w-72 p-2">
+      {/* DESKTOP NAVIGATION - Left Side Pillar with Scroll Timer Dots */}
+      <div className="absolute left-10 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col bg-black/50 backdrop-blur-2xl rounded-[3.5rem] border border-white/10 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.5)] w-80 p-3">
         {SLIDES.map((slide, i) => (
           <button
             key={slide.id}
             onClick={() => handleNavClick(i)}
             className={cn(
-              "group flex items-center gap-5 px-6 py-5 transition-all duration-500 text-left rounded-[2.5rem] mb-1 last:mb-0",
+              "group flex items-center gap-5 px-6 py-5 transition-all duration-500 text-left rounded-[3rem] mb-1 last:mb-0",
               current === i 
-                ? "bg-primary text-white shadow-xl" 
+                ? "bg-primary text-white shadow-2xl" 
                 : "text-white/60 hover:text-white hover:bg-white/5"
             )}
           >
-            <div className={cn(
-              "w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-500 shrink-0",
-              current === i ? "bg-white/20 scale-110" : "bg-white/10 group-hover:bg-white/20"
-            )}>
-              <slide.icon className={cn("w-5 h-5", current === i ? "animate-pulse" : "")} />
+            {/* Scroll Timer Dot Design */}
+            <div className="relative w-12 h-12 shrink-0">
+              {/* SVG Timer Ring */}
+              <svg className="absolute inset-0 w-full h-full rotate-[-90deg]">
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  fill="transparent"
+                  className="opacity-10"
+                />
+                {current === i && (
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="22"
+                    stroke="white"
+                    strokeWidth="3"
+                    fill="transparent"
+                    strokeDasharray="138"
+                    strokeDashoffset="138"
+                    className="animate-timer-fill"
+                  />
+                )}
+              </svg>
+              {/* Centered Icon */}
+              <div className={cn(
+                "absolute inset-0 flex items-center justify-center transition-all duration-500",
+                current === i ? "scale-110" : "opacity-80"
+              )}>
+                <slide.icon className="w-5 h-5" />
+              </div>
             </div>
-            <div className="flex flex-col">
-              <span className="text-[13px] font-black uppercase tracking-[0.1em] whitespace-nowrap">
+
+            <div className="flex flex-col overflow-hidden">
+              <span className="text-[13px] font-black uppercase tracking-[0.1em] truncate">
                 {slide.label}
               </span>
               <span className={cn(
                 "text-[9px] font-bold uppercase tracking-tighter opacity-0 transition-all duration-500",
                 current === i ? "opacity-60 translate-x-0" : "-translate-x-2"
               )}>
-                Active Segment
+                Active Journey
               </span>
             </div>
           </button>
         ))}
       </div>
 
-      {/* Progress Indicator */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/5 z-30">
-        <div 
-          className="h-full bg-primary transition-all duration-300 ease-linear" 
-          style={{ width: `${((current + 1) / SLIDES.length) * 100}%` }}
-        />
-      </div>
+      {/* Styles for the timer fill animation */}
+      <style jsx global>{`
+        @keyframes timer-fill {
+          from { stroke-dashoffset: 138; }
+          to { stroke-dashoffset: 0; }
+        }
+        .animate-timer-fill {
+          animation: timer-fill ${AUTOPLAY_DELAY}ms linear forwards;
+        }
+        @keyframes timer-fill-sm {
+          from { stroke-dashoffset: 44; }
+          to { stroke-dashoffset: 0; }
+        }
+        .lg\\:hidden .animate-timer-fill {
+          animation: timer-fill-sm ${AUTOPLAY_DELAY}ms linear forwards;
+        }
+      `}</style>
     </div>
   );
 }
