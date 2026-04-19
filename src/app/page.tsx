@@ -35,11 +35,13 @@ import {
   Lock,
   Users,
   Mic,
-  Locate
+  Locate,
+  Navigation
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
 import HeroCarousel from '@/components/layout/HeroCarousel';
+import Image from 'next/image';
 
 const QUICK_FILTERS = [
   { label: "Under ₹50L", icon: CircleDollarSign },
@@ -142,6 +144,31 @@ const WHY_CHOOSE_US = [
   }
 ];
 
+const TRENDING_CITIES = [
+  "Mumbai", "Delhi NCR", "Bangalore", "Pune", "Hyderabad", "Chennai", "YEIDA"
+];
+
+const COMPACT_PROPERTIES = [
+  {
+    title: "Premium 3BHK Apartment",
+    location: "Sector 150, Noida",
+    price: "₹ 1.25 Cr",
+    specs: "3 BHK • 1850 sq.ft",
+    tag: "New Launch",
+    verified: true,
+    img: "https://picsum.photos/seed/cp1/200/200"
+  },
+  {
+    title: "Luxury Sky Villa",
+    location: "Worli, Mumbai",
+    price: "₹ 12.4 Cr",
+    specs: "4 BHK • 3400 sq.ft",
+    tag: "Ready to Move",
+    verified: true,
+    img: "https://picsum.photos/seed/cp2/200/200"
+  }
+];
+
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
   const [budgetRange, setBudgetRange] = useState([20, 500]);
@@ -169,20 +196,20 @@ export default function LandingPage() {
 
         {/* FLOATING SEARCH CONSOLE */}
         <div className="container relative z-40 -mt-8 px-4 pb-20">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100/50 overflow-hidden">
               <div className="bg-slate-50/50 border-b px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-10 gap-8 justify-start">
+                  <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[10px] tracking-widest transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[11px] tracking-widest transition-all"
                       >
                         {tab === 'yeida' ? (
                           <div className="flex items-center gap-1.5">
-                            YEIDA <Badge className="bg-accent text-white h-3.5 px-1 text-[7px] border-none">HOT</Badge>
+                            YEIDA <Badge className="bg-accent text-white h-4 px-1.5 text-[8px] border-none">HOT</Badge>
                           </div>
                         ) : tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -191,78 +218,128 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-6 space-y-6">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
-                  <div className="lg:col-span-4 space-y-1.5">
-                    <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
-                    <div className="relative">
-                      <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
-                      <Input 
-                        placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-11 pl-11 pr-24 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm shadow-sm" 
-                      />
-                      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                        <button 
-                          onClick={handleMicClick}
-                          title="Voice Search"
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
-                        >
-                          <Mic className="w-4 h-4" />
-                        </button>
-                        <button 
-                          onClick={handleLocateClick}
-                          title="Nearest Location"
-                          className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
-                        >
-                          <Locate className="w-4 h-4" />
-                        </button>
+              <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+                {/* LEFT COLUMN: SEARCH ENGINE */}
+                <div className="lg:col-span-8 p-8 space-y-8">
+                  <div className="grid grid-cols-1 gap-6">
+                    <div className="space-y-2">
+                      <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
+                      <div className="relative">
+                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
+                        <Input 
+                          placeholder="Search City, Locality, Project, or Landmark..." 
+                          className="h-14 pl-12 pr-28 rounded-2xl border-2 bg-white border-slate-100 font-bold text-base shadow-sm focus:border-primary/30" 
+                        />
+                        <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
+                          <button 
+                            onClick={handleMicClick}
+                            className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
+                          >
+                            <Mic className="w-5 h-5" />
+                          </button>
+                          <button 
+                            onClick={handleLocateClick}
+                            className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
+                          >
+                            <Locate className="w-5 h-5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Property Type</Label>
+                        <Select defaultValue="apartment">
+                          <SelectTrigger className="h-14 rounded-2xl border-2 bg-white border-slate-100 font-bold text-base">
+                            <div className="flex items-center gap-3">
+                              <Building2 className="w-5 h-5 text-primary" />
+                              <SelectValue placeholder="Type" />
+                            </div>
+                          </SelectTrigger>
+                          <SelectContent className="rounded-2xl">
+                            <SelectItem value="apartment">Apartment / Flat</SelectItem>
+                            <SelectItem value="villa">Luxury Villa</SelectItem>
+                            <SelectItem value="independent_house">Independent House</SelectItem>
+                            <SelectItem value="plot">Residential Plot</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2 px-1">
+                        <div className="flex justify-between items-center mb-1">
+                          <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget Range</Label>
+                          <span className="text-[10px] font-black text-primary bg-primary/5 px-3 py-1 rounded-full border border-primary/10 tabular-nums">
+                            {formatPrice(budgetRange[0])} - {budgetRange[1] >= 1000 ? '10 Cr+' : formatPrice(budgetRange[1])}
+                          </span>
+                        </div>
+                        <div className="py-4">
+                          <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <div className="lg:col-span-3 space-y-1.5">
-                    <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Property Type</Label>
-                    <Select defaultValue="apartment">
-                      <SelectTrigger className="h-11 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm">
-                        <div className="flex items-center gap-2">
-                          <Building2 className="w-4 h-4 text-primary" />
-                          <SelectValue placeholder="Type" />
-                        </div>
-                      </SelectTrigger>
-                      <SelectContent className="rounded-xl">
-                        <SelectItem value="apartment">Apartment / Flat</SelectItem>
-                        <SelectItem value="villa">Luxury Villa</SelectItem>
-                        <SelectItem value="independent_house">Independent House</SelectItem>
-                        <SelectItem value="plot">Residential Plot</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="lg:col-span-3 space-y-1.5 px-1">
-                    <div className="flex justify-between items-center mb-0.5">
-                      <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget</Label>
-                      <span className="text-[9px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10 tabular-nums">
-                        {formatPrice(budgetRange[0])} - {budgetRange[1] >= 1000 ? '10 Cr+' : formatPrice(budgetRange[1])}
-                      </span>
-                    </div>
-                    <div className="py-2">
-                      <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
-                    </div>
-                  </div>
-                  <div className="lg:col-span-2">
-                    <Button className="h-11 w-full rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/20 transition-all flex gap-2">
-                      <Search className="w-4 h-4" /> Search
+
+                  <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
+                    <Button className="h-14 flex-1 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/20 transition-all flex gap-3 group">
+                      <Search className="w-5 h-5 group-hover:scale-110 transition-transform" /> Start Search
                     </Button>
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1">
+                      {QUICK_FILTERS.map((filter) => (
+                        <button key={filter.label} className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
+                          <filter.icon className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors" />
+                          <span className="text-[9px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
-                
-                <div className="space-y-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-hide no-scrollbar -mx-1 px-1 opacity-60">
-                    <span className="text-[9px] font-black uppercase text-muted-foreground whitespace-nowrap mr-2">Quick:</span>
-                    {QUICK_FILTERS.map((filter) => (
-                      <button key={filter.label} className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
-                        <filter.icon className="w-3 h-3 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[9px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
-                      </button>
-                    ))}
+
+                {/* RIGHT COLUMN: INTELLIGENCE PANEL */}
+                <div className="lg:col-span-4 bg-slate-50/30 p-8 space-y-10">
+                  {/* Property Preview */}
+                  <div className="space-y-5">
+                    <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em] flex items-center gap-2">
+                      <Sparkles className="w-3.5 h-3.5 text-accent" /> AI Hot Picks
+                    </h4>
+                    <div className="space-y-4">
+                      {COMPACT_PROPERTIES.map((prop, idx) => (
+                        <div key={idx} className="flex gap-4 bg-white p-3 rounded-2xl border border-slate-100 hover:shadow-xl hover:border-primary/20 transition-all cursor-pointer group">
+                          <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 shadow-inner">
+                            <Image src={prop.img} fill alt={prop.title} className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                          </div>
+                          <div className="flex-1 min-w-0 flex flex-col justify-center">
+                            <div className="flex justify-between items-start gap-2 mb-1">
+                              <h5 className="text-xs font-black text-slate-900 truncate group-hover:text-primary transition-colors leading-tight">{prop.title}</h5>
+                              {prop.verified && <Badge className="bg-emerald-50 text-emerald-600 text-[8px] font-black px-1.5 h-4 border-none shadow-none">VERIFIED</Badge>}
+                            </div>
+                            <div className="text-primary font-black text-sm mb-1">{prop.price}</div>
+                            <div className="flex flex-col gap-0.5">
+                              <p className="text-[9px] text-muted-foreground font-bold flex items-center gap-1">
+                                <MapPin className="w-2.5 h-2.5 text-slate-300" /> {prop.location}
+                              </p>
+                              <p className="text-[9px] text-muted-foreground font-medium">{prop.specs}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Explore Cities */}
+                  <div className="space-y-5">
+                    <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.2em] flex items-center gap-2">
+                      <Navigation className="w-3.5 h-3.5 text-primary" /> Trending Cities
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {TRENDING_CITIES.map(city => (
+                        <button 
+                          key={city} 
+                          className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[10px] font-black uppercase tracking-wider text-slate-600 hover:border-primary hover:text-primary hover:bg-primary/5 hover:shadow-md transition-all active:scale-95"
+                        >
+                          {city}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
