@@ -67,8 +67,8 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full">
-        {/* Hero Section */}
-        <div className="h-[75vh] w-full overflow-hidden relative">
+        {/* Hero Section - Adjusted to 60vh for a more balanced viewport */}
+        <div className="h-[60vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
