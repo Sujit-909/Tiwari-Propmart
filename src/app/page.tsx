@@ -217,17 +217,19 @@ export default function LandingPage() {
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
                         placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-11 pl-11 pr-20 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm shadow-sm" 
+                        className="h-11 pl-11 pr-24 rounded-xl border-2 bg-white border-slate-100 font-bold text-sm shadow-sm" 
                       />
                       <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
                         <button 
                           onClick={handleMicClick}
+                          title="Voice Search"
                           className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
                         >
                           <Mic className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={handleLocateClick}
+                          title="Nearest Location"
                           className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"
                         >
                           <Locate className="w-4 h-4" />
