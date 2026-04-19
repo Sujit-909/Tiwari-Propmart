@@ -238,7 +238,7 @@ export default function LandingPage() {
                       <div className="flex justify-between items-center px-1">
                         <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
                         <span className="text-[9px] font-black text-primary bg-primary/5 px-1.5 rounded-sm">
-                          {formatPrice(budgetRange[1])}
+                          {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
                         </span>
                       </div>
                       <div className="h-11 md:h-12 flex items-center px-2">
@@ -248,7 +248,7 @@ export default function LandingPage() {
                   </div>
 
                   {/* Search Button */}
-                  <Button className="h-11 md:h-12 w-full lg:w-28 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
+                  <Button className="h-11 md:h-12 w-full lg:w-24 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
                     <Search className="w-3 h-3" /> Search
                   </Button>
                 </div>
