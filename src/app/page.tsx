@@ -172,6 +172,18 @@ const WHY_CHOOSE_US = [
   }
 ];
 
+const ADVISOR_SERVICES = [
+  "Rental Agreement Portal",
+  "Legal Document Verification",
+  "Home Loan Assistance",
+  "Property Valuation",
+  "Interior Design Consultation",
+  "Construction Advisory",
+  "Property Management",
+  "Packers & Movers Support",
+  "Investment Strategy"
+];
+
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
   const [budgetRange, setBudgetRange] = useState([20, 500]);
@@ -200,7 +212,7 @@ export default function LandingPage() {
   const handleExpertConsultSubmit = () => {
     toast({
       title: "Consultation Request Received",
-      description: "A PropNavX legal advocate will contact you shortly.",
+      description: "A PropNavX expert will contact you shortly.",
     });
     setIsAdvisorDialogOpen(false);
   };
@@ -243,7 +255,6 @@ export default function LandingPage() {
                   </TabsList>
                 </Tabs>
 
-                {/* TOP RIGHT SEARCH CTAS */}
                 <div className="hidden md:flex items-center gap-3">
                   <Link href="/post" className="flex items-center">
                     <Badge className="bg-emerald-50 text-emerald-700 border-none px-2 py-0.5 text-[8px] font-black uppercase tracking-tighter hover:bg-emerald-100 transition-colors shadow-sm">
@@ -344,13 +355,11 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Search Action */}
                   <Button className="h-10 md:h-11 w-full lg:w-28 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
                     <Search className="w-3 h-3" /> Search
                   </Button>
                 </div>
 
-                {/* Quick Filters Row */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50 justify-between">
                   <div className="flex items-center gap-1.5 overflow-hidden flex-1">
                     <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
@@ -362,7 +371,6 @@ export default function LandingPage() {
                         </button>
                       ))}
 
-                      {/* Nearby Landmarks Filter */}
                       <Popover>
                         <PopoverTrigger asChild>
                           <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
@@ -397,7 +405,6 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Right Aligned Premium Actions */}
                   <div className="flex items-center gap-1 shrink-0 ml-auto pt-2 sm:pt-0">
                     <button 
                       onClick={handleAdvisorClick}
@@ -440,25 +447,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* VISION SECTION */}
-      <section className="py-24 bg-slate-950 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[1000px] h-[600px] bg-primary/20 rounded-full blur-[160px] opacity-40 animate-pulse" />
-        <div className="container px-4 relative z-10 text-center">
-          <Badge variant="outline" className="py-1.5 px-6 border-white/10 text-white/40 text-[9px] font-black uppercase tracking-[0.3em] mb-8">
-            Our Vision
-          </Badge>
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black font-headline text-white tracking-tighter leading-[1.1] mb-8">
-            Redefining real estate through <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient">intelligence & trust.</span>
-          </h2>
-          <p className="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
-            Creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
-          </p>
-          <div className="pt-12">
-            <div className="h-16 w-[1px] bg-gradient-to-b from-primary to-transparent mx-auto" />
-          </div>
-        </div>
-      </section>
-
       {/* STRATEGIC MISSION SECTION */}
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="container px-4">
@@ -495,72 +483,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CORE ADVANTAGE SECTION */}
-      <section className="py-24 bg-slate-50">
-        <div className="container px-4">
-          <div className="text-center mb-16 space-y-4">
-            <Badge variant="outline" className="py-1.5 px-6 border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest">The Core Advantage</Badge>
-            <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter">Intelligence at the <span className="text-primary">Core.</span></h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Experience high-tier real estate analytics and trust-first systems.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {KEY_DIFFERENTIATORS.map((item, i) => (
-              <Card key={i} className="group border-slate-100 bg-white shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2rem] md:rounded-[2.5rem] overflow-hidden hover:-translate-y-2 hover:border-primary/20">
-                <div className="p-8 md:p-10 space-y-6">
-                  <div className="w-14 h-14 bg-primary/5 rounded-2xl flex items-center justify-center shadow-inner group-hover:bg-primary group-hover:text-white transition-colors duration-500">
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-3">
-                    <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
-                    <p className="text-sm text-slate-500 leading-relaxed font-medium">
-                      {item.desc}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-slate-50">
-                    <Button variant="ghost" className="p-0 text-primary font-black group/btn hover:bg-transparent h-auto text-xs uppercase tracking-widest">
-                      Explore {item.visual} <ArrowRight className="ml-2 w-3.5 h-3.5 group-hover/btn:translate-x-1.5 transition-transform" />
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHY CHOOSE US SECTION */}
-      <section className="py-24 bg-slate-950 text-white overflow-hidden">
-        <div className="container px-4">
-          <div className="max-w-4xl mb-20 space-y-4">
-            <h2 className="text-5xl font-black font-headline tracking-tighter leading-tight">
-              Why Choose <span className="text-primary">PropNavX</span>
-            </h2>
-            <p className="text-slate-400 text-xl font-light leading-relaxed max-w-2xl">
-              We are committed to delivering a smarter, safer, and more transparent property experience for every user.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-12 md:gap-y-16 max-w-6xl">
-            {WHY_CHOOSE_US.map((item, i) => (
-              <div key={i} className="flex gap-6 md:gap-8 group">
-                <div className="text-2xl md:text-3xl font-black text-primary tracking-tighter shrink-0 pt-1">
-                  {item.id}
-                </div>
-                <div className="space-y-3">
-                  <h4 className="text-2xl font-black font-headline text-white tracking-tight group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h4>
-                  <p className="text-base md:text-lg text-slate-400 font-medium leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Advisor Dialog */}
       <Dialog open={isAdvisorDialogOpen} onOpenChange={setIsAdvisorDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
@@ -570,18 +492,24 @@ export default function LandingPage() {
                 <Headphones className="w-8 h-8 text-white" /> Legal Advisor
               </DialogTitle>
               <DialogDescription className="text-white/80 text-base pt-2">
-                Speak with a PropNavX panel advocate for expert rental agreement assistance.
+                Speak with a PropNavX panel advocate for expert assistance.
               </DialogDescription>
             </DialogHeader>
           </div>
           
           <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="w-5 h-5 text-primary" />
-                <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
-              </div>
-              <Badge className="bg-primary/10 text-primary border-none font-bold">Rental Agreement Portal</Badge>
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Service Context</Label>
+              <Select defaultValue="Rental Agreement Portal">
+                <SelectTrigger className="h-12 rounded-xl">
+                  <SelectValue placeholder="Select Service" />
+                </SelectTrigger>
+                <SelectContent className="rounded-xl">
+                  {ADVISOR_SERVICES.map(service => (
+                    <SelectItem key={service} value={service}>{service}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
