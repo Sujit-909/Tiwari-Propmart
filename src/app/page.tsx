@@ -10,11 +10,20 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
 import { 
   Select, 
   SelectContent, 
@@ -43,7 +52,12 @@ import {
   Mic,
   Headphones,
   Map as MapIcon,
-  Maximize
+  Maximize,
+  User,
+  Mail,
+  Phone,
+  Clock,
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import { toast } from '@/hooks/use-toast';
@@ -164,6 +178,7 @@ export default function LandingPage() {
   const [minArea, setMinArea] = useState('');
   const [maxArea, setMaxArea] = useState('');
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
+  const [isAdvisorDialogOpen, setIsAdvisorDialogOpen] = useState(false);
 
   const formatPrice = (val: number) => {
     if (val >= 100) return `${(val / 100).toFixed(1)} Cr`;
@@ -179,7 +194,15 @@ export default function LandingPage() {
   };
 
   const handleAdvisorClick = () => {
-    toast({ title: "Advisor Connected", description: "A property expert will call you shortly." });
+    setIsAdvisorDialogOpen(true);
+  };
+
+  const handleExpertConsultSubmit = () => {
+    toast({
+      title: "Consultation Request Received",
+      description: "A PropNavX legal advocate will contact you shortly.",
+    });
+    setIsAdvisorDialogOpen(false);
   };
 
   const toggleNearby = (id: string) => {
@@ -537,6 +560,75 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* Advisor Dialog */}
+      <Dialog open={isAdvisorDialogOpen} onOpenChange={setIsAdvisorDialogOpen}>
+        <DialogContent className="max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="bg-primary p-8 text-white">
+            <DialogHeader>
+              <DialogTitle className="text-3xl font-black flex items-center gap-3">
+                <Headphones className="w-8 h-8 text-white" /> Legal Advisor
+              </DialogTitle>
+              <DialogDescription className="text-white/80 text-base pt-2">
+                Speak with a PropNavX panel advocate for expert rental agreement assistance.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+          
+          <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-primary" />
+                <span className="text-xs font-black uppercase tracking-widest text-slate-500">Service Context</span>
+              </div>
+              <Badge className="bg-primary/10 text-primary border-none font-bold">Rental Agreement Portal</Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Slot</Label>
+                <Select>
+                  <SelectTrigger className="h-12 rounded-xl">
+                    <SelectValue placeholder="Select Slot" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
+                    <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                    <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Specific Requirement</Label>
+              <Textarea placeholder="Describe your legal needs or any specific clauses you require assistance with..." className="rounded-xl min-h-[100px] p-4" required />
+            </div>
+
+            <Button onClick={handleExpertConsultSubmit} className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20">
+              Submit Request
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* FOOTER */}
       <footer className="bg-slate-950 text-white py-24 border-t border-white/5">
