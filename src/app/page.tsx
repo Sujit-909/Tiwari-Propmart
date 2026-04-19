@@ -59,19 +59,19 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION - Balanced Proportions */}
       <section className="relative w-full">
-        {/* Hero Section - Increased to 65vh for Dominance */}
-        <div className="h-[60vh] md:h-[65vh] w-full overflow-hidden relative">
+        {/* Hero Section - Increased for Dominance */}
+        <div className="h-[65vh] md:h-[75vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
         {/* Compact Floating Search Section */}
-        <div className="container relative z-40 -mt-20 md:-mt-28 px-4 pb-12">
+        <div className="container relative z-40 -mt-24 md:-mt-32 px-4 pb-12">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
               {/* Category Tabs - Compact Height */}
               <div className="bg-slate-50/80 border-b px-6 md:px-10">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-14 gap-8 justify-start">
+                  <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
@@ -85,9 +85,9 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-6 md:p-8 space-y-6">
+              <div className="p-5 md:p-6 space-y-5">
                 {/* Primary Search Inputs - Compact Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
                   <div className="lg:col-span-4 space-y-2">
                     <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.1em]">Location</Label>
                     <div className="relative">
@@ -362,7 +362,7 @@ export default function LandingPage() {
             <div>
               <h4 className="font-black text-xl mb-10 uppercase tracking-widest text-slate-500">Solutions</h4>
               <ul className="space-y-5 text-slate-400 text-lg font-medium">
-                <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Agents</Link></li>
+                <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Experts</Link></li>
                 <li><Link href="/services" className="hover:text-primary transition-colors">Service Marketplace</Link></li>
                 <li><Link href="/insights" className="hover:text-primary transition-colors">Market Insights</Link></li>
                 <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Price Predictor</Link></li>
