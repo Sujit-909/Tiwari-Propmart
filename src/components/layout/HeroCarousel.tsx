@@ -126,11 +126,6 @@ export default function HeroCarousel() {
 
               <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-8">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
-                    <slide.icon className="w-3.5 h-3.5 text-accent" />
-                    <span>PropNavX Premium Experience</span>
-                  </div>
-
                   <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-4 leading-tight tracking-tight drop-shadow-2xl">
                     {slide.headline}
                   </h1>
