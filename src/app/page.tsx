@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import {
   Popover,
   PopoverContent,
@@ -63,9 +64,16 @@ import {
   Instagram,
   Youtube,
   MessageCircle,
-  Maximize
+  Maximize,
+  Star,
+  Eye,
+  Video,
+  Timer,
+  Heart,
+  Calculator
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 
@@ -83,6 +91,84 @@ const NEARBY_OPTIONS = [
   { id: 'mall', label: 'Near by Mall' },
   { id: 'hospital', label: 'Nearby Hospital' },
   { id: 'school', label: 'Near by School' }
+];
+
+const RECOMMENDED_PROPERTIES = [
+  {
+    id: "1",
+    name: "Lodha World View",
+    type: "Apartment",
+    config: "3 BHK + Study",
+    status: "Ready to Move",
+    address: "Lower Parel, Mumbai",
+    landmarks: "2 mins from Metro, 5 mins from Eastern Express",
+    demand: "High",
+    price: "₹ 12.5 Cr onwards",
+    priceSqFt: "₹ 48,000/sq.ft",
+    emi: "₹ 8.5L/mo",
+    deal: "Best Price",
+    verified: true,
+    rera: "Registered",
+    rating: 4.9,
+    amenities: ["Pool", "Gym", "Private Elevator"],
+    usp: "Sea View, Ultra-Luxury",
+    image: "https://picsum.photos/seed/rec1/800/600",
+    video: true,
+    aiReason: "Matches your preference for high-floor sea views and budget range.",
+    viewsToday: 142,
+    unitsLeft: 3,
+    premium: true
+  },
+  {
+    id: "2",
+    name: "Godrej Urban Park",
+    type: "Apartment",
+    config: "2 BHK",
+    status: "Under Construction",
+    address: "Chandivali, Mumbai",
+    landmarks: "10 mins from Airport, 2 mins from Metro",
+    demand: "Emerging",
+    price: "₹ 1.85 Cr onwards",
+    priceSqFt: "₹ 18,500/sq.ft",
+    emi: "₹ 1.2L/mo",
+    deal: "Price Drop",
+    verified: true,
+    rera: "Registered",
+    rating: 4.7,
+    amenities: ["Park", "Kids Play Area", "Security"],
+    usp: "Gated Community, Smart Homes",
+    image: "https://picsum.photos/seed/rec2/800/600",
+    video: false,
+    aiReason: "Matches your recent searches for smart-homes in developing corridors.",
+    viewsToday: 85,
+    unitsLeft: 12,
+    premium: false
+  },
+  {
+    id: "3",
+    name: "Piramal Aranya",
+    type: "Villa",
+    config: "4 BHK Duplex",
+    status: "Ready to Move",
+    address: "Byculla, Mumbai",
+    landmarks: "Near Byculla Station, 5 mins from Highway",
+    demand: "High",
+    price: "₹ 8.2 Cr onwards",
+    priceSqFt: "₹ 35,000/sq.ft",
+    emi: "₹ 5.5L/mo",
+    deal: "High ROI",
+    verified: true,
+    rera: "Registered",
+    rating: 4.8,
+    amenities: ["Spa", "Clubhouse", "Concierge"],
+    usp: "Heritage Locality, Modern Build",
+    image: "https://picsum.photos/seed/rec3/800/600",
+    video: true,
+    aiReason: "Strategic investment match based on historical price trends in central Mumbai.",
+    viewsToday: 210,
+    unitsLeft: 2,
+    premium: true
+  }
 ];
 
 const DIFFERENTIATORS = [
@@ -206,7 +292,6 @@ export default function LandingPage() {
         <div className="container relative z-40 mt-2 md:mt-4 px-4 pb-12">
           <div className="max-w-5xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.25rem] md:rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 overflow-hidden">
-              {/* TABS ROW */}
               <div className="bg-white/50 border-b px-4 flex items-center justify-between">
                 <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-8 md:h-9 gap-3 md:gap-6 justify-start overflow-x-auto no-scrollbar">
@@ -241,10 +326,8 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* INPUTS AREA */}
               <div className="p-3 md:p-4 space-y-2.5">
                 <div className="flex flex-col lg:flex-row items-stretch lg:items-end lg:justify-between gap-2">
-                  {/* Primary Location */}
                   <div className="lg:w-64 space-y-1">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Primary Location</Label>
                     <div className="relative">
@@ -264,7 +347,6 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Property Type */}
                   <div className="space-y-1 lg:w-28">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Type</Label>
                     <Select defaultValue="apartment">
@@ -283,7 +365,6 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* Budget Slider */}
                   <div className="space-y-1 lg:w-48">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
@@ -296,7 +377,6 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Bedrooms Selection */}
                   <div className="space-y-1 lg:w-28">
                     <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Bedrooms</Label>
                     <Select defaultValue="any">
@@ -390,8 +470,164 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* RECOMMENDED PROPERTIES SECTION */}
+      <section className="py-16 bg-slate-50/50">
+        <div className="container px-4">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+            <div className="space-y-3">
+              <Badge variant="outline" className="py-1 px-4 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
+                Curated Recommendations
+              </Badge>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
+                Recommended for You in <span className="text-primary">Mumbai</span>
+              </h3>
+              <p className="text-muted-foreground font-medium max-w-xl">
+                PropVerse AI analyzes millions of data points to find properties that perfectly align with your lifestyle and budget.
+              </p>
+            </div>
+            <Link href="/search">
+              <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group">
+                Explore More in Nearby Cities <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </div>
+
+          <ScrollArea className="w-full whitespace-nowrap pb-6">
+            <div className="flex w-max gap-8 px-1">
+              {RECOMMENDED_PROPERTIES.map((prop) => (
+                <Card key={prop.id} className={`w-[380px] md:w-[420px] overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${prop.premium ? 'ring-2 ring-primary/20' : ''}`}>
+                  <div className="relative h-64 overflow-hidden">
+                    <Image src={prop.image} fill alt={prop.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
+                    
+                    <div className="absolute top-6 left-6 flex flex-col gap-2">
+                       <Badge className="bg-white/95 backdrop-blur-md text-primary border-none px-4 py-1.5 rounded-full font-black shadow-lg text-[10px] uppercase tracking-wider">
+                          <Sparkles className="w-3 h-3 mr-2" /> 98% AI Match
+                       </Badge>
+                       {prop.premium && (
+                         <Badge className="bg-primary text-white border-none px-4 py-1.5 rounded-full font-black shadow-lg text-[10px] uppercase tracking-wider">
+                           Premium Choice
+                         </Badge>
+                       )}
+                    </div>
+
+                    <div className="absolute top-6 right-6 flex gap-2">
+                       <button className="w-10 h-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors shadow-lg">
+                         <Heart className="w-5 h-5" />
+                       </button>
+                    </div>
+
+                    <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                       <div className="flex gap-2">
+                          <Badge className="bg-emerald-500 text-white border-none px-3 py-1 rounded-lg font-black text-[9px] uppercase shadow-lg">
+                             {prop.deal}
+                          </Badge>
+                       </div>
+                       {prop.video && (
+                         <div className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
+                            <Video className="w-4 h-4" />
+                         </div>
+                       )}
+                    </div>
+                  </div>
+
+                  <CardContent className="p-8 space-y-6">
+                    <div>
+                      <div className="flex justify-between items-start mb-2">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-[9px] font-black text-emerald-600 uppercase tracking-[0.15em]">
+                            <ShieldCheck className="w-3.5 h-3.5" /> Verified Listing • RERA {prop.rera}
+                          </div>
+                          <h4 className="text-2xl font-black text-slate-900 group-hover/card:text-primary transition-colors leading-tight">{prop.name}</h4>
+                        </div>
+                        <div className="text-right">
+                          <div className="flex items-center gap-1 text-yellow-500 justify-end">
+                             <Star className="w-3.5 h-3.5 fill-yellow-500" />
+                             <span className="font-black text-sm">{prop.rating}</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-primary" /> {prop.address}
+                      </div>
+                    </div>
+
+                    <div className="bg-slate-50 p-5 rounded-2xl space-y-4 border border-slate-100">
+                      <div className="flex justify-between items-center">
+                        <div className="space-y-1">
+                           <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Market Price</span>
+                           <p className="text-xl font-black text-primary">{prop.price}</p>
+                        </div>
+                        <div className="text-right space-y-1">
+                           <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Configuration</span>
+                           <p className="font-bold text-sm">{prop.config}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-200">
+                        <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+                           <Maximize className="w-3.5 h-3.5 text-slate-400" /> {prop.priceSqFt}
+                        </div>
+                        <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
+                           <Calculator className="w-3.5 h-3.5 text-slate-400" /> Est. EMI: {prop.emi}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                         <MapIcon className="w-3 h-3" /> Location Intelligence
+                       </p>
+                       <div className="flex flex-wrap gap-4">
+                          <div className="text-xs font-bold text-slate-700 flex items-center gap-2">
+                             <div className="w-1.5 h-1.5 rounded-full bg-primary" /> {prop.landmarks}
+                          </div>
+                          <Badge variant="outline" className={`border-none px-3 py-1 font-black text-[9px] uppercase ${prop.demand === 'High' ? 'bg-orange-50 text-orange-700' : 'bg-blue-50 text-blue-700'}`}>
+                             {prop.demand} Demand Locality
+                          </Badge>
+                       </div>
+                    </div>
+
+                    <div className="p-5 bg-primary/5 rounded-2xl border-2 border-dashed border-primary/20 relative">
+                       <div className="flex items-start gap-4">
+                          <Brain className="w-6 h-6 text-primary shrink-0 mt-1" />
+                          <div className="space-y-1">
+                             <span className="text-[10px] font-black text-primary uppercase tracking-widest">AI Match Reason</span>
+                             <p className="text-xs text-slate-700 leading-relaxed font-medium italic">"{prop.aiReason}"</p>
+                          </div>
+                       </div>
+                    </div>
+
+                    <div className="flex flex-col gap-4">
+                       <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase">
+                             <Eye className="w-3 h-3" /> {prop.viewsToday} viewed today
+                          </div>
+                          <div className="flex items-center gap-2 text-[10px] font-black text-red-500 uppercase">
+                             <Timer className="w-3 h-3" /> Only {prop.unitsLeft} units left
+                          </div>
+                       </div>
+                       
+                       <div className="grid grid-cols-2 gap-3">
+                          <Button variant="outline" className="rounded-xl h-12 font-bold text-sm">
+                             Schedule Visit
+                          </Button>
+                          <Button className="rounded-xl h-12 font-bold text-sm shadow-lg shadow-primary/20">
+                             View Full Specs
+                          </Button>
+                       </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
+        </div>
+      </section>
+
       {/* VISION & MISSION SECTION */}
-      <section className="py-20 bg-white">
+      <section className="py-16 bg-white">
         <div className="container px-4">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
             <div className="flex-1 space-y-8">
@@ -448,7 +684,7 @@ export default function LandingPage() {
                   <item.icon className="w-6 h-6" />
                 </div>
                 <h4 className="text-xl font-black font-headline mb-3 text-slate-900">{item.title}</h4>
-                <p className="text-sm text-slate-500 mb-6 leading-relaxed font-light">{item.desc}</p>
+                <h4 className="text-sm text-slate-500 mb-6 leading-relaxed font-light">{item.desc}</h4>
                 <div className="space-y-2 border-t pt-4">
                   {item.points.map((p, idx) => (
                     <div key={idx} className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400 group-hover:text-primary transition-colors">
@@ -650,7 +886,6 @@ export default function LandingPage() {
                   <span className="text-3xl font-black font-headline tracking-tighter">PropNavX</span>
                 </div>
                 
-                {/* Social Buttons Next to Brand Identity */}
                 <div className="flex items-center gap-3">
                   {[
                     { icon: Facebook, label: 'Facebook' },
