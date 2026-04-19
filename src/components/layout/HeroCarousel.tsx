@@ -10,9 +10,10 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Sparkles, ShieldCheck, PlayCircle, Globe, LayoutGrid } from "lucide-react";
+import { Sparkles, ShieldCheck, PlayCircle, Globe, LayoutGrid, User, Building2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 const SLIDES = [
   {
@@ -52,7 +53,7 @@ const SLIDES = [
     secondaryLink: "/services",
     trustLine: "No hidden boosts. No fake leads. Just real results.",
     image: "https://picsum.photos/seed/p1x3/1920/1080",
-    icon: PlayCircle
+    icon: Building2
   },
   {
     id: "nri",
@@ -120,21 +121,21 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/20 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-8">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-32 md:pt-40 px-4 md:px-20 lg:pl-48">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
-                  <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-4 leading-tight tracking-tight drop-shadow-2xl">
+                  <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-6 leading-tight tracking-tight drop-shadow-2xl">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl font-light leading-relaxed drop-shadow-lg">
+                  <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl font-light leading-relaxed drop-shadow-lg">
                     {slide.subtext}
                   </p>
 
-                  <div className="flex gap-4 mb-8">
+                  <div className="flex gap-4 mb-10">
                     <Link href={slide.primaryLink}>
                       <Button className="h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
                         {slide.primaryCTA}
@@ -158,25 +159,34 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      {/* Quick Navigation Tabs - Positioned at bottom right of hero */}
-      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-2 bg-black/20 backdrop-blur-xl p-1.5 rounded-2xl border border-white/10">
+      {/* VERTICAL QUICK NAVIGATION - LEFT ALIGNED */}
+      <div className="absolute left-8 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col gap-3 bg-black/20 backdrop-blur-2xl p-2 rounded-[2rem] border border-white/10 shadow-2xl">
         {SLIDES.map((slide, i) => (
           <button
             key={slide.id}
             onClick={() => api?.scrollTo(i)}
-            className={`px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
+            className={cn(
+              "group flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-500",
               current === i 
                 ? "bg-primary text-white shadow-xl scale-105" 
                 : "text-white/60 hover:text-white hover:bg-white/5"
-            }`}
+            )}
           >
-            {slide.label}
+            <div className={cn(
+              "w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300",
+              current === i ? "bg-white/20" : "bg-white/5 group-hover:bg-white/10"
+            )}>
+              <slide.icon className="w-4 h-4" />
+            </div>
+            <span className="text-[11px] font-black uppercase tracking-[0.1em] whitespace-nowrap pr-2">
+              {slide.label}
+            </span>
           </button>
         ))}
       </div>
 
-      {/* Progress Line */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/10 z-30">
+      {/* Progress Indicator - Slimmer for better aesthetics */}
+      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/5 z-30">
         <div 
           className="h-full bg-primary transition-all duration-300 ease-linear" 
           style={{ width: `${((current + 1) / SLIDES.length) * 100}%` }}
