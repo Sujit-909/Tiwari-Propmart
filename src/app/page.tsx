@@ -45,7 +45,6 @@ import {
   ArrowRight,
   Zap,
   Globe,
-  Fingerprint,
   Brain,
   Target,
   Mic,
@@ -58,7 +57,6 @@ import {
   Clock,
   FileText,
   LineChart,
-  UserCheck,
   CheckCircle2,
   Facebook,
   Instagram,
@@ -72,7 +70,12 @@ import {
   Heart,
   Calculator,
   LayoutGrid,
-  StretchHorizontal
+  StretchHorizontal,
+  DownloadCloud,
+  Trees,
+  Layers,
+  Award,
+  ShieldAlert
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -97,7 +100,7 @@ const NEARBY_OPTIONS = [
 
 const RECOMMENDED_PROPERTIES = [
   {
-    id: "1",
+    id: "p1",
     name: "Lodha World View",
     type: "Apartment",
     config: "3 BHK + Study",
@@ -122,7 +125,7 @@ const RECOMMENDED_PROPERTIES = [
     premium: true
   },
   {
-    id: "2",
+    id: "p2",
     name: "Godrej Urban Park",
     type: "Apartment",
     config: "2 BHK",
@@ -145,56 +148,112 @@ const RECOMMENDED_PROPERTIES = [
     viewsToday: 85,
     unitsLeft: 12,
     premium: false
-  },
+  }
+];
+
+const RECOMMENDED_PROJECTS = [
   {
-    id: "3",
-    name: "Piramal Aranya",
-    type: "Villa",
-    config: "4 BHK Duplex",
-    status: "Ready to Move",
-    address: "Byculla, Mumbai",
-    landmarks: "Near Byculla Station, 5 mins from Highway",
-    demand: "High",
-    price: "₹ 8.2 Cr onwards",
-    priceSqFt: "₹ 35k/sq.ft",
-    emi: "₹ 5.5L/mo",
-    deal: "High ROI",
-    verified: true,
+    id: "proj1",
+    name: "Oberoi Sky City",
+    builder: "Oberoi Realty",
+    exp: "40+ Years",
+    type: "Residential",
+    configs: "2, 3, 4 BHK",
+    status: "Under Construction",
+    locality: "Borivali East, Mumbai",
+    connectivity: "Direct WEH Access, Metro Station",
+    growthTag: "Investment Hotspot",
+    priceStart: "₹ 3.1 Cr",
+    priceRange: "₹ 3.1 - 7.5 Cr",
+    trend: "Rising",
+    roi: "8.2%",
     rera: "Registered",
-    rating: 4.8,
-    amenities: ["Spa", "Clubhouse", "Concierge"],
-    usp: "Heritage Locality, Modern Build",
-    image: "https://picsum.photos/seed/rec3/800/600",
-    video: true,
-    aiReason: "Strategic investment match based on historical trends.",
-    viewsToday: 210,
-    unitsLeft: 2,
+    landArea: "25 Acres",
+    towers: "10 Towers",
+    possession: "Dec 2026",
+    amenities: ["Clubhouse", "Olympics-size Pool", "Smart Security"],
+    aiReason: "Highest builder reputation in micro-market with consistent delivery record.",
+    shortlistedBy: 850,
+    bookedThisWeek: 14,
+    image: "https://picsum.photos/seed/proj1/800/600",
     premium: true
   },
   {
-    id: "4",
-    name: "Oberoi Sky City",
-    type: "Apartment",
-    config: "3 BHK",
-    status: "Under Construction",
-    address: "Borivali East, Mumbai",
-    landmarks: "Direct access to Western Exp Highway",
-    demand: "Medium",
-    price: "₹ 4.1 Cr onwards",
-    priceSqFt: "₹ 24k/sq.ft",
-    emi: "₹ 3.1L/mo",
-    deal: "New Launch",
-    verified: true,
+    id: "proj2",
+    name: "Prestige City",
+    builder: "Prestige Group",
+    exp: "35+ Years",
+    type: "Mixed-use",
+    configs: "Apartments, Villas, Retail",
+    status: "New Launch",
+    locality: "Mulund West, Mumbai",
+    connectivity: "Close to LBS Marg, Upcoming Metro",
+    growthTag: "High Growth",
+    priceStart: "₹ 1.6 Cr",
+    priceRange: "₹ 1.6 - 4.2 Cr",
+    trend: "Opportunity Buy",
+    roi: "7.5%",
     rera: "Registered",
-    rating: 4.6,
-    amenities: ["Landscape Garden", "Gym", "Pool"],
-    usp: "Highway Access, Brand Trust",
-    image: "https://picsum.photos/seed/rec4/800/600",
-    video: false,
-    aiReason: "Top pick in suburban residential clusters.",
-    viewsToday: 98,
-    unitsLeft: 8,
+    landArea: "32 Acres",
+    towers: "6 Phases",
+    possession: "June 2028",
+    amenities: ["Shopping Mall", "Hospital", "School"],
+    aiReason: "Trending township concept in your searched area with high future appreciation.",
+    shortlistedBy: 1200,
+    bookedThisWeek: 25,
+    image: "https://picsum.photos/seed/proj2/800/600",
     premium: false
+  }
+];
+
+const RECOMMENDED_PLOTS = [
+  {
+    id: "plot1",
+    name: "Yeida Express City",
+    type: "Residential Plot",
+    size: "1000 - 3000 sq.ft",
+    status: "Ready for Registration",
+    area: "Yamuna Expressway, NCR",
+    nearby: "Jewar Airport, Film City",
+    connectivity: "9.2/10",
+    growthTag: "Early Investment Zone",
+    priceSqFt: "₹ 4,500",
+    totalPrice: "₹ 45L onwards",
+    trend: "Appreciating",
+    loan: "Yes",
+    legal: "Local Authority Approved",
+    title: "Clear Title",
+    encumbrance: "Clear",
+    highlights: "Gated Community, 30ft Internal Roads",
+    infra: "Electricity, Drainage, Water",
+    aiReason: "High appreciation corridor near upcoming international infrastructure.",
+    urgency: "Only 8 plots left",
+    demand: "High Demand",
+    image: "https://picsum.photos/seed/plot1/800/600"
+  },
+  {
+    id: "plot2",
+    name: "Godrej Woods Plots",
+    type: "NA Land",
+    size: "1500 - 5000 sq.ft",
+    status: "Gated Layout",
+    area: "Khalapur, Mumbai Outskirts",
+    nearby: "Trans-Harbour Link, SEZ",
+    connectivity: "8.5/10",
+    growthTag: "Emerging Corridor",
+    priceSqFt: "₹ 2,800",
+    totalPrice: "₹ 42L onwards",
+    trend: "Hot Deal",
+    loan: "Yes",
+    legal: "RERA Registered",
+    title: "Clear Title",
+    encumbrance: "Clear",
+    highlights: "Forest Theme, Resort Style",
+    infra: "Full Infrastructure Ready",
+    aiReason: "Fits your investment pattern of gated community plots with branded trust.",
+    urgency: "New Phase Launched",
+    demand: "Trending",
+    image: "https://picsum.photos/seed/plot2/800/600"
   }
 ];
 
@@ -498,47 +557,47 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* RECOMMENDED PROPERTIES SECTION */}
-      <section className="py-16 bg-slate-50/50">
+      {/* DISCOVERY HUB: PROPERTIES, PROJECTS, PLOTS */}
+      <section className="py-16 bg-slate-50/50 space-y-24">
+        {/* VIEW MODE TOGGLE (GLOBAL FOR DISCOVERY) */}
+        <div className="container px-4 flex justify-end">
+          <div className="bg-white p-1.5 rounded-2xl flex border border-slate-200 shadow-sm">
+            <Button 
+              variant={viewMode === 'compact' ? 'secondary' : 'ghost'} 
+              size="sm" 
+              onClick={() => setViewMode('compact')}
+              className={`h-9 px-4 rounded-xl font-bold gap-2 text-[10px] uppercase tracking-widest ${viewMode === 'compact' ? 'bg-slate-100 shadow-sm' : 'text-slate-500'}`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" /> Compact
+            </Button>
+            <Button 
+              variant={viewMode === 'detailed' ? 'secondary' : 'ghost'} 
+              size="sm" 
+              onClick={() => setViewMode('detailed')}
+              className={`h-9 px-4 rounded-xl font-bold gap-2 text-[10px] uppercase tracking-widest ${viewMode === 'detailed' ? 'bg-slate-100 shadow-sm' : 'text-slate-500'}`}
+            >
+              <StretchHorizontal className="w-3.5 h-3.5" /> Detailed
+            </Button>
+          </div>
+        </div>
+
+        {/* 1. RECOMMENDED PROPERTIES */}
         <div className="container px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
             <div className="space-y-3">
               <Badge variant="outline" className="py-1 px-4 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-                Curated Recommendations
+                Personalized Units
               </Badge>
               <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
-                Recommended for You in <span className="text-primary">Mumbai</span>
+                Recommended <span className="text-primary">Properties</span>
               </h3>
-              <p className="text-muted-foreground font-medium max-w-xl">
-                PropVerse AI matches properties to your profile.
-              </p>
+              <p className="text-muted-foreground font-medium max-w-xl">Curated units tailored to your behavior and recent searches.</p>
             </div>
-            <div className="flex items-center gap-4">
-              {/* View Mode Toggle */}
-              <div className="bg-slate-200/50 p-1.5 rounded-2xl flex border border-slate-200">
-                <Button 
-                  variant={viewMode === 'compact' ? 'secondary' : 'ghost'} 
-                  size="sm" 
-                  onClick={() => setViewMode('compact')}
-                  className={`h-9 px-4 rounded-xl font-bold gap-2 text-[10px] uppercase tracking-widest ${viewMode === 'compact' ? 'bg-white shadow-md' : 'text-slate-500'}`}
-                >
-                  <LayoutGrid className="w-3.5 h-3.5" /> Compact
-                </Button>
-                <Button 
-                  variant={viewMode === 'detailed' ? 'secondary' : 'ghost'} 
-                  size="sm" 
-                  onClick={() => setViewMode('detailed')}
-                  className={`h-9 px-4 rounded-xl font-bold gap-2 text-[10px] uppercase tracking-widest ${viewMode === 'detailed' ? 'bg-white shadow-md' : 'text-slate-500'}`}
-                >
-                  <StretchHorizontal className="w-3.5 h-3.5" /> Detailed
-                </Button>
-              </div>
-              <Link href="/search">
-                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12">
-                   Explore More <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-            </div>
+            <Link href="/search">
+              <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12">
+                 Explore Units <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
           </div>
 
           <ScrollArea className="w-full whitespace-nowrap pb-8">
@@ -552,27 +611,15 @@ export default function LandingPage() {
                 >
                   <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
                     <Image src={prop.image} fill alt={prop.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
-                    
                     <div className="absolute top-4 left-4 flex flex-col gap-1.5">
                        <Badge className="bg-white/95 backdrop-blur-md text-primary border-none px-3 py-1 rounded-full font-black shadow-lg text-[9px] uppercase tracking-wider">
                           <Sparkles className="w-2.5 h-2.5 mr-1" /> AI Match
                        </Badge>
-                       {prop.premium && (
-                         <Badge className="bg-primary text-white border-none px-3 py-1 rounded-full font-black shadow-lg text-[9px] uppercase tracking-wider">
-                           Premium
-                         </Badge>
-                       )}
                     </div>
-
                     <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end">
                        <Badge className="bg-emerald-500 text-white border-none px-3 py-1 rounded-lg font-black text-[9px] uppercase shadow-lg">
                           {prop.deal}
                        </Badge>
-                       {prop.video && (
-                         <div className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white border border-white/20">
-                            <Video className="w-3 h-3" />
-                         </div>
-                       )}
                     </div>
                   </div>
 
@@ -592,7 +639,7 @@ export default function LandingPage() {
                            <span className="font-black text-xs">{prop.rating}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium">
+                      <div className="flex items-center gap-1.5 text-muted-foreground text-xs font-medium truncate">
                         <MapPin className="w-3 h-3 text-primary" /> {prop.address}
                       </div>
                     </div>
@@ -600,7 +647,7 @@ export default function LandingPage() {
                     <div className="bg-slate-50 p-4 rounded-2xl space-y-3 border border-slate-100">
                       <div className="flex justify-between items-center">
                         <div className="space-y-0.5">
-                           <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Market Price</span>
+                           <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Price</span>
                            <p className={`${viewMode === 'compact' ? 'text-lg' : 'text-xl'} font-black text-primary`}>{prop.price}</p>
                         </div>
                         <div className="text-right">
@@ -608,53 +655,120 @@ export default function LandingPage() {
                            <p className="font-bold text-xs">{prop.config}</p>
                         </div>
                       </div>
-                      
-                      <div className="flex justify-between pt-2.5 border-t border-slate-200">
-                        <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
-                           <Maximize className="w-3 h-3 text-slate-400" /> {prop.priceSqFt}
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
-                           <Calculator className="w-3 h-3 text-slate-400" /> EMI {prop.emi}
-                        </div>
+                    </div>
+
+                    {viewMode === 'detailed' && (
+                      <div className="p-4 bg-primary/5 rounded-xl border border-dashed border-primary/20">
+                         <p className="text-[9px] font-black text-primary uppercase tracking-widest mb-1">AI Recommendation</p>
+                         <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic">"{prop.aiReason}"</p>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2">
+                       <Button variant="outline" className="rounded-lg h-10 font-bold text-[10px] uppercase">Details</Button>
+                       <Button className="rounded-lg h-10 font-bold text-[10px] uppercase shadow-lg">Visit</Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
+        </div>
+
+        {/* 2. RECOMMENDED PROJECTS */}
+        <div className="container px-4">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+            <div className="space-y-3">
+              <Badge variant="outline" className="py-1 px-4 bg-accent/5 text-accent border-accent/20 font-black uppercase tracking-widest text-[10px]">
+                Branded Scale
+              </Badge>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
+                Recommended <span className="text-accent">Projects</span>
+              </h3>
+              <p className="text-muted-foreground font-medium max-w-xl">Elite residential & commercial developments from top builders.</p>
+            </div>
+            <Link href="/new-projects">
+              <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12">
+                 Explore Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </div>
+
+          <ScrollArea className="w-full whitespace-nowrap pb-8">
+            <div className="flex w-max gap-8 px-1">
+              {RECOMMENDED_PROJECTS.map((proj) => (
+                <Card 
+                  key={proj.id} 
+                  className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
+                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                  }`}
+                >
+                  <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
+                    <Image src={proj.image} fill alt={proj.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
+                    <div className="absolute top-4 right-4">
+                       <Badge className="bg-accent text-white border-none px-3 py-1 rounded-full font-black shadow-lg text-[9px] uppercase tracking-wider">
+                          {proj.growthTag}
+                       </Badge>
+                    </div>
+                    <div className="absolute bottom-4 left-4">
+                       <Badge className="bg-white/95 backdrop-blur-md text-slate-900 border-none px-3 py-1 rounded-lg font-black text-[9px] uppercase shadow-lg flex items-center gap-1.5">
+                          <Layers className="w-3 h-3" /> {proj.towers}
+                       </Badge>
+                    </div>
+                  </div>
+
+                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 text-[8px] font-black text-primary uppercase tracking-widest">
+                        <Award className="w-3 h-3" /> {proj.builder} • {proj.exp} Exp.
+                      </div>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-accent transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                        {proj.name}
+                      </h4>
+                      <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-accent" /> {proj.locality}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-slate-50 p-3 rounded-xl border">
+                        <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">Starting</span>
+                        <p className="font-black text-slate-900 text-sm">{proj.priceStart}</p>
+                      </div>
+                      <div className="bg-slate-50 p-3 rounded-xl border">
+                        <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-1">Expected ROI</span>
+                        <p className="font-black text-emerald-600 text-sm">{proj.roi}</p>
                       </div>
                     </div>
 
                     {viewMode === 'detailed' && (
-                      <>
-                        <div className="space-y-2">
-                           <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                             <MapIcon className="w-2.5 h-2.5" /> Landmark Data
-                           </p>
-                           <p className="text-[10px] font-bold text-slate-700 flex items-center gap-1.5 truncate">
-                             <div className="w-1 h-1 rounded-full bg-primary" /> {prop.landmarks}
-                           </p>
-                        </div>
-                        <div className="p-4 bg-primary/5 rounded-xl border border-dashed border-primary/20">
-                           <p className="text-[9px] font-black text-primary uppercase tracking-widest mb-1">AI Reasoning</p>
-                           <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic">"{prop.aiReason}"</p>
-                        </div>
-                      </>
+                      <div className="space-y-3">
+                         <div className="flex items-center gap-3 text-[10px] font-bold text-slate-600">
+                           <Zap className="w-3.5 h-3.5 text-accent" /> {proj.connectivity}
+                         </div>
+                         <div className="p-3 bg-accent/5 rounded-xl border border-dashed border-accent/20">
+                            <p className="text-[9px] font-black text-accent uppercase tracking-widest mb-1">AI Project Insight</p>
+                            <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic whitespace-normal">"{proj.aiReason}"</p>
+                         </div>
+                         <div className="flex justify-between items-center pt-2">
+                            <span className="text-[9px] font-black text-slate-400 uppercase">Bookings</span>
+                            <Badge className="bg-emerald-50 text-emerald-700 text-[8px] font-bold uppercase">{proj.bookedThisWeek} Units Booked This Week</Badge>
+                         </div>
+                      </div>
                     )}
 
-                    <div className="flex flex-col gap-3">
-                       {viewMode === 'detailed' && (
-                         <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-tighter">
-                            <div className="flex items-center gap-1.5 text-slate-400">
-                               <Eye className="w-2.5 h-2.5" /> {prop.viewsToday} views
-                            </div>
-                            <div className="flex items-center gap-1.5 text-red-500">
-                               <Timer className="w-2.5 h-2.5" /> {prop.unitsLeft} units left
-                            </div>
-                         </div>
-                       )}
-                       
+                    <div className="grid grid-cols-1 gap-2 pt-2">
+                       <Button className="rounded-xl h-11 font-black text-[10px] uppercase shadow-lg bg-accent hover:bg-accent/90">
+                         View Available Units
+                       </Button>
                        <div className="grid grid-cols-2 gap-2">
-                          <Button variant="outline" className="rounded-lg h-10 font-bold text-[10px] uppercase">
-                             Visit
-                          </Button>
-                          <Button className="rounded-lg h-10 font-bold text-[10px] uppercase shadow-lg">
-                             Details
-                          </Button>
+                         <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase gap-1.5">
+                           <DownloadCloud className="w-3 h-3" /> Brochure
+                         </Button>
+                         <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
+                           Site Visit
+                         </Button>
                        </div>
                     </div>
                   </CardContent>
@@ -663,6 +777,140 @@ export default function LandingPage() {
             </div>
             <ScrollBar orientation="horizontal" />
           </ScrollArea>
+        </div>
+
+        {/* 3. RECOMMENDED PLOTS */}
+        <div className="container px-4">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+            <div className="space-y-3">
+              <Badge variant="outline" className="py-1 px-4 bg-emerald-50 text-emerald-700 border-emerald-200 font-black uppercase tracking-widest text-[10px]">
+                Strategic Assets
+              </Badge>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
+                Recommended <span className="text-emerald-600">Plots</span>
+              </h3>
+              <p className="text-muted-foreground font-medium max-w-xl">Verified land opportunities with high appreciation potential.</p>
+            </div>
+            <Link href="/search?type=plot">
+              <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12">
+                 Explore Plots <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </div>
+
+          <ScrollArea className="w-full whitespace-nowrap pb-8">
+            <div className="flex w-max gap-8 px-1">
+              {RECOMMENDED_PLOTS.map((plot) => (
+                <Card 
+                  key={plot.id} 
+                  className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
+                    viewMode === 'compact' ? 'w-[320px]' : 'w-[420px]'
+                  }`}
+                >
+                  <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
+                    <Image src={plot.image} fill alt={plot.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
+                    <div className="absolute top-4 left-4">
+                       <Badge className="bg-emerald-500 text-white border-none px-3 py-1 rounded-full font-black shadow-lg text-[9px] uppercase tracking-wider">
+                          <TrendingUp className="w-2.5 h-2.5 mr-1" /> {plot.trend}
+                       </Badge>
+                    </div>
+                    <div className="absolute bottom-4 right-4">
+                       <Badge className="bg-white/95 backdrop-blur-md text-emerald-700 border-none px-3 py-1 rounded-lg font-black text-[9px] uppercase shadow-lg">
+                          Loan Avail. {plot.loan}
+                       </Badge>
+                    </div>
+                  </div>
+
+                  <CardContent className={`p-6 space-y-5 ${viewMode === 'compact' ? 'space-y-4' : 'space-y-6'}`}>
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-1.5 text-[8px] font-black text-emerald-600 uppercase tracking-widest">
+                        <ShieldAlert className="w-3 h-3" /> {plot.legal} • {plot.title}
+                      </div>
+                      <h4 className={`font-black text-slate-900 group-hover/card:text-emerald-600 transition-colors leading-tight ${viewMode === 'compact' ? 'text-lg' : 'text-2xl'}`}>
+                        {plot.name}
+                      </h4>
+                      <p className="text-muted-foreground text-[10px] font-bold flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-emerald-500" /> {plot.area}
+                      </p>
+                    </div>
+
+                    <div className="bg-emerald-50/50 p-4 rounded-2xl space-y-2 border border-emerald-100">
+                       <div className="flex justify-between items-center">
+                         <span className="text-[9px] font-black text-emerald-700 uppercase tracking-widest">Total Price</span>
+                         <span className="text-[9px] font-black text-emerald-700 uppercase tracking-widest">Price / sqft</span>
+                       </div>
+                       <div className="flex justify-between items-end">
+                         <p className="text-xl font-black text-slate-900">{plot.totalPrice}</p>
+                         <p className="font-bold text-sm text-emerald-700">{plot.priceSqFt}</p>
+                       </div>
+                    </div>
+
+                    {viewMode === 'detailed' && (
+                      <div className="space-y-4">
+                         <div className="grid grid-cols-2 gap-3">
+                           <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
+                              <Trees className="w-3.5 h-3.5 text-emerald-600" /> {plot.type}
+                           </div>
+                           <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
+                              <Maximize className="w-3.5 h-3.5 text-emerald-600" /> {plot.size}
+                           </div>
+                         </div>
+                         <div className="p-3 bg-emerald-50 rounded-xl border border-dashed border-emerald-200">
+                            <p className="text-[9px] font-black text-emerald-700 uppercase tracking-widest mb-1">AI Growth Insight</p>
+                            <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic whitespace-normal">"{plot.aiReason}"</p>
+                         </div>
+                         <div className="flex justify-between items-center text-red-500 text-[9px] font-black uppercase">
+                            <Timer className="w-3 h-3" /> {plot.urgency}
+                         </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 gap-2 pt-2">
+                       <Button className="rounded-xl h-11 font-black text-[10px] uppercase shadow-lg bg-slate-900 text-white hover:bg-slate-800">
+                         View Plot Details
+                       </Button>
+                       <div className="grid grid-cols-2 gap-2">
+                         <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
+                           Visit Site
+                         </Button>
+                         <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
+                           Layout Map
+                         </Button>
+                       </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <ScrollBar orientation="horizontal" />
+          </ScrollArea>
+        </div>
+
+        {/* DISCOVERY SMART ADD-ON */}
+        <div className="container px-4">
+          <Card className="border-none shadow-2xl rounded-[3rem] bg-slate-900 text-white p-12 overflow-hidden relative group">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-primary/20 rounded-full -mr-40 -mt-40 blur-[120px] group-hover:scale-125 transition-transform duration-1000" />
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+               <div className="space-y-6 flex-1">
+                  <h4 className="text-4xl font-black font-headline tracking-tight">Expand Your Discovery</h4>
+                  <div className="flex flex-wrap gap-4 items-center">
+                    <span className="text-xs font-black uppercase text-slate-500 tracking-widest">Top Cities:</span>
+                    {["Mumbai", "Bangalore", "Hyderabad", "Pune", "Delhi NCR"].map(city => (
+                      <button key={city} className="text-sm font-bold text-slate-300 hover:text-primary transition-colors border-b border-transparent hover:border-primary">
+                        {city}
+                      </button>
+                    ))}
+                  </div>
+               </div>
+               <div className="h-px md:h-20 w-full md:w-px bg-white/10" />
+               <div className="text-center md:text-right space-y-6 flex-1">
+                  <p className="text-lg text-slate-400 font-light">Not finding the right match? Let our AI refine your recommendations based on your intent.</p>
+                  <Button className="h-14 px-10 rounded-2xl font-black text-lg gap-2 shadow-2xl shadow-primary/30">
+                     Refine with PropNavX AI <Brain className="w-5 h-5" />
+                  </Button>
+               </div>
+            </div>
+          </Card>
         </div>
       </section>
 
