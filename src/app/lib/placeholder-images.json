@@ -2,10 +2,34 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-bg",
-      "description": "Modern luxury apartment building with glass facade",
-      "imageUrl": "https://picsum.photos/seed/propverse-hero/1920/1080",
-      "imageHint": "modern apartment"
+      "id": "hero-brand",
+      "description": "Futuristic real estate tech experience",
+      "imageUrl": "https://picsum.photos/seed/p1x1/1920/1080",
+      "imageHint": "futuristic indian real estate user browsing"
+    },
+    {
+      "id": "hero-buyer",
+      "description": "Indian couple in luxury apartment",
+      "imageUrl": "https://picsum.photos/seed/p1x2/1920/1080",
+      "imageHint": "indian couple apartment"
+    },
+    {
+      "id": "hero-seller",
+      "description": "Property analytics dashboard success",
+      "imageUrl": "https://picsum.photos/seed/p1x3/1920/1080",
+      "imageHint": "indian agent dashboard"
+    },
+    {
+      "id": "hero-nri",
+      "description": "NRI professional investing in India",
+      "imageUrl": "https://picsum.photos/seed/p1x4/1920/1080",
+      "imageHint": "nri professional browsing"
+    },
+    {
+      "id": "hero-services",
+      "description": "PropNavX service ecosystem",
+      "imageUrl": "https://picsum.photos/seed/p1x5/1920/1080",
+      "imageHint": "home service icons"
     },
     {
       "id": "apt-1",
