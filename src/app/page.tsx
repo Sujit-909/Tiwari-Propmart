@@ -167,7 +167,7 @@ export default function LandingPage() {
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 -mt-12 md:-mt-16 px-4 pb-20">
+        <div className="container relative z-40 mt-0 md:-mt-4 px-4 pb-20">
           <div className="max-w-6xl mx-auto">
             <Card className="bg-white/95 backdrop-blur-xl rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden">
               <div className="bg-white/50 border-b px-4 md:px-8">
