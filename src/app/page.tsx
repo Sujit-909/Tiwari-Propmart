@@ -215,9 +215,9 @@ export default function LandingPage() {
       </section>
 
       {/* STATS SECTION */}
-      <section className="py-24 bg-white">
+      <section className="py-16 bg-white">
         <div className="container px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             {[
               { val: "35L+", label: "Verified Listings" },
               { val: "850+", label: "Cities Covered" },
@@ -225,8 +225,8 @@ export default function LandingPage() {
               { val: "100%", label: "Transparency" }
             ].map((stat, i) => (
               <div key={i} className="text-center group border-r last:border-0 border-slate-100 px-4">
-                <div className="text-5xl md:text-6xl font-black font-headline text-slate-900 mb-3 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
-                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.3em]">{stat.label}</div>
+                <div className="text-4xl md:text-5xl font-black font-headline text-slate-900 mb-2 group-hover:text-primary transition-colors tracking-tighter">{stat.val}</div>
+                <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -234,59 +234,59 @@ export default function LandingPage() {
       </section>
 
       {/* VISION SECTION: IMMERSIVE HERO STATEMENT */}
-      <section className="py-40 bg-slate-950 relative overflow-hidden">
+      <section className="py-24 bg-slate-950 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-primary/20 rounded-full blur-[160px] opacity-40 animate-pulse" />
         <div className="container px-4 relative z-10">
-          <div className="max-w-5xl mx-auto text-center space-y-10">
-            <Badge variant="outline" className="py-2 px-8 border-white/10 text-white/40 text-[10px] font-black uppercase tracking-[0.4em]">
+          <div className="max-w-5xl mx-auto text-center space-y-8">
+            <Badge variant="outline" className="py-1.5 px-6 border-white/10 text-white/40 text-[9px] font-black uppercase tracking-[0.3em]">
               Our Vision
             </Badge>
-            <h2 className="text-5xl md:text-7xl font-black font-headline text-white tracking-tighter leading-[0.95] animate-in fade-in slide-in-from-bottom-10 duration-1000">
+            <h2 className="text-4xl md:text-6xl font-black font-headline text-white tracking-tighter leading-[1.1] animate-in fade-in slide-in-from-bottom-6 duration-1000">
               Redefining real estate through <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-gradient">intelligence & trust.</span>
             </h2>
-            <p className="text-xl md:text-2xl text-slate-400 font-light leading-relaxed max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
               Creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless.
             </p>
-            <div className="pt-12">
-              <div className="h-24 w-[1px] bg-gradient-to-b from-primary to-transparent mx-auto" />
+            <div className="pt-8">
+              <div className="h-16 w-[1px] bg-gradient-to-b from-primary to-transparent mx-auto" />
             </div>
           </div>
         </div>
       </section>
 
       {/* MISSION SECTION: CENTERED ROADMAP */}
-      <section className="py-40 bg-white relative overflow-hidden">
+      <section className="py-24 bg-white relative overflow-hidden">
         <div className="container px-4">
-          <div className="max-w-3xl mx-auto text-center mb-24 space-y-6">
-            <Badge className="bg-primary/5 text-primary border-none px-6 py-2 uppercase font-black tracking-widest text-[10px]">Our Strategic Mission</Badge>
-            <h3 className="text-5xl md:text-6xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
+          <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+            <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[9px]">Our Strategic Mission</Badge>
+            <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
               The Path to <span className="text-primary">Clarity.</span>
             </h3>
-            <p className="text-xl text-slate-500 font-medium">
-              We are architecting a new standard in Indian real estate through five mission-critical pillars of innovation.
+            <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto">
+              Architecting a new standard in Indian real estate through five mission-critical pillars of innovation.
             </p>
           </div>
           
-          <div className="relative max-w-5xl mx-auto">
+          <div className="relative max-w-4xl mx-auto">
             {/* The Central Path Line */}
             <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary to-primary/20 -translate-x-1/2 hidden md:block" />
             
-            <div className="space-y-32">
+            <div className="space-y-12">
               {MISSION_PILLARS.map((pillar, i) => (
-                <div key={i} className={`relative flex flex-col md:flex-row items-center gap-12 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+                <div key={i} className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-0 ${i % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                   {/* Content Block */}
-                  <div className="flex-1 w-full md:w-auto px-0 md:px-16 text-center md:text-left">
-                    <div className={`space-y-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-[${i * 150}ms]`}>
-                      <div className={`w-16 h-16 ${pillar.color} rounded-2xl flex items-center justify-center mx-auto md:mx-0 shadow-lg`}>
-                        <pillar.icon className="w-8 h-8" />
+                  <div className="flex-1 w-full md:w-auto px-0 md:px-12 text-center md:text-left">
+                    <div className={`space-y-3 animate-in fade-in slide-in-from-bottom-6 duration-700`}>
+                      <div className={`w-14 h-14 ${pillar.color} rounded-2xl flex items-center justify-center mx-auto md:mx-0 shadow-md`}>
+                        <pillar.icon className="w-6 h-6" />
                       </div>
-                      <h4 className="text-3xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
-                      <p className="text-lg text-slate-500 font-light leading-relaxed max-w-sm mx-auto md:mx-0">{pillar.desc}</p>
+                      <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{pillar.title}</h4>
+                      <p className="text-base text-slate-500 font-light leading-relaxed max-w-sm mx-auto md:mx-0">{pillar.desc}</p>
                     </div>
                   </div>
 
                   {/* The Node */}
-                  <div className="relative z-10 shrink-0 w-6 h-6 rounded-full bg-white border-[6px] border-primary shadow-[0_0_20px_rgba(var(--primary),0.3)] hidden md:block" />
+                  <div className="relative z-10 shrink-0 w-5 h-5 rounded-full bg-white border-[4px] border-primary shadow-[0_0_15px_rgba(var(--primary),0.3)] hidden md:block" />
 
                   {/* Empty Spacer for Balance */}
                   <div className="flex-1 hidden md:block" />
@@ -298,32 +298,32 @@ export default function LandingPage() {
       </section>
 
       {/* KEY DIFFERENTIATORS: INTERACTIVE SCROLL STORY */}
-      <section className="py-40 bg-slate-50">
+      <section className="py-24 bg-slate-50">
         <div className="container px-4">
-          <div className="text-center mb-32 space-y-6">
-            <Badge variant="outline" className="py-1.5 px-6 border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest">The Core Advantage</Badge>
-            <h2 className="text-5xl md:text-6xl font-black font-headline text-slate-900 tracking-tighter">Intelligence at the <span className="text-primary">Core.</span></h2>
+          <div className="text-center mb-24 space-y-4">
+            <Badge variant="outline" className="py-1 px-6 border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest">The Core Advantage</Badge>
+            <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter">Intelligence at the <span className="text-primary">Core.</span></h2>
           </div>
 
-          <div className="space-y-40">
+          <div className="space-y-24">
             {KEY_DIFFERENTIATORS.map((item, i) => (
-              <div key={i} className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-32 items-center`}>
-                <div className="flex-1 space-y-8 animate-in fade-in slide-in-from-left-4 duration-700">
-                  <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-xl border border-slate-100">
-                    <item.icon className="w-8 h-8 text-primary" />
+              <div key={i} className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-24 items-center`}>
+                <div className="flex-1 space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
+                  <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-lg border border-slate-100">
+                    <item.icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h4 className="text-5xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
-                  <p className="text-2xl text-slate-500 font-light leading-relaxed">
+                  <h4 className="text-4xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
+                  <p className="text-xl text-slate-500 font-light leading-relaxed">
                     {item.desc}
                   </p>
-                  <Button variant="ghost" className="p-0 text-primary font-black group hover:bg-transparent text-lg">
-                    Learn more <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                  <Button variant="ghost" className="p-0 text-primary font-black group hover:bg-transparent text-base">
+                    Learn more <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-2 transition-transform" />
                   </Button>
                 </div>
-                <div className="flex-1 w-full aspect-square md:aspect-video lg:aspect-square bg-white rounded-[3.5rem] shadow-2xl overflow-hidden relative group">
+                <div className="flex-1 w-full aspect-square md:aspect-video lg:aspect-square bg-white rounded-[2.5rem] shadow-xl overflow-hidden relative group">
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-slate-100 font-black text-9xl select-none group-hover:scale-110 transition-transform duration-1000 opacity-20">
+                    <div className="text-slate-100 font-black text-7xl select-none group-hover:scale-110 transition-transform duration-1000 opacity-20">
                       {item.visual}
                     </div>
                   </div>
@@ -335,23 +335,23 @@ export default function LandingPage() {
       </section>
 
       {/* WHY CHOOSE US: NUMBERED STORY GRID */}
-      <section className="py-40 bg-white overflow-hidden">
+      <section className="py-24 bg-white overflow-hidden">
         <div className="container px-4">
-          <div className="max-w-2xl mb-32 space-y-6">
-            <Badge className="bg-slate-900 text-white border-none py-1.5 px-6 font-black uppercase text-[10px] tracking-widest">Why PropNavX</Badge>
-            <h2 className="text-6xl font-black font-headline text-slate-900 tracking-tighter leading-[0.9]">
+          <div className="max-w-2xl mb-24 space-y-4">
+            <Badge className="bg-slate-900 text-white border-none py-1 px-6 font-black uppercase text-[9px] tracking-widest">Why PropNavX</Badge>
+            <h2 className="text-5xl font-black font-headline text-slate-900 tracking-tighter leading-[0.95]">
               Excellence <br/><span className="text-primary">Quantified.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-32 gap-x-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-24 gap-x-12">
             {WHY_CHOOSE_US.map((item, i) => (
-              <div key={i} className={`space-y-8 group ${i % 2 !== 0 ? 'lg:mt-24' : ''}`}>
+              <div key={i} className={`space-y-6 group ${i % 2 !== 0 ? 'lg:mt-16' : ''}`}>
                 <div className="relative">
-                  <span className="text-9xl font-black text-slate-50 absolute -top-12 -left-4 select-none group-hover:text-primary/5 transition-colors duration-500 z-0">{item.id}</span>
-                  <div className="relative z-10 space-y-4 pt-4 pl-4 border-l-4 border-slate-100 group-hover:border-primary transition-colors duration-500">
-                    <h4 className="text-3xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
-                    <p className="text-lg text-slate-500 font-medium">{item.desc}</p>
+                  <span className="text-8xl font-black text-slate-50 absolute -top-10 -left-4 select-none group-hover:text-primary/5 transition-colors duration-500 z-0">{item.id}</span>
+                  <div className="relative z-10 space-y-3 pt-4 pl-4 border-l-4 border-slate-100 group-hover:border-primary transition-colors duration-500">
+                    <h4 className="text-2xl font-black font-headline text-slate-900 tracking-tight">{item.title}</h4>
+                    <p className="text-base text-slate-500 font-medium leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </div>
@@ -361,23 +361,23 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-slate-950 text-white py-32">
+      <footer className="bg-slate-950 text-white py-24">
         <div className="container px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-20 mb-24">
-            <div className="col-span-1 md:col-span-1 space-y-10">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center shadow-2xl shadow-primary/20">
-                  <Sparkles className="text-white w-8 h-8" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+            <div className="col-span-1 md:col-span-1 space-y-8">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-xl shadow-primary/20">
+                  <Sparkles className="text-white w-6 h-6" />
                 </div>
-                <span className="text-4xl font-black font-headline tracking-tighter">PropNavX</span>
+                <span className="text-3xl font-black font-headline tracking-tighter">PropNavX</span>
               </div>
-              <p className="text-slate-400 text-lg leading-relaxed font-light">
+              <p className="text-slate-400 text-base leading-relaxed font-light">
                 India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
               </p>
             </div>
             <div>
-              <h4 className="font-black text-xl mb-10 uppercase tracking-widest text-slate-500">Platform</h4>
-              <ul className="space-y-5 text-slate-400 text-lg font-medium">
+              <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Platform</h4>
+              <ul className="space-y-4 text-slate-400 text-base font-medium">
                 <li><Link href="/search" className="hover:text-primary transition-colors">Buy Property</Link></li>
                 <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">Rent Home</Link></li>
                 <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link></li>
@@ -385,26 +385,26 @@ export default function LandingPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-black text-xl mb-10 uppercase tracking-widest text-slate-500">Solutions</h4>
-              <ul className="space-y-5 text-slate-400 text-lg font-medium">
+              <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Solutions</h4>
+              <ul className="space-y-4 text-slate-400 text-base font-medium">
                 <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Experts</Link></li>
                 <li><Link href="/services" className="hover:text-primary transition-colors">Service Marketplace</Link></li>
                 <li><Link href="/insights" className="hover:text-primary transition-colors">Market Insights</Link></li>
                 <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Price Predictor</Link></li>
               </ul>
             </div>
-            <div className="space-y-8">
-              <h4 className="font-black text-xl mb-2 uppercase tracking-widest text-slate-500">Stay Updated</h4>
-              <p className="text-slate-400 text-lg font-light leading-relaxed">Join 50k+ investors receiving weekly data-driven reports on Indian real estate.</p>
-              <div className="flex gap-3">
-                <Input className="bg-slate-900 border-slate-800 text-white h-14 rounded-2xl text-lg px-6" placeholder="Email Address" />
-                <Button className="bg-primary hover:bg-primary/90 h-14 px-8 rounded-2xl font-black">Subscribe</Button>
+            <div className="space-y-6">
+              <h4 className="font-black text-lg mb-2 uppercase tracking-widest text-slate-500">Stay Updated</h4>
+              <p className="text-slate-400 text-sm font-light leading-relaxed">Join 50k+ investors receiving weekly data-driven reports on Indian real estate.</p>
+              <div className="flex gap-2">
+                <Input className="bg-slate-900 border-slate-800 text-white h-12 rounded-xl text-base px-4" placeholder="Email" />
+                <Button className="bg-primary hover:bg-primary/90 h-12 px-6 rounded-xl font-black text-xs uppercase tracking-widest">Subscribe</Button>
               </div>
             </div>
           </div>
-          <div className="pt-12 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-8 text-slate-500 text-sm font-bold uppercase tracking-widest">
+          <div className="pt-10 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
             <p>© 2024 PropNavX Real Estate. Built with Trust & Intelligence.</p>
-            <div className="flex gap-12">
+            <div className="flex gap-8">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
               <Link href="/sitemap" className="hover:text-white transition-colors">Sitemap</Link>
