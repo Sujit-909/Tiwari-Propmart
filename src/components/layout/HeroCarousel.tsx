@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -9,8 +10,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Sparkles, ShieldCheck, ArrowRight, PlayCircle, Globe, LayoutGrid, CheckCircle2 } from "lucide-react";
+import { Sparkles, ShieldCheck, PlayCircle, Globe, LayoutGrid, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,7 +18,7 @@ const SLIDES = [
   {
     id: "brand",
     headline: "Zero Fake Listings. Zero Spam Calls. Full Trust.",
-    subtext: "India’s smartest real estate platform with AI matching, verified properties, and seamless site visits—no upsell, no tricks.",
+    subtext: "India’s smartest real estate platform with AI matching and verified properties—no upsell, no tricks.",
     primaryCTA: "Explore Properties",
     primaryLink: "/search",
     secondaryCTA: "How It Works",
@@ -32,7 +32,7 @@ const SLIDES = [
   {
     id: "buyer",
     headline: "Find Real Homes. Not Fake Listings.",
-    subtext: "Search verified properties with AI-powered matching, explore in 360°, and book site visits instantly—no spam calls, no surprises.",
+    subtext: "Search verified properties with AI-powered matching, explore in 360°, and book site visits instantly.",
     primaryCTA: "Search Verified Homes",
     primaryLink: "/search",
     secondaryCTA: "Book Site Visit",
@@ -46,7 +46,7 @@ const SLIDES = [
   {
     id: "seller",
     headline: "Stop Paying for Fake Leads. Get Real Buyers.",
-    subtext: "List your property with verified buyer leads, full visibility, and zero upsell traps—built for real outcomes.",
+    subtext: "List your property with verified buyer leads and zero upsell traps—built for real outcomes.",
     primaryCTA: "List Your Property",
     primaryLink: "/post",
     secondaryCTA: "View Pricing",
@@ -60,7 +60,7 @@ const SLIDES = [
   {
     id: "nri",
     headline: "Invest in India. Without Being in India.",
-    subtext: "Explore verified properties, track price trends, manage documents, and book site visits remotely—100% digital and secure.",
+    subtext: "Explore verified properties, track price trends, and manage documents remotely—100% digital and secure.",
     primaryCTA: "Explore Investments",
     primaryLink: "/search",
     secondaryCTA: "Manage Documents",
@@ -74,7 +74,7 @@ const SLIDES = [
   {
     id: "services",
     headline: "Everything You Need. Beyond Just Listings.",
-    subtext: "From property search to legal verification, home loans, moving, and management—get complete support in one platform.",
+    subtext: "From property search to legal verification, home loans, and management—get complete support.",
     primaryCTA: "Explore Services",
     primaryLink: "/services",
     secondaryCTA: "Start Your Journey",
@@ -104,7 +104,7 @@ export default function HeroCarousel() {
   }, [api]);
 
   return (
-    <div className="relative w-full h-[95vh] overflow-hidden">
+    <div className="relative w-full h-[60vh] md:h-[65vh] overflow-hidden">
       <Carousel
         setApi={setApi}
         plugins={[plugin.current]}
@@ -114,64 +114,49 @@ export default function HeroCarousel() {
           align: "start",
         }}
       >
-        <CarouselContent className="h-[95vh] ml-0">
+        <CarouselContent className="h-[60vh] md:h-[65vh] ml-0">
           {SLIDES.map((slide, index) => (
             <CarouselItem key={slide.id} className="relative h-full w-full pl-0">
-              {/* Background Image */}
               <div className="absolute inset-0">
                 <Image
                   src={slide.image}
                   fill
                   alt={slide.headline}
-                  data-ai-hint={slide.imageHint}
                   priority={index === 0}
                   className="object-cover"
                 />
-                {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
               </div>
 
-              {/* Content Overlay */}
               <div className="container relative z-10 h-full flex flex-col justify-center px-4 md:px-8">
                 <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold uppercase tracking-widest mb-8">
-                    <slide.icon className="w-4 h-4 text-accent" />
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
+                    <slide.icon className="w-3.5 h-3.5 text-accent" />
                     <span>PropNavX Premium</span>
                   </div>
 
-                  <h1 className="text-5xl md:text-7xl font-black font-headline text-white mb-6 leading-[1.1] tracking-tight">
+                  <h1 className="text-4xl md:text-6xl font-black font-headline text-white mb-4 leading-tight tracking-tight">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-xl md:text-2xl text-white/80 mb-10 max-w-2xl font-light leading-relaxed">
+                  <p className="text-lg md:text-xl text-white/80 mb-8 max-w-2xl font-light leading-relaxed">
                     {slide.subtext}
                   </p>
 
-                  {slide.highlights.length > 0 && (
-                    <div className="flex flex-wrap gap-4 mb-10">
-                      {slide.highlights.map((h, i) => (
-                        <div key={i} className="flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl backdrop-blur-sm">
-                          <CheckCircle2 className="w-4 h-4 text-accent" />
-                          <span className="text-xs font-bold text-white uppercase tracking-tighter">{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="flex flex-col sm:flex-row gap-5 mb-12">
+                  <div className="flex gap-4 mb-8">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-16 px-10 text-xl font-black rounded-2xl bg-primary hover:bg-primary/90 shadow-2xl shadow-primary/30 transition-transform hover:scale-[1.02] active:scale-95">
+                      <Button className="h-14 px-8 text-lg font-black rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-16 px-10 text-xl font-black rounded-2xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
+                      <Button variant="outline" className="h-14 px-8 text-lg font-black rounded-xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
                   </div>
 
-                  <div className="flex items-center gap-2 text-white/50 text-sm font-medium italic border-l-2 border-accent pl-4">
+                  <div className="flex items-center gap-2 text-white/50 text-xs font-medium italic border-l-2 border-accent pl-4">
                     <ShieldCheck className="w-4 h-4 text-accent" />
                     {slide.trustLine}
                   </div>
@@ -182,16 +167,14 @@ export default function HeroCarousel() {
         </CarouselContent>
       </Carousel>
 
-      {/* Slide Indicators */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 bg-black/20 backdrop-blur-xl p-3 rounded-2xl border border-white/10">
+      <div className="absolute bottom-16 right-12 z-30 flex items-center gap-2 bg-black/20 backdrop-blur-xl p-2 rounded-xl border border-white/10">
         {SLIDES.map((_, i) => (
           <button
             key={i}
             onClick={() => api?.scrollTo(i)}
             className={`transition-all duration-500 rounded-full ${
-              current === i ? "w-10 h-2.5 bg-primary" : "w-2.5 h-2.5 bg-white/30 hover:bg-white/50"
+              current === i ? "w-8 h-1.5 bg-primary" : "w-1.5 h-1.5 bg-white/30"
             }`}
-            aria-label={`Go to slide ${i + 1}`}
           />
         ))}
       </div>
