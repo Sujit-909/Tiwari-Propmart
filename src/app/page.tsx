@@ -65,23 +65,23 @@ export default function LandingPage() {
       {/* HERO & SEARCH SECTION */}
       <section className="relative w-full">
         {/* Hero Section - Viewport Control */}
-        <div className="h-[60vh] md:h-[60vh] w-full overflow-hidden relative">
+        <div className="h-[50vh] md:h-[60vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
         <div className="container relative z-40 -mt-24 px-4 pb-20">
           <div className="max-w-5xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[3rem] shadow-[0_48px_100px_-16px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_48px_100px_-16px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
               {/* Intent Categorization */}
-              <div className="bg-slate-50/80 border-b px-10">
+              <div className="bg-slate-50/80 border-b px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                  <TabsList className="bg-transparent p-0 h-16 gap-12 justify-start">
+                  <TabsList className="bg-transparent p-0 h-12 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
                       <TabsTrigger 
                         key={tab}
                         value={tab} 
-                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[13px] tracking-widest transition-all"
+                        className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-2 font-black capitalize text-[11px] tracking-widest transition-all"
                       >
                         {tab.replace('-', ' ')}
                       </TabsTrigger>
@@ -90,29 +90,29 @@ export default function LandingPage() {
                 </Tabs>
               </div>
 
-              <div className="p-10 space-y-10">
+              <div className="p-8 space-y-6">
                 {/* Search Parameter Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-                  <div className="lg:col-span-5 space-y-3">
-                    <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                  <div className="lg:col-span-5 space-y-2">
+                    <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Primary Location</Label>
                     <div className="relative">
                       <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
                         placeholder="Search City, Area or Society..." 
-                        className="h-14 pl-12 rounded-2xl border-2 bg-white focus-visible:ring-primary/10 border-slate-100 font-bold text-base shadow-sm"
+                        className="h-12 pl-12 rounded-xl border-2 bg-white focus-visible:ring-primary/10 border-slate-100 font-bold text-sm shadow-sm"
                       />
                     </div>
                   </div>
 
                   {/* Dual-Thumb Lakhs Range Slider */}
-                  <div className="lg:col-span-4 space-y-5 px-2">
+                  <div className="lg:col-span-4 space-y-3 px-2">
                     <div className="flex justify-between items-center">
-                      <Label className="text-[10px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget Spectrum</Label>
-                      <span className="text-[11px] font-black text-primary bg-primary/5 px-3 py-1 rounded-lg border border-primary/10 tabular-nums">
+                      <Label className="text-[9px] font-black uppercase text-muted-foreground ml-1 tracking-[0.15em]">Budget Spectrum</Label>
+                      <span className="text-[10px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10 tabular-nums">
                         {formatPrice(budgetRange[0])} – {budgetRange[1] >= 1000 ? '₹ 10 Cr+' : formatPrice(budgetRange[1])}
                       </span>
                     </div>
-                    <div className="pt-2 pb-2">
+                    <div className="py-1">
                       <Slider 
                         value={budgetRange} 
                         min={0}
@@ -125,23 +125,23 @@ export default function LandingPage() {
                   </div>
 
                   <div className="lg:col-span-3">
-                    <Button className="h-14 w-full rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02] flex gap-3">
+                    <Button className="h-12 w-full rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] flex gap-3">
                       <Search className="w-4 h-4" /> Search Verified
                     </Button>
                   </div>
                 </div>
                 
                 {/* Horizontal Quick Filter Strip */}
-                <div className="space-y-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-4 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-2 px-2">
-                    <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap shrink-0">Trust Filters:</p>
+                <div className="space-y-3 pt-4 border-t border-slate-100">
+                  <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide flex-nowrap -mx-2 px-2">
+                    <p className="text-[8px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap shrink-0">Trust Filters:</p>
                     {QUICK_FILTERS.map((filter) => (
                       <button 
                         key={filter.label}
-                        className="flex items-center gap-2 px-6 py-3 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
+                        className="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-100 bg-white hover:border-primary/30 hover:bg-primary/5 transition-all group shrink-0 shadow-sm"
                       >
-                        <filter.icon className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[10px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap">{filter.label}</span>
+                        <filter.icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors" />
+                        <span className="text-[9px] font-black text-slate-600 group-hover:text-slate-900 tracking-tight whitespace-nowrap uppercase">{filter.label}</span>
                       </button>
                     ))}
                   </div>

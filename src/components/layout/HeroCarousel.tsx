@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -21,7 +20,7 @@ const SLIDES = [
   {
     id: "brand",
     headline: "Zero Fake Listings. Zero Spam Calls. Full Trust.",
-    subtext: "India’s smartest real estate platform with AI matching and verified properties—no upsell, no tricks.",
+    subtext: "India’s smartest real estate platform with AI matching and verified properties.",
     primaryCTA: "Explore Properties",
     primaryLink: "/search",
     secondaryCTA: "How It Works",
@@ -32,7 +31,7 @@ const SLIDES = [
   {
     id: "buyer",
     headline: "Find Real Homes. Not Fake Listings.",
-    subtext: "Search verified properties with AI-powered matching, explore in 360°, and book site visits instantly.",
+    subtext: "Search verified properties with AI-powered matching and book site visits instantly.",
     primaryCTA: "Search Verified Homes",
     primaryLink: "/search",
     secondaryCTA: "Book Site Visit",
@@ -43,7 +42,7 @@ const SLIDES = [
   {
     id: "seller",
     headline: "Stop Paying for Fake Leads. Get Real Buyers.",
-    subtext: "List your property with verified buyer leads and zero upsell traps—built for real outcomes.",
+    subtext: "List your property with verified buyer leads and zero upsell traps.",
     primaryCTA: "List Your Property",
     primaryLink: "/post",
     secondaryCTA: "View Pricing",
@@ -54,7 +53,7 @@ const SLIDES = [
   {
     id: "nri",
     headline: "Invest in India. Without Being in India.",
-    subtext: "Explore verified properties, track price trends, and manage documents remotely—100% digital and secure.",
+    subtext: "Explore verified properties and manage documents remotely—100% digital.",
     primaryCTA: "Explore Investments",
     primaryLink: "/search",
     secondaryCTA: "Manage Documents",
@@ -65,7 +64,7 @@ const SLIDES = [
   {
     id: "services",
     headline: "Everything You Need. Beyond Just Listings.",
-    subtext: "From property search to legal verification, home loans, and management—get complete support.",
+    subtext: "From property search to legal verification, home loans, and management.",
     primaryCTA: "Explore Services",
     primaryLink: "/services",
     secondaryCTA: "Start Your Journey",
@@ -117,35 +116,35 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/20 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-80" />
               </div>
 
-              <div className="container relative z-10 h-full flex flex-col justify-start pt-32 md:pt-48 px-4 md:px-20">
-                <div className="max-w-3xl animate-in fade-in slide-in-from-left-6 duration-1000">
-                  <h1 className="text-3xl md:text-5xl lg:text-6xl font-black font-headline text-white mb-6 leading-tight tracking-tight drop-shadow-2xl">
+              <div className="container relative z-10 h-full flex flex-col justify-start pt-24 md:pt-32 px-4 md:px-20">
+                <div className="max-w-2xl animate-in fade-in slide-in-from-left-4 duration-1000">
+                  <h1 className="text-2xl md:text-4xl lg:text-5xl font-black font-headline text-white mb-4 leading-[1.1] tracking-tight drop-shadow-2xl">
                     {slide.headline}
                   </h1>
 
-                  <p className="text-base md:text-lg lg:text-xl text-white/80 mb-8 max-w-2xl font-light leading-relaxed drop-shadow-lg">
+                  <p className="text-sm md:text-base lg:text-lg text-white/80 mb-6 max-w-xl font-light leading-relaxed drop-shadow-lg">
                     {slide.subtext}
                   </p>
 
-                  <div className="flex flex-wrap gap-4 mb-8">
+                  <div className="flex flex-wrap gap-3 mb-6">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-12 md:h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
+                      <Button className="h-10 md:h-12 px-6 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-12 md:h-14 px-8 text-sm font-black uppercase tracking-widest rounded-xl border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
+                      <Button variant="outline" className="h-10 md:h-12 px-6 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
                   </div>
 
-                  <div className="flex items-center gap-2 text-white/60 text-xs font-medium italic border-l-2 border-accent pl-4">
-                    <ShieldCheck className="w-4 h-4 text-accent" />
+                  <div className="flex items-center gap-2 text-white/60 text-[10px] font-bold italic border-l-2 border-accent pl-3 uppercase tracking-wider">
+                    <ShieldCheck className="w-3.5 h-3.5 text-accent" />
                     {slide.trustLine}
                   </div>
                 </div>
@@ -156,13 +155,13 @@ export default function HeroCarousel() {
       </Carousel>
 
       {/* MINIMALIST PROGRESS INDICATORS - Bottom Row */}
-      <div className="absolute bottom-8 left-0 right-0 z-30 container px-4 md:px-20">
-        <div className="flex gap-3 max-w-xl">
+      <div className="absolute bottom-6 left-0 right-0 z-30 container px-4 md:px-20">
+        <div className="flex gap-2 max-w-sm">
           {SLIDES.map((_, i) => (
             <button
               key={i}
               onClick={() => handleNavClick(i)}
-              className="group relative h-1.5 flex-1 bg-white/20 rounded-full overflow-hidden transition-all hover:h-2"
+              className="group relative h-1 flex-1 bg-white/20 rounded-full overflow-hidden transition-all hover:h-1.5"
               aria-label={`Go to slide ${i + 1}`}
             >
               {/* Progress Background */}
