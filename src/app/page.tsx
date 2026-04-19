@@ -258,7 +258,7 @@ export default function LandingPage() {
       <section className="py-24 bg-white relative overflow-hidden">
         <div className="container px-4">
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-            <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[9px]">Our Strategic Mission</Badge>
+            <Badge className="bg-primary/5 text-primary border-none px-6 py-1.5 uppercase font-black tracking-widest text-[10px]">Our Strategic Mission</Badge>
             <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tighter leading-tight">
               The Path to <span className="text-primary">Clarity.</span>
             </h3>
