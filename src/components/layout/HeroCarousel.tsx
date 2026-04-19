@@ -133,12 +133,12 @@ export default function HeroCarousel() {
 
                   <div className="flex flex-wrap gap-2 mb-4">
                     <Link href={slide.primaryLink}>
-                      <Button className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary hover:bg-primary/90 shadow-2xl transition-transform hover:scale-[1.02]">
+                      <Button className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg bg-primary shadow-2xl border-none">
                         {slide.primaryCTA}
                       </Button>
                     </Link>
                     <Link href={slide.secondaryLink}>
-                      <Button variant="outline" className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-white/20 text-white hover:bg-white/10 backdrop-blur-md">
+                      <Button variant="outline" className="h-9 md:h-10 px-5 text-[10px] font-black uppercase tracking-widest rounded-lg border-2 border-primary/30 text-white bg-primary/20 backdrop-blur-md">
                         {slide.secondaryCTA}
                       </Button>
                     </Link>
