@@ -328,49 +328,54 @@ export default function LandingPage() {
                 </div>
 
                 {/* Quick Filters Row */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50">
-                  <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
-                  <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar -mx-1 px-1 w-full">
-                    {QUICK_FILTERS.map((filter) => (
-                      <button key={filter.label} className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
-                        <filter.icon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
-                        <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
-                      </button>
-                    ))}
-
-                    {/* Nearby Landmarks Filter (Moved Here) */}
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
-                          <MapIcon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
-                          <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">
-                            {selectedNearby.length > 0 ? `Nearby Landmarks (${selectedNearby.length})` : 'Nearby Landmarks'}
-                          </span>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5 pt-2 border-t border-slate-50 justify-between">
+                  <div className="flex items-center gap-1.5 overflow-hidden flex-1">
+                    <span className="text-[9px] font-black uppercase text-slate-300 tracking-[0.15em] shrink-0">QUICK:</span>
+                    <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar px-1">
+                      {QUICK_FILTERS.map((filter) => (
+                        <button key={filter.label} className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
+                          <filter.icon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
+                          <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">{filter.label}</span>
                         </button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-56 p-3 rounded-xl border-slate-100 shadow-2xl" align="start">
-                        <div className="space-y-2.5">
-                          <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1"> Landmark Proximity</p>
-                          {NEARBY_OPTIONS.map((option) => (
-                            <div key={option.id} className="flex items-center space-x-2.5">
-                              <Checkbox 
-                                id={option.id} 
-                                checked={selectedNearby.includes(option.id)}
-                                onCheckedChange={() => toggleNearby(option.id)}
-                                className="h-3.5 w-3.5 rounded-sm border-slate-200"
-                              />
-                              <label 
-                                htmlFor={option.id}
-                                className="text-[10px] font-bold text-slate-600 cursor-pointer select-none uppercase tracking-tight"
-                              >
-                                {option.label}
-                              </label>
-                            </div>
-                          ))}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                    
+                      ))}
+
+                      {/* Nearby Landmarks Filter */}
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-50 bg-white hover:border-primary/20 hover:bg-primary/5 transition-all group shrink-0 shadow-sm">
+                            <MapIcon className="w-2.5 h-2.5 text-slate-400 group-hover:text-primary transition-colors" />
+                            <span className="text-[8px] font-black text-slate-500 group-hover:text-slate-900 tracking-tighter whitespace-nowrap uppercase">
+                              {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby Landmarks'}
+                            </span>
+                          </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-56 p-3 rounded-xl border-slate-100 shadow-2xl" align="start">
+                          <div className="space-y-2.5">
+                            <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1"> Landmark Proximity</p>
+                            {NEARBY_OPTIONS.map((option) => (
+                              <div key={option.id} className="flex items-center space-x-2.5">
+                                <Checkbox 
+                                  id={option.id} 
+                                  checked={selectedNearby.includes(option.id)}
+                                  onCheckedChange={() => toggleNearby(option.id)}
+                                  className="h-3.5 w-3.5 rounded-sm border-slate-200"
+                                />
+                                <label 
+                                  htmlFor={option.id}
+                                  className="text-[10px] font-bold text-slate-600 cursor-pointer select-none uppercase tracking-tight"
+                                >
+                                  {option.label}
+                                </label>
+                              </div>
+                            ))}
+                          </div>
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+                  </div>
+
+                  {/* Right Aligned Premium Actions */}
+                  <div className="flex items-center gap-1 shrink-0 ml-auto pt-2 sm:pt-0">
                     <button 
                       onClick={handleAdvisorClick}
                       className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-primary/10 bg-primary/5 hover:border-primary/20 hover:bg-primary/10 transition-all group shrink-0 shadow-sm"
@@ -379,7 +384,7 @@ export default function LandingPage() {
                       <span className="text-[8px] font-black text-primary tracking-tighter whitespace-nowrap uppercase">Talk to Advisor</span>
                     </button>
                     
-                    <Link href="/services" className="shrink-0">
+                    <Link href="/services">
                       <button className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-accent/10 bg-accent/5 hover:border-accent/20 hover:bg-accent/10 transition-all group w-full shadow-sm">
                         <Globe className="w-2.5 h-2.5 text-accent" />
                         <span className="text-[8px] font-black text-accent tracking-tighter whitespace-nowrap uppercase">Explore Ecosystem</span>
