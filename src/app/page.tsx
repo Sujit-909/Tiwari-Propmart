@@ -54,18 +54,18 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       {/* HERO & SEARCH SECTION */}
-      <section className="relative w-full">
+      <section className="relative w-full bg-background">
         {/* Hero Section - Viewport Control */}
         <div className="h-[50vh] md:h-[60vh] w-full overflow-hidden relative">
           <HeroCarousel />
         </div>
 
         {/* FLOATING SEARCH CONSOLE */}
-        <div className="container relative z-40 -mt-12 px-4 pb-20">
+        <div className="container relative z-40 mt-6 md:-mt-8 lg:-mt-10 px-4 pb-20">
           <div className="max-w-5xl mx-auto">
-            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_48px_100px_-16px_rgba(0,0,0,0.15)] border border-slate-100 overflow-hidden">
+            <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_30px_60px_-12px_rgba(0,0,0,0.12)] border border-slate-100/50 overflow-hidden">
               {/* Intent Categorization */}
-              <div className="bg-slate-50/80 border-b px-8">
+              <div className="bg-slate-50/50 border-b px-8">
                 <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
                   <TabsList className="bg-transparent p-0 h-10 gap-8 justify-start">
                     {['buy', 'rent', 'commercial', 'new-projects'].map((tab) => (
@@ -139,7 +139,7 @@ export default function LandingPage() {
 
                   {/* Search Button */}
                   <div className="lg:col-span-2">
-                    <Button className="h-11 w-full rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] flex gap-2">
+                    <Button className="h-11 w-full rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/20 transition-all flex gap-2">
                       <Search className="w-4 h-4" /> Search
                     </Button>
                   </div>

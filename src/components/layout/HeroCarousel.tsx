@@ -96,7 +96,7 @@ export default function HeroCarousel() {
   };
 
   return (
-    <div className="relative w-full h-full group bg-slate-900">
+    <div className="relative w-full h-full group bg-background">
       <Carousel
         setApi={setApi}
         plugins={[plugin.current]}
@@ -117,7 +117,8 @@ export default function HeroCarousel() {
                   priority={index === 0}
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-black/20" />
+                {/* Refined subtle top-down overlay for legibility without bottom shadow */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-transparent" />
               </div>
 
               <div className="container relative z-10 h-full flex flex-col justify-start pt-20 md:pt-24 px-4 md:px-20">
