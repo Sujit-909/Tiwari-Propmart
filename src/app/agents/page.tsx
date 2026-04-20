@@ -9,21 +9,13 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { 
-  Users, 
   Search, 
   MapPin, 
   Star, 
   ShieldCheck, 
   ShieldAlert,
-  MessageSquare, 
-  Phone, 
-  ArrowRight,
-  Award,
   AlertTriangle,
-  Mail,
   Zap,
-  Maximize2,
-  CheckCircle2,
   Filter,
   RotateCcw,
   Target
@@ -151,7 +143,8 @@ export default function AgentsPage() {
 
   return (
     <div className="container py-32 px-4 max-w-7xl mx-auto min-h-screen">
-      <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+      {/* Page Header */}
+      <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-12">
         <div className="max-w-3xl">
           <Badge className="mb-4 bg-primary px-4 py-1 rounded-full uppercase tracking-widest text-[10px] font-black">
              PropNavX Verified Experts
@@ -174,6 +167,26 @@ export default function AgentsPage() {
         </div>
       </div>
 
+      {/* Top Segmented Filter Section */}
+      <div className="mb-12">
+        <div className="bg-slate-100/50 p-2 rounded-[2rem] border-2 border-slate-100 flex flex-wrap gap-2">
+          {['all', 'agent', 'builder', 'manager'].map(t => (
+            <button 
+              key={t}
+              onClick={() => setActiveType(t)}
+              className={cn(
+                "px-10 h-14 rounded-[1.5rem] font-black uppercase text-[11px] tracking-widest transition-all",
+                activeType === t 
+                  ? "bg-primary text-white shadow-xl shadow-primary/20 scale-[1.02]" 
+                  : "text-slate-500 hover:bg-white hover:text-slate-900"
+              )}
+            >
+              {t === 'all' ? 'All Experts' : `${t}s`}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Filter Sidebar */}
         <aside className="lg:col-span-3 space-y-8 lg:sticky lg:top-32 h-fit">
@@ -187,25 +200,6 @@ export default function AgentsPage() {
               </button>
             </div>
             <div className="p-8 space-y-10">
-              {/* Type Filter */}
-              <div className="space-y-4">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Expert Type</Label>
-                <div className="grid grid-cols-2 gap-2">
-                  {['all', 'agent', 'builder', 'manager'].map(t => (
-                    <button 
-                      key={t}
-                      onClick={() => setActiveType(t)}
-                      className={cn(
-                        "rounded-xl h-10 font-black uppercase text-[9px] tracking-widest transition-all border",
-                        activeType === t ? "bg-slate-900 border-slate-900 text-white shadow-md" : "bg-white border-slate-100 text-slate-500 hover:bg-slate-50"
-                      )}
-                    >
-                      {t === 'all' ? 'All' : t}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               {/* Location Filter */}
               <div className="space-y-4">
                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Geography</Label>
@@ -373,3 +367,4 @@ export default function AgentsPage() {
     </div>
   );
 }
+
