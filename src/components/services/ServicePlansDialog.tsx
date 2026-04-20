@@ -24,7 +24,8 @@ import {
   Building2, 
   CheckCircle2,
   X,
-  Loader2
+  Loader2,
+  Landmark
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from '@/hooks/use-toast';
@@ -121,7 +122,7 @@ export default function ServicePlansDialog({ isOpen, onOpenChange }: ServicePlan
                  <Sparkles className="w-6 h-6 text-primary" />
               </div>
               <DialogTitle className="text-3xl font-black font-headline text-slate-900">Choose Your Plan</DialogTitle>
-              <DialogDescription className="text-lg font-medium text-slate-500">Boost your property visibility and get more verified leads instantly.</DialogDescription>
+              <DialogDescription className="text-lg font-medium text-slate-500">Boost your property visibility and get more leads.</DialogDescription>
            </DialogHeader>
         </div>
 
