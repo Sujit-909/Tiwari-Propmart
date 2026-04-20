@@ -13,6 +13,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
 import { 
   Search, 
   MapPin, 
@@ -315,11 +323,23 @@ export default function SearchPage() {
                             <div className="grid grid-cols-2 gap-4">
                                <div className="space-y-2">
                                   <Label className="text-[10px] font-black uppercase text-slate-400">Facing</Label>
-                                  <Select><SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="East" /></SelectTrigger><SelectContent><SelectItem value="e">East</SelectItem><SelectItem value="w">West</SelectItem></SelectContent></Select>
+                                  <Select>
+                                    <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="East" /></SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="e">East</SelectItem>
+                                      <SelectItem value="w">West</SelectItem>
+                                    </SelectContent>
+                                  </Select>
                                </div>
                                <div className="space-y-2">
                                   <Label className="text-[10px] font-black uppercase text-slate-400">Floor Level</Label>
-                                  <Select><SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="High" /></SelectTrigger><SelectContent><SelectItem value="h">High Floor</SelectItem><SelectItem value="m">Mid Floor</SelectItem></SelectContent></Select>
+                                  <Select>
+                                    <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="High" /></SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="h">High Floor</SelectItem>
+                                      <SelectItem value="m">Mid Floor</SelectItem>
+                                    </SelectContent>
+                                  </Select>
                                </div>
                             </div>
                          </div>
