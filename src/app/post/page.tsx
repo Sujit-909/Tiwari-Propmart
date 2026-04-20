@@ -41,7 +41,8 @@ import {
   LayoutGrid,
   Phone,
   Mail,
-  Loader2
+  Loader2,
+  TrendingUp
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
