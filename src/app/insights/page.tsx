@@ -664,7 +664,7 @@ export default function InsightsPage() {
         <section className="space-y-8">
            <div className="text-center space-y-4">
               <h3 className="text-3xl font-black uppercase tracking-tight">Professional Playbooks</h3>
-              <p className="text-slate-500 max-w-xl mx-auto">Master the real estate process with our end-to-end procedural guides.</p>
+              <p className="text-slate-500 max-xl mx-auto">Master the real estate process with our end-to-end procedural guides.</p>
            </div>
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {GUIDES.map(guide => (
@@ -852,12 +852,12 @@ export default function InsightsPage() {
                           <ResponsiveContainer width="100%" height="100%" debounce={100}>
                              <AreaChart data={detailedLocality.trend}>
                                 <defs>
-                                   <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
+                                   <linearGradient id="colorPrice" x1="0" x1="0" x2="0" y2="1">
                                       <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
                                       <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
                                    </linearGradient>
                                    {comparisonActive && (
-                                     <linearGradient id="colorPriceCompare" x1="0" y1="0" x2="0" y2="1">
+                                     <linearGradient id="colorPriceCompare" x1="0" x1="0" x2="0" y2="1">
                                         <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
                                         <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                                      </linearGradient>
@@ -975,9 +975,9 @@ export default function InsightsPage() {
                </div>
 
                {/* STICKY DIALOG FOOTER */}
-               <DialogFooter className="p-4 bg-white border-t shrink-0 flex flex-col sm:flex-row gap-3">
-                  <Button variant="ghost" className="flex-1 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close</Button>
-                  <Button className="flex-[2] h-11 rounded-xl font-black uppercase text-[10px] tracking-[0.15em] shadow-xl shadow-primary/20">
+               <DialogFooter className="p-6 bg-slate-50 border-t shrink-0 flex flex-row items-center justify-center gap-4">
+                  <Button variant="ghost" className="h-11 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close</Button>
+                  <Button className="h-11 px-12 rounded-xl font-black uppercase text-[10px] tracking-[0.15em] shadow-xl shadow-primary/20">
                     Explore Properties <ArrowRight className="w-3.5 h-3.5 ml-2" />
                   </Button>
                </DialogFooter>
