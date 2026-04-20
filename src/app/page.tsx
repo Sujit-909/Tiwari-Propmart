@@ -306,47 +306,17 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* DISCOVERY HUB */}
-        <section className="py-24 bg-slate-50/50 border-y border-slate-100">
-          <div className="container px-4 max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
-              <div className="space-y-3">
-                <Badge variant="outline" className="py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-[0.2em] text-[9px]">
-                  Match Intelligence Hub
-                </Badge>
-                <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-none">
-                  Curated <span className="text-primary">Discoveries</span>
-                </h3>
-                <p className="text-slate-500 font-medium max-w-lg text-lg leading-relaxed">
-                  High-performance metadata units optimized for instant cross-comparative analysis.
-                </p>
-              </div>
-              <Link href="/search">
-                <Button className="rounded-2xl h-14 px-10 font-black uppercase text-[11px] tracking-[0.2em] gap-3 shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-transform">
-                   Explore Full Marketplace <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {LIGHTWEIGHT_PROPERTIES.map((prop) => (
-                <PropertyCardLight key={prop.id} property={prop} />
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* OUR PURPOSE SECTION */}
         <section className="py-32 bg-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full -mr-48 -mt-48 blur-[120px]" />
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
-            <div className="max-w-3xl space-y-8">
+            <div className="max-w-3xl space-y-8 text-center md:text-left mx-auto md:mx-0">
               <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg w-fit">Our Purpose 🌟</Badge>
               <h2 className="text-5xl md:text-7xl font-black font-headline text-slate-900 leading-[1.05] tracking-tighter">
                 Redefining <span className="text-primary">Trust</span> through Intelligence.
               </h2>
               <p className="text-2xl text-slate-500 leading-relaxed font-light italic border-l-4 border-primary pl-8 py-2">
-                "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed and secure."
+                "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
               </p>
             </div>
           </div>
@@ -389,7 +359,7 @@ export default function LandingPage() {
               </div>
 
               <div className="space-y-12">
-                <h3 className="text-3xl md:text-5xl font-black font-headline text-slate-900 leading-tight">
+                <h3 className="text-3xl md:text-5xl font-black font-headline text-slate-900 leading-tight text-center lg:text-left">
                   Driving <span className="text-primary">Clarity</span> in a Complex Market
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -409,6 +379,36 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* DISCOVERY HUB */}
+        <section className="py-24 bg-white border-b border-slate-100">
+          <div className="container px-4 max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+              <div className="space-y-3">
+                <Badge variant="outline" className="py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-[0.2em] text-[9px]">
+                  Match Intelligence Hub
+                </Badge>
+                <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-none">
+                  Curated <span className="text-primary">Discoveries</span>
+                </h3>
+                <p className="text-slate-500 font-medium max-w-lg text-lg leading-relaxed">
+                  High-performance metadata units optimized for instant cross-comparative analysis.
+                </p>
+              </div>
+              <Link href="/search">
+                <Button className="rounded-2xl h-14 px-10 font-black uppercase text-[11px] tracking-[0.2em] gap-3 shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-transform">
+                   Explore Full Marketplace <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {LIGHTWEIGHT_PROPERTIES.map((prop) => (
+                <PropertyCardLight key={prop.id} property={prop} />
+              ))}
             </div>
           </div>
         </section>
@@ -489,12 +489,12 @@ export default function LandingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
                {[
-                 { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings with manual audits.", icon: ShieldCheck },
-                 { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making your final investment.", icon: Brain },
-                 { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly through your command center.", icon: Zap },
+                 { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings.", icon: ShieldCheck },
+                 { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making a move.", icon: Brain },
+                 { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly.", icon: Zap },
                  { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe communication channels.", icon: ShieldAlert },
-                 { num: "05", title: "Access to Verified Experts", desc: "Connect with the top-tier agents, builders, and property managers in your city.", icon: UserCheck },
-                 { num: "06", title: "Advanced Experience", desc: "AI-driven natural language search, price heatmaps, and intelligent recommendations.", icon: Maximize2 }
+                 { num: "05", title: "Access to Verified Experts", desc: "Connect with trusted agents, builders, and property managers.", icon: UserCheck },
+                 { num: "06", title: "Advanced Experience", desc: "AI search, map-based exploration, and intelligent recommendations.", icon: Maximize2 }
                ].map((item, i) => (
                  <div key={i} className="group relative pt-12 space-y-6">
                     <span className="absolute top-0 left-0 text-9xl font-black text-primary/5 transition-all group-hover:text-primary/10 group-hover:-translate-y-2 select-none">
@@ -534,7 +534,7 @@ export default function LandingPage() {
                    <Button className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] shadow-3xl shadow-primary/40">
                       Learn About Governance
                    </Button>
-                   <Button variant="outline" className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] border-white/10 text-white hover:bg-white/5">
+                   <Button variant="outline" className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] border-white/20 text-white hover:bg-white/10 bg-transparent">
                       View Demo
                    </Button>
                 </div>
