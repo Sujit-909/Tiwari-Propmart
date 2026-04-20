@@ -241,7 +241,7 @@ export default function LandingPage() {
                       <PopoverTrigger asChild>
                         <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600">
                           <MapPin className="w-3 h-3 text-primary" />
-                          {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby Intelligence'}
+                          {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby'}
                           <ChevronDown className="w-2.5 h-2.5 opacity-50" />
                         </button>
                       </PopoverTrigger>
