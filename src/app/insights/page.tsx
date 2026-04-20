@@ -40,7 +40,8 @@ import {
   CheckCircle2,
   ShieldCheck,
   Palette,
-  UserCheck
+  UserCheck,
+  Sparkles
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -52,10 +53,14 @@ const CITIES = ["Mumbai", "Delhi NCR", "Bangalore", "Pune", "Hyderabad", "Noida"
 const NEWS_CATEGORIES = ["All", "Infrastructure", "Commercial", "Residential", "Home Loan", "Technology", "Investment", "Taxation", "Construction", "Policy Change", "RERA", "Legal"];
 
 const NEWS_FEED = [
-  { id: 1, title: "Metro Line 3 Phase 1 Launch: Impact on Bandra Property Prices", summary: "The long-awaited metro connectivity is expected to drive a 15-20% surge in rental yields across Western Suburbs.", category: "Infrastructure", city: "Mumbai", date: "Oct 28, 2024", source: "Market Pulse", trending: true },
-  { id: 2, title: "RBI Keeps Repo Rate Unchanged: What it Means for Home Buyers", summary: "Steady interest rates provide a window for first-time buyers to lock in home loans before projected 2025 hikes.", category: "Policy Change", city: "National", date: "Oct 26, 2024", source: "FinTech Daily", trending: false },
-  { id: 3, title: "Data Center Boom in Navi Mumbai: Commercial Real Estate Trends", summary: "Institutional investors are pivoting towards hyperscale data centers, creating a new demand hub in Airoli.", category: "Commercial", city: "Mumbai", date: "Oct 24, 2024", source: "Asset Weekly", trending: true },
-  { id: 4, title: "Upcoming Luxury Launches in Whitefield Tech Corridor", summary: "Three major A-grade developers have announced premium residential towers in the heart of Bangalore's tech hub.", category: "Residential", city: "Bangalore", date: "Oct 22, 2024", source: "PropNavX Exclusive", trending: false },
+  { id: 1, title: "Metro Line 3 Phase 1 Launch: Impact on Bandra Property Prices", summary: "The long-awaited metro connectivity is expected to drive a 15-20% surge in rental yields across Western Suburbs.", category: "Infrastructure", city: "Mumbai", date: "Oct 28, 2024", source: "Market Pulse", trending: true, image: "https://picsum.photos/seed/news1/800/450" },
+  { id: 2, title: "RBI Keeps Repo Rate Unchanged: What it Means for Home Buyers", summary: "Steady interest rates provide a window for first-time buyers to lock in home loans before projected 2025 hikes.", category: "Policy Change", city: "National", date: "Oct 26, 2024", source: "FinTech Daily", trending: false, image: "https://picsum.photos/seed/news2/800/450" },
+  { id: 3, title: "Data Center Boom in Navi Mumbai: Commercial Real Estate Trends", summary: "Institutional investors are pivoting towards hyperscale data centers, creating a new demand hub in Airoli.", category: "Commercial", city: "Mumbai", date: "Oct 24, 2024", source: "Asset Weekly", trending: true, image: "https://picsum.photos/seed/news3/800/450" },
+  { id: 4, title: "Upcoming Luxury Launches in Whitefield Tech Corridor", summary: "Three major A-grade developers have announced premium residential towers in the heart of Bangalore's tech hub.", category: "Residential", city: "Bangalore", date: "Oct 22, 2024", source: "PropNavX Exclusive", trending: false, image: "https://picsum.photos/seed/news4/800/450" },
+  { id: 5, title: "Maharashtra Stamp Duty Rebate: A Final Quarter Boost?", summary: "State government considers temporary stamp duty reduction to clear ready-to-move inventory before the fiscal year ends.", category: "Taxation", city: "Mumbai", date: "Oct 20, 2024", source: "Legal Eagle", trending: true, image: "https://picsum.photos/seed/news5/800/450" },
+  { id: 6, title: "Jewar Airport Connectivity: Expressway Link Real Estate Surge", summary: "New expressways connecting Noida to the upcoming Jewar airport have led to a 30% spike in plot demand.", category: "Infrastructure", city: "Noida", date: "Oct 18, 2024", source: "Landmark News", trending: false, image: "https://picsum.photos/seed/news6/800/450" },
+  { id: 7, title: "RERA 2.0: Enhanced Transparency for Under-Construction Projects", summary: "Stricter monitoring of escrow accounts and mandatory quarterly progress videos proposed in the new regulatory framework.", category: "RERA", city: "National", date: "Oct 15, 2024", source: "Policy Watch", trending: false, image: "https://picsum.photos/seed/news7/800/450" },
+  { id: 8, title: "Solar-Powered Townships: The New Sustainable Standard", summary: "Eco-friendly developments in Hyderabad are seeing a 10% premium in pricing due to reduced long-term maintenance costs.", category: "Technology", city: "Hyderabad", date: "Oct 12, 2024", source: "Green Build", trending: true, image: "https://picsum.photos/seed/news8/800/450" },
 ];
 
 const GUIDES = [
@@ -244,7 +249,7 @@ export default function InsightsPage() {
            </Card>
         </section>
 
-        {/* 3. DYNAMIC NEWS FEED */}
+        {/* 3. DYNAMIC NEWS FEED (ENHANCED WITH IMAGES) */}
         <section className="space-y-8">
            <div className="flex items-center justify-between px-2">
               <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -256,10 +261,35 @@ export default function InsightsPage() {
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredNews.map((news) => (
                 <Card key={news.id} className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white overflow-hidden ring-1 ring-slate-100 flex flex-col">
+                   <div className="relative aspect-video w-full overflow-hidden">
+                      <Image 
+                        src={news.image} 
+                        fill 
+                        alt={news.title} 
+                        className="object-cover group-hover:scale-110 transition-transform duration-700" 
+                      />
+                      <div className="absolute top-4 left-4">
+                         <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none px-3 py-1 font-black text-[8px] uppercase tracking-widest shadow-xl">
+                            {news.category}
+                         </Badge>
+                      </div>
+                      {news.trending && (
+                        <div className="absolute top-4 right-4">
+                           <Badge className="bg-primary text-white border-none px-3 py-1 font-black text-[8px] uppercase tracking-widest shadow-xl animate-pulse">
+                              <Sparkles className="w-2.5 h-2.5 mr-1" /> Trending
+                           </Badge>
+                        </div>
+                      )}
+                   </div>
                    <CardHeader className="p-8 pb-4">
                       <div className="flex items-center justify-between mb-4">
-                         <Badge className="bg-slate-100 text-slate-600 border-none px-3 py-1 font-black text-[8px] uppercase tracking-widest">{news.category}</Badge>
                          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{news.date}</span>
+                         <div className="flex items-center gap-2">
+                            <div className="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-primary">
+                               <MapPin className="w-2.5 h-2.5" />
+                            </div>
+                            <span className="text-[9px] font-black uppercase text-slate-500">{news.city}</span>
+                         </div>
                       </div>
                       <CardTitle className="text-xl font-black text-slate-900 group-hover:text-primary transition-colors leading-tight min-h-[56px]">
                          {news.title}
@@ -269,16 +299,11 @@ export default function InsightsPage() {
                       <p className="text-slate-500 text-sm leading-relaxed mb-6 line-clamp-3 italic">
                          "{news.summary}"
                       </p>
-                      <div className="pt-6 border-t flex items-center justify-between">
-                         <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-primary">
-                               <MapPin className="w-3 h-3" />
-                            </div>
-                            <span className="text-[10px] font-black uppercase text-slate-400">{news.city}</span>
-                         </div>
-                         <div className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-900">
-                            Source: {news.source}
-                         </div>
+                      <div className="pt-6 border-t flex items-center justify-between text-[10px] font-black uppercase text-slate-900">
+                         <span>Source: {news.source}</span>
+                         <Button variant="ghost" size="sm" className="h-8 rounded-lg text-primary font-black uppercase text-[9px] tracking-widest gap-1 p-0">
+                           Full Report <ChevronRight className="w-3 h-3" />
+                         </Button>
                       </div>
                    </CardContent>
                 </Card>
