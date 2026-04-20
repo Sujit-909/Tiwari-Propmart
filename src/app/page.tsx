@@ -478,7 +478,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* WHY CHOOSE US - ADVANCED FEATURE GRID */}
+        {/* THE PROPNAVX ADVANTAGE - MODERN REDESIGN */}
         <section className="py-32 bg-slate-50/30 border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="text-center max-w-4xl mx-auto mb-24 space-y-6">
@@ -487,7 +487,7 @@ export default function LandingPage() {
                <p className="text-slate-500 text-2xl font-light leading-relaxed">Setting a new benchmark for the real estate experience in India.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                {[
                  { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings.", icon: ShieldCheck },
                  { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making a move.", icon: Brain },
@@ -496,18 +496,23 @@ export default function LandingPage() {
                  { num: "05", title: "Access to Verified Experts", desc: "Connect with trusted agents, builders, and property managers.", icon: UserCheck },
                  { num: "06", title: "Advanced Experience", desc: "AI search, map-based exploration, and intelligent recommendations.", icon: Maximize2 }
                ].map((item, i) => (
-                 <div key={i} className="group relative pt-12 space-y-6">
-                    <span className="absolute top-0 left-0 text-9xl font-black text-primary/5 transition-all group-hover:text-primary/10 group-hover:-translate-y-2 select-none">
+                 <Card key={i} className="group relative bg-white border-none shadow-sm rounded-[2.5rem] p-10 overflow-hidden ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                    <span className="absolute -top-4 -left-4 text-9xl font-black text-slate-500/5 group-hover:text-primary/10 transition-all duration-700 select-none">
                        {item.num}
                     </span>
-                    <div className="relative space-y-4">
-                       <div className="w-12 h-12 bg-primary/5 text-primary rounded-2xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
-                         <item.icon className="w-6 h-6" />
+                    <div className="relative z-10 space-y-6">
+                       <div className="w-16 h-16 bg-primary/5 text-primary rounded-2xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm border border-primary/10">
+                         <item.icon className="w-8 h-8" />
                        </div>
-                       <h4 className="text-2xl font-black text-slate-900 group-hover:text-primary transition-colors tracking-tight">{item.title}</h4>
-                       <p className="text-slate-500 text-lg font-medium leading-relaxed">{item.desc}</p>
+                       <div className="space-y-3">
+                         <h4 className="text-2xl font-black text-slate-900 group-hover:text-primary transition-colors tracking-tight">{item.title}</h4>
+                         <p className="text-slate-500 text-lg font-medium leading-relaxed">{item.desc}</p>
+                       </div>
+                       <div className="pt-4 flex items-center gap-2 text-[10px] font-black uppercase text-primary tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-500">
+                         Explore Feature <ArrowRight className="w-4 h-4" />
+                       </div>
                     </div>
-                 </div>
+                 </Card>
                ))}
             </div>
           </div>
