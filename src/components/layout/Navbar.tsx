@@ -49,8 +49,9 @@ export default function Navbar() {
           </span>
         </Link>
 
+        {/* Updated Navigation Menu - 11px font and Scroll-based color logic */}
         <div className={cn(
-          "hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-normal transition-colors duration-300",
+          "hidden lg:flex items-center gap-7 text-[11px] font-bold tracking-tight transition-colors duration-300",
           isScrolled ? "text-slate-900" : "text-white"
         )}>
           <Link href="/search?type=buy" className="hover:opacity-70 transition-opacity">For Buyers</Link>
@@ -58,7 +59,7 @@ export default function Navbar() {
           
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:opacity-70 transition-opacity outline-none">
-              For Sellers <ChevronDown className="w-4 h-4 opacity-50" />
+              For Sellers <ChevronDown className="w-3 h-3 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48 p-2 rounded-2xl shadow-2xl border-none">
               <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
