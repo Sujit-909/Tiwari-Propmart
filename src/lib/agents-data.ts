@@ -58,6 +58,7 @@ export interface Expert {
     role: 'Lead Handling' | 'Negotiation' | 'Closure';
     status: 'Closed' | 'In Progress';
     outcome: 'Sold' | 'Dropped' | 'Pending';
+    year: string;
   }[];
   feedback: { user: string; rating: number; comment: string; sentiment: 'Positive' | 'Neutral' | 'Negative'; date: string }[];
   governance: {
@@ -114,9 +115,11 @@ export const AGENTS: Expert[] = [
       { id: "P-102", title: "Lodha Park - World One", status: "In Progress", type: "Sale", price: "₹ 8.2 Cr", location: "Worli", image: "https://picsum.photos/seed/prop2/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-882", title: "Piramal Aranya Unit A", location: "Byculla", image: "https://picsum.photos/seed/si1/400/300", role: "Negotiation", status: "Closed", outcome: "Sold" },
-      { propertyId: "P-885", title: "Indiabulls Blu - Sea View", location: "Worli", image: "https://picsum.photos/seed/si2/400/300", role: "Closure", status: "Closed", outcome: "Sold" },
-      { propertyId: "P-912", title: "Godrej Urban Park", location: "Chandivali", image: "https://picsum.photos/seed/si3/400/300", role: "Lead Handling", status: "In Progress", outcome: "Pending" }
+      { propertyId: "P-882", title: "Piramal Aranya Unit A", location: "Byculla", image: "https://picsum.photos/seed/si1/400/300", role: "Negotiation", status: "Closed", outcome: "Sold", year: "2024" },
+      { propertyId: "P-885", title: "Indiabulls Blu - Sea View", location: "Worli", image: "https://picsum.photos/seed/si2/400/300", role: "Closure", status: "Closed", outcome: "Sold", year: "2024" },
+      { propertyId: "P-912", title: "Godrej Urban Park", location: "Chandivali", image: "https://picsum.photos/seed/si3/400/300", role: "Lead Handling", status: "In Progress", outcome: "Pending", year: "2024" },
+      { propertyId: "P-915", title: "Lodha Belmondo Villa", location: "Pune", image: "https://picsum.photos/seed/si4/400/300", role: "Negotiation", status: "Closed", outcome: "Sold", year: "2023" },
+      { propertyId: "P-918", title: "Kalpataru Radiance", location: "Goregaon", image: "https://picsum.photos/seed/si5/400/300", role: "Closure", status: "Closed", outcome: "Sold", year: "2023" }
     ],
     feedback: [
       { user: "Ananya S.", rating: 5, comment: "Extremely professional. Saved us 2 Cr.", sentiment: "Positive", date: "Oct 12, 2024" },
@@ -169,7 +172,8 @@ export const AGENTS: Expert[] = [
       { id: "P-201", title: "Skyline Cyber City", status: "In Progress", type: "Sale", price: "₹ 1.2 Cr", location: "Noida Sector 62", image: "https://picsum.photos/seed/prop3/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-771", title: "Grand Heritage Sector 1", location: "Greater Noida", image: "https://picsum.photos/seed/si4/400/300", role: "Closure", status: "Closed", outcome: "Sold" }
+      { propertyId: "P-771", title: "Grand Heritage Sector 1", location: "Greater Noida", image: "https://picsum.photos/seed/si4/400/300", role: "Closure", status: "Closed", outcome: "Sold", year: "2024" },
+      { propertyId: "P-775", title: "Skyline Plaza", location: "Noida West", image: "https://picsum.photos/seed/si6/400/300", role: "Negotiation", status: "Closed", outcome: "Sold", year: "2023" }
     ],
     feedback: [
       { user: "Rahul K.", rating: 4, comment: "Great projects, delay in possession.", sentiment: "Neutral", date: "Nov 05, 2024" },
@@ -219,7 +223,7 @@ export const AGENTS: Expert[] = [
       { id: "P-301", title: "Prestige Ferns Residency", status: "Active", type: "Lease", price: "₹ 45 K", location: "HSR Layout", image: "https://picsum.photos/seed/prop4/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-661", title: "Sobha Dream Acres", location: "Panathur", image: "https://picsum.photos/seed/si5/400/300", role: "Lead Handling", status: "Closed", outcome: "Sold" }
+      { propertyId: "P-661", title: "Sobha Dream Acres", location: "Panathur", image: "https://picsum.photos/seed/si5/400/300", role: "Lead Handling", status: "Closed", outcome: "Sold", year: "2024" }
     ],
     feedback: [
       { user: "Sunil V.", rating: 4, comment: "Efficient collection service.", sentiment: "Positive", date: "Dec 02, 2024" },
@@ -227,54 +231,5 @@ export const AGENTS: Expert[] = [
       { user: "John D.", rating: 3, comment: "Slow in finding new tenants sometimes.", sentiment: "Neutral", date: "Oct 10, 2024" }
     ],
     governance: { escalations: 1, resolutionRate: "100%", avgResponseTime: "4 Hours", status: "Clean" }
-  },
-  {
-    id: "E-4424",
-    name: "Vikram Singhania",
-    type: "agent",
-    role: "Commercial Specialist",
-    experience: "15+ Years",
-    location: "Delhi",
-    pin: "110001",
-    image: "https://picsum.photos/seed/agent4/400/400",
-    rating: 4.7,
-    verified: true,
-    deals: 85,
-    customersHandled: 620,
-    specialties: ["Commercial Leasing", "Office Space"],
-    aiInsight: "Leading expert for Grade-A office space acquisitions.",
-    performance: {
-      sales12M: 42,
-      avgPrice: "₹ 12 Cr",
-      totalValue: "₹ 500 Cr",
-      successRate: 95,
-      timelineEfficiency: "90 Days"
-    },
-    criteriaRatings: {
-      knowledge: 99,
-      communication: 88,
-      negotiation: 98,
-      responsiveness: 85
-    },
-    bio: "Specialist in Grade-A office spaces in Delhi NCR with a focus on institutional investors.",
-    email: "vikram@propnavx.com",
-    languages: ["English", "Hindi"],
-    escalated: false,
-    stats: { casesHandled: 300, dealsClosed: 210, activeAssignments: 15, successRate: 96 },
-    achievements: ["Top Lease Closer 2023", "Institutional Partner Axis Bank"],
-    cases: [
-      { type: "Commercial", count: 280, success: "97%" }
-    ],
-    currentProperties: [
-      { id: "P-401", title: "Cyber Hub Wing A", status: "Active", type: "Sale", price: "₹ 25 Cr", location: "Gurgaon", image: "https://picsum.photos/seed/prop5/400/300" }
-    ],
-    salesInvolvement: [
-      { propertyId: "P-551", title: "One Horizon Center Unit", location: "Golf Course Road", image: "https://picsum.photos/seed/si6/400/300", role: "Negotiation", status: "Closed", outcome: "Sold" }
-    ],
-    feedback: [
-      { user: "Priya M.", rating: 5, comment: "Deep market knowledge.", sentiment: "Positive", date: "Jan 10, 2024" },
-      { user: "Institutional Inv.", rating: 5, comment: "The go-to person for Delhi commercial hubs.", sentiment: "Positive", date: "Dec 15, 2023" }
-    ],
-    governance: { escalations: 0, resolutionRate: "100%", avgResponseTime: "Under 1 Hour", status: "Excellent" }
   }
 ];

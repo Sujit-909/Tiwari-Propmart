@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, use, useMemo } from 'react';
@@ -65,12 +66,27 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
   const [isConsultOpen, setIsConsultOpen] = useState(false);
   const [isContactMasked, setIsContactMasked] = useState(true);
   const [ratingFilter, setRatingFilter] = useState<number | 'all'>('all');
+  
+  // Year Filter for Sales Lifecycle
+  const availableYears = useMemo(() => {
+    if (!expert) return [];
+    const years = expert.salesInvolvement.map(si => si.year);
+    return Array.from(new Set(years)).sort((a, b) => Number(b) - Number(a));
+  }, [expert]);
+
+  const [selectedYear, setSelectedYear] = useState<string>(availableYears[0] || '');
 
   const filteredFeedback = useMemo(() => {
     if (!expert) return [];
     if (ratingFilter === 'all') return expert.feedback;
     return expert.feedback.filter(f => f.rating === ratingFilter);
   }, [expert, ratingFilter]);
+
+  const filteredLifecycle = useMemo(() => {
+    if (!expert) return [];
+    if (!selectedYear) return expert.salesInvolvement;
+    return expert.salesInvolvement.filter(si => si.year === selectedYear);
+  }, [expert, selectedYear]);
 
   if (!expert) {
     return (
@@ -272,8 +288,27 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                     </TabsContent>
 
                     <TabsContent value="lifecycle" className="space-y-6">
+                       {/* Year Filter for Lifecycle */}
+                       <div className="flex items-center justify-between gap-4 mb-8 bg-slate-50 p-2 rounded-2xl border">
+                          <span className="text-[10px] font-black text-slate-400 uppercase ml-4">Year:</span>
+                          <div className="flex gap-2">
+                             {availableYears.map(year => (
+                               <button 
+                                 key={year}
+                                 onClick={() => setSelectedYear(year)}
+                                 className={cn(
+                                   "h-8 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
+                                   selectedYear === year ? "bg-slate-900 text-white shadow-lg" : "text-slate-500 hover:bg-white"
+                                 )}
+                               >
+                                  {year}
+                               </button>
+                             ))}
+                          </div>
+                       </div>
+
                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          {expert.salesInvolvement.map((si, i) => (
+                          {filteredLifecycle.length > 0 ? filteredLifecycle.map((si, i) => (
                             <Card key={i} className="overflow-hidden border-none shadow-md rounded-2xl bg-white group hover:shadow-xl transition-all">
                                <div className="relative aspect-video w-full">
                                   <Image src={si.image} fill alt={si.title} className="object-cover group-hover:scale-105 transition-transform" />
@@ -282,6 +317,9 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                                        "border-none font-black text-[8px] uppercase px-3 py-1 shadow-lg",
                                        si.outcome === 'Sold' ? "bg-emerald-600 text-white" : "bg-primary text-white"
                                      )}>{si.outcome}</Badge>
+                                  </div>
+                                  <div className="absolute bottom-3 left-3">
+                                     <Badge className="bg-black/60 text-white backdrop-blur-md border-none font-black text-[8px] uppercase px-3 py-1">{si.year}</Badge>
                                   </div>
                                </div>
                                <div className="p-5 space-y-3">
@@ -300,7 +338,12 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                                   </div>
                                </div>
                             </Card>
-                          ))}
+                          )) : (
+                            <div className="col-span-full py-20 text-center border-2 border-dashed rounded-[2.5rem] bg-slate-50/50">
+                               <Search className="w-10 h-10 text-slate-300 mx-auto mb-4" />
+                               <p className="text-xs font-black text-slate-400 uppercase tracking-widest">No involvements found for year {selectedYear}.</p>
+                            </div>
+                          )}
                        </div>
                     </TabsContent>
                  </Tabs>
