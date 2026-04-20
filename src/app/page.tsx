@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -229,7 +228,7 @@ export default function LandingPage() {
 
                   {/* Find Results Button */}
                   <Button className="h-11 w-full lg:w-auto px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(77,182,172,0.2)] transition-transform hover:scale-[1.02] shrink-0">
-                    <Search className="w-4 h-4" /> Search Verified Homes
+                    <Search className="w-4 h-4" /> Search
                   </Button>
                 </div>
 
@@ -362,7 +361,7 @@ export default function LandingPage() {
                           <div className="mt-1.5 flex-shrink-0 w-8 h-8 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shadow-sm">
                             <CheckCircle2 className="w-5 h-5" />
                           </div>
-                          <span className="text-xl font-medium text-slate-700 leading-tight group-hover:text-primary transition-colors">{item}</span>
+                          <span className="text-xl font-medium text-slate-700 font-light leading-tight group-hover:text-primary transition-colors">{item}</span>
                        </div>
                      ))}
                    </div>
