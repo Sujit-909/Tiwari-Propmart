@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -123,7 +124,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                    <Link href="/post" className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-widest text-primary hover:underline">
                      <Plus className="w-2.5 h-2.5" /> Free Property Post
                    </Link>
-                   <Link href="/services" className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-colors">
+                   <Link href="/plans" className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-colors">
                      <Sparkles className="w-2.5 h-2.5 text-accent" /> Service Plan
                    </Link>
                 </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -75,7 +76,6 @@ import Image from 'next/image';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
-import ServicePlansDialog from '@/components/services/ServicePlansDialog';
 import { toast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -105,7 +105,6 @@ export default function LandingPage() {
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isPlansOpen, setIsPlansOpen] = useState(false);
 
   // Office Action States
   const [isContactOptionsOpen, setIsContactOptionsOpen] = useState(false);
@@ -183,12 +182,12 @@ export default function LandingPage() {
                     <Link href="/post" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors border-r pr-4 border-slate-100">
                       <Plus className="w-3.5 h-3.5" /> Free Property Post
                     </Link>
-                    <button 
-                      onClick={() => setIsPlansOpen(true)}
+                    <Link 
+                      href="/plans"
                       className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-accent" /> Service Plan
-                    </button>
+                    </Link>
                   </div>
                 </div>
 
@@ -485,7 +484,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* OFFICE PRESENCE SECTION (REDESIGNED COMPACT) */}
+        {/* OFFICE PRESENCE SECTION */}
         <section className="py-24 bg-white border-t border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -621,7 +620,6 @@ export default function LandingPage() {
         <Dialog open={isScheduleVisitOpen} onOpenChange={setIsScheduleVisitOpen}>
           <DialogContent className="max-w-4xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
              <div className="bg-slate-900 p-10 text-white relative">
-                {/* PROMINENT CLOSE BUTTON */}
                 <button 
                   onClick={() => setIsScheduleVisitOpen(false)}
                   className="absolute right-8 top-8 w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white shadow-xl z-50 group"
@@ -708,9 +706,6 @@ export default function LandingPage() {
              </form>
           </DialogContent>
         </Dialog>
-
-        {/* 3. Service Plans Dialog */}
-        <ServicePlansDialog isOpen={isPlansOpen} onOpenChange={setIsPlansOpen} />
 
         {/* FOOTER */}
         <footer className="bg-[#020817] text-white py-32 border-t border-white/5">
