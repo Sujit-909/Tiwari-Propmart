@@ -155,12 +155,12 @@ export default function LandingPage() {
                             "flex items-center gap-2 h-9 px-4 rounded-full font-black text-[9px] uppercase tracking-widest transition-all border border-transparent shrink-0",
                             "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-md",
                             "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50",
-                            tab.special && "ring-1 ring-[#FFC107]/50"
+                            tab.special && "ring-1 ring-primary/50"
                           )}
                         >
                           <tab.icon className="w-3 h-3" />
                           {tab.label}
-                          {tab.special && <Badge className="ml-1.5 h-3.5 px-1 bg-[#FFC107] text-slate-900 text-[6px] font-black border-none uppercase">Special</Badge>}
+                          {tab.special && <Badge className="ml-1.5 h-3.5 px-1 bg-primary text-white text-[6px] font-black border-none uppercase">Special</Badge>}
                         </TabsTrigger>
                       ))}
                     </TabsList>
@@ -172,19 +172,19 @@ export default function LandingPage() {
                   
                   {/* Location Area */}
                   <div className="flex-1 w-full space-y-1">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-900 bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
-                      <MapPin className="w-2.5 h-2.5 text-[#FFC107]" /> Property Location
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 w-fit px-2 py-0.5 rounded">
+                      <MapPin className="w-2.5 h-2.5 text-primary" /> Property Location
                     </Label>
                     <div className="relative group">
                       <Input 
                         placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#FFC107]/10 transition-all shadow-inner pr-20" 
+                        className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
+                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all">
                            <Mic className="w-3 h-3" />
                         </button>
-                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
+                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all">
                            <Target className="w-3 h-3" />
                         </button>
                       </div>
@@ -213,7 +213,7 @@ export default function LandingPage() {
                   <div className="w-full lg:w-52 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
-                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-[#FFC107]/10 rounded border border-[#FFC107]/20">Max ₹{budget[0]} L</span>
+                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">Max ₹{budget[0]} L</span>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
                       <Slider 
@@ -228,8 +228,8 @@ export default function LandingPage() {
                   </div>
 
                   {/* Find Results Button */}
-                  <Button className="h-11 w-full lg:w-auto px-8 rounded-xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(255,193,7,0.2)] transition-transform hover:scale-[1.02] shrink-0">
-                    <Search className="w-4 h-4" /> Find Results
+                  <Button className="h-11 w-full lg:w-auto px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(77,182,172,0.2)] transition-transform hover:scale-[1.02] shrink-0">
+                    <Search className="w-4 h-4" /> Search Verified Homes
                   </Button>
                 </div>
 
@@ -239,8 +239,8 @@ export default function LandingPage() {
                     {/* Nearby Intelligence Popover */}
                     <Popover>
                       <PopoverTrigger asChild>
-                        <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-[#FFC107] transition-all text-slate-600">
-                          <MapPin className="w-3 h-3 text-[#FFC107]" />
+                        <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600">
+                          <MapPin className="w-3 h-3 text-primary" />
                           {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby Intelligence'}
                           <ChevronDown className="w-2.5 h-2.5 opacity-50" />
                         </button>
@@ -269,11 +269,11 @@ export default function LandingPage() {
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)}
                       className={cn(
                         "flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
-                        isVerifiedOnly ? "bg-[#FFC107]/10 border-[#FFC107] text-slate-900" : "bg-slate-50 border-slate-100 text-slate-400"
+                        isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900" : "bg-slate-50 border-slate-100 text-slate-400"
                       )}
                     >
-                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-[#FFC107] bg-[#FFC107]" : "border-slate-300")}>
-                        {isVerifiedOnly && <Check className="w-2 h-2 text-slate-900" />}
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>
+                        {isVerifiedOnly && <Check className="w-2 h-2 text-white" />}
                       </div>
                       <ShieldCheck className="w-3.5 h-3.5" /> Legally Verified Only
                     </button>
@@ -293,7 +293,7 @@ export default function LandingPage() {
                   </div>
 
                   <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
-                    <span className="text-[#FFC107] font-black uppercase mr-1.5">Tip:</span> 
+                    <span className="text-primary font-black uppercase mr-1.5">Tip:</span> 
                     Filter by "Infrastructure" to see projects near Expressways.
                   </p>
                 </div>
