@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -50,7 +49,8 @@ import {
   Brain,
   ArrowRight,
   Download,
-  Table as TableIcon
+  Table as TableIcon,
+  Loader2
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -280,11 +280,26 @@ export default function InsightsPage() {
   
   // Detailed Analysis State
   const [detailedLocality, setDetailedLocality] = useState<typeof LOCALITY_DATA[0] | null>(null);
+  const [isChartReady, setIsChartReady] = useState(false);
   const [comparisonActive, setComparisonActive] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Handle chart rendering delay for modal animations
+  useEffect(() => {
+    if (detailedLocality) {
+      // Delay chart rendering to ensure modal container has dimensions
+      const timer = setTimeout(() => {
+        setIsChartReady(true);
+      }, 400);
+      return () => {
+        clearTimeout(timer);
+        setIsChartReady(false);
+      };
+    }
+  }, [detailedLocality]);
 
   const filteredNews = useMemo(() => {
     return NEWS_FEED.filter(item => {
@@ -468,8 +483,9 @@ export default function InsightsPage() {
                           "group relative overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2rem] bg-white ring-1 ring-slate-100 flex flex-col",
                           compareList.includes(loc.id) ? "ring-2 ring-primary bg-primary/5" : ""
                         )}
+                        onClick={() => setDetailedLocality(loc)}
                       >
-                         <div className="p-6 space-y-4">
+                         <div className="p-6 space-y-4 cursor-pointer">
                             <div className="flex justify-between items-start">
                                <div className="space-y-0.5">
                                   <div className="flex items-center gap-2 mb-1">
@@ -481,7 +497,7 @@ export default function InsightsPage() {
                                   </p>
                                </div>
                                <button 
-                                 onClick={() => toggleCompare(loc.id)}
+                                 onClick={(e) => { e.stopPropagation(); toggleCompare(loc.id); }}
                                  className={cn(
                                    "w-8 h-8 rounded-xl flex items-center justify-center border-2 transition-all",
                                    compareList.includes(loc.id) ? "bg-primary border-primary text-white" : "border-slate-100 text-slate-300 hover:border-primary/20"
@@ -498,19 +514,13 @@ export default function InsightsPage() {
                                      <ArrowUpRight className="w-4 h-4" /> {loc.growth}% <span className="text-[10px] text-slate-400 uppercase font-black tracking-widest">(5Y)</span>
                                   </div>
                                </div>
-                               <button 
-                                 onClick={() => setDetailedLocality(loc)}
-                                 className="w-24 h-12 hover:opacity-80 transition-opacity relative group/graph"
-                               >
+                               <div className="w-24 h-12 relative group/graph">
                                   <ResponsiveContainer width="100%" height="100%">
                                      <AreaChart data={loc.trend.slice(-4)}>
                                         <Area type="monotone" dataKey="price" stroke="#2563eb" fill="#2563eb33" strokeWidth={2} />
                                      </AreaChart>
                                   </ResponsiveContainer>
-                                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/graph:opacity-100 bg-white/40 backdrop-blur-[2px] transition-all rounded-lg">
-                                     <Maximize2 className="w-4 h-4 text-primary" />
-                                  </div>
-                               </button>
+                               </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-50">
@@ -762,7 +772,7 @@ export default function InsightsPage() {
                                  </div>
                               </div>
                               <button 
-                                onClick={() => toggleCompare(id)}
+                                onClick={(e) => { e.stopPropagation(); toggleCompare(id); }}
                                 className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center shadow-lg"
                               >
                                  <X className="w-3 h-3" />
@@ -787,7 +797,7 @@ export default function InsightsPage() {
       )}
 
       {/* DETAILED ANALYSIS DIALOG */}
-      <Dialog open={!!detailedLocality} onOpenChange={() => {setDetailedLocality(null); setComparisonActive(false);}}>
+      <Dialog open={!!detailedLocality} onOpenChange={() => {setDetailedLocality(null); setComparisonActive(false); setIsChartReady(false);}}>
         <DialogContent className="max-w-6xl w-full rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-white max-h-[95vh] flex flex-col">
            {detailedLocality && (
              <>
@@ -844,64 +854,71 @@ export default function InsightsPage() {
                         </div>
                      </div>
 
-                     <div className="min-h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8">
-                        <ResponsiveContainer width="100%" height="100%">
-                           <AreaChart data={detailedLocality.trend}>
-                              <defs>
-                                 <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
-                                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
-                                 </linearGradient>
-                                 {comparisonActive && (
-                                   <linearGradient id="colorPriceCompare" x1="0" y1="0" x2="0" y2="1">
-                                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
-                                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                     <div className="min-h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8 flex items-center justify-center">
+                        {isChartReady ? (
+                          <ResponsiveContainer width="100%" height="100%">
+                             <AreaChart data={detailedLocality.trend}>
+                                <defs>
+                                   <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
+                                      <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
+                                      <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
                                    </linearGradient>
-                                 )}
-                              </defs>
-                              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                              <XAxis 
-                                dataKey="year" 
-                                axisLine={false} 
-                                tickLine={false} 
-                                tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
-                                dy={10}
-                              />
-                              <YAxis 
-                                axisLine={false} 
-                                tickLine={false} 
-                                tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
-                                tickFormatter={(v) => `₹${v/1000}K`}
-                              />
-                              <RechartsTooltip 
-                                contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', padding: '16px'}}
-                                itemStyle={{fontSize: '12px', fontWeight: '900'}}
-                                labelStyle={{fontSize: '10px', fontWeight: '900', color: '#94a3b8', marginBottom: '4px', textTransform: 'uppercase'}}
-                              />
-                              <Area 
-                                type="monotone" 
-                                name={detailedLocality.name}
-                                dataKey="price" 
-                                stroke="#2563eb" 
-                                strokeWidth={4}
-                                fillOpacity={1} 
-                                fill="url(#colorPrice)" 
-                                animationDuration={1500}
-                              />
-                              {comparisonActive && (
-                                 <Area 
-                                   type="monotone" 
-                                   name="Benchmark Average"
-                                   dataKey="growth" 
-                                   stroke="#10b981" 
-                                   strokeWidth={4}
-                                   fillOpacity={1} 
-                                   fill="url(#colorPriceCompare)" 
-                                 />
-                              )}
-                              <Legend verticalAlign="top" height={36} align="right" iconType="circle" />
-                           </AreaChart>
-                        </ResponsiveContainer>
+                                   {comparisonActive && (
+                                     <linearGradient id="colorPriceCompare" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                                        <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                                     </linearGradient>
+                                   )}
+                                </defs>
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                                <XAxis 
+                                  dataKey="year" 
+                                  axisLine={false} 
+                                  tickLine={false} 
+                                  tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
+                                  dy={10}
+                                />
+                                <YAxis 
+                                  axisLine={false} 
+                                  tickLine={false} 
+                                  tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
+                                  tickFormatter={(v) => `₹${v/1000}K`}
+                                />
+                                <RechartsTooltip 
+                                  contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', padding: '16px'}}
+                                  itemStyle={{fontSize: '12px', fontWeight: '900'}}
+                                  labelStyle={{fontSize: '10px', fontWeight: '900', color: '#94a3b8', marginBottom: '4px', textTransform: 'uppercase'}}
+                                />
+                                <Area 
+                                  type="monotone" 
+                                  name={detailedLocality.name}
+                                  dataKey="price" 
+                                  stroke="#2563eb" 
+                                  strokeWidth={4}
+                                  fillOpacity={1} 
+                                  fill="url(#colorPrice)" 
+                                  animationDuration={1500}
+                                />
+                                {comparisonActive && (
+                                   <Area 
+                                     type="monotone" 
+                                     name="Benchmark Average"
+                                     dataKey="growth" 
+                                     stroke="#10b981" 
+                                     strokeWidth={4}
+                                     fillOpacity={1} 
+                                     fill="url(#colorPriceCompare)" 
+                                   />
+                                )}
+                                <Legend verticalAlign="top" height={36} align="right" iconType="circle" />
+                             </AreaChart>
+                          </ResponsiveContainer>
+                        ) : (
+                          <div className="flex flex-col items-center gap-4">
+                             <Loader2 className="w-10 h-10 animate-spin text-primary/20" />
+                             <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Constructing Analytics...</p>
+                          </div>
+                        )}
                      </div>
                   </div>
 
