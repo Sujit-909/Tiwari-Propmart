@@ -59,57 +59,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
-import PropertyCardLight from '@/components/property/PropertyCardLight';
 import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
-
-const LIGHTWEIGHT_PROPERTIES: any[] = [
-  {
-    id: "PV10241",
-    name: "Oberoi Sky City",
-    locality: "Borivali East",
-    city: "Mumbai",
-    postedBy: "Builder",
-    postedTime: "2 hours ago",
-    price: "4.2 Cr",
-    type: "3 BHK",
-    roi: "8.5%",
-    risk: "Low",
-    developer: "Oberoi Realty",
-    demand: "High",
-    verified: true
-  },
-  {
-    id: "PV10242",
-    name: "Lodha Park",
-    locality: "Worli",
-    city: "Mumbai",
-    postedBy: "Agent",
-    postedTime: "5 hours ago",
-    price: "8.5 Cr",
-    type: "4 BHK",
-    roi: "7.2%",
-    risk: "Low",
-    developer: "Lodha Group",
-    demand: "Trending",
-    verified: true
-  },
-  {
-    id: "PV10243",
-    name: "Piramal Aranya",
-    locality: "Byculla",
-    city: "Mumbai",
-    postedBy: "Owner",
-    postedTime: "1 day ago",
-    price: "5.8 Cr",
-    type: "3 BHK",
-    roi: "9.1%",
-    risk: "Medium",
-    developer: "Piramal Realty",
-    demand: "New",
-    verified: true
-  }
-];
 
 const SEARCH_TABS = [
   { id: 'buy', label: 'Buy', icon: Banknote },
@@ -383,36 +334,6 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* DISCOVERY HUB */}
-        <section className="py-24 bg-white border-b border-slate-100">
-          <div className="container px-4 max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
-              <div className="space-y-3">
-                <Badge variant="outline" className="py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-[0.2em] text-[9px]">
-                  Match Intelligence Hub
-                </Badge>
-                <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-none">
-                  Curated <span className="text-primary">Discoveries</span>
-                </h3>
-                <p className="text-slate-500 font-medium max-w-lg text-lg leading-relaxed">
-                  High-performance metadata units optimized for instant cross-comparative analysis.
-                </p>
-              </div>
-              <Link href="/search">
-                <Button className="rounded-2xl h-14 px-10 font-black uppercase text-[11px] tracking-[0.2em] gap-3 shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-transform">
-                   Explore Full Marketplace <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {LIGHTWEIGHT_PROPERTIES.map((prop) => (
-                <PropertyCardLight key={prop.id} property={prop} />
-              ))}
             </div>
           </div>
         </section>
