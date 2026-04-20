@@ -34,7 +34,9 @@ import {
   X,
   ChevronLeft,
   Heart,
-  Plus
+  Plus,
+  MessageSquareText,
+  Bot
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
