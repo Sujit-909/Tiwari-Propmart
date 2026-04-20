@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -280,22 +281,25 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* STATS STRIP SECTION */}
-        <section className="py-12 bg-white">
+        {/* SCALE METRICS SECTION */}
+        <section className="py-16 bg-white overflow-hidden">
           <div className="container px-4 max-w-7xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
               {[
-                { val: "35L+", label: "Verified Listings", icon: ShieldCheck },
-                { val: "850+", label: "Cities Covered", icon: Globe },
-                { val: "2.1Cr+", label: "Trusted Users", icon: Users },
-                { val: "100%", label: "Transparency", icon: CheckCircle2 }
+                { val: "35L+", label: "Verified Listings", icon: ShieldCheck, sub: "Updated real-time" },
+                { val: "850+", label: "Cities Covered", icon: Globe, sub: "Pan-India presence" },
+                { val: "2.1Cr+", label: "Trusted Users", icon: Users, sub: "Active monthly visits" },
+                { val: "100%", label: "Transparency", icon: CheckCircle2, sub: "Legally vetted units" }
               ].map((stat, i) => (
-                <div key={i} className="flex flex-col items-center text-center space-y-2 group">
-                   <div className="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                      <stat.icon className="w-6 h-6" />
+                <div key={i} className="flex flex-col items-center text-center space-y-3 group">
+                   <div className="w-14 h-14 rounded-2xl bg-primary/5 text-primary flex items-center justify-center mb-2 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm">
+                      <stat.icon className="w-7 h-7" />
                    </div>
-                   <div className="text-3xl font-black text-slate-900 tracking-tighter">{stat.val}</div>
-                   <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{stat.label}</div>
+                   <div>
+                     <div className="text-4xl font-black text-slate-900 tracking-tighter leading-none">{stat.val}</div>
+                     <div className="text-xs font-black uppercase text-slate-500 tracking-widest mt-2">{stat.label}</div>
+                     <p className="text-[10px] font-bold text-slate-400 uppercase mt-1 tracking-tighter">{stat.sub}</p>
+                   </div>
                 </div>
               ))}
             </div>
@@ -303,26 +307,28 @@ export default function LandingPage() {
         </section>
 
         {/* DISCOVERY HUB */}
-        <section className="py-20 bg-slate-50/50">
+        <section className="py-24 bg-slate-50/50 border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-              <div className="space-y-2">
-                <Badge variant="outline" className="py-1 px-4 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[9px]">
-                  Metadata Discovery Architecture
+            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+              <div className="space-y-3">
+                <Badge variant="outline" className="py-1.5 px-6 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-[0.2em] text-[9px]">
+                  Match Intelligence Hub
                 </Badge>
-                <h3 className="text-3xl font-black font-headline text-slate-900 tracking-tight leading-none">
-                  Recommended <span className="text-primary">Discoveries</span>
+                <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-none">
+                  Curated <span className="text-primary">Discoveries</span>
                 </h3>
-                <p className="text-muted-foreground font-medium max-w-lg text-base">Lightweight, insight-first property units optimized for high speed discovery.</p>
+                <p className="text-slate-500 font-medium max-w-lg text-lg leading-relaxed">
+                  High-performance metadata units optimized for instant cross-comparative analysis.
+                </p>
               </div>
               <Link href="/search">
-                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12 px-6 text-xs shadow-sm">
-                   Explore Full Lifecycle <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <Button className="rounded-2xl h-14 px-10 font-black uppercase text-[11px] tracking-[0.2em] gap-3 shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-transform">
+                   Explore Full Marketplace <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {LIGHTWEIGHT_PROPERTIES.map((prop) => (
                 <PropertyCardLight key={prop.id} property={prop} />
               ))}
@@ -330,127 +336,173 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* VISION & MISSION SECTION */}
-        <section className="py-24 bg-white overflow-hidden relative">
+        {/* VISION & MISSION HUB */}
+        <section className="py-32 bg-white relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full -mr-48 -mt-48 blur-[120px]" />
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-              <div className="space-y-10">
-                <div className="space-y-4">
-                  <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.2em] text-[10px] px-4 py-1.5">Our Vision 🌟</Badge>
-                  <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 leading-[1.1] tracking-tight">
-                    Redefining real estate through <span className="text-primary">trust and intelligence.</span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+              <div className="space-y-12">
+                <div className="space-y-6">
+                  <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg">Our Purpose 🌟</Badge>
+                  <h2 className="text-5xl md:text-7xl font-black font-headline text-slate-900 leading-[1.05] tracking-tighter">
+                    Redefining <span className="text-primary">Trust</span> through Intelligence.
                   </h2>
-                  <p className="text-xl text-slate-500 leading-relaxed font-light italic">
-                    "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
+                  <p className="text-2xl text-slate-500 leading-relaxed font-light italic max-w-xl border-l-4 border-primary pl-8 py-2">
+                    "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed and secure."
                   </p>
                 </div>
                 
-                <div className="p-10 bg-slate-900 text-white rounded-[3rem] shadow-2xl relative group">
-                  <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-700">
-                    <Target className="w-40 h-40" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                  <div className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col items-center text-center space-y-4">
+                    <Target className="w-10 h-10 text-primary" />
+                    <h5 className="font-black text-lg uppercase tracking-tight text-slate-900">User Centric</h5>
+                    <p className="text-xs text-slate-500 font-medium">Decisions driven by your lifestyle needs.</p>
                   </div>
-                  <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
-                    <Award className="w-8 h-8 text-primary" /> Our Mission 🎯
-                  </h3>
-                  <div className="space-y-6">
-                    {[
-                      "Eliminate fake listings with a fully verified marketplace",
-                      "Empower users with AI-driven, data-backed decisions",
-                      "Simplify the property journey from search to closure",
-                      "Integrate professionals on a single unified platform",
-                      "Deliver a secure, technology-first experience"
-                    ].map((item, i) => (
-                      <div key={i} className="flex gap-4 items-start">
-                        <div className="mt-1.5 w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                          <Check className="w-3 h-3" />
-                        </div>
-                        <p className="text-lg text-slate-300 font-light">{item}</p>
-                      </div>
-                    ))}
+                  <div className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col items-center text-center space-y-4">
+                    <ShieldCheck className="w-10 h-10 text-primary" />
+                    <h5 className="font-black text-lg uppercase tracking-tight text-slate-900">100% Vetted</h5>
+                    <p className="text-xs text-slate-500 font-medium">Zero tolerance for fraudulent data.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-12">
-                <div className="space-y-2">
-                  <h3 className="text-xs font-black uppercase tracking-[0.3em] text-primary">Why Choose PropNavX</h3>
-                  <h4 className="text-3xl font-black font-headline text-slate-900">Our Key Differentiators</h4>
-                  <p className="text-slate-500 font-medium">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  {[
-                    { 
-                      t: "Intelligence First", 
-                      d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
-                      i: Brain,
-                      points: ["Smart behavior-based picks", "Predictive price trends"]
-                    },
-                    { 
-                      t: "Trust & Transparency", 
-                      d: "Verified listings and sellers with advanced document validation and risk scoring.", 
-                      i: ShieldCheck,
-                      points: ["Fraud identification", "Document validation"]
-                    },
-                    { 
-                      t: "Data Decisions", 
-                      d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
-                      i: LineChart,
-                      points: ["Historical property data", "Investment analytics"]
-                    },
-                    { 
-                      t: "Complete Ecosystem", 
-                      d: "Agents, builders, and service providers all integrated into one secure platform.", 
-                      i: Layers,
-                      points: ["Immersive virtual tours", "End-to-end journey"]
-                    }
-                  ].map((item, i) => (
-                    <div key={i} className="space-y-4 p-6 rounded-3xl border border-slate-100 hover:shadow-xl transition-all duration-300 bg-white">
-                      <div className="w-10 h-10 rounded-xl bg-primary/5 text-primary flex items-center justify-center">
-                        <item.i className="w-5 h-5" />
-                      </div>
-                      <h5 className="text-lg font-black text-slate-900">{item.t}</h5>
-                      <p className="text-xs text-slate-500 leading-relaxed font-medium">{item.d}</p>
-                      <div className="pt-2 space-y-1.5">
-                         {item.points.map((p, idx) => (
-                           <div key={idx} className="flex items-center gap-2 text-[10px] font-bold text-slate-700 uppercase tracking-tighter">
-                             <div className="w-1 h-1 rounded-full bg-primary" /> {p}
-                           </div>
-                         ))}
-                      </div>
+              <div className="relative">
+                <div className="p-12 bg-slate-900 text-white rounded-[4rem] shadow-3xl relative overflow-hidden group border border-white/10">
+                  <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-1000">
+                    <Award className="w-64 h-64 text-primary" />
+                  </div>
+                  <div className="relative z-10 space-y-12">
+                    <div className="space-y-2">
+                       <h3 className="text-3xl md:text-4xl font-black font-headline flex items-center gap-4">
+                        <Sparkles className="w-10 h-10 text-primary" /> Our Mission 🎯
+                      </h3>
+                      <p className="text-slate-400 font-medium text-lg">Building the gold standard for real estate tech.</p>
                     </div>
-                  ))}
+                    <div className="space-y-8">
+                      {[
+                        "Eliminate fake listings with fully verified marketplace",
+                        "Empower users with AI-driven, data-backed decisions",
+                        "Simplify the property journey from search to closure",
+                        "Integrate professionals on a single unified platform",
+                        "Deliver a secure, technology-first experience"
+                      ].map((item, i) => (
+                        <div key={i} className="flex gap-6 items-start group/item">
+                          <div className="mt-1.5 w-7 h-7 rounded-2xl bg-primary/20 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300 shadow-sm">
+                            <Check className="w-4 h-4" />
+                          </div>
+                          <p className="text-xl text-slate-300 font-light leading-snug group-hover/item:text-white transition-colors">{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                {/* Floating Insight Card */}
+                <div className="absolute -bottom-10 -left-10 hidden lg:block">
+                  <Card className="border-none shadow-3xl bg-white p-8 rounded-[2.5rem] ring-1 ring-slate-100 max-w-[280px] animate-bounce-slow">
+                    <TrendingUp className="w-10 h-10 text-emerald-500 mb-4" />
+                    <p className="text-xs font-black uppercase text-slate-400 tracking-widest mb-1">Success Metric</p>
+                    <h5 className="text-2xl font-black text-slate-900">40% Faster</h5>
+                    <p className="text-[10px] font-bold text-slate-500 mt-1 uppercase tracking-tight">Closure time reduced via AI matching</p>
+                  </Card>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* WHY CHOOSE US - NUMBERED GRID */}
-        <section className="py-24 bg-slate-50/30 border-y">
+        {/* KEY DIFFERENTIATORS GRID */}
+        <section className="py-24 bg-slate-50/30">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-               <Badge className="bg-primary/5 text-primary border-primary/20 px-4 py-1 font-black text-[10px] uppercase tracking-widest">Platform Commitments</Badge>
-               <h3 className="text-4xl font-black font-headline text-slate-900">Experience a <span className="text-primary">Superior</span> Property Journey</h3>
-               <p className="text-slate-500 text-lg font-light leading-relaxed">We are committed to delivering a smarter, safer, and more transparent property experience for every user.</p>
+              <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Market Advantage</Badge>
+              <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-tight">Our Key <span className="text-primary">Differentiators</span></h3>
+              <p className="text-slate-500 text-xl font-light leading-relaxed">Leveraging industrial-grade intelligence to bring unparalleled value to the Indian market.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              {[
+                { 
+                  t: "Intelligence First", 
+                  d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
+                  i: Brain,
+                  color: "bg-blue-50 text-blue-600",
+                  points: ["Behavior-based personalization", "Predictive price analytics"]
+                },
+                { 
+                  t: "Trust & Transparency", 
+                  d: "Verified listings and sellers with advanced document validation and risk scoring.", 
+                  i: ShieldCheck,
+                  color: "bg-emerald-50 text-emerald-600",
+                  points: ["Title search validation", "Fraud detection protocols"]
+                },
+                { 
+                  t: "Data Decisions", 
+                  d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
+                  i: LineChart,
+                  color: "bg-indigo-50 text-indigo-600",
+                  points: ["Historical IGRS registry data", "Rental yield heatmaps"]
+                },
+                { 
+                  t: "Complete Ecosystem", 
+                  d: "Agents, builders, and service providers all integrated into one secure platform.", 
+                  i: Layers,
+                  color: "bg-amber-50 text-amber-600",
+                  points: ["Lifecycle tracking audit trail", "Verified expert network"]
+                }
+              ].map((item, i) => (
+                <Card key={i} className="group p-10 border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500">
+                  <div className="flex flex-col md:flex-row gap-8 items-start">
+                    <div className={cn("w-16 h-16 rounded-3xl flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-110", item.color)}>
+                      <item.i className="w-8 h-8" />
+                    </div>
+                    <div className="space-y-5">
+                      <div className="space-y-2">
+                        <h5 className="text-2xl font-black text-slate-900 group-hover:text-primary transition-colors tracking-tight">{item.t}</h5>
+                        <p className="text-sm text-slate-500 leading-relaxed font-medium">{item.d}</p>
+                      </div>
+                      <div className="flex flex-wrap gap-3 pt-2">
+                         {item.points.map((p, idx) => (
+                           <div key={idx} className="flex items-center gap-2 text-[10px] font-black text-slate-700 uppercase tracking-tighter bg-slate-50 px-4 py-2 rounded-xl border border-slate-100">
+                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> {p}
+                           </div>
+                         ))}
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WHY CHOOSE US - ADVANCED FEATURE GRID */}
+        <section className="py-32 bg-white">
+          <div className="container px-4 max-w-7xl mx-auto">
+            <div className="text-center max-w-4xl mx-auto mb-24 space-y-6">
+               <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Commitment Framework</Badge>
+               <h3 className="text-5xl md:text-6xl font-black font-headline text-slate-900 tracking-tighter leading-none">The PropNavX <span className="text-primary">Advantage</span></h3>
+               <p className="text-slate-500 text-2xl font-light leading-relaxed">Setting a new benchmark for the real estate experience in India.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
                {[
-                 { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings.", icon: ShieldCheck },
-                 { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making a move.", icon: Brain },
-                 { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly.", icon: Zap },
-                 { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe communication channels.", icon: ShieldAlert },
-                 { num: "05", title: "Access to Verified Experts", desc: "Connect with trusted agents, builders, and property managers.", icon: UserCheck },
-                 { num: "06", title: "Advanced Experience", desc: "AI search, map-based exploration, and intelligent recommendations.", icon: Maximize2 }
+                 { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings with manual audits.", icon: ShieldCheck },
+                 { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making your final investment.", icon: Brain },
+                 { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly through your command center.", icon: Zap },
+                 { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe encrypted communication channels.", icon: ShieldAlert },
+                 { num: "05", title: "Access to Verified Experts", desc: "Connect with the top-tier agents, builders, and property managers in your city.", icon: UserCheck },
+                 { num: "06", title: "Advanced Experience", desc: "AI-driven natural language search, price heatmaps, and intelligent recommendations.", icon: Maximize2 }
                ].map((item, i) => (
-                 <div key={i} className="group relative pt-8">
-                    <span className="absolute top-0 left-0 text-6xl font-black text-primary/5 transition-colors group-hover:text-primary/10 select-none">
+                 <div key={i} className="group relative pt-12 space-y-6">
+                    <span className="absolute top-0 left-0 text-9xl font-black text-primary/5 transition-all group-hover:text-primary/10 group-hover:-translate-y-2 select-none">
                        {item.num}
                     </span>
-                    <div className="relative space-y-3">
-                       <h4 className="text-xl font-black text-slate-900 group-hover:text-primary transition-colors">{item.title}</h4>
-                       <p className="text-slate-500 text-sm font-medium leading-relaxed">{item.desc}</p>
+                    <div className="relative space-y-4">
+                       <div className="w-12 h-12 bg-primary/5 text-primary rounded-2xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
+                         <item.icon className="w-6 h-6" />
+                       </div>
+                       <h4 className="text-2xl font-black text-slate-900 group-hover:text-primary transition-colors tracking-tight">{item.title}</h4>
+                       <p className="text-slate-500 text-lg font-medium leading-relaxed">{item.desc}</p>
                     </div>
                  </div>
                ))}
@@ -458,105 +510,128 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* VISION & CRM LAYER */}
-        <section className="py-24 bg-white">
-          <div className="container px-4 max-w-7xl mx-auto">
-            <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
-              <div className="flex-1 space-y-8">
-                <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/5 rounded-full text-primary font-black text-[10px] uppercase tracking-widest">
-                  <Sparkles className="w-3 h-3" /> The CRM Architecture
-                </div>
-                <h2 className="text-4xl md:text-6xl font-black font-headline text-slate-900 tracking-tight leading-[1.1]">
-                  Every Interaction <span className="text-primary">Tracked</span>
-                </h2>
-                <p className="text-2xl text-slate-600 leading-relaxed font-light max-w-2xl">
-                  Our system records every call, chat, and site tour in a secure audit trail. No more manual logs or lost leads.
-                </p>
-              </div>
+        {/* CRM / GOVERNANCE LAYER */}
+        <section className="py-32 bg-slate-900 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
+          <div className="container px-4 max-w-7xl mx-auto relative z-10">
+            <div className="flex flex-col lg:flex-row gap-20 items-center">
               <div className="flex-1 space-y-10">
-                 <div className="space-y-12">
-                   <h3 className="text-xl font-black text-slate-900 uppercase tracking-widest flex items-center gap-3">
-                     <Target className="w-6 h-6 text-primary" /> Lifecycle Governance
-                   </h3>
-                   <div className="grid grid-cols-1 gap-8">
-                     {[
-                       "Zero Fake Listings: All units validated via RERA + Title search",
-                       "Lifecycle Tracking: Audit trail from Tour Requested to Closing",
-                       "High-Performance Cards: Speed-optimized metadata chips",
-                       "AI decision Logic: Reasoning provided for every match"
-                     ].map((item, i) => (
-                       <div key={i} className="flex gap-6 items-start group">
-                          <div className="mt-1.5 flex-shrink-0 w-8 h-8 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shadow-sm">
-                            <CheckCircle2 className="w-5 h-5" />
-                          </div>
-                          <span className="text-xl font-medium text-slate-700 font-light leading-tight group-hover:text-primary transition-colors">{item}</span>
-                       </div>
-                     ))}
+                <div className="space-y-6">
+                  <div className="inline-flex items-center gap-3 px-6 py-2.5 bg-primary/20 rounded-2xl text-primary font-black text-[10px] uppercase tracking-[0.2em] shadow-xl border border-primary/20">
+                    <Sparkles className="w-4 h-4" /> The CRM Architecture
+                  </div>
+                  <h2 className="text-5xl md:text-7xl font-black font-headline text-white tracking-tighter leading-[1.05]">
+                    Every Interaction <span className="text-primary">Logged.</span>
+                  </h2>
+                  <p className="text-2xl md:text-3xl text-slate-400 leading-relaxed font-light max-w-2xl">
+                    Our governance layer records every call, chat, and site tour in a secure audit trail, eliminating fake leads and ensuring compliance.
+                  </p>
+                </div>
+                <div className="flex gap-4">
+                   <Button className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] shadow-3xl shadow-primary/40">
+                      Learn About Governance
+                   </Button>
+                   <Button variant="outline" className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] border-white/10 text-white hover:bg-white/5">
+                      View Demo
+                   </Button>
+                </div>
+              </div>
+              <div className="flex-1 w-full">
+                 <Card className="border-none shadow-3xl rounded-[4rem] bg-white/5 backdrop-blur-3xl p-12 ring-1 ring-white/10">
+                   <div className="space-y-12">
+                     <h3 className="text-2xl font-black text-white uppercase tracking-widest flex items-center gap-4">
+                       <Target className="w-8 h-8 text-primary" /> Lifecycle Governance
+                     </h3>
+                     <div className="grid grid-cols-1 gap-10">
+                       {[
+                         { t: "Zero Fake Listings", d: "All units validated via RERA + Local SRO registry search.", i: ShieldCheck },
+                         { t: "Audit Trail Protocol", d: "Immutable logs from tour request to digital closing.", i: Clock },
+                         { t: "Verified Experts Only", d: "Background-checked professionals with performance ratings.", i: UserCheck },
+                         { t: "AI Decision Integrity", d: "Transparent reasoning provided for every matched result.", i: Brain }
+                       ].map((item, i) => (
+                         <div key={i} className="flex gap-8 items-start group">
+                            <div className="mt-1 flex-shrink-0 w-12 h-12 rounded-3xl bg-white/5 text-primary flex items-center justify-center border border-white/10 shadow-inner group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                              <item.i className="w-6 h-6" />
+                            </div>
+                            <div className="space-y-1">
+                               <h5 className="text-xl font-black text-white group-hover:text-primary transition-colors tracking-tight leading-none">{item.t}</h5>
+                               <p className="text-lg font-light text-slate-500 leading-relaxed">{item.d}</p>
+                            </div>
+                         </div>
+                       ))}
+                     </div>
                    </div>
-                 </div>
+                 </Card>
               </div>
             </div>
           </div>
         </section>
 
         {/* FOOTER */}
-        <footer className="bg-[#020817] text-white py-20">
+        <footer className="bg-[#020817] text-white py-32 border-t border-white/5">
           <div className="container px-4 max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
-              <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-20">
+              <div className="space-y-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg">
-                    <Sparkles className="text-white w-6 h-6" />
+                  <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-2xl">
+                    <Sparkles className="text-white w-7 h-7" />
                   </div>
-                  <span className="text-2xl font-black tracking-tight text-white">PropNavX</span>
+                  <span className="text-3xl font-black tracking-tighter text-white">PropNavX</span>
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  PropVerse AI, a PropNavX initiative, is India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
+                <p className="text-slate-500 text-lg leading-relaxed font-light">
+                  India's most advanced real estate intelligence ecosystem, delivering transparency and smart property solutions to millions.
                 </p>
+                <div className="flex gap-4">
+                  {[Globe, Users, ShieldCheck].map((Icon, i) => (
+                    <div key={i} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-primary/20 cursor-pointer transition-colors border border-white/5">
+                      <Icon className="w-5 h-5 text-slate-400" />
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="space-y-6">
-                <h4 className="font-bold text-lg text-white">Platform</h4>
-                <ul className="space-y-4 text-slate-400 text-sm">
+              <div className="space-y-8">
+                <h4 className="font-black text-sm uppercase tracking-[0.2em] text-primary">Marketplace</h4>
+                <ul className="space-y-5 text-slate-400 text-lg font-light">
                   <li><Link href="/search?type=buy" className="hover:text-primary transition-colors">Buy Property</Link></li>
-                  <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">For Tenants</Link></li>
-                  <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link></li>
-                  <li><Link href="/commercial" className="hover:text-primary transition-colors">Commercial Space</Link></li>
+                  <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">Rental Hub</Link></li>
+                  <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Launches</Link></li>
+                  <li><Link href="/commercial" className="hover:text-primary transition-colors">Commercial Yield</Link></li>
                 </ul>
               </div>
 
-              <div className="space-y-6">
-                <h4 className="font-bold text-lg text-white">PropNavX Solutions</h4>
-                <ul className="space-y-4 text-slate-400 text-sm">
-                  <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Agents</Link></li>
-                  <li><Link href="/services" className="hover:text-primary transition-colors">Service Marketplace</Link></li>
-                  <li><Link href="/insights" className="hover:text-primary transition-colors">Market Insights</Link></li>
-                  <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Price Predictor</Link></li>
+              <div className="space-y-8">
+                <h4 className="font-black text-sm uppercase tracking-[0.2em] text-primary">Solutions</h4>
+                <ul className="space-y-5 text-slate-400 text-lg font-light">
+                  <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Experts</Link></li>
+                  <li><Link href="/services" className="hover:text-primary transition-colors">Service Suite</Link></li>
+                  <li><Link href="/insights" className="hover:text-primary transition-colors">Intelligence Hub</Link></li>
+                  <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Value Predictor</Link></li>
                 </ul>
               </div>
 
-              <div className="space-y-6">
-                <h4 className="font-bold text-lg text-white">Contact Us</h4>
-                <p className="text-slate-400 text-sm">
-                  Join the legacy of trust. Stay updated with the latest market trends.
+              <div className="space-y-8">
+                <h4 className="font-black text-sm uppercase tracking-[0.2em] text-primary">Newsletter</h4>
+                <p className="text-slate-500 text-lg font-light leading-relaxed">
+                  Join 50k+ investors receiving weekly data-driven reports.
                 </p>
-                <div className="flex gap-2">
+                <div className="space-y-3">
                   <Input 
-                    className="bg-slate-900 border-slate-800 text-white placeholder:text-slate-600 h-11 rounded-lg" 
+                    className="bg-white/5 border-white/10 text-white placeholder:text-slate-600 h-14 rounded-2xl text-lg font-light focus:ring-primary/20" 
                     placeholder="Email Address" 
                   />
-                  <Button className="bg-[#4DB6AC] hover:bg-[#3d9a91] text-white px-6 h-11 rounded-lg font-bold">
+                  <Button className="w-full bg-[#4DB6AC] hover:bg-[#3d9a91] text-white h-14 rounded-2xl font-black text-lg shadow-3xl shadow-[#4DB6AC]/10">
                     Subscribe
                   </Button>
                 </div>
               </div>
             </div>
             
-            <div className="pt-12 mt-12 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
-              <p>© 2024 PropNavX Real Estate. High Performance Metadata Hub.</p>
-              <div className="flex gap-8">
-                <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-white transition-colors">Platform Terms</Link>
+            <div className="pt-20 mt-24 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8 text-slate-500 text-[10px] font-black uppercase tracking-[0.3em]">
+              <p>© 2024 PropNavX Ecosystem. All Rights Reserved.</p>
+              <div className="flex gap-12">
+                <Link href="/privacy" className="hover:text-white transition-colors">Privacy Privacy</Link>
+                <Link href="/terms" className="hover:text-white transition-colors">Platform Compliance</Link>
               </div>
             </div>
           </div>
