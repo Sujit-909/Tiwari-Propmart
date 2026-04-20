@@ -37,7 +37,8 @@ import {
   Zap,
   Building2,
   Maximize2,
-  Plus
+  Plus,
+  ArrowRight
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';

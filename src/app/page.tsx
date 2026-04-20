@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -41,12 +41,22 @@ import {
   Check,
   Mic,
   ChevronDown,
-  Plus
+  Plus,
+  Globe,
+  Brain,
+  LineChart,
+  Layers,
+  Star,
+  Award,
+  ShieldAlert,
+  UserCheck,
+  Maximize2
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import PropertyCardLight from '@/components/property/PropertyCardLight';
 import { Checkbox } from '@/components/ui/checkbox';
+import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
 
 const LIGHTWEIGHT_PROPERTIES: any[] = [
   {
@@ -121,6 +131,7 @@ export default function LandingPage() {
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const toggleNearby = (id: string) => {
     setSelectedNearby(prev => 
@@ -137,12 +148,12 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - PUSHED DOWN & THEMED */}
+          {/* SEARCH CONSOLE */}
           <div className="container relative z-40 mt-12 px-4 pb-12">
             <div className="max-w-[1150px] mx-auto">
-              <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 ring-1 ring-slate-100 overflow-hidden p-4 md:p-6">
+              <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-100 overflow-hidden p-4 md:p-6">
                 
-                {/* COMPACT TABS ROW with RIGHT ACTIONS */}
+                {/* TABS ROW */}
                 <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-x-auto no-scrollbar">
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
@@ -167,21 +178,19 @@ export default function LandingPage() {
 
                   <div className="flex items-center gap-4 px-2 shrink-0">
                     <Link href="/post" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors border-r pr-4 border-slate-100">
-                      <Plus className="w-3 h-3" /> Free Property Post
+                      <Plus className="w-3.5 h-3.5" /> Free Property Post
                     </Link>
                     <Link href="/services" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors">
-                      <Sparkles className="w-3 h-3 text-accent" /> Service Plan
+                      <Sparkles className="w-3.5 h-3.5 text-accent" /> Service Plan
                     </Link>
                   </div>
                 </div>
 
-                {/* MAIN SEARCH ROW - HIGH DENSITY */}
+                {/* MAIN SEARCH ROW */}
                 <div className="flex flex-col lg:flex-row items-end gap-3 mb-5">
-                  
-                  {/* Location Area */}
                   <div className="flex-1 w-full space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 w-fit px-2 py-0.5 rounded">
-                      <MapPin className="w-2.5 h-2.5 text-primary" /> Property Location
+                      <MapPin className="w-2.5 h-2.5" /> Property Location
                     </Label>
                     <div className="relative group">
                       <Input 
@@ -189,21 +198,14 @@ export default function LandingPage() {
                         className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all">
-                           <Mic className="w-3 h-3" />
-                        </button>
-                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all">
-                           <Target className="w-3 h-3" />
-                        </button>
+                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all"><Mic className="w-3 h-3" /></button>
+                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all"><Target className="w-3 h-3" /></button>
                       </div>
                     </div>
                   </div>
 
-                  {/* Property Type Area */}
                   <div className="w-full lg:w-52 space-y-1">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1">
-                      <Building2 className="w-2.5 h-2.5" /> Property Type
-                    </Label>
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Building2 className="w-2.5 h-2.5" /> Property Type</Label>
                     <Select defaultValue="apartments">
                       <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
                         <SelectValue placeholder="Select Type" />
@@ -217,34 +219,24 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* Budget Area */}
                   <div className="w-full lg:w-52 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
                       <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">Max ₹{budget[0]} L</span>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
-                      <Slider 
-                        value={budget} 
-                        min={20} 
-                        max={1000} 
-                        step={10} 
-                        onValueChange={setBudget} 
-                        className="cursor-pointer" 
-                      />
+                      <Slider value={budget} min={20} max={1000} step={10} onValueChange={setBudget} className="cursor-pointer" />
                     </div>
                   </div>
 
-                  {/* Find Results Button */}
-                  <Button className="h-11 w-full lg:w-auto px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(77,182,172,0.2)] transition-transform hover:scale-[1.02] shrink-0">
+                  <Button className="h-11 w-full lg:w-auto px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-lg transition-transform hover:scale-[1.02] shrink-0">
                     <Search className="w-4 h-4" /> Search
                   </Button>
                 </div>
 
-                {/* BOTTOM INTELLIGENCE ROW - SYNCED WITH CARD THEME */}
+                {/* INTELLIGENCE ROW */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-4 border-slate-50">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {/* Nearby Intelligence Popover */}
                     <Popover>
                       <PopoverTrigger asChild>
                         <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600">
@@ -264,54 +256,53 @@ export default function LandingPage() {
                               </div>
                             ))}
                           </div>
-                          {selectedNearby.length > 0 && (
-                            <Button variant="ghost" className="w-full h-7 text-[8px] font-black uppercase text-red-500 hover:text-red-600 hover:bg-red-50 mt-1" onClick={() => setSelectedNearby([])}>
-                              Clear Selection
-                            </Button>
-                          )}
                         </div>
                       </PopoverContent>
                     </Popover>
 
-                    <button 
-                      onClick={() => setIsVerifiedOnly(!isVerifiedOnly)}
-                      className={cn(
-                        "flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
-                        isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900" : "bg-slate-50 border-slate-100 text-slate-400"
-                      )}
-                    >
-                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>
-                        {isVerifiedOnly && <Check className="w-2 h-2 text-white" />}
-                      </div>
+                    <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
                       <ShieldCheck className="w-3.5 h-3.5" /> Legally Verified Only
                     </button>
 
-                    <button 
-                      onClick={() => setIsSkipSeen(!isSkipSeen)}
-                      className={cn(
-                        "flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
-                        isSkipSeen ? "bg-slate-900 border-slate-900 text-white" : "bg-slate-50 border-slate-100 text-slate-400"
-                      )}
-                    >
-                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>
-                        {isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}
-                      </div>
+                    <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isSkipSeen ? "bg-slate-900 border-slate-900 text-white shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>{isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}</div>
                       <EyeOff className="w-3.5 h-3.5" /> Skip Seen
                     </button>
                   </div>
-
                   <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
                     <span className="text-primary font-black uppercase mr-1.5">Tip:</span> 
                     Filter by "Infrastructure" to see projects near Expressways.
                   </p>
                 </div>
-
               </Card>
             </div>
           </div>
         </section>
 
-        {/* HIGH PERFORMANCE DISCOVERY HUB */}
+        {/* STATS STRIP SECTION */}
+        <section className="py-12 bg-white">
+          <div className="container px-4 max-w-7xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {[
+                { val: "35L+", label: "Verified Listings", icon: ShieldCheck },
+                { val: "850+", label: "Cities Covered", icon: Globe },
+                { val: "2.1Cr+", label: "Trusted Users", icon: Users },
+                { val: "100%", label: "Transparency", icon: CheckCircle2 }
+              ].map((stat, i) => (
+                <div key={i} className="flex flex-col items-center text-center space-y-2 group">
+                   <div className="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                      <stat.icon className="w-6 h-6" />
+                   </div>
+                   <div className="text-3xl font-black text-slate-900 tracking-tighter">{stat.val}</div>
+                   <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* DISCOVERY HUB */}
         <section className="py-20 bg-slate-50/50">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
@@ -325,7 +316,7 @@ export default function LandingPage() {
                 <p className="text-muted-foreground font-medium max-w-lg text-base">Lightweight, insight-first property units optimized for high speed discovery.</p>
               </div>
               <Link href="/search">
-                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12 px-6 text-xs">
+                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12 px-6 text-xs shadow-sm">
                    Explore Full Lifecycle <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
@@ -335,6 +326,134 @@ export default function LandingPage() {
               {LIGHTWEIGHT_PROPERTIES.map((prop) => (
                 <PropertyCardLight key={prop.id} property={prop} />
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* VISION & MISSION SECTION */}
+        <section className="py-24 bg-white overflow-hidden relative">
+          <div className="container px-4 max-w-7xl mx-auto relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+              <div className="space-y-10">
+                <div className="space-y-4">
+                  <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.2em] text-[10px] px-4 py-1.5">Our Vision 🌟</Badge>
+                  <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 leading-[1.1] tracking-tight">
+                    Redefining real estate through <span className="text-primary">trust and intelligence.</span>
+                  </h2>
+                  <p className="text-xl text-slate-500 leading-relaxed font-light italic">
+                    "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
+                  </p>
+                </div>
+                
+                <div className="p-10 bg-slate-900 text-white rounded-[3rem] shadow-2xl relative group">
+                  <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-700">
+                    <Target className="w-40 h-40" />
+                  </div>
+                  <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                    <Award className="w-8 h-8 text-primary" /> Our Mission 🎯
+                  </h3>
+                  <div className="space-y-6">
+                    {[
+                      "Eliminate fake listings with a fully verified marketplace",
+                      "Empower users with AI-driven, data-backed decisions",
+                      "Simplify the property journey from search to closure",
+                      "Integrate professionals on a single unified platform",
+                      "Deliver a secure, technology-first experience"
+                    ].map((item, i) => (
+                      <div key={i} className="flex gap-4 items-start">
+                        <div className="mt-1.5 w-5 h-5 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
+                          <Check className="w-3 h-3" />
+                        </div>
+                        <p className="text-lg text-slate-300 font-light">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-12">
+                <div className="space-y-2">
+                  <h3 className="text-xs font-black uppercase tracking-[0.3em] text-primary">Why Choose PropNavX</h3>
+                  <h4 className="text-3xl font-black font-headline text-slate-900">Our Key Differentiators</h4>
+                  <p className="text-slate-500 font-medium">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  {[
+                    { 
+                      t: "Intelligence First", 
+                      d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
+                      i: Brain,
+                      points: ["Smart behavior-based picks", "Predictive price trends"]
+                    },
+                    { 
+                      t: "Trust & Transparency", 
+                      d: "Verified listings and sellers with advanced document validation and risk scoring.", 
+                      i: ShieldCheck,
+                      points: ["Fraud identification", "Document validation"]
+                    },
+                    { 
+                      t: "Data Decisions", 
+                      d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
+                      i: LineChart,
+                      points: ["Historical property data", "Investment analytics"]
+                    },
+                    { 
+                      t: "Complete Ecosystem", 
+                      d: "Agents, builders, and service providers all integrated into one secure platform.", 
+                      i: Layers,
+                      points: ["Immersive virtual tours", "End-to-end journey"]
+                    }
+                  ].map((item, i) => (
+                    <div key={i} className="space-y-4 p-6 rounded-3xl border border-slate-100 hover:shadow-xl transition-all duration-300 bg-white">
+                      <div className="w-10 h-10 rounded-xl bg-primary/5 text-primary flex items-center justify-center">
+                        <item.i className="w-5 h-5" />
+                      </div>
+                      <h5 className="text-lg font-black text-slate-900">{item.t}</h5>
+                      <p className="text-xs text-slate-500 leading-relaxed font-medium">{item.d}</p>
+                      <div className="pt-2 space-y-1.5">
+                         {item.points.map((p, idx) => (
+                           <div key={idx} className="flex items-center gap-2 text-[10px] font-bold text-slate-700 uppercase tracking-tighter">
+                             <div className="w-1 h-1 rounded-full bg-primary" /> {p}
+                           </div>
+                         ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* WHY CHOOSE US - NUMBERED GRID */}
+        <section className="py-24 bg-slate-50/30 border-y">
+          <div className="container px-4 max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
+               <Badge className="bg-primary/5 text-primary border-primary/20 px-4 py-1 font-black text-[10px] uppercase tracking-widest">Platform Commitments</Badge>
+               <h3 className="text-4xl font-black font-headline text-slate-900">Experience a <span className="text-primary">Superior</span> Property Journey</h3>
+               <p className="text-slate-500 text-lg font-light leading-relaxed">We are committed to delivering a smarter, safer, and more transparent property experience for every user.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+               {[
+                 { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings.", icon: ShieldCheck },
+                 { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making a move.", icon: Brain },
+                 { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly.", icon: Zap },
+                 { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe communication channels.", icon: ShieldAlert },
+                 { num: "05", title: "Access to Verified Experts", desc: "Connect with trusted agents, builders, and property managers.", icon: UserCheck },
+                 { num: "06", title: "Advanced Experience", desc: "AI search, map-based exploration, and intelligent recommendations.", icon: Maximize2 }
+               ].map((item, i) => (
+                 <div key={i} className="group relative pt-8">
+                    <span className="absolute top-0 left-0 text-6xl font-black text-primary/5 transition-colors group-hover:text-primary/10 select-none">
+                       {item.num}
+                    </span>
+                    <div className="relative space-y-3">
+                       <h4 className="text-xl font-black text-slate-900 group-hover:text-primary transition-colors">{item.title}</h4>
+                       <p className="text-slate-500 text-sm font-medium leading-relaxed">{item.desc}</p>
+                    </div>
+                 </div>
+               ))}
             </div>
           </div>
         </section>
@@ -442,6 +561,11 @@ export default function LandingPage() {
             </div>
           </div>
         </footer>
+
+        <FloatingSearchInterface 
+          isOpen={isSearchOpen} 
+          onOpenChange={setIsSearchOpen} 
+        />
       </TooltipProvider>
     </div>
   );
