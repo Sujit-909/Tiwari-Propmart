@@ -138,13 +138,13 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - REDUCED HEIGHT & PADDING */}
-          <div className="container relative z-40 -mt-8 px-4 pb-12">
+          {/* SEARCH CONSOLE - PUSHED DOWN & THEMED */}
+          <div className="container relative z-40 mt-12 px-4 pb-12">
             <div className="max-w-[1150px] mx-auto">
-              <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden p-5 md:p-6">
+              <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 ring-1 ring-slate-100 overflow-hidden p-4 md:p-6">
                 
                 {/* COMPACT TABS ROW */}
-                <div className="mb-5 flex flex-wrap items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
+                <div className="mb-4 flex flex-wrap items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
                       {SEARCH_TABS.map((tab) => (
@@ -168,39 +168,39 @@ export default function LandingPage() {
                 </div>
 
                 {/* MAIN SEARCH ROW - HIGH DENSITY */}
-                <div className="flex flex-col lg:flex-row items-end gap-4 mb-6">
+                <div className="flex flex-col lg:flex-row items-end gap-3 mb-5">
                   
                   {/* Location Area */}
-                  <div className="flex-1 w-full space-y-1.5">
+                  <div className="flex-1 w-full space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-900 bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
                       <MapPin className="w-2.5 h-2.5 text-[#FFC107]" /> Property Location
                     </Label>
                     <div className="relative group">
                       <Input 
                         placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-12 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#FFC107]/10 transition-all shadow-inner pr-20" 
+                        className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#FFC107]/10 transition-all shadow-inner pr-20" 
                       />
-                      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
-                           <Mic className="w-3.5 h-3.5" />
+                      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
+                           <Mic className="w-3 h-3" />
                         </button>
-                        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
-                           <Target className="w-3.5 h-3.5" />
+                        <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
+                           <Target className="w-3 h-3" />
                         </button>
                       </div>
                     </div>
                   </div>
 
                   {/* Property Type Area */}
-                  <div className="w-full lg:w-56 space-y-1.5">
+                  <div className="w-full lg:w-52 space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1">
                       <Building2 className="w-2.5 h-2.5" /> Property Type
                     </Label>
                     <Select defaultValue="apartments">
-                      <SelectTrigger className="h-12 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
+                      <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
                         <SelectValue placeholder="Select Type" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-xl border-none shadow-2xl">
+                      <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
                         <SelectItem value="apartments">Flats / Apartments</SelectItem>
                         <SelectItem value="villas">Independent Villas</SelectItem>
                         <SelectItem value="plots">Plots / Land</SelectItem>
@@ -210,12 +210,12 @@ export default function LandingPage() {
                   </div>
 
                   {/* Budget Area */}
-                  <div className="w-full lg:w-56 space-y-2">
+                  <div className="w-full lg:w-52 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
                       <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-[#FFC107]/10 rounded border border-[#FFC107]/20">Max ₹{budget[0]} L</span>
                     </div>
-                    <div className="h-12 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
+                    <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
                       <Slider 
                         value={budget} 
                         min={20} 
@@ -228,24 +228,24 @@ export default function LandingPage() {
                   </div>
 
                   {/* Find Results Button */}
-                  <Button className="h-12 w-full lg:w-auto px-8 rounded-xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(255,193,7,0.2)] transition-transform hover:scale-[1.02] shrink-0">
+                  <Button className="h-11 w-full lg:w-auto px-8 rounded-xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(255,193,7,0.2)] transition-transform hover:scale-[1.02] shrink-0">
                     <Search className="w-4 h-4" /> Find Results
                   </Button>
                 </div>
 
-                {/* BOTTOM INTELLIGENCE ROW - REDUCED VERTICAL SPACE */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-5 border-slate-50">
-                  <div className="flex flex-wrap items-center gap-3">
+                {/* BOTTOM INTELLIGENCE ROW - SYNCED WITH CARD THEME */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-4 border-slate-50">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {/* Nearby Intelligence Popover */}
                     <Popover>
                       <PopoverTrigger asChild>
-                        <button className="flex items-center gap-2 h-9 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-[#FFC107] transition-all text-slate-600">
+                        <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-[#FFC107] transition-all text-slate-600">
                           <MapPin className="w-3 h-3 text-[#FFC107]" />
                           {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby Intelligence'}
                           <ChevronDown className="w-2.5 h-2.5 opacity-50" />
                         </button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-64 p-3 rounded-2xl bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
+                      <PopoverContent className="w-64 p-3 rounded-[1.5rem] bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
                         <div className="space-y-2">
                           <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity Filters</p>
                           <div className="grid grid-cols-1 gap-0.5">
@@ -268,7 +268,7 @@ export default function LandingPage() {
                     <button 
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)}
                       className={cn(
-                        "flex items-center gap-2.5 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
+                        "flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
                         isVerifiedOnly ? "bg-[#FFC107]/10 border-[#FFC107] text-slate-900" : "bg-slate-50 border-slate-100 text-slate-400"
                       )}
                     >
@@ -281,7 +281,7 @@ export default function LandingPage() {
                     <button 
                       onClick={() => setIsSkipSeen(!isSkipSeen)}
                       className={cn(
-                        "flex items-center gap-2.5 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
+                        "flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
                         isSkipSeen ? "bg-slate-900 border-slate-900 text-white" : "bg-slate-50 border-slate-100 text-slate-400"
                       )}
                     >

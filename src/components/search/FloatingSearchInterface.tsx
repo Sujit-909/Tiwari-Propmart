@@ -80,7 +80,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   return (
     <Dialog open={isOpen} onOpenChange={setOpen}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className="max-w-[900px] w-full p-0 overflow-hidden border-none shadow-3xl rounded-none sm:rounded-[3rem] h-full sm:h-auto max-h-screen sm:max-h-[90vh] flex flex-col bg-white">
+      <DialogContent className="max-w-[900px] w-full p-0 overflow-hidden border border-slate-100 ring-1 ring-slate-100 shadow-3xl rounded-none sm:rounded-[3rem] h-full sm:h-auto max-h-screen sm:max-h-[90vh] flex flex-col bg-white">
         {/* Header / Search Bar */}
         <div className="p-6 sm:p-8 bg-slate-50/50 border-b space-y-6">
           <div className="flex items-center justify-between gap-4">
