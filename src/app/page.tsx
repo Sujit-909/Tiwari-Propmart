@@ -336,36 +336,26 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* VISION & MISSION HUB */}
+        {/* OUR PURPOSE SECTION */}
         <section className="py-32 bg-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full -mr-48 -mt-48 blur-[120px]" />
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-              <div className="space-y-12">
-                <div className="space-y-6">
-                  <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg">Our Purpose 🌟</Badge>
-                  <h2 className="text-5xl md:text-7xl font-black font-headline text-slate-900 leading-[1.05] tracking-tighter">
-                    Redefining <span className="text-primary">Trust</span> through Intelligence.
-                  </h2>
-                  <p className="text-2xl text-slate-500 leading-relaxed font-light italic max-w-xl border-l-4 border-primary pl-8 py-2">
-                    "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed and secure."
-                  </p>
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-                  <div className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col items-center text-center space-y-4">
-                    <Target className="w-10 h-10 text-primary" />
-                    <h5 className="font-black text-lg uppercase tracking-tight text-slate-900">User Centric</h5>
-                    <p className="text-xs text-slate-500 font-medium">Decisions driven by your lifestyle needs.</p>
-                  </div>
-                  <div className="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col items-center text-center space-y-4">
-                    <ShieldCheck className="w-10 h-10 text-primary" />
-                    <h5 className="font-black text-lg uppercase tracking-tight text-slate-900">100% Vetted</h5>
-                    <p className="text-xs text-slate-500 font-medium">Zero tolerance for fraudulent data.</p>
-                  </div>
-                </div>
-              </div>
+            <div className="max-w-3xl space-y-8">
+              <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg w-fit">Our Purpose 🌟</Badge>
+              <h2 className="text-5xl md:text-7xl font-black font-headline text-slate-900 leading-[1.05] tracking-tighter">
+                Redefining <span className="text-primary">Trust</span> through Intelligence.
+              </h2>
+              <p className="text-2xl text-slate-500 leading-relaxed font-light italic border-l-4 border-primary pl-8 py-2">
+                "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed and secure."
+              </p>
+            </div>
+          </div>
+        </section>
 
+        {/* OUR MISSION SECTION */}
+        <section className="py-32 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
+          <div className="container px-4 max-w-7xl mx-auto relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
               <div className="relative">
                 <div className="p-12 bg-slate-900 text-white rounded-[4rem] shadow-3xl relative overflow-hidden group border border-white/10">
                   <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-1000">
@@ -396,14 +386,27 @@ export default function LandingPage() {
                     </div>
                   </div>
                 </div>
-                {/* Floating Insight Card */}
-                <div className="absolute -bottom-10 -left-10 hidden lg:block">
-                  <Card className="border-none shadow-3xl bg-white p-8 rounded-[2.5rem] ring-1 ring-slate-100 max-w-[280px] animate-bounce-slow">
-                    <TrendingUp className="w-10 h-10 text-emerald-500 mb-4" />
-                    <p className="text-xs font-black uppercase text-slate-400 tracking-widest mb-1">Success Metric</p>
-                    <h5 className="text-2xl font-black text-slate-900">40% Faster</h5>
-                    <p className="text-[10px] font-bold text-slate-500 mt-1 uppercase tracking-tight">Closure time reduced via AI matching</p>
-                  </Card>
+              </div>
+
+              <div className="space-y-12">
+                <h3 className="text-3xl md:text-5xl font-black font-headline text-slate-900 leading-tight">
+                  Driving <span className="text-primary">Clarity</span> in a Complex Market
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div className="p-10 bg-white rounded-[3rem] border border-slate-100 flex flex-col items-center text-center space-y-4 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center text-primary mb-2">
+                      <Target className="w-8 h-8" />
+                    </div>
+                    <h5 className="font-black text-xl uppercase tracking-tight text-slate-900">User Centric</h5>
+                    <p className="text-sm text-slate-500 font-medium leading-relaxed">Decisions driven by your specific lifestyle needs and behaviors.</p>
+                  </div>
+                  <div className="p-10 bg-white rounded-[3rem] border border-slate-100 flex flex-col items-center text-center space-y-4 shadow-sm hover:shadow-xl transition-all duration-500">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center text-primary mb-2">
+                      <ShieldCheck className="w-8 h-8" />
+                    </div>
+                    <h5 className="font-black text-xl uppercase tracking-tight text-slate-900">100% Vetted</h5>
+                    <p className="text-sm text-slate-500 font-medium leading-relaxed">Rigorous multi-layer verification for every listing on the platform.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -411,7 +414,7 @@ export default function LandingPage() {
         </section>
 
         {/* KEY DIFFERENTIATORS GRID */}
-        <section className="py-24 bg-slate-50/30">
+        <section className="py-24 bg-white">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
               <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Market Advantage</Badge>
@@ -476,7 +479,7 @@ export default function LandingPage() {
         </section>
 
         {/* WHY CHOOSE US - ADVANCED FEATURE GRID */}
-        <section className="py-32 bg-white">
+        <section className="py-32 bg-slate-50/30 border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="text-center max-w-4xl mx-auto mb-24 space-y-6">
                <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Commitment Framework</Badge>
@@ -630,7 +633,7 @@ export default function LandingPage() {
             <div className="pt-20 mt-24 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8 text-slate-500 text-[10px] font-black uppercase tracking-[0.3em]">
               <p>© 2024 PropNavX Ecosystem. All Rights Reserved.</p>
               <div className="flex gap-12">
-                <Link href="/privacy" className="hover:text-white transition-colors">Privacy Privacy</Link>
+                <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                 <Link href="/terms" className="hover:text-white transition-colors">Platform Compliance</Link>
               </div>
             </div>
