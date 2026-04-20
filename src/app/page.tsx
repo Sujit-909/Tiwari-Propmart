@@ -1,70 +1,32 @@
-
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import { Checkbox } from '@/components/ui/checkbox';
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { 
   Search, 
   ShieldCheck, 
   MapPin, 
   CircleDollarSign,
   Sparkles,
-  Building2,
   CheckCircle,
   BadgeCheck,
-  TrendingUp,
   ArrowRight,
-  Zap,
-  Globe,
-  Brain,
   Target,
-  Mic,
-  Headphones,
-  Map as MapIcon,
-  Home,
-  Check,
-  Clock,
-  LayoutGrid,
-  TrendingUp as TrendingIcon,
   CheckCircle2,
   Facebook,
   Instagram,
-  Youtube,
-  MessageCircle,
-  Mail,
-  Users,
-  Target as TargetIcon
+  Users
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import PropertyCardLight from '@/components/property/PropertyCardLight';
-
-const QUICK_FILTERS = [
-  { label: "Under ₹50L", icon: CircleDollarSign },
-  { label: "Ready to Move", icon: CheckCircle },
-  { label: "RERA Approved", icon: ShieldCheck },
-  { label: "Verified Only", icon: BadgeCheck },
-  { label: "No Brokerage", icon: Sparkles }
-];
 
 const LIGHTWEIGHT_PROPERTIES: any[] = [
   {
@@ -159,7 +121,7 @@ export default function LandingPage() {
                       <div className="relative">
                         <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
                         <Input 
-                          placeholder="Location..." 
+                          placeholder="Search Mumbai, Bengaluru..." 
                           className="h-10 md:h-11 pl-9 pr-14 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-[11px] md:text-xs shadow-none focus:bg-white focus:ring-1 transition-all" 
                         />
                       </div>
@@ -167,7 +129,7 @@ export default function LandingPage() {
 
                     <div className="space-y-1 lg:w-48">
                       <div className="flex justify-between items-center px-1">
-                        <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget</Label>
+                        <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget Hub</Label>
                         <span className="text-[9px] font-black text-primary bg-primary/5 px-1 rounded-sm">
                           {formatPrice(budgetRange[0])}-{formatPrice(budgetRange[1])}
                         </span>
@@ -178,7 +140,7 @@ export default function LandingPage() {
                     </div>
 
                     <Button className="h-10 md:h-11 w-full lg:w-48 rounded-xl font-black text-[9px] uppercase tracking-[0.2em] shadow-lg shadow-primary/10 flex gap-1.5 group shrink-0">
-                      <Search className="w-3 h-3" /> Search Discovery
+                      <Search className="w-3 h-3" /> High Performance Search
                     </Button>
                   </div>
                 </div>
@@ -187,22 +149,22 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* HIGH PERFORMANCE DISCOVERY HUB */}
+        {/* HIGH PERFORMANCE DISCOVERY HUB - ZERO HEAVY MEDIA */}
         <section className="py-24 bg-slate-50/50">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
               <div className="space-y-3">
                 <Badge variant="outline" className="py-1 px-4 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
-                  Fast discovery Engine
+                  Metadata Discovery Architecture
                 </Badge>
                 <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight leading-none">
                   Recommended <span className="text-primary">Discoveries</span>
                 </h3>
-                <p className="text-muted-foreground font-medium max-w-xl text-lg">Lightweight, insight-first property units. Zero heavy media loading for maximum speed.</p>
+                <p className="text-muted-foreground font-medium max-w-xl text-lg">Lightweight, insight-first property units. Every card is optimized for decision speed, not bandwidth consumption.</p>
               </div>
               <Link href="/search">
                 <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-14 px-8 text-sm">
-                   Expand Full Network <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                   Explore Full Lifecycle <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
             </div>
@@ -215,32 +177,32 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* VISION & MISSION SECTION */}
+        {/* VISION & CRM LAYER EXPLANATION */}
         <section className="py-24 bg-white">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
               <div className="flex-1 space-y-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/5 rounded-full text-primary font-black text-[10px] uppercase tracking-widest">
-                  <Sparkles className="w-3 h-3" /> The PropNavX Vision
+                  <Sparkles className="w-3 h-3" /> The CRM Architecture
                 </div>
                 <h2 className="text-4xl md:text-6xl font-black font-headline text-slate-900 tracking-tight leading-[1.1]">
-                  Redefining the <span className="text-primary">Decision</span> Cycle
+                  Every Interaction <span className="text-primary">Tracked</span>
                 </h2>
                 <p className="text-2xl text-slate-600 leading-relaxed font-light max-w-2xl">
-                  To create a transparent, intelligent, and trust-driven ecosystem where every property decision is informed by data, not just images.
+                  Our system records every call, chat, and site tour in a secure audit trail. No more manual logs or lost leads.
                 </p>
               </div>
               <div className="flex-1 space-y-10">
                  <div className="space-y-12">
                    <h3 className="text-xl font-black text-slate-900 uppercase tracking-widest flex items-center gap-3">
-                     <TargetIcon className="w-6 h-6 text-primary" /> Our Core Pillars
+                     <Target className="w-6 h-6 text-primary" /> Lifecycle Governance
                    </h3>
                    <div className="grid grid-cols-1 gap-8">
                      {[
-                       "Zero Fake Listings: Every unit is verified against legal records",
-                       "Insight-First Discovery: High-performance data chips vs heavy media",
-                       "CRM-Integrated Tours: Complete audit trail from request to closing",
-                       "AI-Driven Logic: Real-time ROI and appreciation forecasts"
+                       "Zero Fake Listings: All units validated via RERA + Title search",
+                       "Lifecycle Tracking: Audit trail from Tour Requested to Closing",
+                       "High-Performance Cards: Speed-optimized metadata chips",
+                       "AI decision Logic: Reasoning provided for every match"
                      ].map((item, i) => (
                        <div key={i} className="flex gap-6 items-start group">
                           <div className="mt-1.5 flex-shrink-0 w-8 h-8 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shadow-sm">
@@ -266,31 +228,30 @@ export default function LandingPage() {
                     <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-xl shadow-primary/20">
                       <Sparkles className="text-white w-6 h-6" />
                     </div>
-                    <span className="text-3xl font-black font-headline tracking-tighter">PropNavX</span>
+                    <span className="text-3xl font-black font-headline tracking-tighter text-white">PropNavX</span>
                   </div>
                 </div>
                 <p className="text-slate-400 text-lg leading-relaxed font-light">
-                  India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
+                  India's first professional real estate CRM and metadata-first discovery platform.
                 </p>
               </div>
               <div>
                 <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Platform</h4>
                 <ul className="space-y-4 text-slate-400 text-base font-medium">
-                  <li><Link href="/search" className="hover:text-primary transition-colors">Buy Property</Link></li>
-                  <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link></li>
-                  <li><Link href="/commercial" className="hover:text-primary transition-colors">Commercial Space</Link></li>
+                  <li><Link href="/search" className="hover:text-primary transition-colors">High Speed Search</Link></li>
+                  <li><Link href="/new-projects" className="hover:text-primary transition-colors">Project Lifecycle</Link></li>
+                  <li><Link href="/dashboard" className="hover:text-primary transition-colors">Command Center</Link></li>
                 </ul>
               </div>
               <div>
-                <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Intelligence</h4>
+                <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Governance</h4>
                 <ul className="space-y-4 text-slate-400 text-base font-medium">
-                  <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Price Predictor</Link></li>
-                  <li><Link href="/legal-check" className="hover:text-primary transition-colors">Legal Health Scan</Link></li>
-                  <li><Link href="/loan-assistance" className="hover:text-primary transition-colors">Mortgage AI</Link></li>
+                  <li><Link href="/legal-check" className="hover:text-primary transition-colors">Audit Ledger</Link></li>
+                  <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Risk Predictor</Link></li>
                 </ul>
               </div>
               <div className="space-y-6">
-                <h4 className="font-black text-lg mb-2 uppercase tracking-widest text-slate-500">Connect</h4>
+                <h4 className="font-black text-lg mb-2 uppercase tracking-widest text-slate-500">Ecosystem</h4>
                 <div className="flex gap-4">
                   <Link href="#" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-primary transition-all">
                     <Facebook className="w-6 h-6" />
@@ -302,10 +263,10 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="pt-10 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
-              <p>© 2024 PropNavX Real Estate. High Performance Discovery Architecture.</p>
+              <p>© 2024 PropNavX Real Estate. High Performance Metadata Hub.</p>
               <div className="flex gap-8">
-                <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+                <Link href="/privacy" className="hover:text-white transition-colors">Audit Protocol</Link>
+                <Link href="/terms" className="hover:text-white transition-colors">Platform Terms</Link>
               </div>
             </div>
           </div>

@@ -1,11 +1,9 @@
-
 "use client";
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
@@ -18,11 +16,11 @@ import {
   CheckCircle2, 
   Loader2, 
   ArrowRight,
-  ShieldCheck,
-  Smartphone
+  ShieldCheck
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 interface TourSchedulerProps {
   propertyId: string;
@@ -51,13 +49,13 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
 
   const handleSubmit = () => {
     setIsSubmitting(true);
-    // Simulate API call
+    // Simulation of tour lifecycle initiation
     setTimeout(() => {
       setIsSubmitting(false);
       setStep(4);
       toast({
-        title: "Site Visit Requested",
-        description: `Your request for ${propertyName} has been logged in our system.`,
+        title: "Visit Request Logged",
+        description: `Your tour request for ${propertyName} has been registered as 'Requested'.`,
       });
     }, 1500);
   };
@@ -69,12 +67,12 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
           <CalendarIcon className="w-6 h-6 text-primary" />
           <CardTitle className="text-xl font-black uppercase tracking-tight">Smart Site Tour</CardTitle>
         </div>
-        <CardDescription className="text-slate-400 text-sm font-medium">Schedule your verified visit for Property ID: {propertyId}</CardDescription>
+        <CardDescription className="text-slate-400 text-sm font-medium">Coordinate your verified visit for {propertyId}</CardDescription>
       </CardHeader>
 
       <CardContent className="p-8">
         {step === 1 && (
-          <div className="space-y-6 animate-in fade-in slide-in-from-right-4">
+          <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
             <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 1: Select Date</Label>
             <div className="p-4 border rounded-3xl bg-slate-50 flex justify-center">
               <Calendar
@@ -84,16 +82,16 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
                 className="rounded-md"
               />
             </div>
-            <Button className="w-full h-12 rounded-xl font-bold gap-2" onClick={() => setStep(2)}>
-              Select Time Slot <ArrowRight className="w-4 h-4" />
+            <Button className="w-full h-12 rounded-xl font-bold gap-2 shadow-lg" onClick={() => setStep(2)}>
+              Continue to Slots <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         )}
 
         {step === 2 && (
-          <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+          <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
             <div className="space-y-4">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 2: Select Slot</Label>
+              <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 2: Time Window</Label>
               <div className="grid grid-cols-1 gap-3">
                 {SLOTS.map((s) => (
                   <button
@@ -118,7 +116,7 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
             </div>
 
             <div className="space-y-4">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 3: Communication Mode</Label>
+              <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 3: Preferred Connect Mode</Label>
               <div className="grid grid-cols-3 gap-3">
                 {MODES.map((m) => (
                   <button
@@ -139,18 +137,18 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
             <div className="flex gap-4">
               <Button variant="ghost" className="flex-1 rounded-xl font-bold" onClick={() => setStep(1)}>Back</Button>
               <Button className="flex-[2] h-12 rounded-xl font-bold gap-2" disabled={!slot} onClick={() => setStep(3)}>
-                Almost Done <ArrowRight className="w-4 h-4" />
+                Add Details <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
         )}
 
         {step === 3 && (
-          <div className="space-y-6 animate-in fade-in slide-in-from-right-4">
+          <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
             <div className="space-y-4">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 4: Additional Notes</Label>
+              <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Step 4: Audit Notes</Label>
               <Textarea 
-                placeholder="Mention specific budget requirements or questions for the agent..." 
+                placeholder="Mention budget specific questions or requirements for the CRM ledger..." 
                 className="min-h-[120px] rounded-2xl p-6 border-slate-200"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -159,7 +157,7 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
             <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 flex gap-4 items-center">
               <ShieldCheck className="w-8 h-8 text-emerald-600" />
               <p className="text-[10px] font-bold text-emerald-700 leading-relaxed uppercase">
-                Visit request will be logged with zero spam assurance. Only verified agents will connect.
+                Privacy Guaranteed: This request is logged in the secure CRM audit trail.
               </p>
             </div>
             <Button 
@@ -167,7 +165,7 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
               onClick={handleSubmit}
               disabled={isSubmitting}
             >
-              {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : "Request Site Visit"}
+              {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : "Initiate Site Visit"}
             </Button>
             <Button variant="ghost" className="w-full rounded-xl font-bold text-slate-400" onClick={() => setStep(2)}>Back</Button>
           </div>
@@ -179,28 +177,28 @@ export default function TourScheduler({ propertyId, propertyName }: TourSchedule
               <CheckCircle2 className="w-10 h-10 text-emerald-600" />
             </div>
             <div>
-              <h4 className="text-3xl font-black text-slate-900 leading-tight mb-2">Visit Scheduled!</h4>
-              <p className="text-slate-500 font-medium text-lg">Status: <span className="text-primary font-black uppercase">Requested</span></p>
+              <h4 className="text-3xl font-black text-slate-900 leading-tight mb-2">Lifecycle Initialized</h4>
+              <p className="text-slate-500 font-medium text-lg">Current Status: <span className="text-primary font-black uppercase">Requested</span></p>
             </div>
             <div className="p-6 bg-slate-50 rounded-[2rem] border space-y-3 text-left">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-bold uppercase">Date</span>
+                <span className="text-slate-400 font-bold uppercase">Target Date</span>
                 <span className="font-black text-slate-900">{date?.toLocaleDateString()}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-bold uppercase">Slot</span>
+                <span className="text-slate-400 font-bold uppercase">Target Slot</span>
                 <span className="font-black text-slate-900 capitalize">{slot}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-bold uppercase">Mode</span>
+                <span className="text-slate-400 font-bold uppercase">Audit Ledger Mode</span>
                 <span className="font-black text-slate-900">{mode}</span>
               </div>
             </div>
             <p className="text-[10px] text-muted-foreground leading-relaxed italic px-6">
-              Track real-time status and chat logs in your <Link href="/dashboard" className="text-primary underline font-bold">User Command Center</Link>.
+              Track status transitions and communication logs in your <Link href="/dashboard" className="text-primary underline font-bold">Command Center</Link>.
             </p>
             <Button variant="outline" className="w-full h-12 rounded-xl border-2 font-black uppercase tracking-widest text-[10px]" onClick={() => setStep(1)}>
-              Schedule Another Visit
+              Schedule Another Lead
             </Button>
           </div>
         )}

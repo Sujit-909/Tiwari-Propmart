@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, use } from 'react';
@@ -21,21 +20,20 @@ import {
   Building2,
   Train,
   School,
-  Hospital,
-  ShoppingBag,
   Brain,
   TrendingUp,
   CreditCard,
   MessageCircle,
   Phone,
   LayoutGrid,
-  Info
+  ArrowRight,
+  Target
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import TourScheduler from '@/components/property/TourScheduler';
 
-// Mock detailed data
+// Mock detailed data - representing a unit that would be fetched via API
 const PROPERTY_DATA = {
   id: "PV10241",
   name: "Oberoi Sky City - Penthouse Edition",
@@ -55,7 +53,7 @@ const PROPERTY_DATA = {
   rera: "P51800003582",
   rating: 4.9,
   matchScore: 98,
-  aiReason: "High-floor units in this tower have seen 12% annual appreciation. Perfectly matches your portfolio strategy for luxury assets.",
+  aiReason: "High-floor units in this tower have seen 12% annual appreciation. Perfectly matches your portfolio strategy for luxury assets in North Mumbai hub.",
   amenities: [
     { label: "Olympics-size Pool", icon: Zap },
     { label: "Elite Clubhouse", icon: LayoutGrid },
@@ -65,7 +63,7 @@ const PROPERTY_DATA = {
   connectivity: [
     { label: "Metro Station", distance: "0.2 km", icon: Train },
     { label: "WE Highway", distance: "0.1 km", icon: Building2 },
-    { label: "Airport", distance: "12 km", icon: Building2 },
+    { label: "Airport", distance: "12 km", icon: Target },
     { label: "Premium Schools", distance: "1.5 km", icon: School }
   ],
   description: "Experience the pinnacle of urban luxury at Sky City. This limited edition penthouse offers 270-degree views of the national park and the city skyline. Designed for the global elite, every inch reflects Oberoi's legacy of excellence and transparency.",
@@ -98,12 +96,11 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* LEFT COLUMN: MEDIA & INFO */}
+          {/* LEFT COLUMN: MEDIA & INFO (Lazy Loaded Logic) */}
           <div className="lg:col-span-8 space-y-12">
-            {/* MEDIA HUB (Lazy Loaded Experience) */}
             <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white ring-1 ring-slate-100">
                <Tabs defaultValue="photos" className="w-full" onValueChange={setActiveTab}>
-                  <div className="p-6 border-b flex justify-between items-center bg-slate-50/50">
+                  <div className="p-6 border-b flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-50/50">
                     <TabsList className="bg-white p-1 rounded-2xl border h-12 shadow-sm">
                       <TabsTrigger value="photos" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest">Photos</TabsTrigger>
                       <TabsTrigger value="video" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2">
@@ -127,20 +124,21 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                           <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto shadow-xl">
                              <Video className="w-10 h-10 text-primary" />
                           </div>
-                          <Button className="rounded-xl font-black uppercase text-[10px] tracking-widest">Load Virtual Tour</Button>
+                          <Button className="rounded-xl font-black uppercase text-[10px] tracking-widest shadow-xl">Load Virtual Tour</Button>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase">Immersive 3D Walkthrough</p>
                        </div>
                     </TabsContent>
                     <TabsContent value="map" className="m-0 h-full flex items-center justify-center">
                         <div className="text-center space-y-4">
                            <MapPin className="w-16 h-16 text-primary mx-auto opacity-20" />
-                           <Button variant="outline" className="rounded-xl font-black uppercase text-[10px] tracking-widest border-2">Load Google Maps</Button>
+                           <Button variant="outline" className="rounded-xl font-black uppercase text-[10px] tracking-widest border-2">Interactive Street Map</Button>
                         </div>
                     </TabsContent>
                   </div>
                </Tabs>
             </Card>
 
-            {/* CORE SPECS */}
+            {/* CORE INVESTMENT SPECS */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white ring-1 ring-slate-100">
                   <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-2">Pricing Intel</p>
@@ -148,7 +146,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                   <p className="text-xs font-bold text-slate-500 uppercase">{PROPERTY_DATA.priceSqFt} / sq.ft</p>
                   <div className="mt-6 pt-6 border-t border-slate-50">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-400 font-bold uppercase">Estimated EMI</span>
+                      <span className="text-slate-400 font-bold uppercase tracking-tighter">Estimated EMI</span>
                       <span className="font-black text-slate-900">{PROPERTY_DATA.emi}</span>
                     </div>
                   </div>
@@ -160,7 +158,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                   <p className="text-xs font-bold text-slate-500 uppercase">{PROPERTY_DATA.config}</p>
                   <div className="mt-6 pt-6 border-t border-slate-50">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-400 font-bold uppercase">Floor Level</span>
+                      <span className="text-slate-400 font-bold uppercase tracking-tighter">Floor Level</span>
                       <span className="font-black text-slate-900">{PROPERTY_DATA.floor}</span>
                     </div>
                   </div>
@@ -175,14 +173,14 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                   <p className="text-[10px] font-bold text-slate-500 uppercase">RERA: {PROPERTY_DATA.rera}</p>
                   <div className="mt-6 pt-6 border-t border-slate-50">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-400 font-bold uppercase">Possession</span>
+                      <span className="text-slate-400 font-bold uppercase tracking-tighter">Possession</span>
                       <span className="font-black text-emerald-600">{PROPERTY_DATA.possession}</span>
                     </div>
                   </div>
                </Card>
             </div>
 
-            {/* AI ADVISOR SECTION */}
+            {/* AI ADVISOR SECTION - CORE DIFFERENTIATOR */}
             <Card className="p-10 border-none shadow-2xl rounded-[3rem] bg-primary text-white overflow-hidden relative">
                <div className="absolute top-0 right-0 p-8 opacity-10">
                   <Brain className="w-40 h-40" />
@@ -190,12 +188,12 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                <div className="relative z-10 space-y-6">
                   <div className="flex items-center gap-3">
                     <Sparkles className="w-8 h-8 text-accent" />
-                    <h3 className="text-3xl font-black font-headline">AI Investment Logic</h3>
+                    <h3 className="text-3xl font-black font-headline">AI Recommendation Logic</h3>
                   </div>
                   <p className="text-xl font-light leading-relaxed max-w-3xl italic">
                     "{PROPERTY_DATA.aiReason}"
                   </p>
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-4">
                      <Badge className="bg-white/20 text-white border-none px-4 py-1.5 rounded-xl font-black uppercase tracking-widest text-[10px]">
                         <TrendingUp className="w-4 h-4 mr-2" /> 12% Predicted ROI
                      </Badge>
@@ -245,22 +243,22 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
             </div>
           </div>
 
-          {/* RIGHT COLUMN: ENGAGEMENT & CRM */}
+          {/* RIGHT COLUMN: ENGAGEMENT & CRM TRACKING */}
           <aside className="lg:col-span-4 space-y-8">
             <div className="sticky top-32 space-y-8">
-              {/* SMART SCHEDULER */}
+              {/* SMART SCHEDULER WIDGET */}
               <TourScheduler propertyId={PROPERTY_DATA.id} propertyName={PROPERTY_DATA.name} />
 
-              {/* CONTACT WIDGET */}
+              {/* MASKED CONTACT WIDGET */}
               <Card className="border-none shadow-xl rounded-[2.5rem] bg-white ring-1 ring-slate-100 p-8 space-y-8">
                  <h4 className="text-lg font-black uppercase tracking-tight">Direct Connect</h4>
                  <div className="space-y-4">
                     {!revealedContact ? (
                       <Button 
                         onClick={() => setRevealedContact(true)}
-                        className="w-full h-16 rounded-2xl bg-slate-900 hover:bg-slate-800 font-black text-[10px] uppercase tracking-widest gap-2"
+                        className="w-full h-16 rounded-2xl bg-slate-900 hover:bg-slate-800 font-black text-[10px] uppercase tracking-widest gap-2 shadow-xl"
                       >
-                         <CheckCircle2 className="w-4 h-4" /> Reveal Verified Contact
+                         <ShieldCheck className="w-4 h-4" /> Reveal Verified Contact
                       </Button>
                     ) : (
                       <div className="space-y-4 animate-in fade-in zoom-in-95">
@@ -298,13 +296,13 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                  </div>
               </Card>
 
-              {/* QUICK INFO PANEL */}
+              {/* MARKET CONTEXT PANEL */}
               <div className="p-10 bg-slate-900 text-white rounded-[3rem] shadow-2xl relative overflow-hidden group">
                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-16 -mt-16 blur-2xl group-hover:scale-150 transition-transform" />
-                 <h5 className="font-black text-xs uppercase tracking-[0.2em] text-primary mb-6">Market Context</h5>
+                 <h5 className="font-black text-xs uppercase tracking-[0.2em] text-primary mb-6">Market Pulse</h5>
                  <div className="space-y-6">
                     <div>
-                       <p className="text-[10px] font-black uppercase text-slate-500 mb-1">Local Trend</p>
+                       <p className="text-[10px] font-black uppercase text-slate-500 mb-1 text-primary">Local Growth Trend</p>
                        <p className="text-xl font-black flex items-center gap-2">
                           <TrendingUp className="w-5 h-5 text-emerald-400" /> +8.4% this qtr
                        </p>
@@ -314,8 +312,8 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                        <p className="text-sm font-bold text-slate-300">14 visits scheduled this week</p>
                     </div>
                  </div>
-                 <Button variant="ghost" className="w-full mt-8 p-0 text-primary font-black uppercase text-[10px] tracking-widest hover:bg-transparent">
-                    Know Locality Profile <ArrowRight className="w-4 h-4 ml-2" />
+                 <Button variant="ghost" className="w-full mt-8 p-0 text-primary font-black uppercase text-[10px] tracking-widest hover:bg-transparent text-left">
+                    View Locality Profile <ArrowRight className="w-4 h-4 ml-2" />
                  </Button>
               </div>
             </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,9 +11,10 @@ import {
   MapPin, 
   Heart, 
   Share2,
-  AlertCircle,
   CheckCircle2,
-  Sparkles
+  Sparkles,
+  Zap,
+  Target
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -47,7 +47,7 @@ export default function PropertyCardLight({ property }: PropertyCardProps) {
   };
 
   return (
-    <Card className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2rem] bg-white ring-1 ring-slate-100 flex flex-col h-full">
+    <Card className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2rem] bg-white ring-1 ring-slate-100 flex flex-col h-full border-t-4 border-primary">
       <CardContent className="p-8 space-y-6 flex-1 flex flex-col justify-between">
         {/* Header: Trust & Source */}
         <div className="flex justify-between items-start">
@@ -84,12 +84,12 @@ export default function PropertyCardLight({ property }: PropertyCardProps) {
           <p className="text-muted-foreground font-medium text-xs flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-primary" /> {property.locality}, {property.city}
           </p>
-          <p className="text-[10px] font-black text-slate-500 uppercase mt-2 tracking-tighter">
-            Developer: {property.developer}
+          <p className="text-[10px] font-black text-slate-500 uppercase mt-2 tracking-tighter flex items-center gap-1.5">
+            <Target className="w-3 h-3" /> Developer: {property.developer}
           </p>
         </div>
 
-        {/* Metrics Strip (Chips) */}
+        {/* Metrics Strip (Chips) - NO HEAVY MEDIA LOADED HERE */}
         <div className="flex flex-wrap gap-2 py-4 border-y border-slate-50">
           <Badge className="bg-primary/5 text-primary border-primary/20 text-[10px] font-black px-3 py-1.5 rounded-xl uppercase">
             ₹ {property.price}
