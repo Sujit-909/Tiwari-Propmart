@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -6,8 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 import { 
   LineChart as RechartsLineChart, 
   Line, 
@@ -53,12 +51,20 @@ import {
   X,
   Check,
   BarChart3,
-  Layers
+  Layers,
+  Brain
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 // --- MOCK DATA ---
 const CITIES = ["Mumbai", "Delhi NCR", "Bangalore", "Pune", "Hyderabad", "Noida"];
@@ -95,15 +101,6 @@ const GOV_SCHEMES = [
   { id: 1, name: "PMAY 2.0 (Urban)", desc: "Interest subsidy for middle-income groups in urban areas.", city: "Mumbai", impact: "High Demand Boost", status: "Ongoing" },
   { id: 2, name: "Jewar Airport Connectivity", desc: "Expressway link between Noida and the upcoming hub.", city: "Noida", impact: "Price Appreciation", status: "Ongoing" },
   { id: 3, name: "Dharavi Redevelopment Project", desc: "World's largest slum redevelopment initiative starting Phase 1.", city: "Mumbai", impact: "Urban Transformation", status: "Upcoming" },
-];
-
-const TRENDS_DATA = [
-  { month: 'Jan', Mumbai: 18500, Noida: 7200, Bangalore: 9500 },
-  { month: 'Mar', Mumbai: 18900, Noida: 7500, Bangalore: 9800 },
-  { month: 'May', Mumbai: 19200, Noida: 7800, Bangalore: 10200 },
-  { month: 'Jul', Mumbai: 19800, Noida: 8200, Bangalore: 10500 },
-  { month: 'Sep', Mumbai: 20500, Noida: 8600, Bangalore: 11000 },
-  { month: 'Oct', Mumbai: 21200, Noida: 9100, Bangalore: 11400 },
 ];
 
 const MILESTONES = [
@@ -405,7 +402,7 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 3. DYNAMIC NEWS FEED (ENHANCED WITH SEARCH & CATEGORIES) */}
+        {/* 3. DYNAMIC NEWS FEED */}
         <section className="space-y-8">
            <div className="flex flex-col md:flex-row md:items-center justify-between px-2 gap-6">
               <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -550,7 +547,7 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 6. COMPANY MILESTONES (TRUST) */}
+        {/* 6. COMPANY MILESTONES */}
         <section className="py-24 bg-white rounded-[4rem] shadow-sm border ring-1 ring-slate-100 overflow-hidden relative">
            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent pointer-events-none" />
            <div className="container px-12 relative z-10">
@@ -574,7 +571,7 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 7. TRENDING TOPICS (CHIPS) */}
+        {/* 7. TRENDING TOPICS */}
         <section className="space-y-8 pb-20">
            <div className="text-center">
               <h4 className="text-xl font-black text-slate-400 uppercase tracking-[0.3em] mb-6">Trending Corridors</h4>
