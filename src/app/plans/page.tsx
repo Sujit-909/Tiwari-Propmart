@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -6,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { 
   Tooltip,
   TooltipContent,
@@ -443,7 +443,7 @@ export default function PlansPage() {
                 <Separator />
                 
                 <div className="flex justify-between items-center text-5xl font-black">
-                   <span className="text-slate-900">Final Total</span>
+                   <span>Final Total</span>
                    <span className="text-primary tracking-tighter">₹ {finalPrice.toFixed(0)}</span>
                 </div>
              </Card>
