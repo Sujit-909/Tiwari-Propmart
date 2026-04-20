@@ -138,13 +138,13 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - DROPPED DOWN & THEMED */}
-          <div className="container relative z-40 mt-8 px-4 pb-12">
-            <div className="max-w-[1200px] mx-auto">
-              <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_40px_80px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden p-6 md:p-8">
+          {/* SEARCH CONSOLE - REDUCED HEIGHT & PADDING */}
+          <div className="container relative z-40 -mt-8 px-4 pb-12">
+            <div className="max-w-[1150px] mx-auto">
+              <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden p-5 md:p-6">
                 
-                {/* TABS ROW */}
-                <div className="mb-8 flex flex-wrap items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
+                {/* COMPACT TABS ROW */}
+                <div className="mb-5 flex flex-wrap items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
                       {SEARCH_TABS.map((tab) => (
@@ -152,55 +152,55 @@ export default function LandingPage() {
                           key={tab.id}
                           value={tab.id} 
                           className={cn(
-                            "flex items-center gap-2 h-10 px-5 rounded-full font-black text-[10px] uppercase tracking-widest transition-all border border-transparent shrink-0",
-                            "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
+                            "flex items-center gap-2 h-9 px-4 rounded-full font-black text-[9px] uppercase tracking-widest transition-all border border-transparent shrink-0",
+                            "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-md",
                             "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50",
-                            tab.special && "ring-2 ring-[#FFC107]/50"
+                            tab.special && "ring-1 ring-[#FFC107]/50"
                           )}
                         >
-                          <tab.icon className="w-3.5 h-3.5" />
+                          <tab.icon className="w-3 h-3" />
                           {tab.label}
-                          {tab.special && <Badge className="ml-1.5 h-4 px-1 bg-[#FFC107] text-slate-900 text-[7px] font-black border-none uppercase">Special</Badge>}
+                          {tab.special && <Badge className="ml-1.5 h-3.5 px-1 bg-[#FFC107] text-slate-900 text-[6px] font-black border-none uppercase">Special</Badge>}
                         </TabsTrigger>
                       ))}
                     </TabsList>
                   </Tabs>
                 </div>
 
-                {/* MAIN SEARCH ROW */}
-                <div className="flex flex-col lg:flex-row items-end gap-5 mb-8">
+                {/* MAIN SEARCH ROW - HIGH DENSITY */}
+                <div className="flex flex-col lg:flex-row items-end gap-4 mb-6">
                   
                   {/* Location Area */}
-                  <div className="flex-1 w-full space-y-2">
-                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-900 bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
-                      <MapPin className="w-3 h-3 text-[#FFC107]" /> Property Location
+                  <div className="flex-1 w-full space-y-1.5">
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-900 bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
+                      <MapPin className="w-2.5 h-2.5 text-[#FFC107]" /> Property Location
                     </Label>
                     <div className="relative group">
                       <Input 
                         placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-14 rounded-2xl border-none bg-slate-50/50 text-base font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-[#FFC107]/10 transition-all shadow-inner pr-24" 
+                        className="h-12 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#FFC107]/10 transition-all shadow-inner pr-20" 
                       />
-                      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                        <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all shadow-sm">
-                           <Mic className="w-4 h-4" />
+                      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
+                           <Mic className="w-3.5 h-3.5" />
                         </button>
-                        <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all shadow-sm">
-                           <Target className="w-4 h-4" />
+                        <button className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all">
+                           <Target className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
                   </div>
 
                   {/* Property Type Area */}
-                  <div className="w-full lg:w-64 space-y-2">
-                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">
-                      <Building2 className="w-3 h-3" /> Property Type
+                  <div className="w-full lg:w-56 space-y-1.5">
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1">
+                      <Building2 className="w-2.5 h-2.5" /> Property Type
                     </Label>
                     <Select defaultValue="apartments">
-                      <SelectTrigger className="h-14 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner">
+                      <SelectTrigger className="h-12 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
                         <SelectValue placeholder="Select Type" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-none shadow-2xl">
+                      <SelectContent className="rounded-xl border-none shadow-2xl">
                         <SelectItem value="apartments">Flats / Apartments</SelectItem>
                         <SelectItem value="villas">Independent Villas</SelectItem>
                         <SelectItem value="plots">Plots / Land</SelectItem>
@@ -210,12 +210,12 @@ export default function LandingPage() {
                   </div>
 
                   {/* Budget Area */}
-                  <div className="w-full lg:w-64 space-y-4">
+                  <div className="w-full lg:w-56 space-y-2">
                     <div className="flex justify-between items-center px-1">
-                      <Label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
-                      <span className="text-[10px] font-black text-slate-900 px-2 py-0.5 bg-[#FFC107]/10 rounded border border-[#FFC107]/20">Max ₹{budget[0]} L</span>
+                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
+                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-[#FFC107]/10 rounded border border-[#FFC107]/20">Max ₹{budget[0]} L</span>
                     </div>
-                    <div className="h-14 flex items-center px-6 bg-slate-50/50 rounded-2xl shadow-inner">
+                    <div className="h-12 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
                       <Slider 
                         value={budget} 
                         min={20} 
@@ -228,36 +228,36 @@ export default function LandingPage() {
                   </div>
 
                   {/* Find Results Button */}
-                  <Button className="h-14 w-full lg:w-auto px-10 rounded-2xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-[11px] uppercase tracking-[0.1em] gap-3 shadow-[0_15px_30px_rgba(255,193,7,0.3)] transition-transform hover:scale-[1.02] shrink-0">
-                    <Search className="w-5 h-5" /> Find Results
+                  <Button className="h-12 w-full lg:w-auto px-8 rounded-xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-[10px] uppercase tracking-widest gap-2 shadow-[0_10px_20px_rgba(255,193,7,0.2)] transition-transform hover:scale-[1.02] shrink-0">
+                    <Search className="w-4 h-4" /> Find Results
                   </Button>
                 </div>
 
-                {/* BOTTOM INTELLIGENCE ROW - NEARBY ON NEXT LINE */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8 border-slate-50">
-                  <div className="flex flex-wrap items-center gap-4">
-                    {/* Nearby Intelligence Trigger */}
+                {/* BOTTOM INTELLIGENCE ROW - REDUCED VERTICAL SPACE */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-5 border-slate-50">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {/* Nearby Intelligence Popover */}
                     <Popover>
                       <PopoverTrigger asChild>
-                        <Button variant="outline" className="h-10 px-5 rounded-full border-2 border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest gap-3 shadow-sm hover:border-[#FFC107] transition-all">
-                          <MapPin className="w-3.5 h-3.5 text-[#FFC107]" />
+                        <button className="flex items-center gap-2 h-9 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-[#FFC107] transition-all text-slate-600">
+                          <MapPin className="w-3 h-3 text-[#FFC107]" />
                           {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby Intelligence'}
-                          <ChevronDown className="w-3 h-3 opacity-50" />
-                        </Button>
+                          <ChevronDown className="w-2.5 h-2.5 opacity-50" />
+                        </button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-72 p-4 rounded-3xl border-none shadow-3xl z-50">
-                        <div className="space-y-3">
-                          <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest mb-2 px-2">Proximity Filters</p>
-                          <div className="grid grid-cols-1 gap-1">
+                      <PopoverContent className="w-64 p-3 rounded-2xl bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
+                        <div className="space-y-2">
+                          <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity Filters</p>
+                          <div className="grid grid-cols-1 gap-0.5">
                             {NEARBY_OPTIONS.map((opt) => (
-                              <div key={opt.id} className="flex items-center space-x-3 p-2.5 hover:bg-slate-50 rounded-xl transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
-                                <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="rounded-md" />
-                                <Label htmlFor={opt.id} className="text-xs font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
+                              <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
+                                <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="h-4 w-4 rounded-md" />
+                                <Label htmlFor={opt.id} className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
                               </div>
                             ))}
                           </div>
                           {selectedNearby.length > 0 && (
-                            <Button variant="ghost" className="w-full h-8 text-[9px] font-black uppercase text-red-500 hover:text-red-600 hover:bg-red-50 mt-2" onClick={() => setSelectedNearby([])}>
+                            <Button variant="ghost" className="w-full h-7 text-[8px] font-black uppercase text-red-500 hover:text-red-600 hover:bg-red-50 mt-1" onClick={() => setSelectedNearby([])}>
                               Clear Selection
                             </Button>
                           )}
@@ -268,32 +268,32 @@ export default function LandingPage() {
                     <button 
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)}
                       className={cn(
-                        "flex items-center gap-3 h-10 px-5 rounded-full border-2 transition-all font-black text-[9px] uppercase tracking-widest",
+                        "flex items-center gap-2.5 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
                         isVerifiedOnly ? "bg-[#FFC107]/10 border-[#FFC107] text-slate-900" : "bg-slate-50 border-slate-100 text-slate-400"
                       )}
                     >
-                      <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", isVerifiedOnly ? "border-[#FFC107] bg-[#FFC107]" : "border-slate-300")}>
-                        {isVerifiedOnly && <Check className="w-2.5 h-2.5 text-slate-900" />}
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-[#FFC107] bg-[#FFC107]" : "border-slate-300")}>
+                        {isVerifiedOnly && <Check className="w-2 h-2 text-slate-900" />}
                       </div>
-                      <ShieldCheck className="w-4 h-4" /> Legally Verified Only
+                      <ShieldCheck className="w-3.5 h-3.5" /> Legally Verified Only
                     </button>
 
                     <button 
                       onClick={() => setIsSkipSeen(!isSkipSeen)}
                       className={cn(
-                        "flex items-center gap-3 h-10 px-5 rounded-full border-2 transition-all font-black text-[9px] uppercase tracking-widest",
+                        "flex items-center gap-2.5 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest",
                         isSkipSeen ? "bg-slate-900 border-slate-900 text-white" : "bg-slate-50 border-slate-100 text-slate-400"
                       )}
                     >
-                      <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>
-                        {isSkipSeen && <Check className="w-2.5 h-2.5 text-slate-900" />}
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>
+                        {isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}
                       </div>
-                      <EyeOff className="w-4 h-4" /> Skip Seen
+                      <EyeOff className="w-3.5 h-3.5" /> Skip Seen
                     </button>
                   </div>
 
-                  <p className="text-[10px] font-medium text-slate-400">
-                    <span className="text-[#FFC107] font-black uppercase mr-2">Tip:</span> 
+                  <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
+                    <span className="text-[#FFC107] font-black uppercase mr-1.5">Tip:</span> 
                     Filter by "Infrastructure" to see projects near Expressways.
                   </p>
                 </div>
@@ -304,26 +304,26 @@ export default function LandingPage() {
         </section>
 
         {/* HIGH PERFORMANCE DISCOVERY HUB */}
-        <section className="py-24 bg-slate-50/50">
+        <section className="py-20 bg-slate-50/50">
           <div className="container px-4 max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-              <div className="space-y-3">
-                <Badge variant="outline" className="py-1 px-4 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[10px]">
+            <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+              <div className="space-y-2">
+                <Badge variant="outline" className="py-1 px-4 bg-primary/5 text-primary border-primary/20 font-black uppercase tracking-widest text-[9px]">
                   Metadata Discovery Architecture
                 </Badge>
-                <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight leading-none">
+                <h3 className="text-3xl font-black font-headline text-slate-900 tracking-tight leading-none">
                   Recommended <span className="text-primary">Discoveries</span>
                 </h3>
-                <p className="text-muted-foreground font-medium max-w-xl text-lg">Lightweight, insight-first property units optimized for high speed discovery.</p>
+                <p className="text-muted-foreground font-medium max-w-lg text-base">Lightweight, insight-first property units optimized for high speed discovery.</p>
               </div>
               <Link href="/search">
-                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-14 px-8 text-sm">
+                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12 px-6 text-xs">
                    Explore Full Lifecycle <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {LIGHTWEIGHT_PROPERTIES.map((prop) => (
                 <PropertyCardLight key={prop.id} property={prop} />
               ))}
