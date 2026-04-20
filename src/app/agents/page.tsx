@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -39,6 +38,7 @@ import {
 } from "@/components/ui/sheet";
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 const AGENTS = [
   {
@@ -354,4 +354,3 @@ export default function AgentsPage() {
     </div>
   );
 }
-
