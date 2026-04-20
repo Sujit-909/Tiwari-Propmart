@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -56,6 +57,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Slider } from '@/components/ui/slider';
+import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
 
 // Mock Data representing the rich property fields required
 const MOCK_PROPERTIES = [
@@ -134,25 +136,12 @@ export default function SearchPage() {
   const [nlQuery, setNlQuery] = useState('');
   const [isAiLoading, setIsAiLoading] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [budget, setBudget] = useState([20, 500]);
   const [mounted, setMounted] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const handleAiSearch = async () => {
-    if (!nlQuery) return;
-    setIsAiLoading(true);
-    try {
-      await naturalLanguagePropertySearch({ query: nlQuery });
-      toast({ title: "AI Filters Applied", description: "Search results updated based on your query." });
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsAiLoading(false);
-    }
-  };
 
   const toggleCompare = (prop: typeof MOCK_PROPERTIES[0]) => {
     setCompareList(prev => {
@@ -271,116 +260,27 @@ export default function SearchPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-background flex flex-col">
-      {/* STICKY TOP FILTER BAR */}
+      {/* TRIGGER BAR */}
       <div className="bg-white/95 backdrop-blur-md border-b py-6 sticky top-[64px] z-40 shadow-sm">
-        <div className="container px-4 mx-auto space-y-4">
-          <div className="flex flex-col lg:flex-row gap-4 items-center">
-            <div className="relative flex-1 w-full">
-              <Sparkles className="absolute left-5 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
-              <Input 
-                className="pl-14 h-14 bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-primary/10 text-lg rounded-2xl font-medium" 
-                placeholder="Talk to AI: '3BHK under 4Cr with pool near metro'..." 
-                value={nlQuery}
-                onChange={(e) => setNlQuery(e.target.value)}
-              />
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-[10px] uppercase text-primary hover:bg-primary/5"
-                onClick={handleAiSearch}
-              >
-                {isAiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply Intelligence'}
-              </Button>
-            </div>
-            
-            <div className="flex items-center gap-3 w-full lg:w-auto">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="outline" className="h-14 gap-2 rounded-2xl border-2 px-8 font-black uppercase text-[10px] tracking-widest">
-                    <Filter className="w-4 h-4" /> Advanced Filters
-                  </Button>
-                </SheetTrigger>
-                <SheetContent className="w-[400px] rounded-l-[3rem] p-0 overflow-hidden border-none shadow-2xl">
-                   <div className="bg-slate-900 p-8 text-white">
-                      <SheetHeader>
-                        <SheetTitle className="text-2xl font-black flex items-center gap-3 text-white">
-                          <Filter className="w-6 h-6 text-accent" /> Intelligence Filters
-                        </SheetTitle>
-                      </SheetHeader>
-                   </div>
-                   <ScrollArea className="h-[calc(100vh-140px)] p-10">
-                      <div className="space-y-10">
-                         {/* Filter Group 1 */}
-                         <div className="space-y-6">
-                            <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 border-b pb-2">Property Details</h4>
-                            <div className="space-y-4">
-                               <div className="flex justify-between items-center px-1">
-                                  <Label className="font-bold">Area (sq.ft)</Label>
-                                  <span className="text-[10px] font-black text-primary">500 - 5000+</span>
-                               </div>
-                               <Slider defaultValue={[500, 5000]} max={10000} step={100} />
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                               <div className="space-y-2">
-                                  <Label className="text-[10px] font-black uppercase text-slate-400">Facing</Label>
-                                  <Select>
-                                    <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="East" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="e">East</SelectItem>
-                                      <SelectItem value="w">West</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                               </div>
-                               <div className="space-y-2">
-                                  <Label className="text-[10px] font-black uppercase text-slate-400">Floor Level</Label>
-                                  <Select>
-                                    <SelectTrigger className="h-11 rounded-xl"><SelectValue placeholder="High" /></SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="h">High Floor</SelectItem>
-                                      <SelectItem value="m">Mid Floor</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                               </div>
-                            </div>
-                         </div>
+        <div className="container px-4 mx-auto">
+          <div className="flex items-center gap-4">
+             <div 
+               className="flex-1 h-14 bg-slate-50 rounded-2xl border-2 border-transparent hover:border-primary/20 transition-all flex items-center px-6 gap-4 cursor-pointer"
+               onClick={() => setIsSearchOpen(true)}
+             >
+                <Search className="w-5 h-5 text-primary" />
+                <span className="text-slate-400 font-medium">Search by city, locality, project or landmark...</span>
+                <Badge className="ml-auto bg-primary/5 text-primary border-none font-black text-[9px] uppercase tracking-widest hidden sm:flex">Press / to Search</Badge>
+             </div>
+             <Button 
+               variant="outline" 
+               className="h-14 w-14 sm:w-auto gap-2 rounded-2xl border-2 px-0 sm:px-8 font-black uppercase text-[10px] tracking-widest shadow-sm"
+               onClick={() => setIsSearchOpen(true)}
+             >
+               <Filter className="w-4 h-4" /> <span className="hidden sm:inline">Advanced Filters</span>
+             </Button>
 
-                         {/* Filter Group 2 */}
-                         <div className="space-y-6">
-                            <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 border-b pb-2">Mandatory Amenities</h4>
-                            <div className="grid grid-cols-2 gap-y-4">
-                               {["Parking", "Gated Security", "Power Backup", "Gym/Pool", "Clubhouse", "Lift"].map(a => (
-                                 <div key={a} className="flex items-center space-x-3">
-                                    <Checkbox id={a} className="rounded-md h-5 w-5" />
-                                    <Label htmlFor={a} className="font-bold text-sm cursor-pointer">{a}</Label>
-                                 </div>
-                               ))}
-                            </div>
-                         </div>
-
-                         {/* Filter Group 3 */}
-                         <div className="space-y-6">
-                            <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 border-b pb-2">Trust Factors</h4>
-                            <div className="space-y-4">
-                               <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border">
-                                  <Label className="font-bold">Verified Listings Only</Label>
-                                  <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase">RERA Validated</Badge>
-                                  <Checkbox defaultChecked className="h-5 w-5" />
-                                </div>
-                                <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border">
-                                  <Label className="font-bold">Zero Fake Listing Guarantee</Label>
-                                  <Checkbox defaultChecked className="h-5 w-5" />
-                                </div>
-                            </div>
-                         </div>
-                      </div>
-                   </ScrollArea>
-                   <div className="p-8 border-t bg-slate-50">
-                      <Button className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20">Apply Intelligence</Button>
-                   </div>
-                </SheetContent>
-              </Sheet>
-
-              <div className="bg-slate-100 p-1.5 rounded-2xl flex border-2 border-slate-100 shrink-0">
+             <div className="hidden lg:flex bg-slate-100 p-1.5 rounded-2xl border-2 border-slate-100">
                 <Button 
                   variant={viewMode === 'list' ? 'secondary' : 'ghost'} 
                   size="sm" 
@@ -397,30 +297,16 @@ export default function SearchPage() {
                 >
                   <MapIcon className="w-4 h-4 mr-2" /> Map
                 </Button>
-                <Button 
-                  variant={viewMode === 'split' ? 'secondary' : 'ghost'} 
-                  size="sm" 
-                  className={`h-11 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest ${viewMode === 'split' ? 'bg-white shadow-md' : ''}`}
-                  onClick={() => setViewMode('split')}
-                >
-                  <Maximize2 className="w-4 h-4 mr-2" /> Split
-                </Button>
               </div>
-            </div>
-          </div>
-
-          <div className="flex gap-3 overflow-x-auto pb-1 no-scrollbar">
-            <Badge className="bg-emerald-50 text-emerald-700 border-none px-4 py-2 rounded-full cursor-pointer font-black text-[10px] uppercase tracking-tighter shrink-0">
-               <ShieldCheck className="w-3.5 h-3.5 mr-2" /> 100% Verified Only
-            </Badge>
-            {["Under 2 Cr", "Near Metro", "Ready to Move", "High ROI", "Vastu Compliant"].map(f => (
-               <Badge key={f} variant="outline" className="px-4 py-2 rounded-full cursor-pointer bg-white border-slate-200 text-slate-500 font-bold text-[10px] uppercase tracking-tighter shrink-0 hover:border-primary hover:text-primary transition-all">
-                  {f}
-               </Badge>
-            ))}
           </div>
         </div>
       </div>
+
+      {/* FLOATING SEARCH INTERFACE COMPONENT */}
+      <FloatingSearchInterface 
+        isOpen={isSearchOpen} 
+        onOpenChange={setIsSearchOpen} 
+      />
 
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 flex overflow-hidden">
@@ -431,7 +317,7 @@ export default function SearchPage() {
               <div>
                 <Badge variant="secondary" className="mb-3 bg-primary/5 text-primary border-none font-bold uppercase tracking-widest text-[9px]">MMR Market Update</Badge>
                 <h2 className="text-4xl font-black font-headline text-slate-900 tracking-tight">842 <span className="text-primary">Verified</span> properties</h2>
-                <p className="text-muted-foreground font-medium mt-1">Personalized matching based on your searched budget of 40L - 8Cr.</p>
+                <p className="text-muted-foreground font-medium mt-1">Personalized matching based on your intelligence matrix.</p>
               </div>
               <div className="flex items-center gap-4 bg-slate-50 p-2 rounded-2xl border">
                 <span className="text-[10px] font-black text-slate-400 uppercase ml-4">Sort by:</span>
@@ -483,14 +369,9 @@ export default function SearchPage() {
                    </div>
                 </div>
               ))}
-
-              <div className="absolute top-10 right-10 flex flex-col gap-3">
-                 <button className="w-12 h-12 bg-white rounded-2xl shadow-xl flex items-center justify-center hover:bg-slate-50 transition-all"><TrendingUp className="w-5 h-5 text-primary" /></button>
-                 <button className="w-12 h-12 bg-white rounded-2xl shadow-xl flex items-center justify-center hover:bg-slate-50 transition-all"><Layers className="w-5 h-5 text-primary" /></button>
-              </div>
            </div>
            
-           {/* HEATMAP LEGEND OVERLAY (Premium) */}
+           {/* HEATMAP LEGEND OVERLAY */}
            <div className="absolute bottom-10 left-10 p-6 bg-white/90 backdrop-blur-xl rounded-[2rem] shadow-2xl border-2 border-white space-y-4">
               <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">Price Heatmap</p>
               <div className="flex gap-2">
@@ -536,11 +417,6 @@ export default function SearchPage() {
                             </button>
                          </div>
                        ))}
-                       {Array.from({ length: 4 - compareList.length }).map((_, i) => (
-                         <div key={i} className="w-48 bg-white/5 border border-dashed border-white/10 rounded-2xl flex items-center justify-center">
-                            <p className="text-[8px] font-black uppercase text-white/20">Slot {compareList.length + i + 1}</p>
-                         </div>
-                       ))}
                     </div>
                  </div>
                  <div className="flex gap-3">
@@ -566,7 +442,7 @@ export default function SearchPage() {
                   <div className="flex justify-between items-center">
                      <div>
                         <DialogTitle className="text-4xl font-black font-headline text-white">Property Comparison Matrix</DialogTitle>
-                        <DialogDescription className="text-slate-400 text-lg">Side-by-side analysis of your top-tier picks in Mumbai.</DialogDescription>
+                        <DialogDescription className="text-slate-400 text-lg">Side-by-side analysis of your top-tier picks.</DialogDescription>
                      </div>
                      <Badge className="bg-accent text-white px-6 py-2 rounded-xl text-lg font-black shadow-2xl">AI Match Active</Badge>
                   </div>
@@ -591,7 +467,7 @@ export default function SearchPage() {
                   </thead>
                   <tbody className="divide-y border-t">
                      <tr className="bg-slate-50/50">
-                        <td className="p-6 font-black text-xs uppercase tracking-widest text-slate-500">Price (Cr)</td>
+                        <td className="p-6 font-black text-xs uppercase tracking-widest text-slate-500">Price</td>
                         {compareList.map(p => (
                           <td key={p.id} className="p-6 text-center text-2xl font-black text-primary">₹ {p.price}</td>
                         ))}
@@ -614,18 +490,6 @@ export default function SearchPage() {
                           <td key={p.id} className="p-6 text-center">
                              <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[10px] uppercase">{p.availability}</Badge>
                           </td>
-                        ))}
-                     </tr>
-                     <tr className="bg-slate-50/50">
-                        <td className="p-6 font-black text-xs uppercase tracking-widest text-slate-500">Furnishing</td>
-                        {compareList.map(p => (
-                          <td key={p.id} className="p-6 text-center font-bold text-slate-700">{p.furnishing}</td>
-                        ))}
-                     </tr>
-                     <tr>
-                        <td className="p-6 font-black text-xs uppercase tracking-widest text-slate-500">Locality Hub</td>
-                        {compareList.map(p => (
-                          <td key={p.id} className="p-6 text-center text-sm font-medium text-slate-600 italic">"{p.locality}"</td>
                         ))}
                      </tr>
                   </tbody>
