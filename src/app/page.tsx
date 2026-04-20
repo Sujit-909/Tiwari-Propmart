@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -128,16 +129,16 @@ export default function LandingPage() {
       <TooltipProvider>
         {/* HERO & SEARCH SECTION */}
         <section className="relative w-full bg-background">
-          <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative">
+          <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative border-b">
             <HeroCarousel />
           </div>
 
-          {/* FLOATING SEARCH CONSOLE - PREMIUM DASHBOARD UI */}
-          <div className="container relative z-40 mt-[-100px] px-4 pb-12">
+          {/* FLOATING SEARCH CONSOLE - DROPPED DOWN TO PREVENT OVERLAP */}
+          <div className="container relative z-40 mt-[-32px] px-4 pb-12">
             <div className="max-w-5xl mx-auto">
               <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
                 {/* TABS ROW */}
-                <div className="bg-white/50 border-b px-8 flex items-center justify-between h-14">
+                <div className="bg-white/50 border-b px-8 flex items-center justify-between h-12">
                   <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-full gap-8 justify-start overflow-x-auto no-scrollbar">
                       {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
@@ -156,34 +157,34 @@ export default function LandingPage() {
                   </Tabs>
                 </div>
 
-                <div className="p-6 md:p-8 space-y-6">
+                <div className="p-5 md:p-6 space-y-5">
                   {/* SEARCH & FILTERS ROW */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
                     {/* Location Field with Voice & GPS */}
-                    <div className="lg:col-span-5 space-y-2">
-                      <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-widest">Property Location</Label>
+                    <div className="lg:col-span-5 space-y-1.5">
+                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Property Location</Label>
                       <div className="relative group">
                         <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4 group-focus-within:scale-110 transition-transform" />
                         <Input 
                           placeholder="Search City, Locality, Project, or Landmark..." 
-                          className="h-14 pl-12 pr-24 rounded-2xl border-slate-100 bg-slate-50 font-bold text-sm shadow-none focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all" 
+                          className="h-12 pl-12 pr-24 rounded-xl border-slate-100 bg-slate-50 font-bold text-sm shadow-none focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all" 
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-slate-400 hover:text-primary hover:bg-primary/5" onClick={handleGPSDetect}>
-                            <Target className="w-4 h-4" />
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5" onClick={handleGPSDetect}>
+                            <Target className="w-3.5 h-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-slate-400 hover:text-primary hover:bg-primary/5">
-                            <Mic className="w-4 h-4" />
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5">
+                            <Mic className="w-3.5 h-3.5" />
                           </Button>
                         </div>
                       </div>
                     </div>
 
                     {/* Property Type */}
-                    <div className="lg:col-span-3 space-y-2">
-                      <Label className="text-[10px] font-black uppercase text-slate-400 ml-1 tracking-widest">Property Type</Label>
+                    <div className="lg:col-span-3 space-y-1.5">
+                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Property Type</Label>
                       <Select defaultValue="residential">
-                        <SelectTrigger className="h-14 rounded-2xl bg-slate-50 border-none font-bold text-sm">
+                        <SelectTrigger className="h-12 rounded-xl bg-slate-50 border-none font-bold text-sm">
                           <SelectValue placeholder="Select Type" />
                         </SelectTrigger>
                         <SelectContent>
@@ -195,45 +196,45 @@ export default function LandingPage() {
                     </div>
 
                     {/* Budget Slider */}
-                    <div className="lg:col-span-4 space-y-2">
+                    <div className="lg:col-span-4 space-y-1.5">
                       <div className="flex justify-between items-center px-1">
-                        <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Budget Hub</Label>
-                        <span className="text-[10px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10">
+                        <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget Spectrum</Label>
+                        <span className="text-[9px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10">
                           {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
                         </span>
                       </div>
-                      <div className="h-14 flex items-center px-4 bg-slate-50 rounded-2xl">
+                      <div className="h-12 flex items-center px-4 bg-slate-50 rounded-xl">
                         <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                       </div>
                     </div>
                   </div>
 
                   {/* NEARBY INTELLIGENCE ROW */}
-                  <div className="flex flex-col md:flex-row items-center gap-6 pt-2">
-                    <div className="flex items-center gap-3 shrink-0">
-                       <Sparkles className="w-4 h-4 text-primary" />
-                       <span className="text-[10px] font-black uppercase text-slate-500 tracking-widest">Nearby Intelligence:</span>
+                  <div className="flex flex-col md:flex-row items-center gap-4 pt-1">
+                    <div className="flex items-center gap-2 shrink-0">
+                       <Sparkles className="w-3.5 h-3.5 text-primary" />
+                       <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Nearby:</span>
                     </div>
                     <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 w-full">
                       {NEARBY_FILTERS.map((f) => (
                         <button
                           key={f.id}
                           onClick={() => handleNearbyToggle(f.id)}
-                          className={`flex items-center gap-2 px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap border-2 ${
+                          className={`flex items-center gap-2 px-4 h-9 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all whitespace-nowrap border-2 ${
                             selectedNearby.includes(f.id) 
                             ? 'bg-primary border-primary text-white shadow-lg' 
                             : 'bg-white border-slate-100 text-slate-500 hover:border-primary/20'
                           }`}
                         >
-                          <f.icon className="w-3.5 h-3.5" /> {f.label}
+                          <f.icon className="w-3 h-3" /> {f.label}
                         </button>
                       ))}
                     </div>
                   </div>
 
                   {/* SEARCH CTA */}
-                  <div className="pt-2">
-                    <Button className="h-16 w-full rounded-[1.25rem] font-black text-xs uppercase tracking-[0.3em] shadow-2xl shadow-primary/30 flex gap-3 group transition-transform hover:scale-[1.01] active:scale-95">
+                  <div className="pt-1">
+                    <Button className="h-14 w-full rounded-xl font-black text-[10px] uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 flex gap-3 group transition-transform hover:scale-[1.01] active:scale-95">
                       <Search className="w-4 h-4 group-hover:scale-110 transition-transform" /> 
                       Initialize High Performance Discovery
                     </Button>
