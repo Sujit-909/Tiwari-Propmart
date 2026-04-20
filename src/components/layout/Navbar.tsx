@@ -50,14 +50,14 @@ export default function Navbar() {
         </Link>
 
         <div className={cn(
-          "hidden lg:flex items-center gap-7 text-[12px] font-bold capitalize tracking-normal transition-colors duration-300",
-          isScrolled ? "text-slate-600" : "text-white/90"
+          "hidden lg:flex items-center gap-7 text-[12px] font-bold tracking-normal transition-colors duration-300",
+          isScrolled ? "text-slate-900" : "text-white"
         )}>
-          <Link href="/search?type=buy" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>For Buyers</Link>
-          <Link href="/search?type=rent" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>For Tenants</Link>
+          <Link href="/search?type=buy" className="hover:opacity-70 transition-opacity">For Buyers</Link>
+          <Link href="/search?type=rent" className="hover:opacity-70 transition-opacity">For Tenants</Link>
           
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 hover:opacity-80 transition-opacity outline-none">
+            <DropdownMenuTrigger className="flex items-center gap-1 hover:opacity-70 transition-opacity outline-none">
               For Sellers <ChevronDown className="w-4 h-4 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48 p-2 rounded-2xl shadow-2xl border-none">
@@ -73,11 +73,11 @@ export default function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Link href="/new-projects" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>New Projects</Link>
-          <Link href="/agents" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>Experts</Link>
-          <Link href="/dashboard" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>Dashboard</Link>
-          <Link href="/services" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>Services</Link>
-          <Link href="/insights" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>Insights</Link>
+          <Link href="/new-projects" className="hover:opacity-70 transition-opacity">New Projects</Link>
+          <Link href="/agents" className="hover:opacity-70 transition-opacity">Experts</Link>
+          <Link href="/dashboard" className="hover:opacity-70 transition-opacity">Dashboard</Link>
+          <Link href="/services" className="hover:opacity-70 transition-opacity">Services</Link>
+          <Link href="/insights" className="hover:opacity-70 transition-opacity">Insights</Link>
         </div>
 
         <div className="flex items-center gap-3">
@@ -91,7 +91,7 @@ export default function Navbar() {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" className={cn(
                 "rounded-full w-11 h-11 border-2 transition-all",
-                isScrolled ? "border-slate-200 text-slate-600" : "border-white/20 text-white hover:bg-white/10"
+                isScrolled ? "border-slate-200 text-slate-900" : "border-white/20 text-white hover:bg-white/10"
               )}>
                 <User className="w-5 h-5" />
               </Button>
