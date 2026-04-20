@@ -24,82 +24,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
-
-const AGENTS = [
-  {
-    id: "E-4421",
-    name: "Siddharth Malhotra",
-    type: "agent",
-    specialties: ["Luxury Resale", "Bandra Specialist"],
-    location: "Mumbai",
-    pin: "400050",
-    experience: "12+ Years",
-    rating: 4.9,
-    deals: 48,
-    customersHandled: 450,
-    verified: true,
-    languages: ["English", "Hindi", "Marathi"],
-    image: "https://picsum.photos/seed/agent1/400/400",
-    escalated: false,
-    bio: "Top performing luxury consultant in South Mumbai.",
-    email: "siddharth.m@propnavx.com"
-  },
-  {
-    id: "E-4422",
-    name: "Skyline Builders",
-    type: "builder",
-    specialties: ["New Launches", "Commercial Hubs"],
-    location: "Greater Noida",
-    pin: "201310",
-    experience: "25+ Years",
-    rating: 4.8,
-    deals: 150,
-    customersHandled: 2400,
-    verified: true,
-    languages: ["English", "Hindi", "Gujarati"],
-    image: "https://picsum.photos/seed/builder1/400/400",
-    escalated: true,
-    attentionReason: "Pending Possession Grievance",
-    bio: "Prominent developer in MMR region.",
-    email: "sales@skylinebuilders.in"
-  },
-  {
-    id: "E-4423",
-    name: "Elite Property Mgmt",
-    type: "manager",
-    specialties: ["Rental Management", "NRIs"],
-    location: "Bengaluru",
-    pin: "560001",
-    experience: "8+ Years",
-    rating: 4.2,
-    deals: 210,
-    customersHandled: 890,
-    verified: false,
-    languages: ["English", "Hindi", "Punjabi"],
-    image: "https://picsum.photos/seed/mgmt1/400/400",
-    escalated: false,
-    bio: "End-to-end management solutions for NRI landlords.",
-    email: "admin@elitepm.com"
-  },
-  {
-    id: "E-4424",
-    name: "Vikram Singhania",
-    type: "agent",
-    specialties: ["Commercial Leasing", "Office Space"],
-    location: "Delhi",
-    pin: "110001",
-    experience: "15+ Years",
-    rating: 4.7,
-    deals: 85,
-    customersHandled: 620,
-    verified: true,
-    languages: ["English", "Hindi"],
-    image: "https://picsum.photos/seed/agent4/400/400",
-    escalated: false,
-    bio: "Specialist in Grade-A office spaces in Delhi NCR.",
-    email: "vikram@propnavx.com"
-  }
-];
+import { AGENTS, Expert } from '@/lib/agents-data';
 
 const ALL_SPECIALTIES = Array.from(new Set(AGENTS.flatMap(a => a.specialties)));
 
@@ -250,13 +175,6 @@ export default function AgentsPage() {
               </div>
             </div>
           </Card>
-
-          <div className="p-6 bg-primary/5 rounded-[2rem] border-2 border-dashed border-primary/20 text-center">
-            <Zap className="w-8 h-8 text-primary mx-auto mb-3 opacity-30" />
-            <p className="text-[10px] font-bold text-slate-500 uppercase leading-relaxed tracking-wider">
-              "Need a specific match? Ask PropBot for personalized expert recommendations based on your history."
-            </p>
-          </div>
         </aside>
 
         {/* Listings Area */}
@@ -367,4 +285,3 @@ export default function AgentsPage() {
     </div>
   );
 }
-

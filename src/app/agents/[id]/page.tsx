@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, use } from 'react';
@@ -19,8 +20,6 @@ import {
   TrendingUp,
   Award,
   Clock,
-  History,
-  Mail,
   Zap,
   Briefcase,
   Target,
@@ -34,7 +33,6 @@ import {
   X,
   ChevronLeft,
   Heart,
-  Plus,
   MessageSquareText,
   Bot
 } from 'lucide-react';
@@ -46,7 +44,6 @@ import {
   DialogHeader, 
   DialogTitle, 
   DialogDescription,
-  DialogFooter
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -55,64 +52,33 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { toast } from '@/hooks/use-toast';
-
-// Expanded Mock Data for single expert
-const EXPERT_DATA = {
-  id: "E-4421",
-  name: "Siddharth Malhotra",
-  role: "Individual Agent",
-  experience: "12+ Years",
-  location: "Bandra West, Mumbai",
-  image: "https://picsum.photos/seed/expert1/400/400",
-  rating: 4.9,
-  verified: true,
-  topPerformer: true,
-  stats: {
-    casesHandled: 480,
-    dealsClosed: 312,
-    activeAssignments: 24,
-    successRate: 94
-  },
-  expertise: ["Luxury Resale", "Investment Strategy", "Commercial Leasing"],
-  bio: "Siddharth is a distinguished consultant specializing in high-ticket luxury assets in South Mumbai and Bandra. Known for zero-spam communication and a highly analytical approach to property valuation.",
-  achievements: [
-    "Broker of the Year 2023 - MMR Region",
-    "Closed deal worth ₹85Cr in Worli",
-    "Pioneer in NRI Digital Transitions"
-  ],
-  cases: [
-    { type: "Residential", count: 210, success: "98%" },
-    { type: "Commercial", count: 85, success: "92%" },
-    { type: "Rental", count: 185, success: "100%" }
-  ],
-  currentProperties: [
-    { id: "P-101", title: "Oberoi Sky City Penthouse", status: "Active", type: "Sale" },
-    { id: "P-102", title: "Lodha Park - World One", status: "In Progress", type: "Sale" },
-    { id: "P-103", title: "Piramal Aranya - Sea View", status: "Pending", type: "Lease" }
-  ],
-  feedback: [
-    { user: "Ananya S.", rating: 5, comment: "Extremely professional. Saved us 2 Cr on negotiation.", sentiment: "Positive" },
-    { user: "Rahul V.", rating: 5, comment: "Zero spam, direct data. Best agent in Mumbai.", sentiment: "Positive" },
-    { user: "Priya M.", rating: 4, comment: "Process was smooth, though legal took longer than expected.", sentiment: "Neutral" }
-  ],
-  governance: {
-    escalations: 2,
-    resolutionRate: "100%",
-    avgResponseTime: "Under 2 Hours",
-    status: "Clean"
-  }
-};
+import { AGENTS } from '@/lib/agents-data';
 
 export default function ExpertProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
+  const expert = AGENTS.find(a => a.id === resolvedParams.id);
+  
   const [isConsultOpen, setIsConsultOpen] = useState(false);
   const [isContactMasked, setIsContactMasked] = useState(true);
+
+  if (!expert) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="text-center space-y-4">
+          <h2 className="text-2xl font-black">Expert Not Found</h2>
+          <Link href="/agents">
+            <Button variant="outline">Back to Directory</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const handleConsultSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
       title: "Consultation Requested",
-      description: "Siddharth's team will confirm the slot within 15 minutes.",
+      description: `${expert.name}'s team will confirm the slot within 15 minutes.`,
     });
     setIsConsultOpen(false);
   };
@@ -145,9 +111,9 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   <div className="relative w-48 h-48 mx-auto">
                     <div className="absolute inset-0 bg-primary/10 rounded-full animate-pulse" />
                     <div className="relative w-48 h-48 rounded-[3.5rem] overflow-hidden border-4 border-white shadow-2xl">
-                      <Image src={EXPERT_DATA.image} fill alt={EXPERT_DATA.name} className="object-cover" />
+                      <Image src={expert.image} fill alt={expert.name} className="object-cover" />
                     </div>
-                    {EXPERT_DATA.topPerformer && (
+                    {expert.topPerformer && (
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-1 rounded-full text-[8px] font-black uppercase tracking-widest shadow-xl whitespace-nowrap">
                         ⭐ Top Performer
                       </div>
@@ -155,11 +121,11 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   </div>
 
                   <div className="space-y-1">
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">{EXPERT_DATA.name}</h1>
-                    <p className="text-sm font-bold text-primary uppercase tracking-widest">{EXPERT_DATA.role}</p>
+                    <h1 className="text-3xl font-black text-slate-900 tracking-tight">{expert.name}</h1>
+                    <p className="text-sm font-bold text-primary uppercase tracking-widest">{expert.role}</p>
                     <div className="flex items-center justify-center gap-2 text-muted-foreground mt-2">
                        <MapPin className="w-3.5 h-3.5" />
-                       <span className="text-xs font-medium">{EXPERT_DATA.location}</span>
+                       <span className="text-xs font-medium">{expert.location}</span>
                     </div>
                   </div>
 
@@ -167,12 +133,12 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                      <div className="p-3 bg-slate-50 rounded-2xl border text-center">
                         <p className="text-[8px] font-black uppercase text-slate-400 mb-1">Rating</p>
                         <p className="font-black text-lg text-slate-900 flex items-center justify-center gap-1">
-                           {EXPERT_DATA.rating} <Star className="w-3 h-3 fill-primary text-primary" />
+                           {expert.rating} <Star className="w-3 h-3 fill-primary text-primary" />
                         </p>
                      </div>
                      <div className="p-3 bg-slate-50 rounded-2xl border text-center">
                         <p className="text-[8px] font-black uppercase text-slate-400 mb-1">Exp</p>
-                        <p className="font-black text-lg text-slate-900">{EXPERT_DATA.experience}</p>
+                        <p className="font-black text-lg text-slate-900">{expert.experience}</p>
                      </div>
                   </div>
 
@@ -191,7 +157,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                </div>
                <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-4">Core Expertise</h4>
                <div className="flex flex-wrap gap-2">
-                  {EXPERT_DATA.expertise.map(e => (
+                  {expert.specialties.map(e => (
                     <Badge key={e} className="bg-white/10 text-white hover:bg-white/20 border-none px-3 py-1 rounded-lg text-[9px] font-bold uppercase">
                        {e}
                     </Badge>
@@ -225,19 +191,18 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                 </TabsList>
               </ScrollArea>
 
-              {/* TAB 1: OVERVIEW */}
               <TabsContent value="overview" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-white">
                   <div className="space-y-8">
                      <section className="space-y-4">
                         <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Professional Narrative</h3>
-                        <p className="text-slate-600 leading-relaxed text-lg font-medium">{EXPERT_DATA.bio}</p>
+                        <p className="text-slate-600 leading-relaxed text-lg font-medium">{expert.bio}</p>
                      </section>
                      <Separator className="opacity-50" />
                      <section className="space-y-4">
                         <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Key Achievements</h3>
                         <div className="grid grid-cols-1 gap-3">
-                           {EXPERT_DATA.achievements.map((a, i) => (
+                           {expert.achievements.map((a, i) => (
                              <div key={i} className="flex gap-4 p-4 bg-slate-50 rounded-2xl border items-center">
                                 <Award className="w-6 h-6 text-primary" />
                                 <span className="font-bold text-slate-700">{a}</span>
@@ -249,10 +214,9 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                 </Card>
               </TabsContent>
 
-              {/* TAB 2: CASES HANDLED */}
               <TabsContent value="cases" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                   {EXPERT_DATA.cases.map((c, i) => (
+                   {expert.cases.map((c, i) => (
                      <Card key={i} className="p-8 border-none shadow-xl rounded-[2rem] bg-white text-center space-y-3">
                         <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{c.type}</p>
                         <p className="text-4xl font-black text-slate-900">{c.count}</p>
@@ -268,9 +232,9 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                       <div className="space-y-2">
                         <div className="flex justify-between text-xs font-bold uppercase text-slate-500">
                            <span>Negotiation Success</span>
-                           <span>98%</span>
+                           <span>{expert.stats.successRate}%</span>
                         </div>
-                        <Progress value={98} className="h-1.5" />
+                        <Progress value={expert.stats.successRate} className="h-1.5" />
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between text-xs font-bold uppercase text-slate-500">
@@ -283,9 +247,8 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                 </Card>
               </TabsContent>
 
-              {/* TAB 3: CURRENT ASSIGNMENTS */}
               <TabsContent value="properties" className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
-                 {EXPERT_DATA.currentProperties.map((p) => (
+                 {expert.currentProperties.map((p) => (
                    <Card key={p.id} className="p-6 border-none shadow-xl rounded-[2rem] bg-white hover:shadow-2xl transition-all group">
                       <div className="flex items-center justify-between gap-6">
                          <div className="flex items-center gap-6">
@@ -311,20 +274,19 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                  ))}
               </TabsContent>
 
-              {/* TAB 5: FEEDBACK */}
               <TabsContent value="feedback" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-white">
                    <div className="flex items-center justify-between mb-10">
                       <h3 className="text-xl font-black uppercase tracking-tight">Customer Sentiment</h3>
                       <div className="flex items-center gap-2">
-                         <span className="text-3xl font-black text-primary">{EXPERT_DATA.rating}</span>
+                         <span className="text-3xl font-black text-primary">{expert.rating}</span>
                          <div className="flex gap-0.5">
-                            {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-primary text-primary" />)}
+                            {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-4 h-4 fill-primary text-primary", i > expert.rating && "opacity-20")} />)}
                          </div>
                       </div>
                    </div>
                    <div className="space-y-6">
-                      {EXPERT_DATA.feedback.map((f, i) => (
+                      {expert.feedback.map((f, i) => (
                         <div key={i} className="p-6 bg-slate-50 rounded-3xl border space-y-4">
                            <div className="flex justify-between items-center">
                               <p className="font-black text-sm text-slate-900">{f.user}</p>
@@ -340,7 +302,6 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                 </Card>
               </TabsContent>
 
-              {/* TAB 7: GOVERNANCE */}
               <TabsContent value="governance" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                  <Card className="p-10 border-none shadow-xl rounded-[3rem] bg-yellow-50/50 border-2 border-yellow-200/50">
                     <div className="flex items-center gap-4 mb-8">
@@ -354,21 +315,21 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                        <div className="space-y-6">
                           <div className="flex justify-between items-center border-b pb-4 border-yellow-100">
                              <span className="text-xs font-bold text-slate-500 uppercase">Active Escalations</span>
-                             <span className="font-black text-xl text-slate-900">{EXPERT_DATA.governance.escalations}</span>
+                             <span className="font-black text-xl text-slate-900">{expert.governance.escalations}</span>
                           </div>
                           <div className="flex justify-between items-center border-b pb-4 border-yellow-100">
                              <span className="text-xs font-bold text-slate-500 uppercase">Resolution Rate</span>
-                             <span className="font-black text-xl text-emerald-600">{EXPERT_DATA.governance.resolutionRate}</span>
+                             <span className="font-black text-xl text-emerald-600">{expert.governance.resolutionRate}</span>
                           </div>
                        </div>
                        <div className="space-y-6">
                           <div className="flex justify-between items-center border-b pb-4 border-yellow-100">
                              <span className="text-xs font-bold text-slate-500 uppercase">Avg Response Time</span>
-                             <span className="font-black text-lg text-primary">{EXPERT_DATA.governance.avgResponseTime}</span>
+                             <span className="font-black text-lg text-primary">{expert.governance.avgResponseTime}</span>
                           </div>
                           <div className="flex justify-between items-center border-b pb-4 border-yellow-100">
                              <span className="text-xs font-bold text-slate-500 uppercase">Audit Status</span>
-                             <Badge className="bg-emerald-500 text-white border-none font-black text-[9px] uppercase px-4">{EXPERT_DATA.governance.status}</Badge>
+                             <Badge className="bg-emerald-500 text-white border-none font-black text-[9px] uppercase px-4">{expert.governance.status}</Badge>
                           </div>
                        </div>
                     </div>
@@ -388,7 +349,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   {!isContactMasked ? (
                     <div className="space-y-3 animate-in fade-in duration-300">
                        <Button className="w-full h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 font-black gap-3 text-sm">
-                          <Phone className="w-5 h-5" /> +91 98XXX X4421
+                          <Phone className="w-5 h-5" /> +91 XXXX XXX{expert.id.slice(-3)}
                        </Button>
                        <Button variant="outline" className="w-full h-14 rounded-2xl border-2 border-emerald-100 text-emerald-600 hover:bg-emerald-50 font-black gap-3 text-sm">
                           <MessageCircle className="w-5 h-5 fill-emerald-600/10" /> WhatsApp Direct
@@ -425,7 +386,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
             <div className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/20 text-center space-y-4">
                <Bot className="w-10 h-10 text-primary mx-auto opacity-30" />
                <p className="text-[10px] font-bold text-slate-500 uppercase leading-relaxed tracking-wider">
-                  "Our AI suggests connecting with Siddharth for South Mumbai luxury assets based on his 100% resolution track record."
+                  "Our AI suggests connecting with {expert.name.split(' ')[0]} based on their {expert.stats.successRate}% resolution track record."
                </p>
             </div>
           </aside>
@@ -450,18 +411,12 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
       <Dialog open={isConsultOpen} onOpenChange={setIsConsultOpen}>
          <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl">
             <div className="bg-slate-900 p-10 text-white text-center relative">
-               <button 
-                  onClick={() => setIsConsultOpen(false)}
-                  className="absolute right-6 top-6 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white"
-               >
-                  <X className="w-5 h-5" />
-               </button>
                <DialogHeader>
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
                     <Zap className="w-7 h-7 text-primary" />
                   </div>
                   <DialogTitle className="text-3xl font-black">Expert Consultation</DialogTitle>
-                  <DialogDescription className="text-slate-400">Book a performance-guaranteed slot with {EXPERT_DATA.name}.</DialogDescription>
+                  <DialogDescription className="text-slate-400">Book a performance-guaranteed slot with {expert.name}.</DialogDescription>
                </DialogHeader>
             </div>
             <form onSubmit={handleConsultSubmit} className="p-10 space-y-8">
