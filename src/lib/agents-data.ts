@@ -46,6 +46,9 @@ export interface Expert {
   }[];
   salesInvolvement: {
     propertyId: string;
+    title: string;
+    image: string;
+    location: string;
     role: 'Lead Handling' | 'Negotiation' | 'Closure';
     status: 'Closed' | 'In Progress';
     outcome: 'Sold' | 'Dropped' | 'Pending';
@@ -99,9 +102,9 @@ export const AGENTS: Expert[] = [
       { id: "P-102", title: "Lodha Park - World One", status: "In Progress", type: "Sale", price: "₹ 8.2 Cr", location: "Worli", image: "https://picsum.photos/seed/prop2/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-882", role: "Negotiation", status: "Closed", outcome: "Sold" },
-      { propertyId: "P-885", role: "Closure", status: "Closed", outcome: "Sold" },
-      { propertyId: "P-912", role: "Lead Handling", status: "In Progress", outcome: "Pending" }
+      { propertyId: "P-882", title: "Piramal Aranya Unit A", location: "Byculla", image: "https://picsum.photos/seed/si1/400/300", role: "Negotiation", status: "Closed", outcome: "Sold" },
+      { propertyId: "P-885", title: "Indiabulls Blu - Sea View", location: "Worli", image: "https://picsum.photos/seed/si2/400/300", role: "Closure", status: "Closed", outcome: "Sold" },
+      { propertyId: "P-912", title: "Godrej Urban Park", location: "Chandivali", image: "https://picsum.photos/seed/si3/400/300", role: "Lead Handling", status: "In Progress", outcome: "Pending" }
     ],
     feedback: [
       { user: "Ananya S.", rating: 5, comment: "Extremely professional. Saved us 2 Cr.", sentiment: "Positive" }
@@ -145,7 +148,7 @@ export const AGENTS: Expert[] = [
       { id: "P-201", title: "Skyline Cyber City", status: "In Progress", type: "Sale", price: "₹ 1.2 Cr", location: "Noida Sector 62", image: "https://picsum.photos/seed/prop3/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-771", role: "Closure", status: "Closed", outcome: "Sold" }
+      { propertyId: "P-771", title: "Grand Heritage Sector 1", location: "Greater Noida", image: "https://picsum.photos/seed/si4/400/300", role: "Closure", status: "Closed", outcome: "Sold" }
     ],
     feedback: [
       { user: "Rahul K.", rating: 4, comment: "Great projects, delay in possession.", sentiment: "Neutral" }
@@ -187,7 +190,7 @@ export const AGENTS: Expert[] = [
       { id: "P-301", title: "Prestige Ferns Residency", status: "Active", type: "Lease", price: "₹ 45 K", location: "HSR Layout", image: "https://picsum.photos/seed/prop4/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-661", role: "Lead Handling", status: "Closed", outcome: "Sold" }
+      { propertyId: "P-661", title: "Sobha Dream Acres", location: "Panathur", image: "https://picsum.photos/seed/si5/400/300", role: "Lead Handling", status: "Closed", outcome: "Sold" }
     ],
     feedback: [
       { user: "Sunil V.", rating: 4, comment: "Efficient collection service.", sentiment: "Positive" }
@@ -229,7 +232,7 @@ export const AGENTS: Expert[] = [
       { id: "P-401", title: "Cyber Hub Wing A", status: "Active", type: "Sale", price: "₹ 25 Cr", location: "Gurgaon", image: "https://picsum.photos/seed/prop5/400/300" }
     ],
     salesInvolvement: [
-      { propertyId: "P-551", role: "Negotiation", status: "Closed", outcome: "Sold" }
+      { propertyId: "P-551", title: "One Horizon Center Unit", location: "Golf Course Road", image: "https://picsum.photos/seed/si6/400/300", role: "Negotiation", status: "Closed", outcome: "Sold" }
     ],
     feedback: [
       { user: "Priya M.", rating: 5, comment: "Deep market knowledge.", sentiment: "Positive" }

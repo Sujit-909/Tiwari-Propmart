@@ -166,7 +166,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
           {/* 2. CENTER PANEL: DETAILED TABS */}
           <main className="lg:col-span-6 space-y-8">
             
-            {/* PERFORMANCE KPI STRIP (NEW) */}
+            {/* PERFORMANCE KPI STRIP */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                {[
                  { label: "Sales (12M)", val: expert.performance.sales12M, icon: TrendingUp },
@@ -228,11 +228,11 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                 </Card>
               </TabsContent>
 
-              {/* PROPERTY INVOLVEMENT TAB (NEW) */}
+              {/* PROPERTY INVOLVEMENT TAB */}
               <TabsContent value="involvement" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                  <Tabs defaultValue="published" className="w-full">
                     <TabsList className="bg-slate-100 p-1 rounded-xl h-10 mb-6">
-                       <TabsTrigger value="published" className="rounded-lg px-6 font-bold text-[10px] uppercase">Published Listings</TabsTrigger>
+                       <TabsTrigger value="published" className="rounded-lg px-6 font-bold text-[10px] uppercase">Active Publishment</TabsTrigger>
                        <TabsTrigger value="lifecycle" className="rounded-lg px-6 font-bold text-[10px] uppercase">Sales Lifecycle Involvement</TabsTrigger>
                     </TabsList>
 
@@ -263,27 +263,37 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                        </div>
                     </TabsContent>
 
-                    <TabsContent value="lifecycle" className="space-y-4">
-                       {expert.salesInvolvement.map((si, i) => (
-                         <div key={i} className="p-5 bg-white rounded-2xl border flex items-center justify-between gap-6 group hover:border-primary/20 transition-all">
-                            <div className="flex items-center gap-5">
-                               <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-primary border">
-                                  <Target className="w-5 h-5" />
+                    <TabsContent value="lifecycle" className="space-y-6">
+                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {expert.salesInvolvement.map((si, i) => (
+                            <Card key={i} className="overflow-hidden border-none shadow-md rounded-2xl bg-white group hover:shadow-xl transition-all">
+                               <div className="relative aspect-video w-full">
+                                  <Image src={si.image} fill alt={si.title} className="object-cover group-hover:scale-105 transition-transform" />
+                                  <div className="absolute top-3 right-3">
+                                     <Badge className={cn(
+                                       "border-none font-black text-[8px] uppercase px-3 py-1 shadow-lg",
+                                       si.outcome === 'Sold' ? "bg-emerald-600 text-white" : "bg-primary text-white"
+                                     )}>{si.outcome}</Badge>
+                                  </div>
                                </div>
-                               <div>
-                                  <p className="text-[9px] font-black text-slate-400 uppercase">Property ID: {si.propertyId}</p>
-                                  <p className="font-black text-slate-900">{si.role}</p>
+                               <div className="p-5 space-y-3">
+                                  <div className="space-y-1">
+                                     <h4 className="font-black text-slate-900 leading-tight">{si.title}</h4>
+                                     <p className="text-[10px] text-muted-foreground font-bold flex items-center gap-1">
+                                        <MapPin className="w-3 h-3" /> {si.location} • {si.propertyId}
+                                     </p>
+                                  </div>
+                                  <div className="pt-3 border-t flex items-center justify-between">
+                                     <div className="space-y-0.5">
+                                        <p className="text-[8px] font-black text-slate-400 uppercase">Expert Role</p>
+                                        <p className="text-xs font-black text-slate-900">{si.role}</p>
+                                     </div>
+                                     <Badge variant="outline" className="border-slate-200 text-slate-400 text-[8px] font-black uppercase">{si.status}</Badge>
+                                  </div>
                                </div>
-                            </div>
-                            <div className="flex items-center gap-6">
-                               <div className="text-right">
-                                  <p className="text-[9px] font-black text-slate-400 uppercase">Outcome</p>
-                                  <p className={cn("text-xs font-black", si.outcome === 'Sold' ? 'text-emerald-600' : 'text-primary')}>{si.outcome}</p>
-                               </div>
-                               <Badge variant="outline" className="border-slate-200 text-slate-400 text-[8px] font-black uppercase">{si.status}</Badge>
-                            </div>
-                         </div>
-                       ))}
+                            </Card>
+                          ))}
+                       </div>
                     </TabsContent>
                  </Tabs>
               </TabsContent>
