@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -40,7 +39,8 @@ import {
   Users,
   CheckCircle2,
   ShieldCheck,
-  Palette
+  Palette,
+  UserCheck
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -390,4 +390,3 @@ export default function InsightsPage() {
     </div>
   );
 }
-
