@@ -1,4 +1,3 @@
-
 export interface Expert {
   id: string;
   name: string;
@@ -23,6 +22,7 @@ export interface Expert {
   performance: {
     sales12M: number;
     avgPrice: string;
+    avgPriceValue: number; // Numeric value in Crores for filtering
     totalValue: string;
     successRate: number;
     timelineEfficiency: string;
@@ -90,6 +90,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 278,
       avgPrice: "₹ 4.5 Cr",
+      avgPriceValue: 4.5,
       totalValue: "₹ 1,250 Cr",
       successRate: 96,
       timelineEfficiency: "45 Days"
@@ -144,6 +145,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 142,
       avgPrice: "₹ 15 Cr",
+      avgPriceValue: 15,
       totalValue: "₹ 2,100 Cr",
       successRate: 91,
       timelineEfficiency: "60 Days"
@@ -194,6 +196,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 185,
       avgPrice: "₹ 2.8 Cr",
+      avgPriceValue: 2.8,
       totalValue: "₹ 510 Cr",
       successRate: 94,
       timelineEfficiency: "30 Days"
@@ -243,6 +246,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 95,
       avgPrice: "₹ 8.5 Cr",
+      avgPriceValue: 8.5,
       totalValue: "₹ 800 Cr",
       successRate: 89,
       timelineEfficiency: "55 Days"
@@ -290,6 +294,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 65,
       avgPrice: "₹ 1.2 Cr",
+      avgPriceValue: 1.2,
       totalValue: "₹ 78 Cr",
       successRate: 92,
       timelineEfficiency: "25 Days"
@@ -336,6 +341,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 450,
       avgPrice: "₹ 85 L",
+      avgPriceValue: 0.85,
       totalValue: "₹ 3,800 Cr",
       successRate: 88,
       timelineEfficiency: "18 Months"
@@ -382,6 +388,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 1200,
       avgPrice: "₹ 2.5 Cr",
+      avgPriceValue: 2.5,
       totalValue: "₹ 30,000 Cr",
       successRate: 98,
       timelineEfficiency: "On Time"
@@ -424,6 +431,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 950,
       avgPrice: "₹ 1.8 Cr",
+      avgPriceValue: 1.8,
       totalValue: "₹ 17,000 Cr",
       successRate: 95,
       timelineEfficiency: "Pre-delivery Expert"
@@ -466,6 +474,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 2100,
       avgPrice: "₹ 5 Cr",
+      avgPriceValue: 5.0,
       totalValue: "₹ 45,000 Cr",
       successRate: 97,
       timelineEfficiency: "Standard"
@@ -508,6 +517,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 3500,
       avgPrice: "₹ 2.2 Cr",
+      avgPriceValue: 2.2,
       totalValue: "₹ 55,000 Cr",
       successRate: 93,
       timelineEfficiency: "Aggressive"
@@ -553,6 +563,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 110,
       avgPrice: "₹ 65 K / mo",
+      avgPriceValue: 0.0065,
       totalValue: "₹ 15 Cr / yr",
       successRate: 92,
       timelineEfficiency: "15 Days"
@@ -597,6 +608,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 85,
       avgPrice: "₹ 45 K / mo",
+      avgPriceValue: 0.0045,
       totalValue: "₹ 8 Cr / yr",
       successRate: 96,
       timelineEfficiency: "10 Days"
@@ -639,6 +651,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 60,
       avgPrice: "₹ 55 K / mo",
+      avgPriceValue: 0.0055,
       totalValue: "₹ 6 Cr / yr",
       successRate: 90,
       timelineEfficiency: "20 Days"
@@ -681,6 +694,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 140,
       avgPrice: "₹ 80 K / mo",
+      avgPriceValue: 0.008,
       totalValue: "₹ 22 Cr / yr",
       successRate: 95,
       timelineEfficiency: "12 Days"
@@ -723,6 +737,7 @@ export const AGENTS: Expert[] = [
     performance: {
       sales12M: 95,
       avgPrice: "₹ 35 K / mo",
+      avgPriceValue: 0.0035,
       totalValue: "₹ 4 Cr / yr",
       successRate: 94,
       timelineEfficiency: "Full Service"

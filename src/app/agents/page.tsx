@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -23,7 +22,8 @@ import {
   Sparkles,
   Navigation,
   Loader2,
-  ChevronDown
+  ChevronDown,
+  Banknote
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -47,6 +47,7 @@ export default function AgentsPage() {
   const [selectedCity, setSelectedCity] = useState('Mumbai');
   const [pinFilter, setPinFilter] = useState('');
   const [minRating, setMinRating] = useState([0]);
+  const [priceRange, setPriceRange] = useState([0, 20]); // In Crores
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [isLocating, setIsAiLocating] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
@@ -77,10 +78,14 @@ export default function AgentsPage() {
       const matchesRating = agent.rating >= minRating[0];
       const matchesSkills = selectedSkills.length === 0 || 
                             selectedSkills.some(s => agent.specialties.includes(s));
+      
+      // Price filter logic
+      const matchesPrice = agent.performance.avgPriceValue >= priceRange[0] && 
+                           (priceRange[1] >= 20 || agent.performance.avgPriceValue <= priceRange[1]);
 
-      return matchesType && matchesSearch && matchesCity && matchesPin && matchesRating && matchesSkills;
+      return matchesType && matchesSearch && matchesCity && matchesPin && matchesRating && matchesSkills && matchesPrice;
     });
-  }, [activeType, searchQuery, selectedCity, pinFilter, minRating, selectedSkills]);
+  }, [activeType, searchQuery, selectedCity, pinFilter, minRating, selectedSkills, priceRange]);
 
   const handleCityChange = (city: string) => {
     setSelectedCity(city);
@@ -114,6 +119,7 @@ export default function AgentsPage() {
     handleCityChange('Mumbai');
     setPinFilter('');
     setMinRating([0]);
+    setPriceRange([0, 20]);
     setSelectedSkills([]);
   };
 
@@ -195,7 +201,7 @@ export default function AgentsPage() {
               key={t}
               onClick={() => setActiveType(t)}
               className={cn(
-                "px-6 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+                "px-8 h-12 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
                 activeType === t 
                   ? "bg-primary text-white shadow-lg shadow-primary/20" 
                   : "text-slate-500 hover:bg-white hover:text-slate-900"
@@ -232,6 +238,31 @@ export default function AgentsPage() {
                       value={pinFilter}
                       onChange={(e) => setPinFilter(e.target.value)}
                     />
+                  </div>
+                </div>
+              </div>
+
+              {/* Price Range Filter */}
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                    <Banknote className="w-3.5 h-3.5" /> Price Range
+                  </Label>
+                  <span className="text-[9px] font-black text-primary bg-primary/10 px-2 py-0.5 rounded-lg border border-primary/20">
+                    ₹{priceRange[0]} – ₹{priceRange[1] >= 20 ? '20+' : priceRange[1]} Cr
+                  </span>
+                </div>
+                <div className="px-1 pt-2">
+                  <Slider 
+                    value={priceRange} 
+                    onValueChange={setPriceRange} 
+                    min={0} 
+                    max={20} 
+                    step={0.5} 
+                  />
+                  <div className="flex justify-between mt-2 text-[8px] font-black text-slate-400 uppercase tracking-tighter">
+                    <span>Low End</span>
+                    <span>Ultra Luxury</span>
                   </div>
                 </div>
               </div>
@@ -383,8 +414,8 @@ export default function AgentsPage() {
               <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
                 <Search className="w-10 h-10 text-muted-foreground" />
               </div>
-              <h3 className="text-2xl font-black mb-2 text-slate-900">No experts found in {selectedCity}</h3>
-              <p className="text-muted-foreground mb-8">Try adjusting your filters or search nearby locations like Delhi or Noida.</p>
+              <h3 className="text-2xl font-black mb-2 text-slate-900">No experts found with these filters</h3>
+              <p className="text-muted-foreground mb-8">Try adjusting your price range or search nearby locations like Delhi or Noida.</p>
               <Button onClick={handleReset} className="rounded-xl px-10 h-12 font-black uppercase text-xs">Reset All Filters</Button>
             </div>
           )}
