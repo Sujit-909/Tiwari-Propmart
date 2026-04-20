@@ -287,13 +287,13 @@ export default function InsightsPage() {
     setMounted(true);
   }, []);
 
-  // Handle chart rendering delay for modal animations
+  // Robust chart rendering strategy for modals
   useEffect(() => {
     if (detailedLocality) {
-      // Delay chart rendering to ensure modal container has dimensions
+      // Small delay to allow Dialog entry animation to complete and container to dimension
       const timer = setTimeout(() => {
         setIsChartReady(true);
-      }, 400);
+      }, 500);
       return () => {
         clearTimeout(timer);
         setIsChartReady(false);
@@ -854,9 +854,9 @@ export default function InsightsPage() {
                         </div>
                      </div>
 
-                     <div className="min-h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8 flex items-center justify-center">
+                     <div className="h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8 flex items-center justify-center overflow-hidden">
                         {isChartReady ? (
-                          <ResponsiveContainer width="100%" height="100%">
+                          <ResponsiveContainer width="100%" height="100%" debounce={100}>
                              <AreaChart data={detailedLocality.trend}>
                                 <defs>
                                    <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
