@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, use } from 'react';
@@ -27,7 +28,8 @@ import {
   Phone,
   LayoutGrid,
   ArrowRight,
-  Target
+  Target,
+  Sparkles
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
