@@ -142,8 +142,8 @@ export default function LandingPage() {
             <div className="max-w-[1150px] mx-auto">
               <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 ring-1 ring-slate-100 overflow-hidden p-4 md:p-6">
                 
-                {/* COMPACT TABS ROW */}
-                <div className="mb-4 flex flex-wrap items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
+                {/* COMPACT TABS ROW with RIGHT ACTIONS */}
+                <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-x-auto no-scrollbar">
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
                       {SEARCH_TABS.map((tab) => (
@@ -164,6 +164,15 @@ export default function LandingPage() {
                       ))}
                     </TabsList>
                   </Tabs>
+
+                  <div className="flex items-center gap-4 px-2 shrink-0">
+                    <Link href="/post" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors border-r pr-4 border-slate-100">
+                      <Plus className="w-3 h-3" /> Free Property Post
+                    </Link>
+                    <Link href="/services" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors">
+                      <Sparkles className="w-3 h-3 text-accent" /> Service Plan
+                    </Link>
+                  </div>
                 </div>
 
                 {/* MAIN SEARCH ROW - HIGH DENSITY */}

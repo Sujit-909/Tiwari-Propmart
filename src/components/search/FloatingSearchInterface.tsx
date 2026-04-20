@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -37,8 +36,10 @@ import {
   ShieldCheck,
   Zap,
   Building2,
-  Maximize2
+  Maximize2,
+  Plus
 } from 'lucide-react';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 interface FloatingSearchInterfaceProps {
@@ -115,7 +116,17 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
           </div>
 
           <div className="flex flex-col gap-4">
-             <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest px-1">Recent Discoveries</p>
+             <div className="flex items-center justify-between px-1">
+                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Recent Discoveries</p>
+                <div className="flex items-center gap-3">
+                   <Link href="/post" className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-widest text-primary hover:underline">
+                     <Plus className="w-2.5 h-2.5" /> Free Property Post
+                   </Link>
+                   <Link href="/services" className="flex items-center gap-1.5 text-[8px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-colors">
+                     <Sparkles className="w-2.5 h-2.5 text-accent" /> Service Plan
+                   </Link>
+                </div>
+             </div>
              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                 {["Bandra West", "3BHK in Gurgaon", "Villas in Goa"].map(r => (
                   <Badge key={r} variant="outline" className="px-4 py-2 rounded-xl bg-white border-slate-200 text-slate-500 font-bold whitespace-nowrap cursor-pointer hover:border-primary hover:text-primary transition-all">
