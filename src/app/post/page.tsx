@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -40,7 +39,10 @@ import {
   Check,
   Search,
   Bot,
-  LayoutGrid
+  LayoutGrid,
+  Phone,
+  Mail,
+  Loader2
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
@@ -604,8 +606,11 @@ export default function PostPropertyPage() {
                     Publish Verified Listing <ShieldCheck className="w-6 h-6" />
                   </Button>
                 ) : (
-                  <Button className="flex-[2] h-16 rounded-2xl text-xl font-black gap-3 shadow-2xl shadow-primary/30" onClick={handleNext}>
-                    Continue to {STEPS[currentStep].label} <ArrowRight className="w-5 h-5" />
+                  <Button className="flex-[2] h-16 rounded-2xl text-lg font-black gap-3 shadow-2xl shadow-primary/30 transition-all active:scale-95" 
+                    onClick={handleNext}
+                    disabled={!isStepComplete(currentStep)}
+                  >
+                    Proceed to Next Step <ChevronRight className="w-5 h-5" />
                   </Button>
                 )}
               </div>
