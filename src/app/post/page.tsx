@@ -45,7 +45,8 @@ import {
   Eye,
   Layers,
   ShieldCheck,
-  Calculator
+  Calculator,
+  Target
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -72,7 +73,6 @@ const AMENITY_GROUPS = [
 export default function PostPropertyPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [completeness, setCompleteness] = useState(0);
-  const [isGeneratingDescription, setIsGeneratingDescription] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -83,6 +83,8 @@ export default function PostPropertyPage() {
     locality: '',
     pincode: '',
     address: '',
+    lat: '',
+    lng: '',
     bhk: '2',
     area: '',
     floor: '',
@@ -125,12 +127,21 @@ export default function PostPropertyPage() {
   const handleNext = () => setCurrentStep(prev => Math.min(prev + 1, STEPS.length));
   const handlePrev = () => setCurrentStep(prev => Math.max(prev - 1, 1));
 
-  const handleAiDescription = () => {
-    setIsGeneratingDescription(true);
-    setTimeout(() => {
-      setIsGeneratingDescription(false);
-      toast({ title: "AI Optimized", description: "Premium description generated." });
-    }, 1200);
+  const handleCaptureCoordinates = () => {
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        setFormData(prev => ({
+          ...prev,
+          lat: position.coords.latitude.toFixed(6),
+          lng: position.coords.longitude.toFixed(6)
+        }));
+        toast({ title: "GPS Captured", description: "Latitude and Longitude updated successfully." });
+      }, (error) => {
+        toast({ variant: "destructive", title: "GPS Failed", description: "Please enable location services in your browser." });
+      });
+    } else {
+      toast({ variant: "destructive", title: "Not Supported", description: "Your browser does not support geolocation." });
+    }
   };
 
   return (
@@ -246,6 +257,25 @@ export default function PostPropertyPage() {
                     <div className="space-y-2">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Address</Label>
                       <Input placeholder="Detailed street/building address" className="h-10" value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})} />
+                    </div>
+                    <div className="pt-4 border-t border-slate-100">
+                      <div className="flex flex-col sm:flex-row gap-4 items-end">
+                        <div className="flex-1 space-y-2">
+                           <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Geo Coordinates (Lat/Lng)</Label>
+                           <div className="grid grid-cols-2 gap-2">
+                             <Input placeholder="Latitude" readOnly className="h-10 bg-slate-50 font-mono text-[10px]" value={formData.lat || ''} />
+                             <Input placeholder="Longitude" readOnly className="h-10 bg-slate-50 font-mono text-[10px]" value={formData.lng || ''} />
+                           </div>
+                        </div>
+                        <Button 
+                          variant="outline" 
+                          className="h-10 rounded-lg text-[10px] font-black uppercase tracking-widest gap-2 bg-primary/5 text-primary border-primary/20 hover:bg-primary/10"
+                          onClick={handleCaptureCoordinates}
+                        >
+                          <Target className="w-4 h-4" /> Capture GPS
+                        </Button>
+                      </div>
+                      <p className="text-[9px] text-muted-foreground mt-2 italic">* Use this while physically present at the property for maximum accuracy.</p>
                     </div>
                   </div>
                 )}
@@ -395,7 +425,10 @@ export default function PostPropertyPage() {
                       </div>
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mobile Number</Label>
-                        <Input placeholder="+91 XXXX" className="h-10" value={formData.mobile} onChange={(e) => setFormData({...formData, mobile: e.target.value})} />
+                        <div className="relative">
+                          <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                          <Input placeholder="+91 XXXXX XXXXX" className="h-10 rounded-xl pl-12" value={formData.mobile} onChange={(e) => setFormData({...formData, mobile: e.target.value})} />
+                        </div>
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -420,29 +453,6 @@ export default function PostPropertyPage() {
                   )}
                 </div>
               </CardContent>
-            </Card>
-
-            {/* AI ASSISTANT BANNER */}
-            <Card className="bg-slate-900 border-none shadow-xl rounded-[2rem] p-6 overflow-hidden relative group">
-               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-16 -mt-16 blur-2xl group-hover:scale-150 transition-transform duration-1000" />
-               <div className="relative z-10 flex items-center gap-6">
-                  <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0 border border-white/20">
-                    <Sparkles className="w-6 h-6 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="text-white text-sm font-black uppercase tracking-tight">AI Content Optimization</h4>
-                    <p className="text-slate-400 text-[10px] font-medium leading-relaxed">Let our legacy model generate a high-conversion property description based on your specs.</p>
-                  </div>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="rounded-lg h-9 px-4 border-white/20 text-white bg-white/5 hover:bg-white hover:text-slate-900 text-[10px] font-black uppercase"
-                    onClick={handleAiDescription}
-                    disabled={isGeneratingDescription}
-                  >
-                    {isGeneratingDescription ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Generate"}
-                  </Button>
-               </div>
             </Card>
           </main>
 
