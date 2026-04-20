@@ -51,7 +51,11 @@ import {
   Award,
   ShieldAlert,
   UserCheck,
-  Maximize2
+  Maximize2,
+  Facebook,
+  Instagram,
+  Youtube,
+  MessageCircle
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -311,7 +315,7 @@ export default function LandingPage() {
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full -mr-48 -mt-48 blur-[120px]" />
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
             <div className="max-w-3xl space-y-8 text-center md:text-left mx-auto md:mx-0">
-              <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg w-fit">Our Purpose 🌟</Badge>
+              <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg w-fit">Our Vision 🌟</Badge>
               <h2 className="text-5xl md:text-7xl font-black font-headline text-slate-900 leading-[1.05] tracking-tighter">
                 Redefining <span className="text-primary">Trust</span> through Intelligence.
               </h2>
@@ -429,7 +433,7 @@ export default function LandingPage() {
                   d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
                   i: Brain,
                   color: "bg-blue-50 text-blue-600",
-                  points: ["Behavior-based personalization", "Predictive price analytics"]
+                  points: ["Behavior-based personalization", "Predictive price trends"]
                 },
                 { 
                   t: "Trust & Transparency", 
@@ -580,22 +584,32 @@ export default function LandingPage() {
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-20">
               <div className="space-y-8">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-2xl">
-                    <Sparkles className="text-white w-7 h-7" />
+                <div className="flex flex-col sm:flex-row sm:items-center gap-6 justify-between border-b border-white/5 pb-8">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-2xl">
+                      <Sparkles className="text-white w-7 h-7" />
+                    </div>
+                    <span className="text-3xl font-black tracking-tighter text-white">PropNavX</span>
                   </div>
-                  <span className="text-3xl font-black tracking-tighter text-white">PropNavX</span>
+                  <div className="flex gap-3">
+                    {[
+                      { Icon: Facebook, color: "hover:bg-[#1877F2]" },
+                      { Icon: MessageCircle, color: "hover:bg-[#1DA1F2]" },
+                      { Icon: Instagram, color: "hover:bg-[#E4405F]" },
+                      { Icon: Youtube, color: "hover:bg-[#FF0000]" }
+                    ].map((item, i) => (
+                      <div key={i} className={cn(
+                        "w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center cursor-pointer transition-all duration-500 border border-white/10 hover:border-transparent hover:-translate-y-2 group shadow-lg shadow-black/20",
+                        item.color
+                      )}>
+                        <item.Icon className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 <p className="text-slate-500 text-lg leading-relaxed font-light">
                   India's most advanced real estate intelligence ecosystem, delivering transparency and smart property solutions to millions.
                 </p>
-                <div className="flex gap-4">
-                  {[Globe, Users, ShieldCheck].map((Icon, i) => (
-                    <div key={i} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-primary/20 cursor-pointer transition-colors border border-white/5">
-                      <Icon className="w-5 h-5 text-slate-400" />
-                    </div>
-                  ))}
-                </div>
               </div>
 
               <div className="space-y-8">
