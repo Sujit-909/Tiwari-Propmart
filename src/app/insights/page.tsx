@@ -808,7 +808,7 @@ export default function InsightsPage() {
                            <Badge className="bg-primary text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
                               Investment Score: {detailedLocality.investmentScore}/100
                            </Badge>
-                           <Badge className="bg-emerald-500 text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
+                           <Badge className="bg-emerald-50 text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
                               Demand: {detailedLocality.demandTrend}
                            </Badge>
                         </div>
@@ -828,7 +828,7 @@ export default function InsightsPage() {
                   </div>
                </div>
 
-               <div className="flex-1 overflow-y-auto custom-scrollbar p-8 sm:p-12 space-y-12">
+               <div className="flex-1 overflow-y-auto custom-scrollbar p-8 sm:p-12 space-y-12 bg-white">
                   {/* MAIN CHART SECTION */}
                   <div className="space-y-8">
                      <div className="flex items-center justify-between">
@@ -910,7 +910,7 @@ export default function InsightsPage() {
                      <h4 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
                         <TableIcon className="w-6 h-6 text-primary" /> Year-on-Year Growth Matrix
                      </h4>
-                     <div className="rounded-[2rem] border overflow-x-auto shadow-sm">
+                     <div className="rounded-[2rem] border overflow-x-auto shadow-sm bg-white">
                         <Table>
                            <TableHeader className="bg-slate-50/80">
                               <TableRow>
@@ -948,8 +948,8 @@ export default function InsightsPage() {
                      </div>
                   </div>
 
-                  {/* AI INSIGHTS FOOTER */}
-                  <div className="p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/20">
+                  {/* AI INSIGHTS FOOTER SECTION (WITHIN BODY) */}
+                  <div className="p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/10">
                      <div className="flex flex-col md:flex-row items-center gap-10">
                         <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-primary shadow-2xl shrink-0">
                            <Brain className="w-10 h-10" />
@@ -964,13 +964,12 @@ export default function InsightsPage() {
                   </div>
                </div>
 
-               <DialogFooter className="p-8 bg-slate-50 border-t shrink-0">
-                  <div className="flex gap-4 w-full">
-                     <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close Analytics</Button>
-                     <Button className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-primary/30">
-                        View Verified Properties in {detailedLocality.name} <ArrowRight className="w-4 h-4 ml-2" />
-                     </Button>
-                  </div>
+               {/* STICKY DIALOG FOOTER */}
+               <DialogFooter className="p-8 bg-slate-50 border-t shrink-0 flex flex-col sm:flex-row gap-4">
+                  <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close Analytics</Button>
+                  <Button className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-primary/30">
+                    View Verified Properties in {detailedLocality.name} <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
                </DialogFooter>
              </>
            )}
