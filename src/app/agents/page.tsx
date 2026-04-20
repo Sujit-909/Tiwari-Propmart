@@ -18,13 +18,15 @@ import {
   Zap,
   Filter,
   RotateCcw,
-  Target
+  Target,
+  TrendingUp,
+  Sparkles
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
-import { AGENTS, Expert } from '@/lib/agents-data';
+import { AGENTS } from '@/lib/agents-data';
 
 const ALL_SPECIALTIES = Array.from(new Set(AGENTS.flatMap(a => a.specialties)));
 
@@ -125,7 +127,7 @@ export default function AgentsPage() {
               </button>
             </div>
             <div className="p-8 space-y-10">
-              {/* Location Filter */}
+              {/* Geography */}
               <div className="space-y-4">
                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Geography</Label>
                 <div className="space-y-3">
@@ -150,7 +152,7 @@ export default function AgentsPage() {
                 </div>
               </div>
 
-              {/* Skills/Specialties */}
+              {/* Skills */}
               <div className="space-y-4">
                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Core Skills</Label>
                 <div className="grid grid-cols-1 gap-2">
@@ -163,7 +165,7 @@ export default function AgentsPage() {
                 </div>
               </div>
 
-              {/* Rating Filter */}
+              {/* Rating */}
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Min. Rating</Label>
@@ -193,8 +195,9 @@ export default function AgentsPage() {
                 )}
               >
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-start gap-4 mb-6">
-                    <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 shadow-md border-2 border-white ring-1 ring-slate-100">
+                  {/* Header */}
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 shadow-md border-2 border-white ring-1 ring-slate-100">
                       <Image src={agent.image} fill alt={agent.name} className="object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -216,25 +219,46 @@ export default function AgentsPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 mb-6 border-t border-b border-slate-50 py-4">
+                  {/* AI Tag Highlight */}
+                  {agent.performance.successRate > 90 && (
+                    <div className="mb-4 inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100 w-fit">
+                       <Sparkles className="w-3 h-3 text-emerald-600" />
+                       <span className="text-[9px] font-black text-emerald-700 uppercase tracking-widest">High Closing Rate</span>
+                    </div>
+                  )}
+
+                  {/* Performance Snapshot */}
+                  <div className="grid grid-cols-2 gap-2 mb-4 bg-slate-50/50 p-3 rounded-2xl border border-slate-100">
+                     <div className="text-center">
+                        <p className="text-[8px] font-black uppercase text-slate-400 mb-0.5">Sales (12M)</p>
+                        <p className="text-xs font-black text-slate-900">{agent.performance.sales12M}</p>
+                     </div>
+                     <div className="text-center border-l">
+                        <p className="text-[8px] font-black uppercase text-slate-400 mb-0.5">Avg Price</p>
+                        <p className="text-xs font-black text-slate-900">{agent.performance.avgPrice}</p>
+                     </div>
+                  </div>
+
+                  {/* Core Metrics */}
+                  <div className="grid grid-cols-3 gap-2 mb-4 border-t border-b border-slate-50 py-3">
                     <div className="text-center">
-                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-1">Exp.</p>
+                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-0.5">Exp.</p>
                       <p className="font-black text-[10px] text-slate-900">{agent.experience}</p>
                     </div>
                     <div className="text-center border-x">
-                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-1">Deals</p>
+                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-0.5">Deals</p>
                       <p className="font-black text-[10px] text-slate-900">{agent.deals}</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-1">Served</p>
+                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-0.5">Served</p>
                       <p className="font-black text-[10px] text-slate-900">{agent.customersHandled}+</p>
                     </div>
                   </div>
 
-                  <div className="space-y-2 mb-6 flex-1">
-                    <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest">Core Specialties</p>
+                  <div className="space-y-2 mb-4 flex-1">
+                    <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest">Expertise</p>
                     <div className="flex flex-wrap gap-1.5">
-                      {agent.specialties.map(s => (
+                      {agent.specialties.slice(0, 2).map(s => (
                         <Badge key={s} variant="secondary" className="rounded-lg px-2 py-0.5 bg-slate-50 text-slate-600 border-none font-bold text-[8px] uppercase tracking-tighter">
                           {s}
                         </Badge>
@@ -243,13 +267,13 @@ export default function AgentsPage() {
                   </div>
 
                   {agent.escalated && (
-                    <div className="mb-6 p-3 bg-yellow-50 rounded-xl border border-yellow-100 flex items-center gap-2">
-                       <AlertTriangle className="w-3.5 h-3.5 text-yellow-600 shrink-0" />
-                       <span className="text-[9px] font-bold text-yellow-700 leading-tight uppercase">Attention: {agent.attentionReason}</span>
+                    <div className="mb-4 p-2 bg-yellow-50 rounded-xl border border-yellow-100 flex items-center gap-2">
+                       <AlertTriangle className="w-3 h-3 text-yellow-600 shrink-0" />
+                       <span className="text-[8px] font-bold text-yellow-700 leading-tight uppercase">Attention: {agent.attentionReason}</span>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-50">
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-50 mt-auto">
                     {agent.verified ? (
                       <div className="flex items-center gap-1 text-[9px] font-bold text-emerald-600 uppercase tracking-tighter">
                         <ShieldCheck className="w-3.5 h-3.5" /> Verified
@@ -261,7 +285,7 @@ export default function AgentsPage() {
                     )}
                     <Link href={`/agents/${agent.id}`}>
                       <Button className="rounded-xl h-10 px-6 font-black uppercase text-[9px] tracking-widest shadow-lg shadow-primary/20">
-                        Profile
+                        View Profile
                       </Button>
                     </Link>
                   </div>

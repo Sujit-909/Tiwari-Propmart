@@ -34,7 +34,10 @@ import {
   ChevronLeft,
   Heart,
   MessageSquareText,
-  Bot
+  Bot,
+  Sparkles,
+  BarChart3,
+  CheckCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -108,9 +111,9 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
           <aside className="lg:col-span-3 lg:sticky lg:top-32 space-y-6">
             <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white ring-1 ring-slate-100">
                <div className="p-8 text-center space-y-6">
-                  <div className="relative w-48 h-48 mx-auto">
+                  <div className="relative w-40 h-40 mx-auto">
                     <div className="absolute inset-0 bg-primary/10 rounded-full animate-pulse" />
-                    <div className="relative w-48 h-48 rounded-[3.5rem] overflow-hidden border-4 border-white shadow-2xl">
+                    <div className="relative w-40 h-40 rounded-[3.5rem] overflow-hidden border-4 border-white shadow-2xl">
                       <Image src={expert.image} fill alt={expert.name} className="object-cover" />
                     </div>
                     {expert.topPerformer && (
@@ -145,40 +148,51 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   <div className="space-y-3 pt-4">
                      <div className="flex items-center gap-3 text-xs font-bold text-emerald-600 bg-emerald-50 p-3 rounded-2xl border border-emerald-100">
                         <ShieldCheck className="w-4 h-4" />
-                        PropNavX Verified Profile
+                        Verified Profile
                      </div>
                   </div>
                </div>
             </Card>
 
-            <Card className="p-6 border-none shadow-xl rounded-[2rem] bg-slate-900 text-white overflow-hidden relative">
-               <div className="absolute top-0 right-0 p-4 opacity-10">
-                  <Target className="w-20 h-20" />
-               </div>
-               <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-4">Core Expertise</h4>
-               <div className="flex flex-wrap gap-2">
-                  {expert.specialties.map(e => (
-                    <Badge key={e} className="bg-white/10 text-white hover:bg-white/20 border-none px-3 py-1 rounded-lg text-[9px] font-bold uppercase">
-                       {e}
-                    </Badge>
-                  ))}
-               </div>
-            </Card>
+            {/* AI Insights - Left */}
+            <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/20 text-center space-y-4">
+               <Bot className="w-10 h-10 text-primary mx-auto opacity-30" />
+               <p className="text-[10px] font-bold text-slate-500 uppercase leading-relaxed tracking-wider">
+                  "{expert.aiInsight}"
+               </p>
+            </div>
           </aside>
 
           {/* 2. CENTER PANEL: DETAILED TABS */}
           <main className="lg:col-span-6 space-y-8">
+            
+            {/* PERFORMANCE KPI STRIP (NEW) */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+               {[
+                 { label: "Sales (12M)", val: expert.performance.sales12M, icon: TrendingUp },
+                 { label: "Total Value", val: expert.performance.totalValue, icon: BarChart3 },
+                 { label: "Avg Price", val: expert.performance.avgPrice, icon: Zap },
+                 { label: "Success Rate", val: `${expert.performance.successRate}%`, icon: Award }
+               ].map((kpi, i) => (
+                 <Card key={i} className="p-4 border-none shadow-sm rounded-2xl bg-white ring-1 ring-slate-100">
+                    <p className="text-[8px] font-black uppercase text-slate-400 mb-1">{kpi.label}</p>
+                    <div className="flex items-center justify-between">
+                       <span className="font-black text-lg text-slate-900">{kpi.val}</span>
+                       <kpi.icon className="w-4 h-4 text-primary opacity-20" />
+                    </div>
+                 </Card>
+               ))}
+            </div>
+
             <Tabs defaultValue="overview" className="w-full">
               <ScrollArea className="w-full whitespace-nowrap mb-8 pb-3">
                 <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 w-max inline-flex">
                   {[
                     { val: 'overview', label: 'Overview', icon: LayoutGrid },
+                    { val: 'involvement', label: 'Property Involvement', icon: Building2 },
                     { val: 'cases', label: 'Cases', icon: Target },
-                    { val: 'properties', label: 'Current', icon: Building2 },
-                    { val: 'deals', label: 'Deals', icon: TrendingUp },
-                    { val: 'feedback', label: 'Feedback', icon: MessageSquareText },
-                    { val: 'testimonials', label: 'Quotes', icon: Star },
-                    { val: 'governance', label: 'Governance', icon: ShieldAlert }
+                    { val: 'feedback', label: 'Sentiment', icon: MessageSquareText },
+                    { val: 'governance', label: 'Audit & Escalations', icon: ShieldAlert }
                   ].map(tab => (
                     <TabsTrigger 
                       key={tab.val}
@@ -199,7 +213,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                         <p className="text-slate-600 leading-relaxed text-lg font-medium">{expert.bio}</p>
                      </section>
                      <Separator className="opacity-50" />
-                     <section className="space-y-4">
+                     <section className="space-y-6">
                         <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight border-l-4 border-primary pl-4">Key Achievements</h3>
                         <div className="grid grid-cols-1 gap-3">
                            {expert.achievements.map((a, i) => (
@@ -212,6 +226,66 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                      </section>
                   </div>
                 </Card>
+              </TabsContent>
+
+              {/* PROPERTY INVOLVEMENT TAB (NEW) */}
+              <TabsContent value="involvement" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                 <Tabs defaultValue="published" className="w-full">
+                    <TabsList className="bg-slate-100 p-1 rounded-xl h-10 mb-6">
+                       <TabsTrigger value="published" className="rounded-lg px-6 font-bold text-[10px] uppercase">Published Listings</TabsTrigger>
+                       <TabsTrigger value="lifecycle" className="rounded-lg px-6 font-bold text-[10px] uppercase">Sales Lifecycle Involvement</TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="published" className="space-y-6">
+                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {expert.currentProperties.map((p) => (
+                            <Card key={p.id} className="overflow-hidden border-none shadow-md rounded-2xl bg-white group hover:shadow-xl transition-all">
+                               <div className="relative aspect-video w-full">
+                                  <Image src={p.image} fill alt={p.title} className="object-cover group-hover:scale-105 transition-transform" />
+                                  <div className="absolute top-3 left-3">
+                                     <Badge className={cn(
+                                       "border-none font-black text-[8px] uppercase px-3 py-1",
+                                       p.status === 'Active' ? "bg-emerald-500 text-white" : "bg-slate-900 text-white"
+                                     )}>{p.status}</Badge>
+                                  </div>
+                               </div>
+                               <div className="p-5 space-y-2">
+                                  <div className="flex justify-between items-start">
+                                     <h4 className="font-black text-slate-900 leading-tight">{p.title}</h4>
+                                     <span className="font-black text-primary text-sm">{p.price}</span>
+                                  </div>
+                                  <p className="text-[10px] text-muted-foreground font-bold flex items-center gap-1">
+                                     <MapPin className="w-3 h-3" /> {p.location} • {p.id}
+                                  </p>
+                               </div>
+                            </Card>
+                          ))}
+                       </div>
+                    </TabsContent>
+
+                    <TabsContent value="lifecycle" className="space-y-4">
+                       {expert.salesInvolvement.map((si, i) => (
+                         <div key={i} className="p-5 bg-white rounded-2xl border flex items-center justify-between gap-6 group hover:border-primary/20 transition-all">
+                            <div className="flex items-center gap-5">
+                               <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-primary border">
+                                  <Target className="w-5 h-5" />
+                               </div>
+                               <div>
+                                  <p className="text-[9px] font-black text-slate-400 uppercase">Property ID: {si.propertyId}</p>
+                                  <p className="font-black text-slate-900">{si.role}</p>
+                               </div>
+                            </div>
+                            <div className="flex items-center gap-6">
+                               <div className="text-right">
+                                  <p className="text-[9px] font-black text-slate-400 uppercase">Outcome</p>
+                                  <p className={cn("text-xs font-black", si.outcome === 'Sold' ? 'text-emerald-600' : 'text-primary')}>{si.outcome}</p>
+                               </div>
+                               <Badge variant="outline" className="border-slate-200 text-slate-400 text-[8px] font-black uppercase">{si.status}</Badge>
+                            </div>
+                         </div>
+                       ))}
+                    </TabsContent>
+                 </Tabs>
               </TabsContent>
 
               <TabsContent value="cases" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
@@ -227,72 +301,64 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                    ))}
                 </div>
                 <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-white">
-                   <h3 className="text-xl font-black mb-8 uppercase tracking-tight">Performance Index</h3>
+                   <h3 className="text-xl font-black mb-8 uppercase tracking-tight">Timeline & Precision Index</h3>
                    <div className="space-y-8">
                       <div className="space-y-2">
                         <div className="flex justify-between text-xs font-bold uppercase text-slate-500">
-                           <span>Negotiation Success</span>
+                           <span>Negotiation Precision</span>
                            <span>{expert.stats.successRate}%</span>
                         </div>
                         <Progress value={expert.stats.successRate} className="h-1.5" />
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between text-xs font-bold uppercase text-slate-500">
-                           <span>Timeline Adherence</span>
-                           <span>92%</span>
+                           <span>Avg. Deal Closure Velocity</span>
+                           <span>{expert.performance.timelineEfficiency}</span>
                         </div>
-                        <Progress value={92} className="h-1.5" />
+                        <div className="flex items-center gap-2">
+                           <Clock className="w-4 h-4 text-primary" />
+                           <span className="text-sm font-black text-slate-900">Industry Leader: Top 5%</span>
+                        </div>
                       </div>
                    </div>
                 </Card>
               </TabsContent>
 
-              <TabsContent value="properties" className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
-                 {expert.currentProperties.map((p) => (
-                   <Card key={p.id} className="p-6 border-none shadow-xl rounded-[2rem] bg-white hover:shadow-2xl transition-all group">
-                      <div className="flex items-center justify-between gap-6">
-                         <div className="flex items-center gap-6">
-                            <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                               <Building2 className="w-7 h-7" />
-                            </div>
-                            <div>
-                               <div className="flex items-center gap-2 mb-1">
-                                  <Badge className="bg-primary/5 text-primary border-none text-[8px] uppercase font-black">{p.type}</Badge>
-                                  <span className="text-[10px] font-bold text-slate-400">ID: {p.id}</span>
-                               </div>
-                               <h4 className="font-black text-lg text-slate-900">{p.title}</h4>
-                            </div>
-                         </div>
-                         <Badge className={cn(
-                           "border-none font-black text-[9px] uppercase tracking-widest py-1.5 px-4 rounded-xl shadow-sm",
-                           p.status === 'Active' ? "bg-emerald-50 text-emerald-700" : p.status === 'In Progress' ? "bg-blue-50 text-blue-700" : "bg-amber-50 text-amber-700"
-                         )}>
-                            {p.status}
-                         </Badge>
-                      </div>
-                   </Card>
-                 ))}
-              </TabsContent>
-
               <TabsContent value="feedback" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                 <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-white">
-                   <div className="flex items-center justify-between mb-10">
-                      <h3 className="text-xl font-black uppercase tracking-tight">Customer Sentiment</h3>
-                      <div className="flex items-center gap-2">
-                         <span className="text-3xl font-black text-primary">{expert.rating}</span>
-                         <div className="flex gap-0.5">
-                            {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-4 h-4 fill-primary text-primary", i > expert.rating && "opacity-20")} />)}
+                   <div className="flex flex-col sm:flex-row items-center justify-between mb-10 gap-6">
+                      <div className="text-center sm:text-left">
+                        <h3 className="text-xl font-black uppercase tracking-tight">Customer Sentiment</h3>
+                        <p className="text-xs text-muted-foreground font-medium">Aggregate Analysis of 100+ Transactions</p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                         <span className="text-4xl font-black text-primary">{expert.rating}</span>
+                         <div className="space-y-1">
+                            <div className="flex gap-0.5">
+                               {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-4 h-4 fill-primary text-primary", i > expert.rating && "opacity-20")} />)}
+                            </div>
+                            <p className="text-[10px] font-black text-emerald-600 uppercase">98% Sentiment Positive</p>
                          </div>
                       </div>
                    </div>
-                   <div className="space-y-6">
+                   <div className="space-y-4">
                       {expert.feedback.map((f, i) => (
                         <div key={i} className="p-6 bg-slate-50 rounded-3xl border space-y-4">
                            <div className="flex justify-between items-center">
-                              <p className="font-black text-sm text-slate-900">{f.user}</p>
-                              <Badge className="bg-emerald-100 text-emerald-700 border-none font-bold text-[8px] uppercase">Verified Interaction</Badge>
+                              <div className="flex items-center gap-3">
+                                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-black text-[10px]">
+                                    {f.user.charAt(0)}
+                                 </div>
+                                 <p className="font-black text-sm text-slate-900">{f.user}</p>
+                              </div>
+                              <Badge className={cn(
+                                "border-none font-bold text-[8px] uppercase",
+                                f.sentiment === 'Positive' ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
+                              )}>
+                                 {f.sentiment} Interaction
+                              </Badge>
                            </div>
-                           <p className="text-sm text-slate-600 font-medium italic">"{f.comment}"</p>
+                           <p className="text-sm text-slate-600 font-medium italic leading-relaxed">"{f.comment}"</p>
                            <div className="flex gap-0.5">
                               {[...Array(f.rating)].map((_, idx) => <Star key={idx} className="w-3 h-3 fill-primary text-primary" />)}
                            </div>
@@ -305,10 +371,12 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
               <TabsContent value="governance" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
                  <Card className="p-10 border-none shadow-xl rounded-[3rem] bg-yellow-50/50 border-2 border-yellow-200/50">
                     <div className="flex items-center gap-4 mb-8">
-                       <ShieldAlert className="w-10 h-10 text-yellow-600" />
+                       <div className="w-14 h-14 bg-yellow-100 rounded-3xl flex items-center justify-center text-yellow-700 shadow-sm border border-yellow-200">
+                          <ShieldAlert className="w-8 h-8" />
+                       </div>
                        <div>
-                          <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Accountability Layer</h3>
-                          <p className="text-xs font-bold text-yellow-700 uppercase tracking-widest">Platform Compliance & Grievances</p>
+                          <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Accountability & Compliance</h3>
+                          <p className="text-xs font-bold text-yellow-700 uppercase tracking-widest">Platform Resolution Monitoring</p>
                        </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -318,7 +386,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                              <span className="font-black text-xl text-slate-900">{expert.governance.escalations}</span>
                           </div>
                           <div className="flex justify-between items-center border-b pb-4 border-yellow-100">
-                             <span className="text-xs font-bold text-slate-500 uppercase">Resolution Rate</span>
+                             <span className="text-xs font-bold text-slate-500 uppercase">Platform Resolution Rate</span>
                              <span className="font-black text-xl text-emerald-600">{expert.governance.resolutionRate}</span>
                           </div>
                        </div>
@@ -328,10 +396,13 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                              <span className="font-black text-lg text-primary">{expert.governance.avgResponseTime}</span>
                           </div>
                           <div className="flex justify-between items-center border-b pb-4 border-yellow-100">
-                             <span className="text-xs font-bold text-slate-500 uppercase">Audit Status</span>
+                             <span className="text-xs font-bold text-slate-500 uppercase">Vetting Status</span>
                              <Badge className="bg-emerald-500 text-white border-none font-black text-[9px] uppercase px-4">{expert.governance.status}</Badge>
                           </div>
-                       </div>
+                    </div>
+                    </div>
+                    <div className="mt-8 p-4 bg-white/50 rounded-2xl border border-yellow-200 text-[10px] font-medium text-slate-500 italic leading-relaxed">
+                       * Every interaction on this profile is logged in the PropNavX Unified Audit Ledger to ensure maximum security for buyers and sellers.
                     </div>
                  </Card>
               </TabsContent>
@@ -383,12 +454,12 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                </CardContent>
             </Card>
 
-            <div className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/20 text-center space-y-4">
-               <Bot className="w-10 h-10 text-primary mx-auto opacity-30" />
-               <p className="text-[10px] font-bold text-slate-500 uppercase leading-relaxed tracking-wider">
-                  "Our AI suggests connecting with {expert.name.split(' ')[0]} based on their {expert.stats.successRate}% resolution track record."
+            <Card className="p-8 bg-emerald-50 rounded-[2.5rem] border-2 border-dashed border-emerald-200 text-center space-y-4">
+               <ShieldCheck className="w-10 h-10 text-emerald-600 mx-auto opacity-30" />
+               <p className="text-[10px] font-black text-emerald-800 uppercase leading-relaxed tracking-wider">
+                  "This expert has a 96% retention rate. 278 successful closures managed in last 12 months."
                </p>
-            </div>
+            </Card>
           </aside>
 
         </div>
