@@ -218,54 +218,63 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="bg-slate-950 text-white py-24 border-t border-white/5">
+        {/* UPDATED FOOTER TO MATCH DESIGN */}
+        <footer className="bg-[#020817] text-white py-20">
           <div className="container px-4 max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-20">
-              <div className="space-y-8">
-                <div className="flex flex-col gap-8">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-xl shadow-primary/20">
-                      <Sparkles className="text-white w-6 h-6" />
-                    </div>
-                    <span className="text-3xl font-black font-headline tracking-tighter text-white">PropNavX</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg">
+                    <Sparkles className="text-white w-6 h-6" />
                   </div>
+                  <span className="text-2xl font-black tracking-tight text-white">PropNavX</span>
                 </div>
-                <p className="text-slate-400 text-lg leading-relaxed font-light">
-                  India's first professional real estate CRM and metadata-first discovery platform.
+                <p className="text-slate-400 text-sm leading-relaxed">
+                  PropVerse AI, a PropNavX initiative, is India's most advanced real estate ecosystem, leveraging artificial intelligence to deliver transparent and smart property solutions.
                 </p>
               </div>
-              <div>
-                <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Platform</h4>
-                <ul className="space-y-4 text-slate-400 text-base font-medium">
-                  <li><Link href="/search" className="hover:text-primary transition-colors">High Speed Search</Link></li>
-                  <li><Link href="/new-projects" className="hover:text-primary transition-colors">Project Lifecycle</Link></li>
-                  <li><Link href="/dashboard" className="hover:text-primary transition-colors">Command Center</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-black text-lg mb-8 uppercase tracking-widest text-slate-500">Governance</h4>
-                <ul className="space-y-4 text-slate-400 text-base font-medium">
-                  <li><Link href="/legal-check" className="hover:text-primary transition-colors">Audit Ledger</Link></li>
-                  <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Risk Predictor</Link></li>
-                </ul>
-              </div>
+
               <div className="space-y-6">
-                <h4 className="font-black text-lg mb-2 uppercase tracking-widest text-slate-500">Ecosystem</h4>
-                <div className="flex gap-4">
-                  <Link href="#" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-primary transition-all">
-                    <Facebook className="w-6 h-6" />
-                  </Link>
-                  <Link href="#" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-primary transition-all">
-                    <Instagram className="w-6 h-6" />
-                  </Link>
+                <h4 className="font-bold text-lg text-white">Platform</h4>
+                <ul className="space-y-4 text-slate-400 text-sm">
+                  <li><Link href="/search?type=buy" className="hover:text-primary transition-colors">Buy Property</Link></li>
+                  <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">Rent Home</Link></li>
+                  <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link></li>
+                  <li><Link href="/commercial" className="hover:text-primary transition-colors">Commercial Space</Link></li>
+                </ul>
+              </div>
+
+              <div className="space-y-6">
+                <h4 className="font-bold text-lg text-white">PropNavX Solutions</h4>
+                <ul className="space-y-4 text-slate-400 text-sm">
+                  <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Agents</Link></li>
+                  <li><Link href="/services" className="hover:text-primary transition-colors">Service Marketplace</Link></li>
+                  <li><Link href="/insights" className="hover:text-primary transition-colors">Market Insights</Link></li>
+                  <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">Price Predictor</Link></li>
+                </ul>
+              </div>
+
+              <div className="space-y-6">
+                <h4 className="font-bold text-lg text-white">Contact Us</h4>
+                <p className="text-slate-400 text-sm">
+                  Join the legacy of trust. Stay updated with the latest market trends.
+                </p>
+                <div className="flex gap-2">
+                  <Input 
+                    className="bg-slate-900 border-slate-800 text-white placeholder:text-slate-600 h-11 rounded-lg" 
+                    placeholder="Email Address" 
+                  />
+                  <Button className="bg-[#4DB6AC] hover:bg-[#3d9a91] text-white px-6 h-11 rounded-lg font-bold">
+                    Subscribe
+                  </Button>
                 </div>
               </div>
             </div>
-            <div className="pt-10 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+            
+            <div className="pt-12 mt-12 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
               <p>© 2024 PropNavX Real Estate. High Performance Metadata Hub.</p>
               <div className="flex gap-8">
-                <Link href="/privacy" className="hover:text-white transition-colors">Audit Protocol</Link>
+                <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                 <Link href="/terms" className="hover:text-white transition-colors">Platform Terms</Link>
               </div>
             </div>
