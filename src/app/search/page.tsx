@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -6,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { Label } from '@/components/ui/label';
 import { 
   Select,
   SelectContent,
@@ -37,7 +37,8 @@ import {
   Trash2,
   Layers,
   X,
-  Check
+  Check,
+  Brain
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -161,7 +162,7 @@ export default function SearchPage() {
   const renderPropertyCard = (prop: typeof MOCK_PROPERTIES[0]) => (
     <Card 
       key={prop.id} 
-      className={`group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 flex flex-col sm:flex-row h-auto rounded-[2.5rem] bg-white ${hoveredId === prop.id ? 'ring-2 ring-primary' : ''}`}
+      className={`group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ${hoveredId === prop.id ? 'ring-2 ring-primary' : ''} flex flex-col sm:flex-row h-auto mb-8`}
       onMouseEnter={() => setHoveredId(prop.id)}
       onMouseLeave={() => setHoveredId(null)}
     >
@@ -294,7 +295,7 @@ export default function SearchPage() {
                 <SheetContent className="w-[400px] rounded-l-[3rem] p-0 overflow-hidden border-none shadow-2xl">
                    <div className="bg-slate-900 p-8 text-white">
                       <SheetHeader>
-                        <SheetTitle className="text-2xl font-black flex items-center gap-3">
+                        <SheetTitle className="text-2xl font-black flex items-center gap-3 text-white">
                           <Filter className="w-6 h-6 text-accent" /> Intelligence Filters
                         </SheetTitle>
                       </SheetHeader>
@@ -544,7 +545,7 @@ export default function SearchPage() {
                <DialogHeader>
                   <div className="flex justify-between items-center">
                      <div>
-                        <DialogTitle className="text-4xl font-black font-headline">Property Comparison Matrix</DialogTitle>
+                        <DialogTitle className="text-4xl font-black font-headline text-white">Property Comparison Matrix</DialogTitle>
                         <DialogDescription className="text-slate-400 text-lg">Side-by-side analysis of your top-tier picks in Mumbai.</DialogDescription>
                      </div>
                      <Badge className="bg-accent text-white px-6 py-2 rounded-xl text-lg font-black shadow-2xl">AI Match Active</Badge>
