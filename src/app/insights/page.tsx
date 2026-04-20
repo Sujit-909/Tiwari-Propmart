@@ -290,7 +290,6 @@ export default function InsightsPage() {
   // Robust chart rendering strategy for modals
   useEffect(() => {
     if (detailedLocality) {
-      // Small delay to allow Dialog entry animation to complete and container to dimension
       const timer = setTimeout(() => {
         setIsChartReady(true);
       }, 500);
@@ -798,57 +797,57 @@ export default function InsightsPage() {
 
       {/* DETAILED ANALYSIS DIALOG */}
       <Dialog open={!!detailedLocality} onOpenChange={() => {setDetailedLocality(null); setComparisonActive(false); setIsChartReady(false);}}>
-        <DialogContent className="max-w-6xl w-full rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-white max-h-[95vh] flex flex-col">
+        <DialogContent className="max-w-6xl w-full rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-slate-50 max-h-[95vh] flex flex-col">
            {detailedLocality && (
              <>
-               <div className="bg-slate-900 p-6 sm:p-8 text-white relative shrink-0 border-b border-white/5">
+               <div className="bg-slate-900 p-4 sm:p-5 text-white relative shrink-0 border-b border-white/5">
                   <div className="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full -mr-24 -mt-24 blur-3xl" />
-                  <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-6">
-                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-primary shadow-inner">
+                  <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-4">
+                     <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-primary shadow-inner">
                            <BarChart3 className="w-5 h-5" />
                         </div>
-                        <div className="space-y-1 text-center sm:text-left">
-                           <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none">{detailedLocality.name} Analytics</h2>
+                        <div className="space-y-0.5 text-center sm:text-left">
+                           <h2 className="text-lg sm:text-xl font-black tracking-tight leading-none">{detailedLocality.name} Analytics</h2>
                            <div className="flex items-center justify-center sm:justify-start gap-2">
-                              <p className="text-slate-400 font-black uppercase tracking-[0.1em] text-[9px]">{detailedLocality.sub} • {detailedLocality.type}</p>
-                              <Badge className="bg-primary/20 text-primary border-none font-black text-[8px] uppercase px-2 py-0.5 rounded-md">Score: {detailedLocality.investmentScore}</Badge>
+                              <p className="text-slate-400 font-black uppercase tracking-[0.1em] text-[8px]">{detailedLocality.sub} • {detailedLocality.type}</p>
+                              <Badge className="bg-primary/20 text-primary border-none font-black text-[7px] uppercase px-1.5 py-0.5 rounded-md">Score: {detailedLocality.investmentScore}</Badge>
                            </div>
                         </div>
                      </div>
-                     <div className="flex gap-3">
+                     <div className="flex gap-2">
                         <Button 
                           variant="outline" 
                           size="sm"
-                          className={cn("h-10 px-4 rounded-xl border-white/10 text-white hover:bg-white/10 font-black uppercase text-[9px] tracking-widest gap-2", comparisonActive ? "bg-white/20 border-white" : "")}
+                          className={cn("h-9 px-3 rounded-lg border-white/10 text-white hover:bg-white/10 font-black uppercase text-[8px] tracking-widest gap-2", comparisonActive ? "bg-white/20 border-white" : "")}
                           onClick={() => setComparisonActive(!comparisonActive)}
                         >
-                           <Layers className="w-3.5 h-3.5" /> {comparisonActive ? "Cancel" : "Compare"}
+                           <Layers className="w-3 h-3" /> {comparisonActive ? "Cancel" : "Compare"}
                         </Button>
-                        <Button size="sm" className="h-10 px-4 rounded-xl font-black uppercase text-[9px] tracking-widest gap-2 shadow-xl shadow-primary/20">
-                           <Download className="w-3.5 h-3.5" /> Report
+                        <Button size="sm" className="h-9 px-3 rounded-lg font-black uppercase text-[8px] tracking-widest gap-2 shadow-xl shadow-primary/20">
+                           <Download className="w-3 h-3" /> Report
                         </Button>
                      </div>
                   </div>
                </div>
 
-               <div className="flex-1 overflow-y-auto custom-scrollbar p-8 sm:p-12 space-y-12 bg-white">
+               <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
                   {/* MAIN CHART SECTION */}
-                  <div className="space-y-8">
-                     <div className="flex items-center justify-between">
-                        <h4 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
-                           <TrendingUp className="w-6 h-6 text-primary" /> Price Trajectory (2020-2026)
+                  <div className="space-y-6">
+                     <div className="flex items-center justify-between px-1">
+                        <h4 className="text-lg font-black uppercase tracking-tight flex items-center gap-3">
+                           <TrendingUp className="w-5 h-5 text-primary" /> Price Trajectory
                         </h4>
-                        <div className="flex gap-2 bg-slate-50 p-1 rounded-xl border">
+                        <div className="flex gap-1.5 bg-white p-1 rounded-lg border shadow-sm">
                            {['1Y', '3Y', '5Y', 'All'].map(t => (
-                              <button key={t} className="px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-white transition-all text-slate-500">
+                              <button key={t} className="px-3 py-1 rounded-md text-[8px] font-black uppercase tracking-widest hover:bg-slate-50 transition-all text-slate-500">
                                  {t}
                               </button>
                            ))}
                         </div>
                      </div>
 
-                     <div className="h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8 flex items-center justify-center overflow-hidden">
+                     <div className="h-[400px] w-full bg-white rounded-[2rem] border border-slate-100 p-4 flex items-center justify-center overflow-hidden shadow-sm">
                         {isChartReady ? (
                           <ResponsiveContainer width="100%" height="100%" debounce={100}>
                              <AreaChart data={detailedLocality.trend}>
@@ -869,26 +868,26 @@ export default function InsightsPage() {
                                   dataKey="year" 
                                   axisLine={false} 
                                   tickLine={false} 
-                                  tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
+                                  tick={{fontSize: 9, fontWeight: 900, fill: '#94a3b8'}} 
                                   dy={10}
                                 />
                                 <YAxis 
                                   axisLine={false} 
                                   tickLine={false} 
-                                  tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
+                                  tick={{fontSize: 9, fontWeight: 900, fill: '#94a3b8'}} 
                                   tickFormatter={(v) => `₹${v/1000}K`}
                                 />
                                 <RechartsTooltip 
-                                  contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', padding: '16px'}}
-                                  itemStyle={{fontSize: '12px', fontWeight: '900'}}
-                                  labelStyle={{fontSize: '10px', fontWeight: '900', color: '#94a3b8', marginBottom: '4px', textTransform: 'uppercase'}}
+                                  contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', padding: '12px'}}
+                                  itemStyle={{fontSize: '11px', fontWeight: '900'}}
+                                  labelStyle={{fontSize: '9px', fontWeight: '900', color: '#94a3b8', marginBottom: '2px', textTransform: 'uppercase'}}
                                 />
                                 <Area 
                                   type="monotone" 
                                   name={detailedLocality.name}
                                   dataKey="price" 
                                   stroke="#2563eb" 
-                                  strokeWidth={4}
+                                  strokeWidth={3}
                                   fillOpacity={1} 
                                   fill="url(#colorPrice)" 
                                   animationDuration={1500}
@@ -899,56 +898,56 @@ export default function InsightsPage() {
                                      name="Benchmark Average"
                                      dataKey="growth" 
                                      stroke="#10b981" 
-                                     strokeWidth={4}
+                                     strokeWidth={3}
                                      fillOpacity={1} 
                                      fill="url(#colorPriceCompare)" 
                                    />
                                 )}
-                                <Legend verticalAlign="top" height={36} align="right" iconType="circle" />
+                                <Legend verticalAlign="top" height={32} align="right" iconType="circle" />
                              </AreaChart>
                           </ResponsiveContainer>
                         ) : (
-                          <div className="flex flex-col items-center gap-4">
-                             <Loader2 className="w-10 h-10 animate-spin text-primary/20" />
-                             <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Constructing Analytics...</p>
+                          <div className="flex flex-col items-center gap-3">
+                             <Loader2 className="w-8 h-8 animate-spin text-primary/20" />
+                             <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest">Building View...</p>
                           </div>
                         )}
                      </div>
                   </div>
 
                   {/* DATA BREAKDOWN TABLE */}
-                  <div className="space-y-8">
-                     <h4 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
-                        <TableIcon className="w-6 h-6 text-primary" /> Year-on-Year Growth Matrix
+                  <div className="space-y-4">
+                     <h4 className="text-lg font-black uppercase tracking-tight flex items-center gap-3 px-1">
+                        <TableIcon className="w-5 h-5 text-primary" /> Growth Matrix
                      </h4>
-                     <div className="rounded-[2rem] border overflow-x-auto shadow-sm bg-white">
+                     <div className="rounded-[1.5rem] border overflow-x-auto shadow-sm bg-white">
                         <Table>
-                           <TableHeader className="bg-slate-50/80">
+                           <TableHeader className="bg-slate-50/50">
                               <TableRow>
-                                 <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400">Financial Year</TableHead>
-                                 <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400">Avg Price (₹)</TableHead>
-                                 <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400">Growth Index (%)</TableHead>
-                                 <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400">Market Status</TableHead>
+                                 <TableHead className="py-4 pl-8 font-black text-[9px] uppercase text-slate-400">Year</TableHead>
+                                 <TableHead className="py-4 text-center font-black text-[9px] uppercase text-slate-400">Avg Price</TableHead>
+                                 <TableHead className="py-4 text-center font-black text-[9px] uppercase text-slate-400">Growth Index</TableHead>
+                                 <TableHead className="py-4 pr-8 text-right font-black text-[9px] uppercase text-slate-400">Status</TableHead>
                               </TableRow>
                            </TableHeader>
                            <TableBody>
                               {detailedLocality.trend.map((row, i) => (
-                                 <TableRow key={row.year} className="hover:bg-slate-50 transition-colors">
-                                    <TableCell className="py-5 pl-10 font-black text-sm text-slate-900">{row.year}</TableCell>
-                                    <TableCell className="py-5 text-center font-black text-sm text-slate-900">₹ {row.price.toLocaleString()}</TableCell>
-                                    <TableCell className="py-5 text-center">
+                                 <TableRow key={row.year} className="hover:bg-slate-50/50 transition-colors">
+                                    <TableCell className="py-3 pl-8 font-black text-xs text-slate-900">{row.year}</TableCell>
+                                    <TableCell className="py-3 text-center font-black text-xs text-slate-900">₹ {row.price.toLocaleString()}</TableCell>
+                                    <TableCell className="py-3 text-center">
                                        {row.growth > 0 ? (
-                                          <div className="flex items-center justify-center gap-1.5 text-emerald-600 font-black text-xs">
-                                             <ArrowUpRight className="w-3.5 h-3.5" /> +{row.growth}%
+                                          <div className="flex items-center justify-center gap-1 text-emerald-600 font-black text-[10px]">
+                                             <ArrowUpRight className="w-3 h-3" /> +{row.growth}%
                                           </div>
                                        ) : row.growth === 0 && i === 0 ? (
-                                          <span className="text-slate-400 font-black text-[10px] uppercase">Base Year</span>
+                                          <span className="text-slate-400 font-black text-[8px] uppercase">Base</span>
                                        ) : (
                                           <span className="text-slate-400 font-black text-xs">—</span>
                                        )}
                                     </TableCell>
-                                    <TableCell className="py-5 pr-10 text-right">
-                                       <Badge className={cn("border-none text-[8px] font-black uppercase px-3 py-1", row.growth > 20 ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500")}>
+                                    <TableCell className="py-3 pr-8 text-right">
+                                       <Badge className={cn("border-none text-[7px] font-black uppercase px-2 py-0.5", row.growth > 20 ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500")}>
                                           {row.growth > 25 ? "Aggressive" : row.growth > 10 ? "Steady" : "Stable"}
                                        </Badge>
                                     </TableCell>
@@ -959,16 +958,16 @@ export default function InsightsPage() {
                      </div>
                   </div>
 
-                  {/* AI INSIGHTS FOOTER SECTION (WITHIN BODY) */}
-                  <div className="p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/10">
-                     <div className="flex flex-col md:flex-row items-center gap-10">
-                        <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-primary shadow-2xl shrink-0">
-                           <Brain className="w-10 h-10" />
+                  {/* AI INSIGHTS FOOTER SECTION */}
+                  <div className="p-6 bg-primary/5 rounded-[2rem] border-2 border-dashed border-primary/10">
+                     <div className="flex flex-col md:flex-row items-center gap-6">
+                        <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary shadow-lg shrink-0">
+                           <Brain className="w-7 h-7" />
                         </div>
-                        <div className="space-y-3 text-center md:text-left">
-                           <h5 className="text-2xl font-black text-slate-900 uppercase tracking-tight">AI Strategy Insight</h5>
-                           <p className="text-slate-600 font-medium leading-relaxed italic max-w-3xl">
-                              "The data indicates that {detailedLocality.name} reached its peak acceleration phase in 2024. Current growth is stabilizing into a mature premium curve. We recommend holding for at least another 24 months to capitalize on the upcoming metro phase 2 spillover."
+                        <div className="space-y-1.5 text-center md:text-left">
+                           <h5 className="text-lg font-black text-slate-900 uppercase tracking-tight">AI Strategy Insight</h5>
+                           <p className="text-slate-600 font-medium leading-relaxed italic text-sm">
+                              "The data indicates that {detailedLocality.name} reached its peak acceleration phase in 2024. Current growth is stabilizing into a mature premium curve."
                            </p>
                         </div>
                      </div>
@@ -976,10 +975,10 @@ export default function InsightsPage() {
                </div>
 
                {/* STICKY DIALOG FOOTER */}
-               <DialogFooter className="p-8 bg-slate-50 border-t shrink-0 flex flex-col sm:flex-row gap-4">
-                  <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close Analytics</Button>
-                  <Button className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-primary/30">
-                    View Verified Properties in {detailedLocality.name} <ArrowRight className="w-4 h-4 ml-2" />
+               <DialogFooter className="p-4 bg-white border-t shrink-0 flex flex-col sm:flex-row gap-3">
+                  <Button variant="ghost" className="flex-1 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close</Button>
+                  <Button className="flex-[2] h-11 rounded-xl font-black uppercase text-[10px] tracking-[0.15em] shadow-xl shadow-primary/20">
+                    Explore Properties <ArrowRight className="w-3.5 h-3.5 ml-2" />
                   </Button>
                </DialogFooter>
              </>
