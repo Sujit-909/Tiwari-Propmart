@@ -68,7 +68,8 @@ import {
   Calendar,
   Navigation,
   Mail,
-  User
+  User,
+  X
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -616,41 +617,57 @@ export default function LandingPage() {
 
         {/* 2. Schedule Visit Dialog */}
         <Dialog open={isScheduleVisitOpen} onOpenChange={setIsScheduleVisitOpen}>
-          <DialogContent className="max-w-2xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
-             <div className="bg-slate-900 p-10 text-white">
+          <DialogContent className="max-w-4xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
+             <div className="bg-slate-900 p-10 text-white relative">
+                {/* PROMINENT CLOSE BUTTON */}
+                <button 
+                  onClick={() => setIsScheduleVisitOpen(false)}
+                  className="absolute right-8 top-8 w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white shadow-xl z-50 group"
+                >
+                  <X className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                </button>
+
                 <DialogHeader>
                    <div className="flex items-center gap-4 mb-2">
-                      <Calendar className="w-8 h-8 text-primary" />
-                      <DialogTitle className="text-3xl font-black tracking-tight">Schedule Site Visit</DialogTitle>
+                      <Calendar className="w-10 h-10 text-primary" />
+                      <DialogTitle className="text-4xl font-black tracking-tight">Schedule Site Visit</DialogTitle>
                    </div>
-                   <DialogDescription className="text-slate-400 text-lg">Coordinate a verified property tour with a dedicated relationship manager.</DialogDescription>
+                   <DialogDescription className="text-slate-400 text-xl font-light">Coordinate a verified property tour with a dedicated relationship manager.</DialogDescription>
                 </DialogHeader>
              </div>
              
-             <form onSubmit={handleScheduleSubmit} className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                   <div className="space-y-2">
-                      <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
-                      <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+             <form onSubmit={handleScheduleSubmit} className="p-12 space-y-10 max-h-[75vh] overflow-y-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                   <div className="space-y-3">
+                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
+                        <User className="w-3.5 h-3.5 text-primary" /> Full Name
+                      </Label>
+                      <Input placeholder="Enter your name" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" required />
                    </div>
-                   <div className="space-y-2">
-                      <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
-                      <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" required />
+                   <div className="space-y-3">
+                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
+                        <Phone className="w-3.5 h-3.5 text-primary" /> Mobile Number
+                      </Label>
+                      <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" required />
                    </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                   <div className="space-y-2">
-                      <Label className="font-bold flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Preferred Date</Label>
-                      <Input type="date" className="rounded-xl h-12" required />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                   <div className="space-y-3">
+                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
+                        <Calendar className="w-3.5 h-3.5 text-primary" /> Preferred Date
+                      </Label>
+                      <Input type="date" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" required />
                    </div>
-                   <div className="space-y-2">
-                      <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Time Slot</Label>
+                   <div className="space-y-3">
+                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5 text-primary" /> Time Slot
+                      </Label>
                       <Select required>
-                         <SelectTrigger className="h-12 rounded-xl">
+                         <SelectTrigger className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium">
                             <SelectValue placeholder="Select Window" />
                          </SelectTrigger>
-                         <SelectContent>
+                         <SelectContent className="rounded-2xl border-none shadow-3xl">
                             <SelectItem value="morning">Morning (9 AM - 12 PM)</SelectItem>
                             <SelectItem value="afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                             <SelectItem value="evening">Evening (4 PM - 7 PM)</SelectItem>
@@ -659,30 +676,32 @@ export default function LandingPage() {
                    </div>
                 </div>
 
-                <div className="space-y-2">
-                   <Label className="font-bold">Interested In (Optional)</Label>
-                   <Input placeholder="e.g. 3BHK Apartments in Greater Noida West" className="rounded-xl h-12" />
+                <div className="space-y-3">
+                   <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Interested In (Optional)</Label>
+                   <Input placeholder="e.g. 3BHK Apartments in Greater Noida West" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" />
                 </div>
 
-                <div className="space-y-2">
-                   <Label className="font-bold">Additional Notes</Label>
-                   <Textarea placeholder="Any specific requirements for the visit..." className="rounded-xl min-h-[100px] p-4" />
+                <div className="space-y-3">
+                   <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Additional Notes</Label>
+                   <Textarea placeholder="Any specific requirements for the visit..." className="rounded-2xl min-h-[120px] p-6 border-slate-100 bg-slate-50/50 text-lg font-medium" />
                 </div>
 
-                <div className="space-y-4">
-                  <div className="flex items-start space-x-3 p-5 bg-primary/5 rounded-2xl border border-primary/10">
-                    <Checkbox id="visit-consent" className="mt-1" checked={consentGiven} onCheckedChange={(c) => setConsentGiven(!!c)} />
-                    <div className="grid gap-1 leading-none">
-                      <label htmlFor="visit-consent" className="text-xs font-bold leading-relaxed text-slate-700 cursor-pointer">
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                  <div className="flex items-start space-x-4 p-8 bg-primary/5 rounded-[2rem] border border-primary/10">
+                    <Checkbox id="visit-consent" className="mt-1 w-6 h-6 rounded-lg" checked={consentGiven} onCheckedChange={(c) => setConsentGiven(!!c)} />
+                    <div className="grid gap-2 leading-none">
+                      <label htmlFor="visit-consent" className="text-lg font-bold leading-tight text-slate-900 cursor-pointer">
                         I agree to be contacted by an expert regarding the requested services and property visits.
                       </label>
-                      <p className="text-[10px] text-slate-500 font-medium">Your details are सुरक्षित (safe) and will not be shared with third parties.</p>
+                      <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">
+                        Your details are <span className="text-primary font-black">सुरक्षित (safe)</span> and will not be shared with third parties.
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                <Button type="submit" disabled={isSubmitting} className="w-full h-16 rounded-2xl text-xl font-black gap-3 shadow-2xl shadow-primary/20 transition-all hover:scale-[1.02]">
-                   {isSubmitting ? <><Loader2 className="w-6 h-6 animate-spin" /> Finalizing...</> : <><CheckCircle2 className="w-6 h-6" /> Confirm Visit Request</>}
+                <Button type="submit" disabled={isSubmitting} className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-3xl shadow-primary/30 transition-all hover:scale-[1.01] active:scale-95">
+                   {isSubmitting ? <><Loader2 className="w-8 h-8 animate-spin" /> Finalizing Request...</> : <><CheckCircle2 className="w-8 h-8" /> Confirm Visit Request</>}
                 </Button>
              </form>
           </DialogContent>
