@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -23,6 +23,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
 import { 
   Search, 
   ShieldCheck, 
@@ -59,13 +67,16 @@ import {
   Phone,
   Calendar,
   Navigation,
-  Mail
+  Mail,
+  User
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
+import { toast } from '@/hooks/use-toast';
+import { Textarea } from '@/components/ui/textarea';
 
 const SEARCH_TABS = [
   { id: 'buy', label: 'Buy', icon: Banknote },
@@ -94,10 +105,39 @@ export default function LandingPage() {
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
+  // Office Action States
+  const [isContactOptionsOpen, setIsContactOptionsOpen] = useState(false);
+  const [isScheduleVisitOpen, setIsScheduleVisitOpen] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const toggleNearby = (id: string) => {
     setSelectedNearby(prev => 
       prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
     );
+  };
+
+  const handleScheduleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!consentGiven) {
+      toast({
+        variant: "destructive",
+        title: "Consent Required",
+        description: "Please agree to be contacted to proceed with scheduling."
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    // Simulate API call
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsScheduleVisitOpen(false);
+      toast({
+        title: "Visit Scheduled!",
+        description: "An expert will contact you shortly to confirm your visit.",
+      });
+    }, 1500);
   };
 
   return (
@@ -282,7 +322,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* OUR MISSION & CLARITY SECTION */}
+        {/* OUR MISSION SECTION */}
         <section className="py-32 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -343,71 +383,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* KEY DIFFERENTIATORS GRID */}
-        <section className="py-24 bg-white">
-          <div className="container px-4 max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-              <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Market Advantage</Badge>
-              <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-tight">Our Key <span className="text-primary">Differentiators</span></h3>
-              <p className="text-slate-500 text-xl font-light leading-relaxed">Leveraging industrial-grade intelligence to bring unparalleled value to the Indian market.</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {[
-                { 
-                  t: "Intelligence First", 
-                  d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
-                  i: Brain,
-                  color: "bg-blue-50 text-blue-600",
-                  points: ["Smart behavior-based picks", "Predictive price trends"]
-                },
-                { 
-                  t: "Trust & Transparency", 
-                  d: "Verified listings and sellers with advanced document validation and risk scoring.", 
-                  i: ShieldCheck,
-                  color: "bg-emerald-50 text-emerald-600",
-                  points: ["Fraud identification", "Document validation"]
-                },
-                { 
-                  t: "Data Decisions", 
-                  d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
-                  i: LineChart,
-                  color: "bg-indigo-50 text-indigo-600",
-                  points: ["Historical property data", "Investment analytics"]
-                },
-                { 
-                  t: "Complete Ecosystem", 
-                  d: "Agents, builders, and service providers all integrated into one secure platform.", 
-                  i: Layers,
-                  color: "bg-amber-50 text-amber-600",
-                  points: ["Immersive virtual tours", "End-to-end journey"]
-                }
-              ].map((item, i) => (
-                <Card key={i} className="group p-10 border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500">
-                  <div className="flex flex-col md:flex-row gap-8 items-start">
-                    <div className={cn("w-16 h-16 rounded-3xl flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-110", item.color)}>
-                      <item.i className="w-8 h-8" />
-                    </div>
-                    <div className="space-y-5">
-                      <div className="space-y-2">
-                        <h5 className="text-2xl font-black text-slate-900 group-hover:text-primary transition-colors tracking-tight">{item.t}</h5>
-                        <p className="text-sm text-slate-500 leading-relaxed font-medium">{item.d}</p>
-                      </div>
-                      <div className="flex flex-wrap gap-3 pt-2">
-                         {item.points.map((p, idx) => (
-                           <div key={idx} className="flex items-center gap-2 text-[10px] font-black text-slate-700 uppercase tracking-tighter bg-slate-50 px-4 py-2 rounded-xl border border-slate-100">
-                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> {p}
-                           </div>
-                         ))}
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* THE PROPNAVX ADVANTAGE */}
         <section className="py-32 bg-slate-50/30 border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
@@ -448,7 +423,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* CRM / GOVERNANCE LAYER */}
+        {/* CRM SECTION */}
         <section className="py-32 bg-slate-900 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
@@ -505,150 +480,213 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* CONTACT & OFFICES SECTION */}
-        <section className="py-32 bg-white border-t border-slate-100">
+        {/* OFFICE PRESENCE SECTION (REDESIGNED COMPACT) */}
+        <section className="py-24 bg-white border-t border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
+            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
               <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Our Presence</Badge>
-              <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-tight">Visit Our <span className="text-primary">Offices</span></h3>
-              <p className="text-slate-500 text-xl font-light leading-relaxed">Reach out to us at our physical locations or connect with our 24/7 support team.</p>
+              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight leading-tight">Visit Our <span className="text-primary">Offices</span></h3>
+              <p className="text-slate-500 text-lg font-light">Compact, reliable, and always ready to serve you across Greater Noida.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-              {/* Head Office Card */}
-              <Card className="group border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col">
-                <div className="relative h-48 w-full bg-slate-100">
-                  <Image 
-                    src="https://picsum.photos/seed/headoffice/800/600" 
-                    fill 
-                    alt="Head Office" 
-                    className="object-cover opacity-80"
-                    data-ai-hint="modern office building"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent" />
-                  <div className="absolute bottom-6 left-8">
-                     <Badge className="bg-primary text-white border-none font-black text-[8px] uppercase tracking-widest px-3 py-1">Main Headquarters</Badge>
-                  </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Head Office Compact */}
+              <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500">
+                <div className="flex justify-between items-start">
+                   <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg">
+                      <Building2 className="w-5 h-5" />
+                   </div>
+                   <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase px-2 py-0.5 animate-pulse">24x7 Active</Badge>
                 </div>
-                <div className="p-8 space-y-8 flex-1 flex flex-col">
-                  <div className="space-y-4 flex-1">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
-                        <Building2 className="w-6 h-6" />
-                      </div>
-                      <h4 className="text-2xl font-black text-slate-900">Head Office</h4>
-                    </div>
-                    <div className="flex gap-4">
-                      <MapPin className="w-5 h-5 text-primary shrink-0 mt-1" />
-                      <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                        F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
-                      </p>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                     <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-lg shadow-primary/20 transition-transform hover:scale-[1.02]">
-                       <Navigation className="w-4 h-4" /> Get Directions
-                     </Button>
-                     <Button variant="outline" className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest border-2 hover:bg-slate-50 transition-all">
-                       Contact Office
-                     </Button>
-                  </div>
+                <div className="space-y-2">
+                   <p className="text-[10px] font-black text-primary uppercase tracking-widest">Head Office</p>
+                   <h4 className="text-lg font-black text-slate-900 leading-tight">Tradex Tower-1, Alpha-1</h4>
+                   <p className="text-xs text-slate-500 font-medium leading-relaxed">F-05, Commercial Belt, Greater Noida</p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsContactOptionsOpen(true)}>
+                      <Phone className="w-3 h-3" /> Contact
+                   </Button>
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsScheduleVisitOpen(true)}>
+                      <Calendar className="w-3 h-3" /> Schedule
+                   </Button>
+                   <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg bg-white shadow-sm border border-slate-100 hover:text-primary">
+                      <Navigation className="w-3.5 h-3.5" />
+                   </Button>
                 </div>
               </Card>
 
-              {/* Branch Office Card */}
-              <Card className="group border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col">
-                <div className="relative h-48 w-full bg-slate-100">
-                  <Image 
-                    src="https://picsum.photos/seed/branchoffice/800/600" 
-                    fill 
-                    alt="Branch Office" 
-                    className="object-cover opacity-80"
-                    data-ai-hint="modern retail office"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent" />
-                  <div className="absolute bottom-6 left-8">
-                     <Badge className="bg-accent text-white border-none font-black text-[8px] uppercase tracking-widest px-3 py-1">Greater Noida West</Badge>
-                  </div>
+              {/* Branch Office Compact */}
+              <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500">
+                <div className="flex justify-between items-start">
+                   <div className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shadow-lg">
+                      <Building2 className="w-5 h-5" />
+                   </div>
+                   <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase px-2 py-0.5">Live Now</Badge>
                 </div>
-                <div className="p-8 space-y-8 flex-1 flex flex-col">
-                  <div className="space-y-4 flex-1">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-accent/5 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all shadow-sm">
-                        <Building2 className="w-6 h-6" />
-                      </div>
-                      <h4 className="text-2xl font-black text-slate-900">Branch Office</h4>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex gap-4">
-                        <MapPin className="w-5 h-5 text-accent shrink-0 mt-1" />
-                        <p className="text-sm text-slate-600 leading-relaxed font-medium">
-                          C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
-                        </p>
-                      </div>
-                      <div className="ml-9 flex items-center gap-2 text-[10px] font-black text-accent uppercase tracking-tighter bg-accent/5 w-fit px-3 py-1 rounded-lg border border-accent/10">
-                        <Sparkles className="w-3 h-3" /> Opp. Cherry Country
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                     <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest bg-accent hover:bg-accent/90 text-white gap-2 shadow-lg shadow-accent/20 transition-transform hover:scale-[1.02]">
-                       <Navigation className="w-4 h-4" /> Get Directions
-                     </Button>
-                     <Button variant="outline" className="h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest border-2 hover:bg-slate-50 transition-all">
-                       Contact Office
-                     </Button>
-                  </div>
+                <div className="space-y-2">
+                   <p className="text-[10px] font-black text-accent uppercase tracking-widest">Branch Office</p>
+                   <h4 className="text-lg font-black text-slate-900 leading-tight">C-204, Techzone - 4</h4>
+                   <p className="text-xs text-slate-500 font-medium leading-relaxed">Opp. Cherry Country, Greater Noida West</p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsContactOptionsOpen(true)}>
+                      <Phone className="w-3 h-3" /> Contact
+                   </Button>
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsScheduleVisitOpen(true)}>
+                      <Calendar className="w-3 h-3" /> Schedule
+                   </Button>
+                   <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg bg-white shadow-sm border border-slate-100 hover:text-accent">
+                      <Navigation className="w-3.5 h-3.5" />
+                   </Button>
                 </div>
               </Card>
 
-              {/* Support Card */}
-              <Card className="group border-none shadow-3xl rounded-[3rem] bg-slate-900 text-white hover:shadow-2xl transition-all duration-500 overflow-hidden relative flex flex-col">
-                <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-1000">
-                   <Clock className="w-48 h-48 text-primary" />
+              {/* Support Compact */}
+              <Card className="group border-none shadow-xl rounded-3xl bg-slate-900 text-white p-6 space-y-6 overflow-hidden relative">
+                <div className="absolute top-0 right-0 p-8 opacity-5 -mr-8 -mt-8">
+                   <Clock className="w-32 h-32 text-primary" />
                 </div>
-                <div className="p-10 space-y-10 relative z-10 flex-1 flex flex-col">
-                  <div className="space-y-6 flex-1">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-white/10 text-primary flex items-center justify-center shadow-inner border border-white/5">
-                        <Clock className="w-7 h-7" />
-                      </div>
-                      <div className="space-y-1">
-                         <h4 className="text-2xl font-black">24 X 7 Support</h4>
-                         <Badge className="bg-emerald-500 text-white border-none text-[8px] font-black uppercase tracking-widest animate-pulse px-3 py-1">Live Help Active</Badge>
-                      </div>
-                    </div>
-                    <div className="space-y-4">
-                      <p className="text-lg text-slate-400 leading-relaxed font-light">
-                        "Always available for your property needs. Our expert team is ready to assist you any time of the day."
-                      </p>
-                      
-                      {/* Contact Details */}
-                      <div className="space-y-3 pt-4 border-t border-white/10">
-                        <div className="flex items-center gap-4 text-sm font-bold text-slate-300 hover:text-primary transition-colors">
-                           <Phone className="w-4 h-4 text-primary" />
-                           <a href="tel:01204456969">0120 4456 969</a>
-                        </div>
-                        <div className="flex items-center gap-4 text-sm font-bold text-slate-300 hover:text-primary transition-colors">
-                           <Mail className="w-4 h-4 text-primary" />
-                           <a href="mailto:tiwaripropmart@gmail.com">tiwaripropmart@gmail.com</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                     <Button className="w-full h-16 rounded-2xl font-black uppercase text-[11px] tracking-widest bg-primary hover:bg-primary/90 text-white gap-3 shadow-2xl shadow-primary/30 active:scale-95 transition-all">
-                       <Phone className="w-5 h-5" /> Contact Now
-                     </Button>
-                     <Button variant="outline" className="w-full h-16 rounded-2xl font-black uppercase text-[11px] tracking-widest border-white/20 text-white hover:bg-white/10 bg-transparent flex gap-3">
-                       <Calendar className="w-5 h-5" /> Schedule Visit
-                     </Button>
-                  </div>
+                <div className="flex justify-between items-start">
+                   <div className="w-10 h-10 rounded-xl bg-white/10 text-primary flex items-center justify-center border border-white/10">
+                      <Clock className="w-5 h-5" />
+                   </div>
+                   <Badge className="bg-emerald-500 text-white border-none text-[8px] font-black uppercase">24/7 Support</Badge>
                 </div>
+                <div className="space-y-2 relative z-10">
+                   <h4 className="text-lg font-black text-white leading-tight">0120 4456 969</h4>
+                   <p className="text-xs text-slate-400 font-medium leading-relaxed">Always available for your property needs.</p>
+                </div>
+                <div className="pt-2 flex flex-col gap-2 relative z-10">
+                   <a href="mailto:tiwaripropmart@gmail.com" className="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors flex items-center gap-2">
+                      <Mail className="w-3 h-3" /> tiwaripropmart@gmail.com
+                   </a>
+                </div>
+                <Button className="w-full h-10 rounded-xl font-black text-[9px] uppercase tracking-widest shadow-xl shadow-primary/20 mt-2">
+                   Call Toll Free
+                </Button>
               </Card>
             </div>
           </div>
         </section>
+
+        {/* MODALS / DIALOGS */}
+        
+        {/* 1. Contact Options Dialog */}
+        <Dialog open={isContactOptionsOpen} onOpenChange={setIsContactOptionsOpen}>
+          <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
+             <div className="bg-primary p-8 text-white text-center">
+                <DialogHeader>
+                   <DialogTitle className="text-2xl font-black">Choose Contact Method</DialogTitle>
+                   <DialogDescription className="text-white/70 text-sm">How would you like to connect with our experts?</DialogDescription>
+                </DialogHeader>
+             </div>
+             <div className="p-8 space-y-4">
+                <Button variant="outline" className="w-full h-16 rounded-2xl border-2 flex items-center justify-between px-6 group hover:border-primary" onClick={() => { window.location.href="tel:01204456969"; setIsContactOptionsOpen(false); }}>
+                   <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <Phone className="w-5 h-5" />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-black text-sm uppercase">Call Now</p>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Immediate Voice Support</p>
+                      </div>
+                   </div>
+                   <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-all" />
+                </Button>
+
+                <Button variant="outline" className="w-full h-16 rounded-2xl border-2 flex items-center justify-between px-6 group hover:border-emerald-500" onClick={() => { window.open("https://wa.me/9101204456969", "_blank"); setIsContactOptionsOpen(false); }}>
+                   <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <MessageCircle className="w-5 h-5" />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-black text-sm uppercase">WhatsApp Chat</p>
+                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Chat with Business Support</p>
+                      </div>
+                   </div>
+                   <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-all" />
+                </Button>
+             </div>
+             <div className="px-8 pb-8 text-center">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">All interactions are logged in our secure audit trail.</p>
+             </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* 2. Schedule Visit Dialog */}
+        <Dialog open={isScheduleVisitOpen} onOpenChange={setIsScheduleVisitOpen}>
+          <DialogContent className="max-w-2xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
+             <div className="bg-slate-900 p-10 text-white">
+                <DialogHeader>
+                   <div className="flex items-center gap-4 mb-2">
+                      <Calendar className="w-8 h-8 text-primary" />
+                      <DialogTitle className="text-3xl font-black tracking-tight">Schedule Site Visit</DialogTitle>
+                   </div>
+                   <DialogDescription className="text-slate-400 text-lg">Coordinate a verified property tour with a dedicated relationship manager.</DialogDescription>
+                </DialogHeader>
+             </div>
+             
+             <form onSubmit={handleScheduleSubmit} className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                   <div className="space-y-2">
+                      <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
+                      <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+                   </div>
+                   <div className="space-y-2">
+                      <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
+                      <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" required />
+                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                   <div className="space-y-2">
+                      <Label className="font-bold flex items-center gap-2"><Calendar className="w-3.5 h-3.5" /> Preferred Date</Label>
+                      <Input type="date" className="rounded-xl h-12" required />
+                   </div>
+                   <div className="space-y-2">
+                      <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Time Slot</Label>
+                      <Select required>
+                         <SelectTrigger className="h-12 rounded-xl">
+                            <SelectValue placeholder="Select Window" />
+                         </SelectTrigger>
+                         <SelectContent>
+                            <SelectItem value="morning">Morning (9 AM - 12 PM)</SelectItem>
+                            <SelectItem value="afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
+                            <SelectItem value="evening">Evening (4 PM - 7 PM)</SelectItem>
+                         </SelectContent>
+                      </Select>
+                   </div>
+                </div>
+
+                <div className="space-y-2">
+                   <Label className="font-bold">Interested In (Optional)</Label>
+                   <Input placeholder="e.g. 3BHK Apartments in Greater Noida West" className="rounded-xl h-12" />
+                </div>
+
+                <div className="space-y-2">
+                   <Label className="font-bold">Additional Notes</Label>
+                   <Textarea placeholder="Any specific requirements for the visit..." className="rounded-xl min-h-[100px] p-4" />
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-3 p-5 bg-primary/5 rounded-2xl border border-primary/10">
+                    <Checkbox id="visit-consent" className="mt-1" checked={consentGiven} onCheckedChange={(c) => setConsentGiven(!!c)} />
+                    <div className="grid gap-1 leading-none">
+                      <label htmlFor="visit-consent" className="text-xs font-bold leading-relaxed text-slate-700 cursor-pointer">
+                        I agree to be contacted by an expert regarding the requested services and property visits.
+                      </label>
+                      <p className="text-[10px] text-slate-500 font-medium">Your details are सुरक्षित (safe) and will not be shared with third parties.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <Button type="submit" disabled={isSubmitting} className="w-full h-16 rounded-2xl text-xl font-black gap-3 shadow-2xl shadow-primary/20 transition-all hover:scale-[1.02]">
+                   {isSubmitting ? <><Loader2 className="w-6 h-6 animate-spin" /> Finalizing...</> : <><CheckCircle2 className="w-6 h-6" /> Confirm Visit Request</>}
+                </Button>
+             </form>
+          </DialogContent>
+        </Dialog>
 
         {/* FOOTER */}
         <footer className="bg-[#020817] text-white py-32 border-t border-white/5">
