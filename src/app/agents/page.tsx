@@ -36,6 +36,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { toast } from '@/hooks/use-toast';
 
 const ALL_SPECIALTIES = Array.from(new Set(AGENTS.flatMap(a => a.specialties)));
 const POPULAR_CITIES = ["Mumbai", "Delhi", "Bangalore", "Pune", "Noida", "Hyderabad"];
@@ -186,17 +187,17 @@ export default function AgentsPage() {
         </div>
       </div>
 
-      {/* Top Segmented Filter Section */}
-      <div className="mb-12">
-        <div className="bg-slate-100/50 p-2 rounded-[2rem] border-2 border-slate-100 flex flex-wrap gap-2">
+      {/* Top Segmented Filter Section - SMALL & ALIGNED */}
+      <div className="mb-12 flex justify-center sm:justify-start">
+        <div className="bg-slate-50 p-1.5 rounded-2xl border flex flex-wrap items-center gap-1">
           {['all', 'agent', 'builder', 'manager'].map(t => (
             <button 
               key={t}
               onClick={() => setActiveType(t)}
               className={cn(
-                "px-10 h-14 rounded-[1.5rem] font-black uppercase text-[11px] tracking-widest transition-all",
+                "px-8 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
                 activeType === t 
-                  ? "bg-primary text-white shadow-xl shadow-primary/20 scale-[1.02]" 
+                  ? "bg-primary text-white shadow-lg shadow-primary/20" 
                   : "text-slate-500 hover:bg-white hover:text-slate-900"
               )}
             >
