@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -7,8 +8,6 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { 
-  LineChart as RechartsLineChart, 
-  Line, 
   XAxis, 
   YAxis, 
   CartesianGrid, 
@@ -16,7 +15,9 @@ import {
   ResponsiveContainer, 
   Legend,
   AreaChart,
-  Area
+  Area,
+  LineChart,
+  Line
 } from 'recharts';
 import { 
   MapPin, 
@@ -27,7 +28,7 @@ import {
   BookOpen, 
   Award, 
   Zap, 
-  LineChart, 
+  LineChart as LineChartIcon, 
   Target, 
   ChevronRight, 
   Calendar,
@@ -53,7 +54,9 @@ import {
   BarChart3,
   Layers,
   Brain,
-  ArrowRight
+  ArrowRight,
+  Download,
+  Table as TableIcon
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -66,6 +69,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 // --- CONSTANTS ---
 const CITIES = ["Mumbai", "Delhi NCR", "Bangalore", "Pune", "Hyderabad", "Noida"];
@@ -86,12 +98,144 @@ const NEWS_CATEGORIES = [
 
 // --- MOCK DATA ---
 const LOCALITY_DATA = [
-  { id: 'l1', name: "Dommasandra", sub: "Bangalore East", zone: "East", type: "Apartment", price: 12300, growth: 278.5, yield: 2.1, tag: "GROWTH AREA", insight: "High growth area in last 5 years", trend: [{v: 10}, {v: 15}, {v: 12}, {v: 18}, {v: 25}, {v: 22}, {v: 30}] },
-  { id: 'l2', name: "Indiranagar", sub: "Bangalore East", zone: "East", type: "Apartment", price: 18500, growth: 120.2, yield: 3.5, tag: "PREMIUM", insight: "Top rental yield zone", trend: [{v: 25}, {v: 26}, {v: 28}, {v: 27}, {v: 30}, {v: 32}, {v: 35}] },
-  { id: 'l3', name: "Whitefield", sub: "Bangalore East", zone: "East", type: "Apartment", price: 9800, growth: 185.0, yield: 2.8, tag: "TECH HUB", insight: "Stable appreciation with high demand", trend: [{v: 15}, {v: 18}, {v: 20}, {v: 19}, {v: 22}, {v: 25}, {v: 28}] },
-  { id: 'l4', name: "Sarjapur", sub: "Bangalore South", zone: "South", type: "Plots/Land", price: 8200, growth: 210.4, yield: 2.4, tag: "UPCOMING", insight: "Rapid infrastructure expansion", trend: [{v: 8}, {v: 12}, {v: 11}, {v: 16}, {v: 20}, {v: 18}, {v: 24}] },
-  { id: 'l5', name: "Koramangala", sub: "Bangalore South", zone: "South", type: "Apartment", price: 16200, growth: 145.8, yield: 3.1, tag: "ESTABLISHED", insight: "Low supply, high consistent demand", trend: [{v: 20}, {v: 22}, {v: 21}, {v: 25}, {v: 28}, {v: 26}, {v: 32}] },
-  { id: 'l6', name: "Hebbal", sub: "Bangalore North", zone: "North", type: "Apartment", price: 11500, growth: 192.3, yield: 2.6, tag: "PREMIUM", insight: "Strategic connectivity hub", trend: [{v: 12}, {v: 15}, {v: 18}, {v: 17}, {v: 22}, {v: 24}, {v: 29}] },
+  { 
+    id: 'l1', 
+    name: "Dommasandra", 
+    sub: "Bangalore East", 
+    zone: "East", 
+    type: "Apartment", 
+    price: 12300, 
+    growth: 278.5, 
+    yield: 2.1, 
+    tag: "GROWTH AREA", 
+    insight: "High growth area in last 5 years", 
+    investmentScore: 92,
+    demandTrend: "High",
+    trend: [
+      { year: 2020, price: 4200, growth: 0 },
+      { year: 2021, price: 4800, growth: 14.2 },
+      { year: 2022, price: 5500, growth: 14.5 },
+      { year: 2023, price: 7200, growth: 30.9 },
+      { year: 2024, price: 9800, growth: 36.1 },
+      { year: 2025, price: 11200, growth: 14.3 },
+      { year: 2026, price: 12300, growth: 9.8 }
+    ]
+  },
+  { 
+    id: 'l2', 
+    name: "Indiranagar", 
+    sub: "Bangalore East", 
+    zone: "East", 
+    type: "Apartment", 
+    price: 18500, 
+    growth: 120.2, 
+    yield: 3.5, 
+    tag: "PREMIUM", 
+    insight: "Top rental yield zone", 
+    investmentScore: 88,
+    demandTrend: "Stable",
+    trend: [
+      { year: 2020, price: 8500, growth: 0 },
+      { year: 2021, price: 9800, growth: 15.3 },
+      { year: 2022, price: 11500, growth: 17.3 },
+      { year: 2023, price: 13200, growth: 14.7 },
+      { year: 2024, price: 15400, growth: 16.6 },
+      { year: 2025, price: 17200, growth: 11.6 },
+      { year: 2026, price: 18500, growth: 7.5 }
+    ]
+  },
+  { 
+    id: 'l3', 
+    name: "Whitefield", 
+    sub: "Bangalore East", 
+    zone: "East", 
+    type: "Apartment", 
+    price: 9800, 
+    growth: 185.0, 
+    yield: 2.8, 
+    tag: "TECH HUB", 
+    insight: "Stable appreciation with high demand", 
+    investmentScore: 85,
+    demandTrend: "High",
+    trend: [
+      { year: 2020, price: 4500, growth: 0 },
+      { year: 2021, price: 5200, growth: 15.5 },
+      { year: 2022, price: 5800, growth: 11.5 },
+      { year: 2023, price: 6900, growth: 18.9 },
+      { year: 2024, price: 8200, growth: 18.8 },
+      { year: 2025, price: 9100, growth: 10.9 },
+      { year: 2026, price: 9800, growth: 7.6 }
+    ]
+  },
+  { 
+    id: 'l4', 
+    name: "Sarjapur", 
+    sub: "Bangalore South", 
+    zone: "South", 
+    type: "Plots/Land", 
+    price: 8200, 
+    growth: 210.4, 
+    yield: 2.4, 
+    tag: "UPCOMING", 
+    insight: "Rapid infrastructure expansion", 
+    investmentScore: 90,
+    demandTrend: "Very High",
+    trend: [
+      { year: 2020, price: 2500, growth: 0 },
+      { year: 2021, price: 3200, growth: 28.0 },
+      { year: 2022, price: 4100, growth: 28.1 },
+      { year: 2023, price: 5500, growth: 34.1 },
+      { year: 2024, price: 6800, growth: 23.6 },
+      { year: 2025, price: 7600, growth: 11.7 },
+      { year: 2026, price: 8200, growth: 7.9 }
+    ]
+  },
+  { 
+    id: 'l5', 
+    name: "Koramangala", 
+    sub: "Bangalore South", 
+    zone: "South", 
+    type: "Apartment", 
+    price: 16200, 
+    growth: 145.8, 
+    yield: 3.1, 
+    tag: "ESTABLISHED", 
+    insight: "Low supply, high consistent demand", 
+    investmentScore: 84,
+    demandTrend: "Stable",
+    trend: [
+      { year: 2020, price: 7500, growth: 0 },
+      { year: 2021, price: 8600, growth: 14.6 },
+      { year: 2022, price: 9900, growth: 15.1 },
+      { year: 2023, price: 11500, growth: 16.1 },
+      { year: 2024, price: 13800, growth: 20.0 },
+      { year: 2025, price: 15200, growth: 10.1 },
+      { year: 2026, price: 16200, growth: 6.5 }
+    ]
+  },
+  { 
+    id: 'l6', 
+    name: "Hebbal", 
+    sub: "Bangalore North", 
+    zone: "North", 
+    type: "Apartment", 
+    price: 11500, 
+    growth: 192.3, 
+    yield: 2.6, 
+    tag: "PREMIUM", 
+    insight: "Strategic connectivity hub", 
+    investmentScore: 87,
+    demandTrend: "High",
+    trend: [
+      { year: 2020, price: 4800, growth: 0 },
+      { year: 2021, price: 5600, growth: 16.6 },
+      { year: 2022, price: 6500, growth: 16.0 },
+      { year: 2023, price: 7800, growth: 20.0 },
+      { year: 2024, price: 9500, growth: 21.7 },
+      { year: 2025, price: 10800, growth: 13.6 },
+      { year: 2026, price: 11500, growth: 6.4 }
+    ]
+  },
 ];
 
 const NEWS_FEED = [
@@ -139,6 +283,10 @@ export default function InsightsPage() {
   const [activeZone, setActiveZone] = useState('all');
   const [activePropType, setActivePropType] = useState('Apartment');
   const [compareList, setCompareList] = useState<string[]>([]);
+  
+  // Detailed Analysis State
+  const [detailedLocality, setDetailedLocality] = useState<typeof LOCALITY_DATA[0] | null>(null);
+  const [comparisonActive, setComparisonActive] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -208,7 +356,7 @@ export default function InsightsPage() {
         <section className="space-y-8">
            <div className="flex flex-col md:flex-row md:items-center justify-between px-2 gap-4">
               <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
-                 <LineChart className="w-7 h-7 text-primary" /> Price Trend Analytics
+                 <LineChartIcon className="w-7 h-7 text-primary" /> Price Trend Analytics
               </h3>
               <div className="flex items-center gap-4 bg-white p-1 rounded-2xl border shadow-sm shrink-0">
                  <div className="flex gap-1 border-r pr-2 mr-2">
@@ -356,13 +504,19 @@ export default function InsightsPage() {
                                      <ArrowUpRight className="w-4 h-4" /> {loc.growth}% <span className="text-[10px] text-slate-400 uppercase font-black tracking-widest">(5Y)</span>
                                   </div>
                                </div>
-                               <div className="w-24 h-12">
+                               <button 
+                                 onClick={() => setDetailedLocality(loc)}
+                                 className="w-24 h-12 hover:opacity-80 transition-opacity relative group/graph"
+                               >
                                   <ResponsiveContainer width="100%" height="100%">
-                                     <AreaChart data={loc.trend}>
-                                        <Area type="monotone" dataKey="v" stroke="#2563eb" fill="#2563eb33" strokeWidth={2} />
+                                     <AreaChart data={loc.trend.slice(-4)}>
+                                        <Area type="monotone" dataKey="price" stroke="#2563eb" fill="#2563eb33" strokeWidth={2} />
                                      </AreaChart>
                                   </ResponsiveContainer>
-                               </div>
+                                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/graph:opacity-100 bg-white/40 backdrop-blur-[2px] transition-all rounded-lg">
+                                     <Maximize2 className="w-4 h-4 text-primary" />
+                                  </div>
+                               </button>
                             </div>
 
                             <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-50">
@@ -381,6 +535,10 @@ export default function InsightsPage() {
                                   </div>
                                </div>
                             </div>
+
+                            <p className="text-[10px] text-slate-500 italic font-medium pt-2 line-clamp-1">
+                               "{loc.insight}"
+                            </p>
                          </div>
                       </Card>
                     ))}
@@ -392,7 +550,7 @@ export default function InsightsPage() {
         {/* 3. CATEGORY FILTER (RELOCATED ABOVE BLOGS) */}
         <div className="w-full overflow-hidden border-t border-b py-8">
            <ScrollArea className="w-full whitespace-nowrap">
-              <div className="flex justify-center gap-3 px-4">
+              <div className="flex justify-center gap-3 px-4 pb-4">
                  {NEWS_CATEGORIES.map(cat => (
                    <button
                      key={cat}
@@ -406,7 +564,7 @@ export default function InsightsPage() {
                    </button>
                  ))}
               </div>
-              <ScrollBar orientation="horizontal" />
+              <ScrollBar orientation="horizontal" className="translate-y-1" />
            </ScrollArea>
         </div>
 
@@ -633,6 +791,198 @@ export default function InsightsPage() {
            </div>
         </div>
       )}
+
+      {/* DETAILED ANALYSIS DIALOG */}
+      <Dialog open={!!detailedLocality} onOpenChange={() => {setDetailedLocality(null); setComparisonActive(false);}}>
+        <DialogContent className="max-w-6xl w-full rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-white max-h-[95vh] flex flex-col">
+           {detailedLocality && (
+             <>
+               <div className="bg-slate-900 p-8 sm:p-12 text-white relative shrink-0">
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-3xl" />
+                  <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start gap-8">
+                     <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                           <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-primary shadow-xl">
+                              <BarChart3 className="w-7 h-7" />
+                           </div>
+                           <div>
+                              <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-none">{detailedLocality.name} Analytics</h2>
+                              <p className="text-slate-400 font-medium uppercase tracking-[0.2em] text-[10px] mt-2">{detailedLocality.sub} • {detailedLocality.type}</p>
+                           </div>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                           <Badge className="bg-primary text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
+                              Investment Score: {detailedLocality.investmentScore}/100
+                           </Badge>
+                           <Badge className="bg-emerald-500 text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
+                              Demand: {detailedLocality.demandTrend}
+                           </Badge>
+                        </div>
+                     </div>
+                     <div className="flex gap-4">
+                        <Button 
+                          variant="outline" 
+                          className={cn("h-14 px-8 rounded-2xl border-white/20 text-white hover:bg-white/10 font-black uppercase text-[10px] tracking-widest gap-2", comparisonActive ? "bg-white/20 border-white" : "")}
+                          onClick={() => setComparisonActive(!comparisonActive)}
+                        >
+                           <Layers className="w-4 h-4" /> {comparisonActive ? "Cancel Comparison" : "Compare Localities"}
+                        </Button>
+                        <Button className="h-14 px-8 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-2xl shadow-primary/20">
+                           <Download className="w-4 h-4" /> Download Intelligence Report
+                        </Button>
+                     </div>
+                  </div>
+               </div>
+
+               <div className="flex-1 overflow-y-auto custom-scrollbar p-8 sm:p-12 space-y-12">
+                  {/* MAIN CHART SECTION */}
+                  <div className="space-y-8">
+                     <div className="flex items-center justify-between">
+                        <h4 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
+                           <TrendingUp className="w-6 h-6 text-primary" /> Price Trajectory (2020-2026)
+                        </h4>
+                        <div className="flex gap-2 bg-slate-50 p-1 rounded-xl border">
+                           {['1Y', '3Y', '5Y', 'All'].map(t => (
+                              <button key={t} className="px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-white transition-all text-slate-500">
+                                 {t}
+                              </button>
+                           ))}
+                        </div>
+                     </div>
+
+                     <div className="h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8">
+                        <ResponsiveContainer width="100%" height="100%">
+                           <AreaChart data={detailedLocality.trend}>
+                              <defs>
+                                 <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
+                                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
+                                 </linearGradient>
+                                 {comparisonActive && (
+                                   <linearGradient id="colorPriceCompare" x1="0" y1="0" x2="0" y2="1">
+                                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                                      <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                                   </linearGradient>
+                                 )}
+                              </defs>
+                              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                              <XAxis 
+                                dataKey="year" 
+                                axisLine={false} 
+                                tickLine={false} 
+                                tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
+                                dy={10}
+                              />
+                              <YAxis 
+                                axisLine={false} 
+                                tickLine={false} 
+                                tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} 
+                                tickFormatter={(v) => `₹${v/1000}K`}
+                              />
+                              <RechartsTooltip 
+                                contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', padding: '16px'}}
+                                itemStyle={{fontSize: '12px', fontWeight: '900'}}
+                                labelStyle={{fontSize: '10px', fontWeight: '900', color: '#94a3b8', marginBottom: '4px', textTransform: 'uppercase'}}
+                              />
+                              <Area 
+                                type="monotone" 
+                                name={detailedLocality.name}
+                                dataKey="price" 
+                                stroke="#2563eb" 
+                                strokeWidth={4}
+                                fillOpacity={1} 
+                                fill="url(#colorPrice)" 
+                                animationDuration={1500}
+                              />
+                              {comparisonActive && (
+                                 <Area 
+                                   type="monotone" 
+                                   name="Benchmark Average"
+                                   dataKey="growth" // Simplified comparison using growth as proxy for a second line
+                                   stroke="#10b981" 
+                                   strokeWidth={4}
+                                   fillOpacity={1} 
+                                   fill="url(#colorPriceCompare)" 
+                                 />
+                              )}
+                              <Legend verticalAlign="top" height={36} align="right" iconType="circle" />
+                           </AreaChart>
+                        </ResponsiveContainer>
+                     </div>
+                  </div>
+
+                  {/* DATA BREAKDOWN TABLE */}
+                  <div className="space-y-8">
+                     <h4 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
+                        <TableIcon className="w-6 h-6 text-primary" /> Year-on-Year Growth Matrix
+                     </h4>
+                     <div className="rounded-[2rem] border overflow-hidden shadow-sm">
+                        <Table>
+                           <TableHeader className="bg-slate-50/80">
+                              <TableRow>
+                                 <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400">Financial Year</TableHead>
+                                 <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400">Avg Price (₹)</TableHead>
+                                 <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400">Growth Index (%)</TableHead>
+                                 <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400">Market Status</TableHead>
+                              </TableRow>
+                           </TableHeader>
+                           <TableBody>
+                              {detailedLocality.trend.map((row, i) => (
+                                 <TableRow key={row.year} className="hover:bg-slate-50 transition-colors">
+                                    <TableCell className="py-5 pl-10 font-black text-sm text-slate-900">{row.year}</TableCell>
+                                    <TableCell className="py-5 text-center font-black text-sm text-slate-900">₹ {row.price.toLocaleString()}</TableCell>
+                                    <TableCell className="py-5 text-center">
+                                       {row.growth > 0 ? (
+                                          <div className="flex items-center justify-center gap-1.5 text-emerald-600 font-black text-xs">
+                                             <ArrowUpRight className="w-3.5 h-3.5" /> +{row.growth}%
+                                          </div>
+                                       ) : row.growth === 0 && i === 0 ? (
+                                          <span className="text-slate-400 font-black text-[10px] uppercase">Base Year</span>
+                                       ) : (
+                                          <span className="text-slate-400 font-black text-xs">—</span>
+                                       )}
+                                    </TableCell>
+                                    <TableCell className="py-5 pr-10 text-right">
+                                       <Badge className={cn("border-none text-[8px] font-black uppercase px-3 py-1", row.growth > 20 ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500")}>
+                                          {row.growth > 25 ? "Aggressive" : row.growth > 10 ? "Steady" : "Stable"}
+                                       </Badge>
+                                    </TableCell>
+                                 </TableRow>
+                              ))}
+                           </TableBody>
+                        </Table>
+                     </div>
+                  </div>
+
+                  {/* AI INSIGHTS FOOTER */}
+                  <div className="p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/20">
+                     <div className="flex flex-col md:flex-row items-center gap-10">
+                        <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-primary shadow-2xl shrink-0">
+                           <Brain className="w-10 h-10" />
+                        </div>
+                        <div className="space-y-3 text-center md:text-left">
+                           <h5 className="text-2xl font-black text-slate-900 uppercase tracking-tight">AI Strategy Insight</h5>
+                           <p className="text-slate-600 font-medium leading-relaxed italic max-w-3xl">
+                              "The data indicates that {detailedLocality.name} reached its peak acceleration phase in 2024. Current growth is stabilizing into a mature premium curve. We recommend holding for at least another 24 months to capitalize on the upcoming metro phase 2 spillover."
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <DialogFooter className="p-8 bg-slate-50 border-t shrink-0">
+                  <div className="flex gap-4 w-full">
+                     <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close Analytics</Button>
+                     <Button className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.2em] shadow-2xl shadow-primary/30">
+                        View Verified Properties in {detailedLocality.name} <ArrowRight className="w-4 h-4 ml-2" />
+                     </Button>
+                  </div>
+               </DialogFooter>
+             </>
+           )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
+
