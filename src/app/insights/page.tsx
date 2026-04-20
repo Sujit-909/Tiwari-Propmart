@@ -819,7 +819,7 @@ export default function InsightsPage() {
                         <Button 
                           variant="outline" 
                           size="sm"
-                          className={cn("h-9 px-3 rounded-lg border-white/10 text-white hover:bg-white/10 font-black uppercase text-[8px] tracking-widest gap-2", comparisonActive ? "bg-white/20 border-white" : "")}
+                          className={cn("h-9 px-3 rounded-lg border-white/10 text-white hover:bg-white/10 font-black uppercase text-[8px] tracking-widest gap-2 transition-all", comparisonActive ? "bg-primary border-primary text-white" : "")}
                           onClick={() => setComparisonActive(!comparisonActive)}
                         >
                            <Layers className="w-3 h-3" /> {comparisonActive ? "Cancel" : "Compare"}
@@ -833,21 +833,21 @@ export default function InsightsPage() {
 
                <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-6">
                   {/* MAIN CHART SECTION */}
-                  <div className="space-y-6">
+                  <div className="space-y-4">
                      <div className="flex items-center justify-between px-1">
                         <h4 className="text-lg font-black uppercase tracking-tight flex items-center gap-3">
                            <TrendingUp className="w-5 h-5 text-primary" /> Price Trajectory
                         </h4>
-                        <div className="flex gap-1.5 bg-white p-1 rounded-lg border shadow-sm">
+                        <div className="flex gap-1.5 bg-slate-100 p-1 rounded-lg shadow-inner">
                            {['1Y', '3Y', '5Y', 'All'].map(t => (
-                              <button key={t} className="px-3 py-1 rounded-md text-[8px] font-black uppercase tracking-widest hover:bg-slate-50 transition-all text-slate-500">
+                              <button key={t} className="px-3 py-1 rounded-md text-[8px] font-black uppercase tracking-widest hover:bg-white hover:shadow-sm transition-all text-slate-500">
                                  {t}
                               </button>
                            ))}
                         </div>
                      </div>
 
-                     <div className="h-[400px] w-full bg-white rounded-[2rem] border border-slate-100 p-4 flex items-center justify-center overflow-hidden shadow-sm">
+                     <div className="h-[400px] w-full p-2 flex items-center justify-center overflow-hidden">
                         {isChartReady ? (
                           <ResponsiveContainer width="100%" height="100%" debounce={100}>
                              <AreaChart data={detailedLocality.trend}>
@@ -863,24 +863,24 @@ export default function InsightsPage() {
                                      </linearGradient>
                                    )}
                                 </defs>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" />
                                 <XAxis 
                                   dataKey="year" 
                                   axisLine={false} 
                                   tickLine={false} 
-                                  tick={{fontSize: 9, fontWeight: 900, fill: '#94a3b8'}} 
+                                  tick={{fontSize: 9, fontWeight: 900, fill: '#64748b'}} 
                                   dy={10}
                                 />
                                 <YAxis 
                                   axisLine={false} 
                                   tickLine={false} 
-                                  tick={{fontSize: 9, fontWeight: 900, fill: '#94a3b8'}} 
+                                  tick={{fontSize: 9, fontWeight: 900, fill: '#64748b'}} 
                                   tickFormatter={(v) => `₹${v/1000}K`}
                                 />
                                 <RechartsTooltip 
-                                  contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', padding: '12px'}}
+                                  contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', padding: '12px'}}
                                   itemStyle={{fontSize: '11px', fontWeight: '900'}}
-                                  labelStyle={{fontSize: '9px', fontWeight: '900', color: '#94a3b8', marginBottom: '2px', textTransform: 'uppercase'}}
+                                  labelStyle={{fontSize: '9px', fontWeight: '900', color: '#64748b', marginBottom: '2px', textTransform: 'uppercase'}}
                                 />
                                 <Area 
                                   type="monotone" 
@@ -916,23 +916,23 @@ export default function InsightsPage() {
                   </div>
 
                   {/* DATA BREAKDOWN TABLE */}
-                  <div className="space-y-4">
-                     <h4 className="text-lg font-black uppercase tracking-tight flex items-center gap-3 px-1">
+                  <div className="space-y-3">
+                     <h4 className="text-lg font-black uppercase tracking-tight flex items-center gap-3 px-1 leading-tight">
                         <TableIcon className="w-5 h-5 text-primary" /> Growth Matrix
                      </h4>
-                     <div className="rounded-[1.5rem] border overflow-x-auto shadow-sm bg-white">
+                     <div className="rounded-[1.5rem] border overflow-x-auto bg-slate-50/50">
                         <Table>
-                           <TableHeader className="bg-slate-50/50">
+                           <TableHeader className="bg-slate-200/30">
                               <TableRow>
-                                 <TableHead className="py-4 pl-8 font-black text-[9px] uppercase text-slate-400">Year</TableHead>
-                                 <TableHead className="py-4 text-center font-black text-[9px] uppercase text-slate-400">Avg Price</TableHead>
-                                 <TableHead className="py-4 text-center font-black text-[9px] uppercase text-slate-400">Growth Index</TableHead>
-                                 <TableHead className="py-4 pr-8 text-right font-black text-[9px] uppercase text-slate-400">Status</TableHead>
+                                 <TableHead className="py-4 pl-8 font-black text-[9px] uppercase text-slate-500">Year</TableHead>
+                                 <TableHead className="py-4 text-center font-black text-[9px] uppercase text-slate-500">Avg Price</TableHead>
+                                 <TableHead className="py-4 text-center font-black text-[9px] uppercase text-slate-500">Growth Index</TableHead>
+                                 <TableHead className="py-4 pr-8 text-right font-black text-[9px] uppercase text-slate-500">Status</TableHead>
                               </TableRow>
                            </TableHeader>
                            <TableBody>
                               {detailedLocality.trend.map((row, i) => (
-                                 <TableRow key={row.year} className="hover:bg-slate-50/50 transition-colors">
+                                 <TableRow key={row.year} className="hover:bg-slate-100/50 transition-colors border-slate-200">
                                     <TableCell className="py-3 pl-8 font-black text-xs text-slate-900">{row.year}</TableCell>
                                     <TableCell className="py-3 text-center font-black text-xs text-slate-900">₹ {row.price.toLocaleString()}</TableCell>
                                     <TableCell className="py-3 text-center">
@@ -947,7 +947,7 @@ export default function InsightsPage() {
                                        )}
                                     </TableCell>
                                     <TableCell className="py-3 pr-8 text-right">
-                                       <Badge className={cn("border-none text-[7px] font-black uppercase px-2 py-0.5", row.growth > 20 ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500")}>
+                                       <Badge className={cn("border-none text-[7px] font-black uppercase px-2 py-0.5", row.growth > 20 ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-600")}>
                                           {row.growth > 25 ? "Aggressive" : row.growth > 10 ? "Steady" : "Stable"}
                                        </Badge>
                                     </TableCell>
@@ -959,14 +959,14 @@ export default function InsightsPage() {
                   </div>
 
                   {/* AI INSIGHTS FOOTER SECTION */}
-                  <div className="p-6 bg-primary/5 rounded-[2rem] border-2 border-dashed border-primary/10">
-                     <div className="flex flex-col md:flex-row items-center gap-6">
-                        <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary shadow-lg shrink-0">
-                           <Brain className="w-7 h-7" />
+                  <div className="p-5 bg-primary/5 rounded-[2rem] border-2 border-dashed border-primary/10">
+                     <div className="flex flex-col md:flex-row items-center gap-5">
+                        <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shadow-sm shrink-0">
+                           <Brain className="w-6 h-6" />
                         </div>
-                        <div className="space-y-1.5 text-center md:text-left">
-                           <h5 className="text-lg font-black text-slate-900 uppercase tracking-tight">AI Strategy Insight</h5>
-                           <p className="text-slate-600 font-medium leading-relaxed italic text-sm">
+                        <div className="space-y-1 text-center md:text-left">
+                           <h5 className="text-lg font-black text-slate-900 uppercase tracking-tight leading-tight">AI Strategy Insight</h5>
+                           <p className="text-slate-600 font-medium leading-tight italic text-sm">
                               "The data indicates that {detailedLocality.name} reached its peak acceleration phase in 2024. Current growth is stabilizing into a mature premium curve."
                            </p>
                         </div>
@@ -975,9 +975,9 @@ export default function InsightsPage() {
                </div>
 
                {/* STICKY DIALOG FOOTER */}
-               <DialogFooter className="p-6 bg-slate-50 border-t shrink-0 flex flex-row items-center justify-center gap-4">
-                  <Button variant="ghost" className="h-11 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-500" onClick={() => setDetailedLocality(null)}>Close</Button>
-                  <Button className="h-11 px-12 rounded-xl font-black uppercase text-[10px] tracking-[0.15em] shadow-xl shadow-primary/20">
+               <DialogFooter className="p-4 sm:p-6 bg-slate-100 border-t shrink-0 flex flex-row items-center justify-center gap-4">
+                  <Button variant="ghost" className="h-10 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-500 hover:text-slate-900" onClick={() => setDetailedLocality(null)}>Close</Button>
+                  <Button className="h-11 px-10 rounded-xl font-black uppercase text-[10px] tracking-[0.15em] shadow-xl shadow-primary/20">
                     Explore Properties <ArrowRight className="w-3.5 h-3.5 ml-2" />
                   </Button>
                </DialogFooter>
