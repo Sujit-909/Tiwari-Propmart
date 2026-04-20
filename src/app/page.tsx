@@ -543,27 +543,25 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* Support Compact */}
-              <Card className="group border-none shadow-xl rounded-3xl bg-slate-900 text-white p-6 space-y-6 overflow-hidden relative">
-                <div className="absolute top-0 right-0 p-8 opacity-5 -mr-8 -mt-8">
-                   <Clock className="w-32 h-32 text-primary" />
-                </div>
+              {/* Support Compact (Synchronized with others) */}
+              <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500 relative overflow-hidden">
                 <div className="flex justify-between items-start">
-                   <div className="w-10 h-10 rounded-xl bg-white/10 text-primary flex items-center justify-center border border-white/10">
+                   <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg">
                       <Clock className="w-5 h-5" />
                    </div>
-                   <Badge className="bg-emerald-500 text-white border-none text-[8px] font-black uppercase">24/7 Support</Badge>
+                   <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase px-2 py-0.5 animate-pulse">24/7 Support</Badge>
                 </div>
                 <div className="space-y-2 relative z-10">
-                   <h4 className="text-lg font-black text-white leading-tight">0120 4456 969</h4>
-                   <p className="text-xs text-slate-400 font-medium leading-relaxed">Always available for your property needs.</p>
+                   <p className="text-[10px] font-black text-primary uppercase tracking-widest">Support Line</p>
+                   <h4 className="text-lg font-black text-slate-900 leading-tight">0120 4456 969</h4>
+                   <p className="text-xs text-slate-500 font-medium leading-relaxed">Always available for your property needs.</p>
                 </div>
                 <div className="pt-2 flex flex-col gap-2 relative z-10">
-                   <a href="mailto:tiwaripropmart@gmail.com" className="text-[10px] font-bold text-slate-400 hover:text-primary transition-colors flex items-center gap-2">
-                      <Mail className="w-3 h-3" /> tiwaripropmart@gmail.com
+                   <a href="mailto:tiwaripropmart@gmail.com" className="text-[10px] font-bold text-slate-500 hover:text-primary transition-colors flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5" /> tiwaripropmart@gmail.com
                    </a>
                 </div>
-                <Button className="w-full h-10 rounded-xl font-black text-[9px] uppercase tracking-widest shadow-xl shadow-primary/20 mt-2">
+                <Button className="w-full h-10 rounded-xl font-black text-[9px] uppercase tracking-widest shadow-lg shadow-primary/10 mt-2">
                    Call Toll Free
                 </Button>
               </Card>
