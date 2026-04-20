@@ -15,9 +15,7 @@ import {
   ResponsiveContainer, 
   Legend,
   AreaChart,
-  Area,
-  LineChart,
-  Line
+  Area
 } from 'recharts';
 import { 
   MapPin, 
@@ -31,14 +29,10 @@ import {
   LineChart as LineChartIcon, 
   Target, 
   ChevronRight, 
-  Calendar,
   Search,
   ArrowUpRight,
-  ArrowDownRight,
   Info,
   Clock,
-  History,
-  Users,
   CheckCircle2,
   ShieldCheck,
   Palette,
@@ -850,7 +844,7 @@ export default function InsightsPage() {
                         </div>
                      </div>
 
-                     <div className="h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8">
+                     <div className="min-h-[400px] w-full bg-slate-50 rounded-[2.5rem] border border-slate-100 p-8">
                         <ResponsiveContainer width="100%" height="100%">
                            <AreaChart data={detailedLocality.trend}>
                               <defs>
@@ -898,7 +892,7 @@ export default function InsightsPage() {
                                  <Area 
                                    type="monotone" 
                                    name="Benchmark Average"
-                                   dataKey="growth" // Simplified comparison using growth as proxy for a second line
+                                   dataKey="growth" 
                                    stroke="#10b981" 
                                    strokeWidth={4}
                                    fillOpacity={1} 
@@ -916,7 +910,7 @@ export default function InsightsPage() {
                      <h4 className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
                         <TableIcon className="w-6 h-6 text-primary" /> Year-on-Year Growth Matrix
                      </h4>
-                     <div className="rounded-[2rem] border overflow-hidden shadow-sm">
+                     <div className="rounded-[2rem] border overflow-x-auto shadow-sm">
                         <Table>
                            <TableHeader className="bg-slate-50/80">
                               <TableRow>
@@ -985,4 +979,3 @@ export default function InsightsPage() {
     </div>
   );
 }
-
