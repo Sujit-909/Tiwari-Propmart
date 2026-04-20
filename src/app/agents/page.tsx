@@ -12,6 +12,7 @@ import {
   MapPin, 
   Star, 
   ShieldCheck, 
+  ShieldAlert,
   MessageSquare, 
   Phone, 
   ArrowRight,
@@ -19,7 +20,8 @@ import {
   AlertTriangle,
   Mail,
   Zap,
-  Maximize2
+  Maximize2,
+  CheckCircle2
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,6 +36,7 @@ const AGENTS = [
     experience: "12+ Years",
     rating: 4.9,
     deals: 48,
+    customersHandled: 450,
     verified: true,
     languages: ["English", "Hindi", "Marathi"],
     image: "https://picsum.photos/seed/agent1/400/400",
@@ -49,6 +52,7 @@ const AGENTS = [
     experience: "25+ Years",
     rating: 4.8,
     deals: 150,
+    customersHandled: 2400,
     verified: true,
     languages: ["English", "Hindi", "Gujarati"],
     image: "https://picsum.photos/seed/builder1/400/400",
@@ -65,7 +69,8 @@ const AGENTS = [
     experience: "8+ Years",
     rating: 4.7,
     deals: 210,
-    verified: true,
+    customersHandled: 890,
+    verified: false,
     languages: ["English", "Hindi", "Punjabi"],
     image: "https://picsum.photos/seed/mgmt1/400/400",
     escalated: false,
@@ -81,10 +86,12 @@ export default function AgentsPage() {
     <div className="container py-32 px-4 max-w-7xl mx-auto min-h-screen">
       <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
         <div className="max-w-3xl">
-          <Badge className="mb-4 bg-primary px-4 py-1 rounded-full uppercase tracking-widest text-[10px]">PropNavX Verified Experts</Badge>
+          <Badge className="mb-4 bg-primary px-4 py-1 rounded-full uppercase tracking-widest text-[10px] font-black">
+             PropNavX Verified Experts
+          </Badge>
           <h1 className="text-5xl font-bold font-headline mb-4 text-slate-900 tracking-tight">Find a <span className="text-primary">Trusted Expert</span></h1>
           <p className="text-muted-foreground text-xl font-light leading-relaxed">
-            With over a million agents from top brokerages, our local experts help you navigate your real estate journey with absolute transparency.
+            Connect with pre-screened professionals vetted for transparency and high resolution rates.
           </p>
         </div>
         <div className="w-full md:w-96">
@@ -95,51 +102,7 @@ export default function AgentsPage() {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12">
-        {/* Filters Sidebar - Desktop Only */}
-        <aside className="hidden lg:block lg:w-72 space-y-8 shrink-0">
-          <Card className="border-none shadow-xl rounded-3xl p-6 space-y-8 bg-white ring-1 ring-slate-100">
-            <div className="space-y-4">
-              <h4 className="font-black text-[10px] uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-primary" /> Location
-              </h4>
-              <Input placeholder="City or Pincode" className="rounded-xl h-11" />
-            </div>
-            <div className="space-y-4">
-              <h4 className="font-black text-[10px] uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                <Award className="w-3.5 h-3.5 text-primary" /> Experience
-              </h4>
-              <div className="space-y-3">
-                {["0-5 Years", "5-10 Years", "10+ Years"].map(e => (
-                   <label key={e} className="flex items-center gap-3 text-sm font-bold text-slate-600 cursor-pointer hover:text-primary transition-colors">
-                     <input type="checkbox" className="rounded border-slate-300 w-4 h-4 text-primary focus:ring-primary" /> {e}
-                   </label>
-                ))}
-              </div>
-            </div>
-            <div className="space-y-4">
-              <h4 className="font-black text-[10px] uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                <Star className="w-3.5 h-3.5 text-primary" /> Rating
-              </h4>
-              <div className="space-y-3">
-                {[4, 3, 2].map(r => (
-                   <label key={r} className="flex items-center gap-3 text-sm font-bold text-slate-600 cursor-pointer hover:text-primary transition-colors">
-                     <input type="checkbox" className="rounded border-slate-300 w-4 h-4 text-primary focus:ring-primary" /> {r}+ Stars
-                   </label>
-                ))}
-              </div>
-            </div>
-            <Button className="w-full rounded-xl h-12 font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">Apply Filters</Button>
-          </Card>
-
-          <Card className="bg-slate-900 text-white border-none shadow-xl rounded-3xl p-8 group overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-1000" />
-            <h4 className="text-xl font-black mb-3 relative z-10">Premium Visibility</h4>
-            <p className="text-white/60 text-sm mb-6 relative z-10 leading-relaxed">Are you an agent? List with PropNavX to get 10x more verified leads.</p>
-            <Button variant="outline" className="w-full bg-white/5 border-white/10 text-white hover:bg-white hover:text-slate-900 rounded-xl font-black uppercase text-[10px] tracking-widest relative z-10">Register as Agent</Button>
-          </Card>
-        </aside>
-
+      <div className="flex flex-col lg:flex-row gap-8">
         {/* Listings Area */}
         <div className="flex-1 space-y-8">
           <div className="bg-slate-100 p-1.5 rounded-2xl w-full md:w-fit border-2 border-slate-100 gap-2 mb-8 flex overflow-x-auto no-scrollbar">
@@ -157,72 +120,88 @@ export default function AgentsPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {AGENTS.map((agent) => (
               <Card 
                 key={agent.id} 
                 className={cn(
-                  "group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100",
-                  agent.escalated ? "ring-2 ring-yellow-400" : ""
+                  "group overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2rem] bg-white ring-1 ring-slate-100",
+                  agent.escalated ? "ring-2 ring-yellow-400 shadow-yellow-100" : ""
                 )}
               >
-                <div className="p-8">
-                  <div className="flex items-start gap-6 mb-8">
-                    <div className="relative w-28 h-28 rounded-3xl overflow-hidden shrink-0 shadow-lg border-4 border-white ring-1 ring-slate-100">
+                <div className="p-6">
+                  <div className="flex items-start gap-4 mb-6">
+                    <div className="relative w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-md border-2 border-white ring-1 ring-slate-100">
                       <Image src={agent.image} fill alt={agent.name} className="object-cover" />
                     </div>
-                    <div className="flex-1">
-                      <div className="flex justify-between items-start mb-2">
-                        <Badge className="bg-primary/10 text-primary border-none text-[8px] font-black uppercase tracking-widest">{agent.type}</Badge>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-start mb-1.5">
+                        <Badge className="bg-primary/10 text-primary border-none text-[8px] font-black uppercase tracking-widest">
+                           {agent.type}
+                        </Badge>
                         <div className="flex items-center gap-1 text-primary">
-                           <Star className="w-3.5 h-3.5 fill-primary" />
-                           <span className="font-black text-lg">{agent.rating}</span>
+                           <Star className="w-3 h-3 fill-primary" />
+                           <span className="font-black text-sm">{agent.rating}</span>
                         </div>
                       </div>
-                      <h3 className="text-2xl font-black mb-1 group-hover:text-primary transition-colors tracking-tight text-slate-900">{agent.name}</h3>
-                      <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] font-bold uppercase tracking-tighter">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        PropNavX Verified Partner
+                      <h3 className="text-xl font-black mb-1 group-hover:text-primary transition-colors tracking-tight text-slate-900 truncate">
+                        {agent.name}
+                      </h3>
+                      <div className="flex items-center gap-1.5">
+                        {agent.verified ? (
+                          <div className="flex items-center gap-1 text-[9px] font-bold text-emerald-600 uppercase tracking-tighter">
+                            <ShieldCheck className="w-3 h-3" /> Verified
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1 text-[9px] font-bold text-slate-400 uppercase tracking-tighter">
+                            <ShieldAlert className="w-3 h-3" /> Pending verification
+                          </div>
+                        )}
                       </div>
-                      
-                      {agent.escalated && (
-                        <Badge className="mt-3 bg-yellow-50 text-yellow-700 border border-yellow-200 text-[8px] font-black uppercase tracking-widest gap-1.5 py-1 px-3">
-                           <AlertTriangle className="w-3 h-3" /> Attention: {agent.attentionReason}
-                        </Badge>
-                      )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-6 mb-8 border-t border-b border-slate-50 py-6">
-                    <div className="space-y-1">
-                      <p className="text-[9px] text-slate-400 uppercase font-black tracking-widest">Experience</p>
-                      <p className="font-black text-slate-900">{agent.experience}</p>
+                  <div className="grid grid-cols-3 gap-2 mb-6 border-t border-b border-slate-50 py-4">
+                    <div className="text-center">
+                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-1">Exp.</p>
+                      <p className="font-black text-xs text-slate-900">{agent.experience}</p>
                     </div>
-                    <div className="space-y-1">
-                      <p className="text-[9px] text-slate-400 uppercase font-black tracking-widest">Deals Closed</p>
-                      <p className="font-black text-slate-900">{agent.deals}+ This Year</p>
+                    <div className="text-center border-x">
+                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-1">Deals</p>
+                      <p className="font-black text-xs text-slate-900">{agent.deals}</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest mb-1">Served</p>
+                      <p className="font-black text-xs text-slate-900">{agent.customersHandled}+</p>
                     </div>
                   </div>
 
-                  <div className="space-y-4 mb-8">
-                    <p className="text-[9px] text-slate-400 uppercase font-black tracking-widest">Core Specialties</p>
-                    <div className="flex flex-wrap gap-2">
+                  <div className="space-y-3 mb-6">
+                    <p className="text-[8px] text-slate-400 uppercase font-black tracking-widest">Core Specialties</p>
+                    <div className="flex flex-wrap gap-1.5">
                       {agent.specialties.map(s => (
-                        <Badge key={s} variant="secondary" className="rounded-lg px-3 py-1 bg-slate-50 text-slate-700 border-none font-bold text-[9px] uppercase">
+                        <Badge key={s} variant="secondary" className="rounded-lg px-2 py-0.5 bg-slate-50 text-slate-600 border-none font-bold text-[8px] uppercase tracking-tighter">
                           {s}
                         </Badge>
                       ))}
                     </div>
                   </div>
 
-                  <div className="flex gap-3">
+                  {agent.escalated && (
+                    <div className="mb-6 p-3 bg-yellow-50 rounded-xl border border-yellow-100 flex items-center gap-2">
+                       <AlertTriangle className="w-3.5 h-3.5 text-yellow-600 shrink-0" />
+                       <span className="text-[9px] font-bold text-yellow-700 leading-tight uppercase">Attention: {agent.attentionReason}</span>
+                    </div>
+                  )}
+
+                  <div className="flex gap-2">
                     <Link href={`/agents/${agent.id}`} className="flex-1">
-                      <Button className="w-full rounded-xl h-12 font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">
-                        <Users className="w-4 h-4 mr-2" /> View Full Profile
+                      <Button className="w-full rounded-xl h-10 font-black uppercase text-[9px] tracking-widest shadow-lg shadow-primary/20">
+                        View Profile
                       </Button>
                     </Link>
-                    <Button variant="outline" size="icon" className="h-12 w-12 rounded-xl border-2 hover:bg-slate-50 text-slate-400 hover:text-primary transition-all">
-                       <MessageSquare className="w-5 h-5" />
+                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl border-2 hover:bg-slate-50 text-slate-400 hover:text-primary transition-all">
+                       <MessageSquare className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
