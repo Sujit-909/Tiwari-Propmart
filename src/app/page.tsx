@@ -10,6 +10,9 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from '@/lib/utils';
 import { 
   Select,
   SelectContent,
@@ -37,7 +40,12 @@ import {
   School,
   Hospital,
   Briefcase,
-  Check
+  Check,
+  ShoppingBag,
+  Trees,
+  Pill,
+  Landmark,
+  ChevronDown
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -98,6 +106,10 @@ const NEARBY_FILTERS = [
   { id: 'school', label: 'Near School', icon: School },
   { id: 'hospital', label: 'Near Hospital', icon: Hospital },
   { id: 'office', label: 'Near Office Hub', icon: Briefcase },
+  { id: 'mall', label: 'Shopping Mall', icon: ShoppingBag },
+  { id: 'park', label: 'Public Park', icon: Trees },
+  { id: 'pharmacy', label: 'Pharmacy', icon: Pill },
+  { id: 'bank', label: 'Bank/ATM', icon: Landmark },
 ];
 
 export default function LandingPage() {
@@ -209,26 +221,64 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* NEARBY INTELLIGENCE ROW */}
+                  {/* NEARBY INTELLIGENCE POPUP ROW */}
                   <div className="flex flex-col md:flex-row items-center gap-4 pt-1">
                     <div className="flex items-center gap-2 shrink-0">
                        <Sparkles className="w-3.5 h-3.5 text-primary" />
-                       <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Nearby:</span>
+                       <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Proximity Intelligence:</span>
                     </div>
-                    <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 w-full">
-                      {NEARBY_FILTERS.map((f) => (
-                        <button
-                          key={f.id}
-                          onClick={() => handleNearbyToggle(f.id)}
-                          className={`flex items-center gap-2 px-4 h-9 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all whitespace-nowrap border-2 ${
-                            selectedNearby.includes(f.id) 
-                            ? 'bg-primary border-primary text-white shadow-lg' 
-                            : 'bg-white border-slate-100 text-slate-500 hover:border-primary/20'
-                          }`}
-                        >
-                          <f.icon className="w-3 h-3" /> {f.label}
-                        </button>
-                      ))}
+                    
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button variant="outline" className="h-9 rounded-lg px-4 border-2 border-slate-100 text-[10px] font-black uppercase tracking-widest gap-2 bg-white hover:bg-slate-50 shadow-sm">
+                          {selectedNearby.length > 0 ? (
+                            <span className="text-primary">Nearby ({selectedNearby.length}) Selected</span>
+                          ) : (
+                            "Select Nearby Preferences"
+                          )}
+                          <ChevronDown className="w-3 h-3 opacity-50" />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-80 p-5 rounded-[2rem] shadow-3xl border-slate-100" align="start">
+                        <div className="space-y-4">
+                          <div className="flex justify-between items-center pb-2 border-b">
+                            <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-900">Locality Landmarks</h4>
+                            <button onClick={() => setSelectedNearby([])} className="text-[9px] font-bold text-primary uppercase hover:underline">Reset</button>
+                          </div>
+                          <div className="grid grid-cols-1 gap-1 max-h-[250px] overflow-y-auto no-scrollbar pr-2">
+                            {NEARBY_FILTERS.map((f) => (
+                              <div 
+                                key={f.id} 
+                                className={cn(
+                                  "flex items-center space-x-3 p-2.5 rounded-xl transition-colors cursor-pointer group",
+                                  selectedNearby.includes(f.id) ? "bg-primary/5" : "hover:bg-slate-50"
+                                )}
+                                onClick={() => handleNearbyToggle(f.id)}
+                              >
+                                <Checkbox 
+                                  id={`nearby-${f.id}`} 
+                                  checked={selectedNearby.includes(f.id)}
+                                  onCheckedChange={() => handleNearbyToggle(f.id)}
+                                  className="rounded-md w-4 h-4 border-slate-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                                />
+                                <div className="flex items-center gap-2.5">
+                                  <f.icon className={cn("w-3.5 h-3.5", selectedNearby.includes(f.id) ? "text-primary" : "text-slate-400 group-hover:text-primary transition-colors")} />
+                                  <Label htmlFor={`nearby-${f.id}`} className="text-[10px] font-bold uppercase tracking-tight text-slate-600 cursor-pointer">{f.label}</Label>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+
+                    <div className="flex gap-2">
+                      <Badge variant="outline" className="h-9 px-3 rounded-lg border-2 border-slate-100 bg-white text-[9px] font-black uppercase tracking-widest text-slate-400">
+                        Zero Spam Calls
+                      </Badge>
+                      <Badge variant="outline" className="h-9 px-3 rounded-lg border-2 border-slate-100 bg-white text-[9px] font-black uppercase tracking-widest text-slate-400">
+                        100% Verified
+                      </Badge>
                     </div>
                   </div>
 
