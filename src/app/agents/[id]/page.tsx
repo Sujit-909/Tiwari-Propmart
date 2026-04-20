@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, use, useMemo } from 'react';
@@ -49,6 +48,7 @@ import {
   DialogHeader, 
   DialogTitle, 
   DialogDescription,
+  DialogClose
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -66,6 +66,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
   const [isConsultOpen, setIsConsultOpen] = useState(false);
   const [isContactMasked, setIsContactMasked] = useState(true);
   const [ratingFilter, setRatingFilter] = useState<number | 'all'>('all');
+  const [interactionMode, setInteractionMode] = useState('video');
   
   // Year Filter for Sales Lifecycle
   const availableYears = useMemo(() => {
@@ -596,31 +597,37 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
          </Button>
       </div>
 
-      {/* CONSULTATION MODAL */}
+      {/* REFINED CONSULTATION MODAL */}
       <Dialog open={isConsultOpen} onOpenChange={setIsConsultOpen}>
          <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl">
             <div className="bg-slate-900 p-10 text-white text-center relative">
+               {/* Explicit Close Button for better availability */}
+               <DialogClose className="absolute right-6 top-6 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10 group">
+                  <X className="w-5 h-5 group-hover:scale-110 transition-transform" />
+               </DialogClose>
+
                <DialogHeader>
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
                     <Zap className="w-7 h-7 text-primary" />
                   </div>
-                  <DialogTitle className="text-3xl font-black">Expert Consultation</DialogTitle>
-                  <DialogDescription className="text-slate-400">Book a performance-guaranteed slot with {expert.name}.</DialogDescription>
+                  <DialogTitle className="text-3xl font-black tracking-tight">Expert Consultation</DialogTitle>
+                  <DialogDescription className="text-slate-400 text-lg font-light">Book a performance-guaranteed slot with {expert.name}.</DialogDescription>
                </DialogHeader>
             </div>
+            
             <form onSubmit={handleConsultSubmit} className="p-10 space-y-8">
                <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-2">
                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Target Date</Label>
-                     <Input type="date" required className="h-12 rounded-xl" />
+                     <Input type="date" required className="h-12 rounded-xl border-slate-100 bg-slate-50/50" />
                   </div>
                   <div className="space-y-2">
                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Time Window</Label>
                      <Select required>
-                        <SelectTrigger className="h-12 rounded-xl">
+                        <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50">
                            <SelectValue placeholder="Select" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="rounded-xl border-none shadow-2xl">
                            <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
                            <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
                            <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
@@ -629,7 +636,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   </div>
                </div>
 
-               <div className="space-y-2">
+               <div className="space-y-4">
                   <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Interaction Mode</Label>
                   <div className="grid grid-cols-3 gap-3">
                      {[
@@ -640,9 +647,15 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                        <button 
                         key={mode.id}
                         type="button"
-                        className="flex flex-col items-center justify-center p-4 border-2 rounded-2xl hover:border-primary transition-all text-slate-500 focus:bg-primary/5 focus:border-primary focus:text-primary group"
+                        onClick={() => setInteractionMode(mode.id)}
+                        className={cn(
+                          "flex flex-col items-center justify-center p-4 border-2 rounded-2xl transition-all group",
+                          interactionMode === mode.id 
+                            ? "bg-primary/5 border-primary text-primary" 
+                            : "border-slate-100 bg-white text-slate-500 hover:bg-slate-50"
+                        )}
                        >
-                          <mode.icon className="w-5 h-5 mb-2 group-focus:scale-110 transition-transform" />
+                          <mode.icon className="w-5 h-5 mb-2 group-hover:scale-110 transition-transform" />
                           <span className="text-[8px] font-black uppercase tracking-widest">{mode.label}</span>
                        </button>
                      ))}
@@ -651,16 +664,26 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
 
                <div className="space-y-2">
                   <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Requirement Brief</Label>
-                  <Textarea placeholder="Mention property ID or investment target..." className="rounded-2xl min-h-[100px] p-4" />
+                  <Textarea placeholder="Mention property ID or investment target..." className="rounded-2xl min-h-[100px] p-4 border-slate-100 bg-slate-50/50" />
                </div>
 
-               <div className="space-y-4">
-                  <Button type="submit" className="w-full h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl shadow-primary/30">
-                     Confirm Engagement Slot <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                  <p className="text-[9px] text-center text-muted-foreground font-medium px-4 leading-relaxed italic">
-                     * By submitting, you agree to the PropNavX engagement terms. Consultation slots are verified based on availability and background requirement check.
-                  </p>
+               <div className="space-y-4 pt-4 border-t border-slate-50">
+                  <div className="flex gap-4">
+                    <DialogClose asChild>
+                      <Button variant="ghost" type="button" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400 hover:text-slate-600">
+                         Cancel
+                      </Button>
+                    </DialogClose>
+                    <Button type="submit" className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.1em] shadow-xl shadow-primary/30">
+                       Confirm Engagement Slot <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                  
+                  <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                     <p className="text-[9px] text-center text-slate-500 font-medium leading-relaxed italic">
+                        * By submitting, you agree to the PropNavX engagement terms. Consultation slots are verified based on availability and background requirement check. A formal invite will be sent to your registered dashboard.
+                     </p>
+                  </div>
                </div>
             </form>
          </DialogContent>
