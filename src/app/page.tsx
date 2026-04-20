@@ -352,35 +352,35 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* OUR MISSION SECTION */}
+        {/* OUR MISSION & CLARITY SECTION */}
         <section className="py-32 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
               <div className="relative">
-                <div className="p-12 bg-slate-900 text-white rounded-[4rem] shadow-3xl relative overflow-hidden group border border-white/10">
-                  <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-1000">
-                    <Award className="w-64 h-64 text-primary" />
+                <div className="p-12 bg-white text-slate-900 rounded-[4rem] shadow-xl relative overflow-hidden group ring-1 ring-slate-200">
+                  <div className="absolute top-0 right-0 p-12 opacity-5 group-hover:scale-110 transition-transform duration-1000">
+                    <Target className="w-64 h-64 text-primary" />
                   </div>
-                  <div className="relative z-10 space-y-12">
+                  <div className="relative z-10 space-y-10">
                     <div className="space-y-2">
                        <h3 className="text-3xl md:text-4xl font-black font-headline flex items-center gap-4">
                         <Sparkles className="w-10 h-10 text-primary" /> Our Mission 🎯
                       </h3>
-                      <p className="text-slate-400 font-medium text-lg">Building the gold standard for real estate tech.</p>
+                      <p className="text-slate-500 font-medium text-lg">Building the gold standard for real estate tech.</p>
                     </div>
-                    <div className="space-y-8">
+                    <div className="space-y-6">
                       {[
-                        "Eliminate fake listings with fully verified marketplace",
+                        "Eliminate fake listings with a fully verified marketplace",
                         "Empower users with AI-driven, data-backed decisions",
                         "Simplify the property journey from search to closure",
                         "Integrate professionals on a single unified platform",
                         "Deliver a secure, technology-first experience"
                       ].map((item, i) => (
-                        <div key={i} className="flex gap-6 items-start group/item">
-                          <div className="mt-1.5 w-7 h-7 rounded-2xl bg-primary/20 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300 shadow-sm">
-                            <Check className="w-4 h-4" />
+                        <div key={i} className="flex gap-5 items-start group/item">
+                          <div className="mt-1 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300">
+                            <Check className="w-3.5 h-3.5" />
                           </div>
-                          <p className="text-xl text-slate-300 font-light leading-snug group-hover/item:text-white transition-colors">{item}</p>
+                          <p className="text-lg text-slate-600 font-medium leading-tight group-hover/item:text-slate-900 transition-colors">{item}</p>
                         </div>
                       ))}
                     </div>
@@ -492,7 +492,7 @@ export default function LandingPage() {
                  { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings with manual audits.", icon: ShieldCheck },
                  { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making your final investment.", icon: Brain },
                  { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly through your command center.", icon: Zap },
-                 { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe encrypted communication channels.", icon: ShieldAlert },
+                 { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe communication channels.", icon: ShieldAlert },
                  { num: "05", title: "Access to Verified Experts", desc: "Connect with the top-tier agents, builders, and property managers in your city.", icon: UserCheck },
                  { num: "06", title: "Advanced Experience", desc: "AI-driven natural language search, price heatmaps, and intelligent recommendations.", icon: Maximize2 }
                ].map((item, i) => (
