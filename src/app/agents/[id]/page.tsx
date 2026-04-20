@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, use, useMemo } from 'react';
@@ -38,7 +37,8 @@ import {
   Sparkles,
   BarChart3,
   CheckCircle,
-  Filter
+  Filter,
+  Search
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
