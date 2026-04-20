@@ -801,38 +801,32 @@ export default function InsightsPage() {
         <DialogContent className="max-w-6xl w-full rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-white max-h-[95vh] flex flex-col">
            {detailedLocality && (
              <>
-               <div className="bg-slate-900 p-8 sm:p-12 text-white relative shrink-0">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-3xl" />
-                  <div className="relative z-10 flex flex-col sm:flex-row justify-between items-start gap-8">
-                     <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                           <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-primary shadow-xl">
-                              <BarChart3 className="w-7 h-7" />
-                           </div>
-                           <div>
-                              <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-none">{detailedLocality.name} Analytics</h2>
-                              <p className="text-slate-400 font-medium uppercase tracking-[0.2em] text-[10px] mt-2">{detailedLocality.sub} • {detailedLocality.type}</p>
-                           </div>
+               <div className="bg-slate-900 p-6 sm:p-8 text-white relative shrink-0 border-b border-white/5">
+                  <div className="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full -mr-24 -mt-24 blur-3xl" />
+                  <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-6">
+                     <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-primary shadow-inner">
+                           <BarChart3 className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-wrap gap-3">
-                           <Badge className="bg-primary text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
-                              Investment Score: {detailedLocality.investmentScore}/100
-                           </Badge>
-                           <Badge className="bg-emerald-50 text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-xl">
-                              Demand: {detailedLocality.demandTrend}
-                           </Badge>
+                        <div className="space-y-1 text-center sm:text-left">
+                           <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-none">{detailedLocality.name} Analytics</h2>
+                           <div className="flex items-center justify-center sm:justify-start gap-2">
+                              <p className="text-slate-400 font-black uppercase tracking-[0.1em] text-[9px]">{detailedLocality.sub} • {detailedLocality.type}</p>
+                              <Badge className="bg-primary/20 text-primary border-none font-black text-[8px] uppercase px-2 py-0.5 rounded-md">Score: {detailedLocality.investmentScore}</Badge>
+                           </div>
                         </div>
                      </div>
-                     <div className="flex gap-4">
+                     <div className="flex gap-3">
                         <Button 
                           variant="outline" 
-                          className={cn("h-14 px-8 rounded-2xl border-white/20 text-white hover:bg-white/10 font-black uppercase text-[10px] tracking-widest gap-2", comparisonActive ? "bg-white/20 border-white" : "")}
+                          size="sm"
+                          className={cn("h-10 px-4 rounded-xl border-white/10 text-white hover:bg-white/10 font-black uppercase text-[9px] tracking-widest gap-2", comparisonActive ? "bg-white/20 border-white" : "")}
                           onClick={() => setComparisonActive(!comparisonActive)}
                         >
-                           <Layers className="w-4 h-4" /> {comparisonActive ? "Cancel Comparison" : "Compare Localities"}
+                           <Layers className="w-3.5 h-3.5" /> {comparisonActive ? "Cancel" : "Compare"}
                         </Button>
-                        <Button className="h-14 px-8 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-2xl shadow-primary/20">
-                           <Download className="w-4 h-4" /> Download Intelligence Report
+                        <Button size="sm" className="h-10 px-4 rounded-xl font-black uppercase text-[9px] tracking-widest gap-2 shadow-xl shadow-primary/20">
+                           <Download className="w-3.5 h-3.5" /> Report
                         </Button>
                      </div>
                   </div>
