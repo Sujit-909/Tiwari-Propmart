@@ -187,15 +187,15 @@ export default function AgentsPage() {
         </div>
       </div>
 
-      {/* Top Segmented Filter Section - SMALL & ALIGNED */}
-      <div className="mb-12 flex justify-center sm:justify-start">
-        <div className="bg-slate-50 p-1.5 rounded-2xl border flex flex-wrap items-center gap-1">
+      {/* Top Segmented Filter Section - CENTERED & COMPACT */}
+      <div className="mb-12 flex justify-center">
+        <div className="bg-slate-50 p-1.5 rounded-2xl border flex items-center gap-1">
           {['all', 'agent', 'builder', 'manager'].map(t => (
             <button 
               key={t}
               onClick={() => setActiveType(t)}
               className={cn(
-                "px-8 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
+                "px-6 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all",
                 activeType === t 
                   ? "bg-primary text-white shadow-lg shadow-primary/20" 
                   : "text-slate-500 hover:bg-white hover:text-slate-900"
