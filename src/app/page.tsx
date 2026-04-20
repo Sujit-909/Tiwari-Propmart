@@ -55,9 +55,13 @@ import {
   Facebook,
   Instagram,
   Youtube,
-  MessageCircle
+  MessageCircle,
+  Phone,
+  Calendar,
+  Navigation
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
@@ -354,28 +358,28 @@ export default function LandingPage() {
                   d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
                   i: Brain,
                   color: "bg-blue-50 text-blue-600",
-                  points: ["Behavior-based personalization", "Predictive price trends"]
+                  points: ["Smart behavior-based picks", "Predictive price trends"]
                 },
                 { 
                   t: "Trust & Transparency", 
                   d: "Verified listings and sellers with advanced document validation and risk scoring.", 
                   i: ShieldCheck,
                   color: "bg-emerald-50 text-emerald-600",
-                  points: ["Title search validation", "Fraud detection protocols"]
+                  points: ["Fraud identification", "Document validation"]
                 },
                 { 
                   t: "Data Decisions", 
                   d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
                   i: LineChart,
                   color: "bg-indigo-50 text-indigo-600",
-                  points: ["Historical IGRS registry data", "Rental yield heatmaps"]
+                  points: ["Historical property data", "Investment analytics"]
                 },
                 { 
                   t: "Complete Ecosystem", 
                   d: "Agents, builders, and service providers all integrated into one secure platform.", 
                   i: Layers,
                   color: "bg-amber-50 text-amber-600",
-                  points: ["Lifecycle tracking audit trail", "Verified expert network"]
+                  points: ["Immersive virtual tours", "End-to-end journey"]
                 }
               ].map((item, i) => (
                 <Card key={i} className="group p-10 border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500">
@@ -496,6 +500,147 @@ export default function LandingPage() {
                    </div>
                  </Card>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT & OFFICES SECTION */}
+        <section className="py-32 bg-white border-t border-slate-100">
+          <div className="container px-4 max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
+              <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Our Presence</Badge>
+              <h3 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-tight">Visit Our <span className="text-primary">Offices</span></h3>
+              <p className="text-slate-500 text-xl font-light leading-relaxed">Reach out to us at our physical locations or connect with our 24/7 support team.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              {/* Head Office Card */}
+              <Card className="group border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col">
+                <div className="relative h-48 w-full bg-slate-100">
+                  <Image 
+                    src="https://picsum.photos/seed/headoffice/800/600" 
+                    fill 
+                    alt="Head Office" 
+                    className="object-cover opacity-80"
+                    data-ai-hint="modern office building"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent" />
+                  <div className="absolute bottom-6 left-8">
+                     <Badge className="bg-primary text-white border-none font-black text-[8px] uppercase tracking-widest px-3 py-1">Main Headquarters</Badge>
+                  </div>
+                </div>
+                <div className="p-8 space-y-8 flex-1 flex flex-col">
+                  <div className="space-y-4 flex-1">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
+                        <Building2 className="w-6 h-6" />
+                      </div>
+                      <h4 className="text-2xl font-black text-slate-900">Head Office</h4>
+                    </div>
+                    <div className="flex gap-4">
+                      <MapPin className="w-5 h-5 text-primary shrink-0 mt-1" />
+                      <p className="text-sm text-slate-600 leading-relaxed font-medium">
+                        F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
+                      </p>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                     <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-lg shadow-primary/20 transition-transform hover:scale-[1.02]">
+                       <Navigation className="w-4 h-4" /> Get Directions
+                     </Button>
+                     <Button variant="outline" className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest border-2 hover:bg-slate-50 transition-all">
+                       Contact Office
+                     </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Branch Office Card */}
+              <Card className="group border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col">
+                <div className="relative h-48 w-full bg-slate-100">
+                  <Image 
+                    src="https://picsum.photos/seed/branchoffice/800/600" 
+                    fill 
+                    alt="Branch Office" 
+                    className="object-cover opacity-80"
+                    data-ai-hint="modern retail office"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent" />
+                  <div className="absolute bottom-6 left-8">
+                     <Badge className="bg-accent text-white border-none font-black text-[8px] uppercase tracking-widest px-3 py-1">Greater Noida West</Badge>
+                  </div>
+                </div>
+                <div className="p-8 space-y-8 flex-1 flex flex-col">
+                  <div className="space-y-4 flex-1">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-2xl bg-accent/5 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all shadow-sm">
+                        <Building2 className="w-6 h-6" />
+                      </div>
+                      <h4 className="text-2xl font-black text-slate-900">Branch Office</h4>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex gap-4">
+                        <MapPin className="w-5 h-5 text-accent shrink-0 mt-1" />
+                        <p className="text-sm text-slate-600 leading-relaxed font-medium">
+                          C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
+                        </p>
+                      </div>
+                      <div className="ml-9 flex items-center gap-2 text-[10px] font-black text-accent uppercase tracking-tighter bg-accent/5 w-fit px-3 py-1 rounded-lg border border-accent/10">
+                        <Sparkles className="w-3 h-3" /> Opp. Cherry Country
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                     <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest bg-accent hover:bg-accent/90 text-white gap-2 shadow-lg shadow-accent/20 transition-transform hover:scale-[1.02]">
+                       <Navigation className="w-4 h-4" /> Get Directions
+                     </Button>
+                     <Button variant="outline" className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest border-2 hover:bg-slate-50 transition-all">
+                       Contact Office
+                     </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Support Card */}
+              <Card className="group border-none shadow-3xl rounded-[3rem] bg-slate-900 text-white hover:shadow-2xl transition-all duration-500 overflow-hidden relative flex flex-col">
+                <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-110 transition-transform duration-1000">
+                   <Clock className="w-48 h-48 text-primary" />
+                </div>
+                <div className="p-10 space-y-10 relative z-10 flex-1 flex flex-col">
+                  <div className="space-y-6 flex-1">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-2xl bg-white/10 text-primary flex items-center justify-center shadow-inner border border-white/5">
+                        <Clock className="w-7 h-7" />
+                      </div>
+                      <div className="space-y-1">
+                         <h4 className="text-2xl font-black">24 X 7 Support</h4>
+                         <Badge className="bg-emerald-500 text-white border-none text-[8px] font-black uppercase tracking-widest animate-pulse px-3 py-1">Live Help Active</Badge>
+                      </div>
+                    </div>
+                    <div className="space-y-4">
+                      <p className="text-lg text-slate-400 leading-relaxed font-light">
+                        "Always available for your property needs. Our expert team is ready to assist you any time of the day."
+                      </p>
+                      <div className="grid grid-cols-1 gap-3 pt-4">
+                         <div className="flex items-center gap-4 text-xs font-bold text-slate-300">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Instant Technical Support
+                         </div>
+                         <div className="flex items-center gap-4 text-xs font-bold text-slate-300">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Legal Documentation Help
+                         </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                     <Button className="w-full h-16 rounded-2xl font-black uppercase text-[11px] tracking-widest bg-primary hover:bg-primary/90 text-white gap-3 shadow-2xl shadow-primary/30 active:scale-95 transition-all">
+                       <Phone className="w-5 h-5" /> Contact Now
+                     </Button>
+                     <Button variant="outline" className="w-full h-16 rounded-2xl font-black uppercase text-[11px] tracking-widest border-white/20 text-white hover:bg-white/10 bg-transparent flex gap-3">
+                       <Calendar className="w-5 h-5" /> Schedule Visit
+                     </Button>
+                  </div>
+                </div>
+              </Card>
             </div>
           </div>
         </section>
