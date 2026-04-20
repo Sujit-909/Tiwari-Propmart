@@ -41,6 +41,7 @@ import {
   Target,
   Check,
   Mic,
+  ChevronDown,
   Plus
 } from 'lucide-react';
 import Link from 'next/link';
@@ -131,13 +132,13 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <TooltipProvider>
-        {/* HERO & SEARCH SECTION */}
+        {/* HERO SECTION */}
         <section className="relative w-full bg-background">
           <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative border-b">
             <HeroCarousel />
           </div>
 
-          {/* FLOATING SEARCH CONSOLE - MANAGED HEIGHT & POSITION */}
+          {/* SEARCH CONSOLE - DROPPED DOWN & THEMED */}
           <div className="container relative z-40 mt-8 px-4 pb-12">
             <div className="max-w-[1200px] mx-auto">
               <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_40px_80px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden p-6 md:p-8">
@@ -154,12 +155,12 @@ export default function LandingPage() {
                             "flex items-center gap-2 h-10 px-5 rounded-full font-black text-[10px] uppercase tracking-widest transition-all border border-transparent shrink-0",
                             "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
                             "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50",
-                            tab.special && "ring-2 ring-primary/20"
+                            tab.special && "ring-2 ring-[#FFC107]/50"
                           )}
                         >
                           <tab.icon className="w-3.5 h-3.5" />
                           {tab.label}
-                          {tab.special && <Badge className="ml-1.5 h-4 px-1 bg-primary text-white text-[7px] font-black border-none uppercase">Special</Badge>}
+                          {tab.special && <Badge className="ml-1.5 h-4 px-1 bg-[#FFC107] text-slate-900 text-[7px] font-black border-none uppercase">Special</Badge>}
                         </TabsTrigger>
                       ))}
                     </TabsList>
@@ -171,19 +172,19 @@ export default function LandingPage() {
                   
                   {/* Location Area */}
                   <div className="flex-1 w-full space-y-2">
-                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-primary bg-[#FFC107]/10 w-fit px-2 py-0.5 rounded">
-                      <MapPin className="w-3 h-3" /> Property Location
+                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-900 bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
+                      <MapPin className="w-3 h-3 text-[#FFC107]" /> Property Location
                     </Label>
                     <div className="relative group">
                       <Input 
                         placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-14 rounded-2xl border-none bg-slate-50/50 text-base font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all shadow-inner pr-24" 
+                        className="h-14 rounded-2xl border-none bg-slate-50/50 text-base font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-[#FFC107]/10 transition-all shadow-inner pr-24" 
                       />
                       <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                        <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all shadow-sm">
+                        <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all shadow-sm">
                            <Mic className="w-4 h-4" />
                         </button>
-                        <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all shadow-sm">
+                        <button className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-white hover:text-[#FFC107] transition-all shadow-sm">
                            <Target className="w-4 h-4" />
                         </button>
                       </div>
@@ -212,7 +213,7 @@ export default function LandingPage() {
                   <div className="w-full lg:w-64 space-y-4">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[10px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
-                      <span className="text-[10px] font-black text-primary px-2 py-0.5 bg-primary/5 rounded border">Max ₹{budget[0]} L</span>
+                      <span className="text-[10px] font-black text-slate-900 px-2 py-0.5 bg-[#FFC107]/10 rounded border border-[#FFC107]/20">Max ₹{budget[0]} L</span>
                     </div>
                     <div className="h-14 flex items-center px-6 bg-slate-50/50 rounded-2xl shadow-inner">
                       <Slider 
@@ -226,55 +227,53 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  {/* Nearby Popover Integration */}
-                  <div className="w-full lg:w-auto space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">Nearby Intelligence</Label>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button variant="outline" className="h-14 w-full lg:w-48 rounded-2xl border-none bg-slate-50 font-black text-[10px] uppercase tracking-widest gap-2 shadow-inner">
-                          {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Select Proximity'}
-                          <ChevronDown className="w-3 h-3 opacity-50" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-72 p-4 rounded-3xl border-none shadow-3xl">
-                        <div className="space-y-3">
-                          <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest mb-2 px-2">Quick Proximity Filters</p>
-                          <div className="grid grid-cols-1 gap-1">
-                            {NEARBY_OPTIONS.map((opt) => (
-                              <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-xl transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
-                                <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="rounded-md" />
-                                <Label htmlFor={opt.id} className="text-xs font-bold text-slate-600 group-hover:text-primary cursor-pointer">{opt.label}</Label>
-                              </div>
-                            ))}
-                          </div>
-                          {selectedNearby.length > 0 && (
-                            <Button variant="ghost" className="w-full h-8 text-[9px] font-black uppercase text-red-500 hover:text-red-600 hover:bg-red-50" onClick={() => setSelectedNearby([])}>
-                              Clear Selection
-                            </Button>
-                          )}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-
                   {/* Find Results Button */}
                   <Button className="h-14 w-full lg:w-auto px-10 rounded-2xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-[11px] uppercase tracking-[0.1em] gap-3 shadow-[0_15px_30px_rgba(255,193,7,0.3)] transition-transform hover:scale-[1.02] shrink-0">
                     <Search className="w-5 h-5" /> Find Results
                   </Button>
                 </div>
 
-                {/* BOTTOM INTELLIGENCE ROW */}
+                {/* BOTTOM INTELLIGENCE ROW - NEARBY ON NEXT LINE */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8 border-slate-50">
                   <div className="flex flex-wrap items-center gap-4">
+                    {/* Nearby Intelligence Trigger */}
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button variant="outline" className="h-10 px-5 rounded-full border-2 border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest gap-3 shadow-sm hover:border-[#FFC107] transition-all">
+                          <MapPin className="w-3.5 h-3.5 text-[#FFC107]" />
+                          {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby Intelligence'}
+                          <ChevronDown className="w-3 h-3 opacity-50" />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-72 p-4 rounded-3xl border-none shadow-3xl z-50">
+                        <div className="space-y-3">
+                          <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest mb-2 px-2">Proximity Filters</p>
+                          <div className="grid grid-cols-1 gap-1">
+                            {NEARBY_OPTIONS.map((opt) => (
+                              <div key={opt.id} className="flex items-center space-x-3 p-2.5 hover:bg-slate-50 rounded-xl transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
+                                <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="rounded-md" />
+                                <Label htmlFor={opt.id} className="text-xs font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
+                              </div>
+                            ))}
+                          </div>
+                          {selectedNearby.length > 0 && (
+                            <Button variant="ghost" className="w-full h-8 text-[9px] font-black uppercase text-red-500 hover:text-red-600 hover:bg-red-50 mt-2" onClick={() => setSelectedNearby([])}>
+                              Clear Selection
+                            </Button>
+                          )}
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+
                     <button 
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)}
                       className={cn(
                         "flex items-center gap-3 h-10 px-5 rounded-full border-2 transition-all font-black text-[9px] uppercase tracking-widest",
-                        isVerifiedOnly ? "bg-[#FFC107]/10 border-[#FFC107] text-[#FFC107]" : "bg-slate-50 border-slate-100 text-slate-400"
+                        isVerifiedOnly ? "bg-[#FFC107]/10 border-[#FFC107] text-slate-900" : "bg-slate-50 border-slate-100 text-slate-400"
                       )}
                     >
                       <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", isVerifiedOnly ? "border-[#FFC107] bg-[#FFC107]" : "border-slate-300")}>
-                        {isVerifiedOnly && <Check className="w-2.5 h-2.5 text-white" />}
+                        {isVerifiedOnly && <Check className="w-2.5 h-2.5 text-slate-900" />}
                       </div>
                       <ShieldCheck className="w-4 h-4" /> Legally Verified Only
                     </button>
@@ -289,13 +288,13 @@ export default function LandingPage() {
                       <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>
                         {isSkipSeen && <Check className="w-2.5 h-2.5 text-slate-900" />}
                       </div>
-                      <EyeOff className="w-4 h-4" /> Skip Seen Properties
+                      <EyeOff className="w-4 h-4" /> Skip Seen
                     </button>
                   </div>
 
                   <p className="text-[10px] font-medium text-slate-400">
                     <span className="text-[#FFC107] font-black uppercase mr-2">Tip:</span> 
-                    Filter by "Infrastructure" to see projects near upcoming Metros & Expressways.
+                    Filter by "Infrastructure" to see projects near Expressways.
                   </p>
                 </div>
 
@@ -393,7 +392,7 @@ export default function LandingPage() {
                 <h4 className="font-bold text-lg text-white">Platform</h4>
                 <ul className="space-y-4 text-slate-400 text-sm">
                   <li><Link href="/search?type=buy" className="hover:text-primary transition-colors">Buy Property</Link></li>
-                  <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">Rent Home</Link></li>
+                  <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">For Tenants</Link></li>
                   <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link></li>
                   <li><Link href="/commercial" className="hover:text-primary transition-colors">Commercial Space</Link></li>
                 </ul>
@@ -438,23 +437,4 @@ export default function LandingPage() {
       </TooltipProvider>
     </div>
   );
-}
-
-function ChevronDown(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  )
 }
