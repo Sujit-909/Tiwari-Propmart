@@ -10,8 +10,6 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from '@/lib/utils';
 import { 
   Select,
@@ -24,28 +22,24 @@ import {
   Search, 
   ShieldCheck, 
   MapPin, 
-  CircleDollarSign,
   Sparkles,
-  CheckCircle,
-  BadgeCheck,
   ArrowRight,
-  Target,
   CheckCircle2,
-  Facebook,
-  Instagram,
   Users,
-  Mic,
-  Train,
-  Bus,
-  School,
-  Hospital,
+  Building2,
+  Banknote,
+  EyeOff,
+  Home,
   Briefcase,
-  Check,
-  ShoppingBag,
-  Trees,
-  Pill,
-  Landmark,
-  ChevronDown
+  Layers,
+  Zap,
+  LayoutGrid,
+  Map as MapIcon,
+  PlusCircle,
+  Clock,
+  TrendingUp,
+  Target,
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -100,41 +94,21 @@ const LIGHTWEIGHT_PROPERTIES: any[] = [
   }
 ];
 
-const NEARBY_FILTERS = [
-  { id: 'metro', label: 'Near Metro', icon: Train },
-  { id: 'bus', label: 'Near Bus Stop', icon: Bus },
-  { id: 'school', label: 'Near School', icon: School },
-  { id: 'hospital', label: 'Near Hospital', icon: Hospital },
-  { id: 'office', label: 'Near Office Hub', icon: Briefcase },
-  { id: 'mall', label: 'Shopping Mall', icon: ShoppingBag },
-  { id: 'park', label: 'Public Park', icon: Trees },
-  { id: 'pharmacy', label: 'Pharmacy', icon: Pill },
-  { id: 'bank', label: 'Bank/ATM', icon: Landmark },
+const SEARCH_TABS = [
+  { id: 'buy', label: 'Buy', icon: Banknote },
+  { id: 'rent', label: 'Rent', icon: Zap },
+  { id: 'commercial', label: 'Commercial', icon: Building2 },
+  { id: 'pg', label: 'PG / Co-Living', icon: Users },
+  { id: 'plot', label: 'Plot', icon: MapIcon },
+  { id: 'new-projects', label: 'New Projects', icon: Home },
+  { id: 'new-launch', label: 'New Launch', icon: Sparkles },
 ];
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetRange, setBudgetRange] = useState([20, 500]);
-  const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
-
-  const formatPrice = (val: number) => {
-    if (val >= 100) return `${(val / 100).toFixed(1)} Cr`;
-    return `${val} L`;
-  };
-
-  const handleNearbyToggle = (id: string) => {
-    setSelectedNearby(prev => 
-      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
-    );
-  };
-
-  const handleGPSDetect = () => {
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(() => {
-        toast({ title: "Location Detected", description: "Scanning properties near your current GPS coordinates." });
-      });
-    }
-  };
+  const [budget, setBudget] = useState([500]);
+  const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
+  const [isSkipSeen, setIsSkipSeen] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -145,151 +119,126 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* FLOATING SEARCH CONSOLE - DROPPED DOWN TO PREVENT OVERLAP */}
-          <div className="container relative z-40 mt-[-32px] px-4 pb-12">
-            <div className="max-w-5xl mx-auto">
-              <Card className="bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.12)] border border-slate-100 overflow-hidden">
+          {/* FLOATING SEARCH CONSOLE - DESIGN REVISED TO MATCH IMAGE */}
+          <div className="container relative z-40 mt-[-48px] px-4 pb-12">
+            <div className="max-w-[1200px] mx-auto">
+              <Card className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_40px_80px_rgba(0,0,0,0.1)] border border-slate-100 overflow-hidden p-6 md:p-8">
+                
                 {/* TABS ROW */}
-                <div className="bg-white/50 border-b px-8 flex items-center justify-between h-12">
+                <div className="mb-10 overflow-x-auto no-scrollbar">
                   <Tabs defaultValue="buy" className="w-full" onValueChange={setActiveIntent}>
-                    <TabsList className="bg-transparent p-0 h-full gap-8 justify-start overflow-x-auto no-scrollbar">
-                      {['buy', 'rent', 'commercial', 'new-projects', 'yeida'].map((tab) => (
+                    <TabsList className="bg-transparent p-0 h-auto gap-2 sm:gap-6 justify-start">
+                      {SEARCH_TABS.map((tab) => (
                         <TabsTrigger 
-                          key={tab}
-                          value={tab} 
-                          className="relative h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none px-0 font-black capitalize text-[10px] tracking-widest transition-all text-slate-400 data-[state=active]:text-slate-900 uppercase shrink-0"
-                        >
-                          {tab.replace('-', ' ')}
-                          {tab === 'yeida' && (
-                            <span className="absolute -top-1 -right-4 bg-primary text-white text-[7px] px-1 rounded-sm animate-pulse">SPECIAL</span>
+                          key={tab.id}
+                          value={tab.id} 
+                          className={cn(
+                            "flex items-center gap-2 h-11 px-5 rounded-full font-bold text-sm transition-all border border-transparent shrink-0",
+                            "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-xl",
+                            "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
                           )}
+                        >
+                          <tab.icon className="w-4 h-4" />
+                          {tab.label}
                         </TabsTrigger>
                       ))}
                     </TabsList>
                   </Tabs>
                 </div>
 
-                <div className="p-5 md:p-6 space-y-5">
-                  {/* SEARCH & FILTERS ROW */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
-                    {/* Location Field with Voice & GPS */}
-                    <div className="lg:col-span-5 space-y-1.5">
-                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Property Location</Label>
-                      <div className="relative group">
-                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4 group-focus-within:scale-110 transition-transform" />
-                        <Input 
-                          placeholder="Search City, Locality, Project, or Landmark..." 
-                          className="h-12 pl-12 pr-24 rounded-xl border-slate-100 bg-slate-50 font-bold text-sm shadow-none focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all" 
-                        />
-                        <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5" onClick={handleGPSDetect}>
-                            <Target className="w-3.5 h-3.5" />
-                          </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5">
-                            <Mic className="w-3.5 h-3.5" />
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Property Type */}
-                    <div className="lg:col-span-3 space-y-1.5">
-                      <Label className="text-[9px] font-black uppercase text-slate-400 ml-1 tracking-widest">Property Type</Label>
-                      <Select defaultValue="residential">
-                        <SelectTrigger className="h-12 rounded-xl bg-slate-50 border-none font-bold text-sm">
-                          <SelectValue placeholder="Select Type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="residential">Residential</SelectItem>
-                          <SelectItem value="commercial">Commercial</SelectItem>
-                          <SelectItem value="plots">Plots/Land</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {/* Budget Slider */}
-                    <div className="lg:col-span-4 space-y-1.5">
-                      <div className="flex justify-between items-center px-1">
-                        <Label className="text-[9px] font-black uppercase text-slate-400 tracking-widest">Budget Spectrum</Label>
-                        <span className="text-[9px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-lg border border-primary/10">
-                          {formatPrice(budgetRange[0])} - {formatPrice(budgetRange[1])}
-                        </span>
-                      </div>
-                      <div className="h-12 flex items-center px-4 bg-slate-50 rounded-xl">
-                        <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
-                      </div>
+                {/* MAIN SEARCH ROW */}
+                <div className="flex flex-col lg:flex-row items-end gap-6 mb-10">
+                  
+                  {/* Location Area */}
+                  <div className="flex-1 w-full space-y-3">
+                    <Label className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-primary bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
+                      <MapPin className="w-3.5 h-3.5" /> Location / Area
+                    </Label>
+                    <div className="relative group">
+                      <Input 
+                        placeholder="Enter Locality or Sector..." 
+                        className="h-16 rounded-2xl border-none bg-slate-50/50 text-lg font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all shadow-inner" 
+                      />
                     </div>
                   </div>
 
-                  {/* NEARBY INTELLIGENCE POPUP ROW */}
-                  <div className="flex flex-col md:flex-row items-center gap-4 pt-1">
-                    <div className="flex items-center gap-2 shrink-0">
-                       <Sparkles className="w-3.5 h-3.5 text-primary" />
-                       <span className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Proximity Intelligence:</span>
-                    </div>
-                    
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button variant="outline" className="h-9 rounded-lg px-4 border-2 border-slate-100 text-[10px] font-black uppercase tracking-widest gap-2 bg-white hover:bg-slate-50 shadow-sm">
-                          {selectedNearby.length > 0 ? (
-                            <span className="text-primary">Nearby ({selectedNearby.length}) Selected</span>
-                          ) : (
-                            "Select Nearby Preferences"
-                          )}
-                          <ChevronDown className="w-3 h-3 opacity-50" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-80 p-5 rounded-[2rem] shadow-3xl border-slate-100" align="start">
-                        <div className="space-y-4">
-                          <div className="flex justify-between items-center pb-2 border-b">
-                            <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-900">Locality Landmarks</h4>
-                            <button onClick={() => setSelectedNearby([])} className="text-[9px] font-bold text-primary uppercase hover:underline">Reset</button>
-                          </div>
-                          <div className="grid grid-cols-1 gap-1 max-h-[250px] overflow-y-auto no-scrollbar pr-2">
-                            {NEARBY_FILTERS.map((f) => (
-                              <div 
-                                key={f.id} 
-                                className={cn(
-                                  "flex items-center space-x-3 p-2.5 rounded-xl transition-colors cursor-pointer group",
-                                  selectedNearby.includes(f.id) ? "bg-primary/5" : "hover:bg-slate-50"
-                                )}
-                                onClick={() => handleNearbyToggle(f.id)}
-                              >
-                                <Checkbox 
-                                  id={`nearby-${f.id}`} 
-                                  checked={selectedNearby.includes(f.id)}
-                                  onCheckedChange={() => handleNearbyToggle(f.id)}
-                                  className="rounded-md w-4 h-4 border-slate-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-                                />
-                                <div className="flex items-center gap-2.5">
-                                  <f.icon className={cn("w-3.5 h-3.5", selectedNearby.includes(f.id) ? "text-primary" : "text-slate-400 group-hover:text-primary transition-colors")} />
-                                  <Label htmlFor={`nearby-${f.id}`} className="text-[10px] font-bold uppercase tracking-tight text-slate-600 cursor-pointer">{f.label}</Label>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </PopoverContent>
-                    </Popover>
+                  {/* Property Type Area */}
+                  <div className="w-full lg:w-72 space-y-3">
+                    <Label className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-primary bg-[#FFC107]/20 w-fit px-2 py-0.5 rounded">
+                      <Building2 className="w-3.5 h-3.5" /> Property Type
+                    </Label>
+                    <Select defaultValue="apartments">
+                      <SelectTrigger className="h-16 rounded-2xl bg-slate-50/50 border-none font-bold text-lg shadow-inner">
+                        <SelectValue placeholder="Select Type" />
+                      </SelectTrigger>
+                      <SelectContent className="rounded-2xl border-none shadow-2xl">
+                        <SelectItem value="apartments">Apartments / Flats</SelectItem>
+                        <SelectItem value="villas">Independent Villas</SelectItem>
+                        <SelectItem value="plots">Residential Plots</SelectItem>
+                        <SelectItem value="commercial">Office Spaces</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-                    <div className="flex gap-2">
-                      <Badge variant="outline" className="h-9 px-3 rounded-lg border-2 border-slate-100 bg-white text-[9px] font-black uppercase tracking-widest text-slate-400">
-                        Zero Spam Calls
-                      </Badge>
-                      <Badge variant="outline" className="h-9 px-3 rounded-lg border-2 border-slate-100 bg-white text-[9px] font-black uppercase tracking-widest text-slate-400">
-                        100% Verified
-                      </Badge>
+                  {/* Budget Slider Area */}
+                  <div className="w-full lg:w-72 space-y-5">
+                    <Label className="text-[11px] font-black uppercase tracking-wider text-slate-400 block px-1">
+                      Budget (Max ₹{budget[0]} L)
+                    </Label>
+                    <div className="h-16 flex items-center px-6 bg-slate-50/50 rounded-2xl shadow-inner">
+                      <Slider 
+                        value={budget} 
+                        min={0} 
+                        max={1000} 
+                        step={10} 
+                        onValueChange={setBudget} 
+                        className="cursor-pointer" 
+                      />
                     </div>
                   </div>
 
-                  {/* SEARCH CTA */}
-                  <div className="pt-1">
-                    <Button className="h-14 w-full rounded-xl font-black text-[10px] uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 flex gap-3 group transition-transform hover:scale-[1.01] active:scale-95">
-                      <Search className="w-4 h-4 group-hover:scale-110 transition-transform" /> 
-                      Initialize High Performance Discovery
-                    </Button>
-                  </div>
+                  {/* Primary Find Results Button */}
+                  <Button className="h-16 w-full lg:w-auto px-10 rounded-2xl bg-[#FFC107] hover:bg-[#FFB300] text-slate-900 font-black text-lg gap-3 shadow-[0_15px_30px_rgba(255,193,7,0.3)] transition-transform hover:scale-[1.02] active:scale-95 shrink-0">
+                    <Search className="w-6 h-6" /> Find Results
+                  </Button>
                 </div>
+
+                {/* BOTTOM INTELLIGENCE ROW */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-t pt-8 border-slate-50">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button 
+                      onClick={() => setIsVerifiedOnly(!isVerifiedOnly)}
+                      className={cn(
+                        "flex items-center gap-3 h-12 px-6 rounded-full border-2 transition-all font-bold text-xs uppercase tracking-widest",
+                        isVerifiedOnly ? "bg-[#FFC107]/10 border-[#FFC107] text-[#FFC107]" : "bg-slate-50 border-slate-100 text-slate-400"
+                      )}
+                    >
+                      <div className={cn("w-5 h-5 rounded-full border-2 flex items-center justify-center", isVerifiedOnly ? "border-[#FFC107] bg-[#FFC107]" : "border-slate-300")}>
+                        {isVerifiedOnly && <Check className="w-3 h-3 text-white" />}
+                      </div>
+                      <ShieldCheck className="w-4 h-4" /> Legally Verified Only
+                    </button>
+
+                    <button 
+                      onClick={() => setIsSkipSeen(!isSkipSeen)}
+                      className={cn(
+                        "flex items-center gap-3 h-12 px-6 rounded-full border-2 transition-all font-bold text-xs uppercase tracking-widest",
+                        isSkipSeen ? "bg-slate-900 border-slate-900 text-white" : "bg-slate-50 border-slate-100 text-slate-400"
+                      )}
+                    >
+                      <div className={cn("w-5 h-5 rounded-full border-2 flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>
+                        {isSkipSeen && <Check className="w-3 h-3 text-slate-900" />}
+                      </div>
+                      <EyeOff className="w-4 h-4" /> Skip Seen Properties
+                    </button>
+                  </div>
+
+                  <p className="text-[11px] font-medium text-slate-400">
+                    <span className="text-[#FFC107] font-black uppercase mr-2">Tip:</span> 
+                    Use the "Infrastructure" filter for projects near Metro & Expressways.
+                  </p>
+                </div>
+
               </Card>
             </div>
           </div>
@@ -430,3 +379,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
