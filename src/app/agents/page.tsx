@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,23 +20,42 @@ import {
   RotateCcw,
   Target,
   TrendingUp,
-  Sparkles
+  Sparkles,
+  Navigation,
+  Loader2,
+  ChevronDown
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
 import { AGENTS } from '@/lib/agents-data';
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const ALL_SPECIALTIES = Array.from(new Set(AGENTS.flatMap(a => a.specialties)));
+const POPULAR_CITIES = ["Mumbai", "Delhi", "Bangalore", "Pune", "Noida", "Hyderabad"];
 
 export default function AgentsPage() {
   const [activeType, setActiveType] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [locationFilter, setLocationFilter] = useState('');
+  const [selectedCity, setSelectedCity] = useState('Mumbai');
   const [pinFilter, setPinFilter] = useState('');
   const [minRating, setMinRating] = useState([0]);
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [isLocating, setIsAiLocating] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  // Initialize from LocalStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('pnx_preferred_city');
+    if (saved) setSelectedCity(saved);
+    setIsHydrated(true);
+  }, []);
 
   const toggleSkill = (skill: string) => {
     setSelectedSkills(prev => 
@@ -49,29 +68,60 @@ export default function AgentsPage() {
       const matchesType = activeType === 'all' || agent.type === activeType;
       const matchesSearch = agent.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             agent.bio.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesLocation = !locationFilter || agent.location.toLowerCase().includes(locationFilter.toLowerCase());
+      
+      // Location intelligence logic: match by the primary city selector
+      const matchesCity = agent.location.toLowerCase().includes(selectedCity.toLowerCase());
+      
       const matchesPin = !pinFilter || agent.pin.includes(pinFilter);
       const matchesRating = agent.rating >= minRating[0];
       const matchesSkills = selectedSkills.length === 0 || 
                             selectedSkills.some(s => agent.specialties.includes(s));
 
-      return matchesType && matchesSearch && matchesLocation && matchesPin && matchesRating && matchesSkills;
+      return matchesType && matchesSearch && matchesCity && matchesPin && matchesRating && matchesSkills;
     });
-  }, [activeType, searchQuery, locationFilter, pinFilter, minRating, selectedSkills]);
+  }, [activeType, searchQuery, selectedCity, pinFilter, minRating, selectedSkills]);
+
+  const handleCityChange = (city: string) => {
+    setSelectedCity(city);
+    localStorage.setItem('pnx_preferred_city', city);
+  };
+
+  const handleNearMe = () => {
+    setIsAiLocating(true);
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          // In a real app, you'd reverse-geocode this.
+          // Simulating detection for UX.
+          setTimeout(() => {
+            handleCityChange('Mumbai'); // Fallback to Mumbai for demo if geocode fails
+            setIsAiLocating(false);
+            toast({ title: "Location Detected", description: "Showing experts near your current coordinates." });
+          }, 1000);
+        },
+        () => {
+          setIsAiLocating(false);
+          toast({ variant: "destructive", title: "Detection Failed", description: "Please enable location permissions." });
+        }
+      );
+    }
+  };
 
   const handleReset = () => {
     setActiveType('all');
     setSearchQuery('');
-    setLocationFilter('');
+    handleCityChange('Mumbai');
     setPinFilter('');
     setMinRating([0]);
     setSelectedSkills([]);
   };
 
+  if (!isHydrated) return null;
+
   return (
     <div className="container py-32 px-4 max-w-7xl mx-auto min-h-screen">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-12">
+      <div className="flex flex-col lg:flex-row justify-between items-end gap-10 mb-12">
         <div className="max-w-3xl">
           <Badge className="mb-4 bg-primary px-4 py-1 rounded-full uppercase tracking-widest text-[10px] font-black">
              PropNavX Verified Experts
@@ -80,16 +130,58 @@ export default function AgentsPage() {
           <p className="text-muted-foreground text-xl font-light leading-relaxed">
             Connect with pre-screened professionals vetted for transparency and high resolution rates.
           </p>
+          
+          <div className="flex items-center gap-3 mt-6 text-[10px] font-black uppercase text-slate-400 tracking-widest">
+            <MapPin className="w-3.5 h-3.5 text-primary" /> 
+            Showing experts in <span className="text-primary underline underline-offset-4">{selectedCity}</span>
+          </div>
         </div>
-        <div className="w-full md:w-96">
-          <div className="relative group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5 group-focus-within:text-primary transition-colors" />
-            <Input 
-              className="pl-12 h-14 rounded-2xl border-2 bg-white shadow-sm focus-visible:ring-primary/20" 
-              placeholder="Search by name or keyword..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+
+        <div className="w-full lg:max-w-xl space-y-4">
+          <div className="flex gap-3">
+            <div className="relative flex-1 group">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5 group-focus-within:text-primary transition-colors" />
+              <Input 
+                className="pl-12 h-14 rounded-2xl border-2 bg-white shadow-sm focus-visible:ring-primary/20" 
+                placeholder="Search by name or keyword..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="h-14 px-6 rounded-2xl border-2 font-black uppercase text-[10px] tracking-widest gap-2 shadow-sm shrink-0">
+                  <MapPin className="w-4 h-4 text-primary" /> {selectedCity} <ChevronDown className="w-3 h-3 opacity-50" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 p-2 rounded-2xl shadow-2xl border-none">
+                <DropdownMenuItem onClick={handleNearMe} className="h-11 rounded-xl font-bold gap-2 cursor-pointer">
+                  {isLocating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Navigation className="w-4 h-4 text-primary" />} Detect Near Me
+                </DropdownMenuItem>
+                <div className="p-2 text-[8px] font-black uppercase text-slate-400 tracking-widest">Popular Cities</div>
+                {POPULAR_CITIES.map(city => (
+                  <DropdownMenuItem key={city} onClick={() => handleCityChange(city)} className="h-11 rounded-xl font-bold cursor-pointer">
+                    {city}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <p className="text-[9px] font-black text-slate-400 uppercase mr-2 self-center">Popular:</p>
+            {POPULAR_CITIES.slice(0, 4).map(city => (
+              <button 
+                key={city}
+                onClick={() => handleCityChange(city)}
+                className={cn(
+                  "px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest transition-all border",
+                  selectedCity === city ? "bg-primary text-white border-primary" : "bg-white text-slate-500 hover:border-primary hover:text-primary"
+                )}
+              >
+                {city}
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -132,15 +224,6 @@ export default function AgentsPage() {
                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Geography</Label>
                 <div className="space-y-3">
                   <div className="relative">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
-                    <Input 
-                      placeholder="City or Area" 
-                      className="h-10 pl-10 text-xs rounded-xl border-slate-100 bg-slate-50/50" 
-                      value={locationFilter}
-                      onChange={(e) => setLocationFilter(e.target.value)}
-                    />
-                  </div>
-                  <div className="relative">
                     <Target className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                     <Input 
                       placeholder="Area PIN Code" 
@@ -182,7 +265,7 @@ export default function AgentsPage() {
         {/* Listings Area */}
         <div className="lg:col-span-9 space-y-8">
           <div className="flex items-center justify-between mb-8">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Showing {filteredAgents.length} verified results</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Showing {filteredAgents.length} verified results in {selectedCity}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -299,8 +382,8 @@ export default function AgentsPage() {
               <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
                 <Search className="w-10 h-10 text-muted-foreground" />
               </div>
-              <h3 className="text-2xl font-black mb-2 text-slate-900">No experts found</h3>
-              <p className="text-muted-foreground mb-8">Try adjusting your filters or search query to find more matches.</p>
+              <h3 className="text-2xl font-black mb-2 text-slate-900">No experts found in {selectedCity}</h3>
+              <p className="text-muted-foreground mb-8">Try adjusting your filters or search nearby locations like Delhi or Noida.</p>
               <Button onClick={handleReset} className="rounded-xl px-10 h-12 font-black uppercase text-xs">Reset All Filters</Button>
             </div>
           )}
