@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, use } from 'react';
@@ -7,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
 import { 
   Users, 
   MapPin, 
@@ -397,7 +397,7 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   ) : (
                     <Button 
                       onClick={() => setIsContactMasked(false)}
-                      className="w-full h-16 rounded-2xl bg-slate-900 hover:bg-slate-800 font-black uppercase text-[10px] tracking-widest gap-2 shadow-xl"
+                      className="w-full h-14 rounded-2xl bg-slate-900 hover:bg-slate-800 font-black uppercase text-[10px] tracking-widest gap-2 shadow-xl"
                     >
                       <ShieldCheck className="w-4 h-4" /> Unlock Direct Contact
                     </Button>
@@ -410,10 +410,10 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   <Separator className="my-6" />
 
                   <Button 
-                    className="w-full h-20 rounded-[2.5rem] bg-primary hover:bg-primary/90 text-white font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-primary/30 transition-all hover:scale-[1.02]"
+                    className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]"
                     onClick={() => setIsConsultOpen(true)}
                   >
-                     <Zap className="w-5 h-5 mr-2" /> Schedule Consultation
+                     <Zap className="w-4 h-4 mr-2" /> Schedule Consultation
                   </Button>
                   
                   <Button variant="ghost" className="w-full h-12 rounded-xl text-slate-400 hover:text-primary gap-2 text-[10px] font-black uppercase tracking-widest">
@@ -449,7 +449,13 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
       {/* CONSULTATION MODAL */}
       <Dialog open={isConsultOpen} onOpenChange={setIsConsultOpen}>
          <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl">
-            <div className="bg-slate-900 p-10 text-white text-center">
+            <div className="bg-slate-900 p-10 text-white text-center relative">
+               <button 
+                  onClick={() => setIsConsultOpen(false)}
+                  className="absolute right-6 top-6 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white"
+               >
+                  <X className="w-5 h-5" />
+               </button>
                <DialogHeader>
                   <div className="mx-auto w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
                     <Zap className="w-7 h-7 text-primary" />
@@ -504,14 +510,17 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                   <Textarea placeholder="Mention property ID or investment target..." className="rounded-2xl min-h-[100px] p-4" />
                </div>
 
-               <Button type="submit" className="w-full h-16 rounded-[2rem] font-black uppercase text-xs tracking-widest shadow-xl shadow-primary/30">
-                  Confirm Engagement Slot <ArrowRight className="w-4 h-4 ml-2" />
-               </Button>
+               <div className="space-y-4">
+                  <Button type="submit" className="w-full h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl shadow-primary/30">
+                     Confirm Engagement Slot <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                  <p className="text-[9px] text-center text-muted-foreground font-medium px-4 leading-relaxed italic">
+                     * By submitting, you agree to the PropNavX engagement terms. Consultation slots are verified based on availability and background requirement check.
+                  </p>
+               </div>
             </form>
          </DialogContent>
       </Dialog>
     </div>
   );
 }
-
-const Separator = ({ className }: { className?: string }) => <div className={cn("h-px w-full bg-slate-100", className)} />;
