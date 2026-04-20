@@ -29,22 +29,22 @@ import {
   Map as MapIcon, 
   Grid, 
   TrendingUp, 
-  Heart,
-  ShieldCheck,
-  AlertTriangle,
-  Train,
-  Wind,
-  Loader2,
-  Plus,
-  Phone,
-  Calendar,
-  ArrowRight,
-  Maximize2,
-  ChevronDown,
-  CheckCircle2,
-  Trash2,
-  Layers,
-  X,
+  Heart, 
+  ShieldCheck, 
+  AlertTriangle, 
+  Train, 
+  Wind, 
+  Loader2, 
+  Plus, 
+  Phone, 
+  Calendar, 
+  ArrowRight, 
+  Maximize2, 
+  ChevronDown, 
+  CheckCircle2, 
+  Trash2, 
+  Layers, 
+  X, 
   Check,
   Brain
 } from 'lucide-react';
@@ -257,7 +257,7 @@ export default function SearchPage() {
               <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 text-slate-400 hover:text-primary"><Phone className="w-4 h-4" /></Button>
               <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 text-slate-400 hover:text-primary"><Calendar className="w-4 h-4" /></Button>
            </div>
-           <Link href={`/search?id=${prop.id}`}>
+           <Link href={`/property/${prop.id}`}>
              <Button className="rounded-xl h-11 px-8 font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">
                View Full Specs <ArrowRight className="w-3.5 h-3.5 ml-2" />
              </Button>
