@@ -50,7 +50,7 @@ export default function Navbar() {
         </Link>
 
         <div className={cn(
-          "hidden lg:flex items-center gap-7 text-[14px] font-black uppercase tracking-widest transition-colors duration-300",
+          "hidden lg:flex items-center gap-7 text-[12px] font-bold lowercase tracking-normal transition-colors duration-300",
           isScrolled ? "text-slate-600" : "text-white/90"
         )}>
           <Link href="/search?type=buy" className={cn("transition-colors", isScrolled ? "hover:text-primary" : "hover:text-white text-white")}>For Buyers</Link>
