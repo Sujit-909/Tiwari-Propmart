@@ -179,7 +179,7 @@ export default function InsightsPage() {
     <div className="min-h-screen bg-[#F9FAFB] pt-24 pb-12">
       <div className="container px-4 max-w-7xl mx-auto space-y-16">
         
-        {/* 1. TOP SECTION: FILTER & NAV */}
+        {/* 1. TOP SECTION: TITLE & LOCATION */}
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8">
            <div className="space-y-4">
               <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black uppercase text-[10px] tracking-widest px-4 py-1.5">
@@ -201,26 +201,6 @@ export default function InsightsPage() {
                     </SelectContent>
                  </Select>
               </div>
-           </div>
-
-           <div className="w-full lg:max-w-2xl overflow-hidden">
-              <ScrollArea className="w-full whitespace-nowrap pb-2">
-                 <div className="flex gap-2">
-                    {NEWS_CATEGORIES.map(cat => (
-                      <button
-                        key={cat}
-                        onClick={() => setActiveCategory(cat)}
-                        className={cn(
-                          "px-6 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border",
-                          activeCategory === cat ? "bg-slate-900 text-white border-slate-900 shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-primary/20"
-                        )}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                 </div>
-                 <ScrollBar orientation="horizontal" />
-              </ScrollArea>
            </div>
         </div>
 
@@ -409,7 +389,28 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 3. DYNAMIC INTELLIGENCE FEED (Blogs/Articles/News) */}
+        {/* 3. CATEGORY FILTER (RELOCATED ABOVE BLOGS) */}
+        <div className="w-full overflow-hidden border-t border-b py-8">
+           <ScrollArea className="w-full whitespace-nowrap">
+              <div className="flex justify-center gap-3 px-4">
+                 {NEWS_CATEGORIES.map(cat => (
+                   <button
+                     key={cat}
+                     onClick={() => setActiveCategory(cat)}
+                     className={cn(
+                       "px-8 h-12 rounded-2xl text-[11px] font-black uppercase tracking-[0.1em] transition-all border shadow-sm",
+                       activeCategory === cat ? "bg-slate-900 text-white border-slate-900 shadow-xl" : "bg-white text-slate-400 border-slate-100 hover:border-primary/20 hover:text-slate-900"
+                     )}
+                   >
+                     {cat}
+                   </button>
+                 ))}
+              </div>
+              <ScrollBar orientation="horizontal" />
+           </ScrollArea>
+        </div>
+
+        {/* 4. DYNAMIC INTELLIGENCE FEED (Blogs/Articles/News) */}
         <section className="space-y-10">
            <div className="flex flex-col md:flex-row md:items-center justify-between px-2 gap-6">
               <div className="space-y-2">
@@ -498,7 +499,7 @@ export default function InsightsPage() {
            )}
         </section>
 
-        {/* 4. STRUCTURED GUIDES */}
+        {/* 5. STRUCTURED GUIDES */}
         <section className="space-y-8">
            <div className="text-center space-y-4">
               <h3 className="text-3xl font-black uppercase tracking-tight">Professional Playbooks</h3>
@@ -520,7 +521,7 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 5. GOVT SCHEMES & IMPACT */}
+        {/* 6. GOVT SCHEMES & IMPACT */}
         <section className="space-y-8 pt-8">
            <div className="flex items-center justify-between px-2">
               <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -558,7 +559,7 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 6. PLATFORM INTEGRITY INDEX */}
+        {/* 7. PLATFORM INTEGRITY INDEX */}
         <section className="py-24 bg-white rounded-[4rem] shadow-sm border ring-1 ring-slate-100 overflow-hidden relative">
            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent pointer-events-none" />
            <div className="container px-12 relative z-10">
@@ -635,4 +636,3 @@ export default function InsightsPage() {
     </div>
   );
 }
-
