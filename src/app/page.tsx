@@ -58,39 +58,41 @@ import {
   Map as MapIcon,
   Home,
   User,
-  Mail,
-  Phone,
-  Clock,
-  FileText,
-  LineChart,
-  CheckCircle2,
-  Facebook,
-  Instagram,
-  Youtube,
-  MessageCircle,
-  Maximize,
-  Star,
-  Eye,
-  Video,
-  Timer,
-  Heart,
-  Calculator,
-  LayoutGrid,
-  StretchHorizontal,
-  DownloadCloud,
-  Trees,
-  Layers,
-  Award,
-  ShieldAlert,
-  Flame,
-  Activity,
-  History,
-  Info,
-  ChevronDown,
-  ChevronUp,
-  Lock,
-  Unlock,
-  AlertTriangle
+  Users,
+  Check,
+  Mail, 
+  Phone, 
+  Clock, 
+  FileText, 
+  LineChart, 
+  CheckCircle2, 
+  Facebook, 
+  Instagram, 
+  Youtube, 
+  MessageCircle, 
+  Maximize, 
+  Star, 
+  Eye, 
+  Video, 
+  Timer, 
+  Heart, 
+  Calculator, 
+  LayoutGrid, 
+  StretchHorizontal, 
+  DownloadCloud, 
+  Trees, 
+  Layers, 
+  Award, 
+  ShieldAlert, 
+  Flame, 
+  Activity, 
+  History, 
+  Info, 
+  ChevronDown, 
+  ChevronUp, 
+  Lock, 
+  Unlock, 
+  AlertTriangle 
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -431,82 +433,6 @@ const RECOMMENDED_PLOTS = [
     addedBy: "Land Expert",
     addedDaysAgo: 4
   }
-];
-
-const DIFFERENTIATORS = [
-  {
-    title: "Intelligence First",
-    desc: "AI property scoring, price trends, and demand insights based on real-time behavior.",
-    points: ["Smart behavior-based picks", "Predictive price trends"],
-    icon: Brain,
-    color: "text-blue-600 bg-blue-50"
-  },
-  {
-    title: "Trust & Transparency",
-    desc: "Verified listings and sellers with advanced document validation and risk scoring.",
-    points: ["Fraud identification", "Document validation"],
-    icon: ShieldCheck,
-    color: "text-emerald-600 bg-emerald-50"
-  },
-  {
-    title: "Data Decisions",
-    desc: "Locality insights, price trends, and rental yield analytics for smart investments.",
-    points: ["Historical property data", "Investment analytics"],
-    icon: LineChart,
-    color: "text-orange-600 bg-orange-50"
-  },
-  {
-    title: "Complete Ecosystem",
-    desc: "Agents, builders, and service providers all integrated into one secure platform.",
-    points: ["Immersive virtual tours", "End-to-end journey"],
-    icon: Target,
-    color: "text-indigo-600 bg-indigo-50"
-  }
-];
-
-const BENEFITS = [
-  {
-    id: "01",
-    title: "100% Verified Listings",
-    desc: "No fake or misleading properties—only authentic and validated listings."
-  },
-  {
-    id: "02",
-    title: "Smarter Decisions with AI",
-    desc: "Get insights on pricing, demand, and property value before making a move."
-  },
-  {
-    id: "03",
-    title: "Faster & Easier Journey",
-    desc: "From search to site visit to closure—all managed seamlessly."
-  },
-  {
-    id: "04",
-    title: "Transparent & Secure",
-    desc: "Clear information, verified documents, and safe communication channels."
-  },
-  {
-    id: "05",
-    title: "Access to Verified Experts",
-    desc: "Connect with trusted agents, builders, and property managers."
-  },
-  {
-    id: "06",
-    title: "Advanced Experience",
-    desc: "AI search, map-based exploration, and intelligent recommendations."
-  }
-];
-
-const ADVISOR_SERVICES = [
-  "Rental Agreement Portal",
-  "Legal Document Verification",
-  "Home Loan Assistance",
-  "Property Valuation",
-  "Interior Design Consultation",
-  "Construction Advisory",
-  "Property Management",
-  "Packers & Movers Support",
-  "Investment Strategy"
 ];
 
 export default function LandingPage() {
@@ -873,7 +799,7 @@ export default function LandingPage() {
             </ScrollArea>
           </div>
 
-          {/* 2. RECOMMENDED PROJECTS (Investment Dashboard Style) */}
+          {/* 2. RECOMMENDED PROJECTS (Sleek Investment Dashboard Style) */}
           <div className="container px-4">
             <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
               <div className="space-y-3">
@@ -897,70 +823,90 @@ export default function LandingPage() {
                 {RECOMMENDED_PROJECTS.map((proj) => (
                   <Card 
                     key={proj.id} 
-                    className={`overflow-hidden border-none shadow-xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                      viewMode === 'compact' ? 'w-[360px]' : 'w-[520px]'
+                    className={`overflow-hidden border-none shadow-sm ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
+                      viewMode === 'compact' ? 'w-[340px]' : 'w-[480px]'
                     }`}
                   >
-                    {/* Header: Trust Layer */}
-                    <div className="p-5 border-b flex justify-between items-center bg-slate-50/50">
-                       <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-1.5 text-[8px] font-black text-slate-400 uppercase tracking-widest">
-                             <User className="w-2.5 h-2.5" /> {proj.addedBy} • <Clock className="w-2.5 h-2.5" /> {proj.addedDaysAgo} day ago
+                    {/* Minimalist Trust Header */}
+                    <div className="p-4 border-b flex justify-between items-center bg-slate-50/40">
+                       <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-lg relative overflow-hidden shrink-0 border bg-white p-1">
+                            <Image src={proj.logo || `https://picsum.photos/seed/${proj.id}logo/40/40`} fill alt="Logo" className="object-contain" />
+                          </div>
+                          <div>
+                             <p className="text-[10px] font-black text-slate-900 leading-none uppercase tracking-tight">{proj.builder}</p>
+                             <p className="text-[8px] font-bold text-slate-400 uppercase mt-0.5">{proj.exp} Experience</p>
                           </div>
                        </div>
-                       <Badge className="bg-emerald-50 text-emerald-700 border-none px-2 py-0.5 text-[8px] font-black uppercase flex items-center gap-1">
-                          <ShieldCheck className="w-2.5 h-2.5" /> Verified Listing
+                       <Badge className="bg-emerald-50 text-emerald-700 border-none px-2 py-0.5 text-[8px] font-black uppercase tracking-widest">
+                          <ShieldCheck className="w-3 h-3 mr-1" /> Verified
                        </Badge>
                     </div>
 
-                    <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-40' : 'h-56'}`}>
-                      <Image src={proj.image} fill alt={proj.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <div className="absolute bottom-4 left-6 text-white space-y-1">
-                         <div className="flex items-center gap-2 text-[9px] font-black uppercase text-accent tracking-widest">
-                            <Award className="w-3.5 h-3.5" /> {proj.builder} • {proj.exp} Exp.
+                    <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-40' : 'h-52'}`}>
+                      <Image src={proj.image} fill alt={proj.name} className="object-cover group-hover/card:scale-105 transition-transform duration-700" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                      
+                      {/* Lucrative Floating Tags */}
+                      <div className="absolute top-4 left-4">
+                         <Badge className="bg-white/10 backdrop-blur-md text-white border-white/20 px-3 py-1 rounded-lg font-black text-[8px] uppercase tracking-widest">
+                            <Sparkles className="w-3 h-3 mr-1.5 text-accent" /> {proj.growthTag}
+                         </Badge>
+                      </div>
+
+                      <div className="absolute bottom-4 left-5 right-5 text-white">
+                         <div className="flex justify-between items-end">
+                            <div className="space-y-0.5">
+                               <h4 className="text-xl font-black font-headline tracking-tight">{proj.name}</h4>
+                               <p className="text-[9px] font-bold text-white/80 flex items-center gap-1">
+                                  <MapPin className="w-2.5 h-2.5 text-accent" /> {proj.locality}
+                                </p>
+                            </div>
+                            <div className="text-right">
+                               <p className="text-[8px] font-black uppercase text-white/60">Starts from</p>
+                               <p className="text-lg font-black text-accent leading-none">{proj.priceStart}</p>
+                            </div>
                          </div>
-                         <h4 className="text-2xl font-black font-headline tracking-tight">{proj.name}</h4>
-                         <p className="text-[10px] font-bold text-white/80 flex items-center gap-1">
-                            <MapPin className="w-3 h-3" /> {proj.locality}
-                         </p>
                       </div>
                     </div>
 
-                    <CardContent className="p-6 space-y-6">
-                      {/* Key Metrics Row */}
-                      <div className="flex gap-3 overflow-x-auto no-scrollbar">
-                         <Badge className="bg-primary/5 text-primary border-primary/10 rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-tight shrink-0 whitespace-nowrap">
-                            ₹ {proj.priceStart} Start
-                         </Badge>
-                         <Badge className="bg-accent/5 text-accent border-accent/10 rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-tight shrink-0 whitespace-nowrap">
-                            {proj.roi} Expected ROI
-                         </Badge>
-                         <Badge className="bg-slate-100 text-slate-600 border-none rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-tight shrink-0 whitespace-nowrap">
-                            {proj.status}
-                         </Badge>
+                    <CardContent className="p-5 space-y-5">
+                      {/* Metric Strip */}
+                      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                         <div className="flex items-center gap-2 px-3 py-1.5 bg-accent/5 rounded-xl border border-accent/10 shrink-0">
+                            <TrendingUp className="w-3 h-3 text-accent" />
+                            <span className="text-[10px] font-black text-accent uppercase">{proj.roi} ROI</span>
+                         </div>
+                         <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-100 shrink-0">
+                            <Building2 className="w-3 h-3 text-slate-400" />
+                            <span className="text-[10px] font-black text-slate-600 uppercase">{proj.status}</span>
+                         </div>
+                         <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-100 shrink-0 ml-auto">
+                            <Users className="w-3 h-3 text-slate-400" />
+                            <span className="text-[10px] font-bold text-slate-600 uppercase">{proj.shortlistedBy}</span>
+                         </div>
                       </div>
 
-                      {/* Risk Score Component */}
-                      <div className="space-y-3">
-                         <div className="flex justify-between items-center px-1">
-                            <Label className="text-[10px] font-black uppercase tracking-widest text-slate-500">Risk Assessment</Label>
+                      {/* Professional Risk Score */}
+                      <div className="space-y-2.5 px-1">
+                         <div className="flex justify-between items-center">
+                            <span className="text-[9px] font-black uppercase tracking-widest text-slate-400">Trust Score & Risk</span>
                             <Tooltip>
                                <TooltipTrigger asChild>
                                   <div className="flex items-center gap-1.5 cursor-help">
                                      <div className={cn("w-2 h-2 rounded-full", getRiskColor(proj.riskScore))} />
-                                     <span className="text-[10px] font-black text-slate-900 uppercase">
-                                        {proj.riskScore <= 3 ? 'Low' : proj.riskScore <= 6 ? 'Medium' : 'High'} ({proj.riskScore}/10)
+                                     <span className="text-[9px] font-black text-slate-900 uppercase">
+                                        {proj.riskScore <= 3 ? 'Safe' : 'Watch'} ({proj.riskScore}/10)
                                      </span>
-                                     <Info className="w-3 h-3 text-slate-300" />
+                                     <Info className="w-2.5 h-2.5 text-slate-300" />
                                   </div>
                                </TooltipTrigger>
                                <TooltipContent className="max-w-[200px] text-[10px] leading-relaxed">
-                                  Risk score based on developer track record, location growth, legal RERA status, and price stability.
+                                  Evaluation based on 15+ years of developer behavior and regulatory compliance.
                                </TooltipContent>
                             </Tooltip>
                          </div>
-                         <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                         <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
                             <div 
                                className={cn("h-full transition-all duration-1000", getRiskColor(proj.riskScore))} 
                                style={{ width: `${(proj.riskScore / 10) * 100}%` }} 
@@ -968,82 +914,98 @@ export default function LandingPage() {
                          </div>
                       </div>
 
-                      {/* AI Insight */}
-                      <div className="flex items-start gap-2 bg-primary/5 p-3 rounded-xl border border-dashed border-primary/20">
+                      {/* Expert Insight Box */}
+                      <div className="flex items-start gap-3 bg-primary/5 p-4 rounded-2xl border border-dashed border-primary/20">
                          <Brain className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                          <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic whitespace-normal">
                             "{proj.aiReason}"
                          </p>
                       </div>
 
-                      {/* Expandable Units Section */}
+                      {/* Expandable Unit Table */}
                       {expandedProjects.includes(proj.id) && (
-                        <div className="pt-4 border-t space-y-4 animate-in slide-in-from-top-2">
-                           <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Available Inventory</p>
-                           <div className="grid grid-cols-1 gap-2">
+                        <div className="pt-2 space-y-3 animate-in slide-in-from-top-2 duration-300">
+                           <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest px-1">Unit Availability</p>
+                           <div className="space-y-1.5">
                               {proj.units.map((unit, uIdx) => (
-                                <div key={uIdx} className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border text-[10px] font-bold">
+                                <div key={uIdx} className="flex items-center justify-between p-2.5 bg-slate-50/50 rounded-xl border border-slate-100 text-[10px] font-bold hover:bg-white hover:border-primary/20 transition-all cursor-pointer">
                                    <div className="flex gap-4">
-                                      <span className="text-slate-900">{unit.bhk}</span>
+                                      <span className="text-slate-900 w-12">{unit.bhk}</span>
                                       <span className="text-slate-400">{unit.area}</span>
                                    </div>
-                                   <div className="flex items-center gap-4">
-                                      <span className="text-primary">{unit.price}</span>
-                                      <Badge className="bg-white text-slate-500 border-slate-200 text-[8px]">{unit.status}</Badge>
+                                   <div className="flex items-center gap-3">
+                                      <span className="text-primary">₹ {unit.price}</span>
+                                      <Badge className="bg-white text-[8px] px-1.5 py-0.5 border-slate-200 text-slate-500 font-bold uppercase">{unit.status}</Badge>
                                    </div>
                                 </div>
                               ))}
                            </div>
-                           <div className="grid grid-cols-2 gap-2 pt-2">
-                              <Button variant="ghost" className="h-8 rounded-lg text-[9px] font-black uppercase">Compare Units</Button>
-                              <Button variant="ghost" className="h-8 rounded-lg text-[9px] font-black uppercase">Add to Shortlist</Button>
-                           </div>
                         </div>
                       )}
 
-                      {/* Contact Section (Masked) */}
-                      <div className="pt-4 border-t flex items-center justify-between">
-                         <div className="space-y-1">
-                            <p className="text-[9px] font-black text-slate-400 uppercase">Direct Contact</p>
+                      {/* Secure Action Strip */}
+                      <div className="pt-2 border-t flex flex-col gap-4">
+                         <div className="flex justify-between items-center px-1">
                             <div className="flex items-center gap-2">
-                               {revealedContacts.includes(proj.id) ? (
-                                 <div className="flex items-center gap-3 animate-in fade-in">
-                                    <span className="text-xs font-bold text-slate-900">{proj.contact.phone}</span>
-                                    <div className="flex gap-1">
-                                       <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-emerald-600 hover:bg-emerald-50"><MessageCircle className="w-3.5 h-3.5" /></Button>
-                                       <Button size="icon" variant="ghost" className="h-7 w-7 rounded-lg text-primary hover:bg-primary/5"><Phone className="w-3.5 h-3.5" /></Button>
-                                    </div>
-                                 </div>
-                               ) : (
-                                 <button 
-                                   onClick={() => revealContact(proj.id)}
-                                   className="text-[10px] font-black text-primary hover:underline uppercase flex items-center gap-1.5 group"
-                                 >
-                                    <Lock className="w-3 h-3" /> Reveal Verified Seller Info
-                                 </button>
-                               )}
+                               <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400">
+                                  <Clock className="w-3.5 h-3.5" />
+                               </div>
+                               <div>
+                                  <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest leading-none">Possession</p>
+                                  <p className="text-[10px] font-bold text-slate-900 mt-0.5">{proj.possession}</p>
+                               </div>
+                            </div>
+                            <div className="flex items-center gap-2 text-right">
+                               <div>
+                                  <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest leading-none">Verified By</p>
+                                  <p className="text-[10px] font-bold text-emerald-600 mt-0.5 flex items-center gap-1 justify-end">
+                                     PropNavX <Check className="w-3 h-3" />
+                                  </p>
+                               </div>
                             </div>
                          </div>
-                         <Badge className="bg-slate-100 text-slate-600 border-none text-[8px] font-bold uppercase tracking-widest flex items-center gap-1">
-                            <Building2 className="w-3 h-3" /> RERA Approved
-                         </Badge>
+
+                         <div className="flex gap-2">
+                            <Button 
+                              onClick={() => toggleProjectExpansion(proj.id)}
+                              className="flex-[3] h-11 rounded-xl font-black text-[10px] uppercase tracking-[0.1em] shadow-lg shadow-primary/10 bg-primary hover:bg-primary/90 transition-all active:scale-95"
+                            >
+                               {expandedProjects.includes(proj.id) ? <ChevronUp className="w-3.5 h-3.5 mr-2" /> : <ChevronDown className="w-3.5 h-3.5 mr-2" />}
+                               Available Units
+                            </Button>
+                            <Button variant="outline" className="flex-1 h-11 rounded-xl font-bold text-[9px] uppercase border-2 hover:bg-slate-50">
+                               Brochure
+                            </Button>
+                            <Button variant="outline" className="flex-1 h-11 rounded-xl font-bold text-[9px] uppercase border-2 hover:bg-slate-50">
+                               Visit
+                            </Button>
+                         </div>
                       </div>
 
-                      {/* Primary Actions Row */}
-                      <div className="flex gap-2 pt-2">
-                         <Button 
-                           onClick={() => toggleProjectExpansion(proj.id)}
-                           className="flex-[2] h-12 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-primary/10 bg-primary group"
-                         >
-                            {expandedProjects.includes(proj.id) ? <ChevronUp className="w-3.5 h-3.5 mr-2" /> : <ChevronDown className="w-3.5 h-3.5 mr-2" />}
-                            View Available Units
-                         </Button>
-                         <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold text-[9px] uppercase gap-1.5 border-2">
-                            <DownloadCloud className="w-3.5 h-3.5" /> Brochure
-                         </Button>
-                         <Button variant="outline" className="flex-1 h-12 rounded-xl font-bold text-[9px] uppercase border-2">
-                            Site Visit
-                         </Button>
+                      {/* Contact Unlock Area */}
+                      <div className="pt-3 border-t">
+                         {revealedContacts.includes(proj.id) ? (
+                            <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-dashed border-slate-200 animate-in fade-in">
+                               <div className="flex items-center gap-2">
+                                  <div className="w-7 h-7 rounded-lg bg-white border flex items-center justify-center text-primary shadow-sm">
+                                     <Phone className="w-3.5 h-3.5" />
+                                  </div>
+                                  <span className="text-xs font-black text-slate-900">{proj.contact.phone}</span>
+                               </div>
+                               <div className="flex gap-1.5">
+                                  <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg text-emerald-600 hover:bg-emerald-50"><MessageCircle className="w-4 h-4 fill-emerald-600/10" /></Button>
+                                  <Button size="icon" variant="ghost" className="h-8 w-8 rounded-lg text-primary hover:bg-primary/5"><Mail className="w-4 h-4" /></Button>
+                               </div>
+                            </div>
+                         ) : (
+                            <button 
+                              onClick={() => revealContact(proj.id)}
+                              className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border-2 border-slate-100 hover:border-primary/30 transition-all group"
+                            >
+                               <Lock className="w-3.5 h-3.5 text-slate-300 group-hover:text-primary" />
+                               <span className="text-[10px] font-black uppercase text-slate-500 group-hover:text-primary tracking-widest">Reveal Verified Contact</span>
+                            </button>
+                         )}
                       </div>
                     </CardContent>
                   </Card>
@@ -1393,70 +1355,70 @@ export default function LandingPage() {
                         <div className="space-y-4">
                            <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
                               <History className="w-3.5 h-3.5 text-emerald-600" /> Furnishing: {rtm.furnishing}
-                         </div>
-                         <div className="p-3 bg-emerald-50 rounded-xl border border-dashed border-emerald-200">
-                            <p className="text-[9px] font-black text-emerald-700 uppercase tracking-widest mb-1">AI Ready-to-Move Intel</p>
-                            <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic whitespace-normal">"{rtm.aiReason}"</p>
-                         </div>
-                         <div className="flex justify-between items-center text-red-500 text-[9px] font-black uppercase">
-                            <Timer className="w-3 h-3" /> Only {rtm.unitsLeft} units left for immediate possession
+                           </div>
+                           <div className="p-3 bg-emerald-50 rounded-xl border border-dashed border-emerald-200">
+                              <p className="text-[9px] font-black text-emerald-700 uppercase tracking-widest mb-1">AI Ready-to-Move Intel</p>
+                              <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic whitespace-normal">"{rtm.aiReason}"</p>
+                           </div>
+                           <div className="flex justify-between items-center text-red-500 text-[9px] font-black uppercase">
+                              <Timer className="w-3 h-3" /> Only {rtm.unitsLeft} units left for immediate possession
+                           </div>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 gap-2 pt-2">
+                         <Button className="rounded-xl h-11 font-black text-[10px] uppercase shadow-lg bg-emerald-600 text-white hover:bg-emerald-700">
+                           View Property Details
+                         </Button>
+                         <div className="grid grid-cols-2 gap-2">
+                           <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
+                             Visit Today
+                           </Button>
+                           <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
+                             Book Instantly
+                           </Button>
                          </div>
                       </div>
-                    )}
-
-                    <div className="grid grid-cols-1 gap-2 pt-2">
-                       <Button className="rounded-xl h-11 font-black text-[10px] uppercase shadow-lg bg-emerald-600 text-white hover:bg-emerald-700">
-                         View Property Details
-                       </Button>
-                       <div className="grid grid-cols-2 gap-2">
-                         <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
-                           Visit Today
-                         </Button>
-                         <Button variant="outline" className="rounded-lg h-9 font-bold text-[9px] uppercase">
-                           Book Instantly
-                         </Button>
-                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <ScrollBar orientation="horizontal" />
-          </ScrollArea>
-        </div>
-
-        {/* RECOMMENDED PLOTS */}
-        <div className="container px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
-            <div className="space-y-3">
-              <Badge variant="outline" className="py-1 px-4 bg-emerald-50 text-emerald-700 border-emerald-200 font-black uppercase tracking-widest text-[10px]">
-                Strategic Assets
-              </Badge>
-              <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
-                Recommended <span className="text-emerald-600">Plots</span>
-              </h3>
-              <p className="text-muted-foreground font-medium max-w-xl">Verified land opportunities with high appreciation potential.</p>
-            </div>
-            <Link href="/search?type=plot">
-              <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12">
-                 Explore Plots <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+              <ScrollBar orientation="horizontal" />
+            </ScrollArea>
           </div>
 
-          <ScrollArea className="w-full whitespace-nowrap pb-8">
-            <div className="flex w-max gap-8 px-1">
-              {RECOMMENDED_PLOTS.map((plot) => (
-                <Card 
-                  key={plot.id} 
-                  className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
-                    viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
-                  }`}
-                >
-                  <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
-                    <Image src={plot.image} fill alt={plot.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
-                    <div className="absolute top-4 left-4">
-                       <Badge className="bg-emerald-500 text-white border-none px-3 py-1 rounded-full font-black shadow-lg text-[9px] uppercase tracking-wider">
+          {/* RECOMMENDED PLOTS */}
+          <div className="container px-4">
+            <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+              <div className="space-y-3">
+                <Badge variant="outline" className="py-1 px-4 bg-emerald-50 text-emerald-700 border-emerald-200 font-black uppercase tracking-widest text-[10px]">
+                  Strategic Assets
+                </Badge>
+                <h3 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
+                  Recommended <span className="text-emerald-600">Plots</span>
+                </h3>
+                <p className="text-muted-foreground font-medium max-w-xl">Verified land opportunities with high appreciation potential.</p>
+              </div>
+              <Link href="/search?type=plot">
+                <Button variant="outline" className="rounded-xl border-2 font-bold gap-2 group h-12">
+                   Explore Plots <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            </div>
+
+            <ScrollArea className="w-full whitespace-nowrap pb-8">
+              <div className="flex w-max gap-8 px-1">
+                {RECOMMENDED_PLOTS.map((plot) => (
+                  <Card 
+                    key={plot.id} 
+                    className={`overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white group/card ${
+                      viewMode === 'compact' ? 'w-[310px]' : 'w-[420px]'
+                    }`}
+                  >
+                    <div className={`relative overflow-hidden ${viewMode === 'compact' ? 'h-48' : 'h-64'}`}>
+                      <Image src={plot.image} fill alt={plot.name} className="object-cover group-hover/card:scale-110 transition-transform duration-700" />
+                      <div className="absolute top-4 left-4">
+                         <Badge className="bg-emerald-500 text-white border-none px-3 py-1 rounded-full font-black shadow-lg text-[9px] uppercase tracking-wider">
                           <TrendingUp className="w-2.5 h-2.5 mr-1" /> {plot.trend}
                        </Badge>
                     </div>
@@ -1504,7 +1466,7 @@ export default function LandingPage() {
                               <Maximize className="w-3.5 h-3.5 text-emerald-600" /> {plot.size}
                            </div>
                          </div>
-                         <div className="p-3 bg-emerald-50 rounded-xl border border-dashed border-emerald-200">
+                         <div className="p-3 bg-emerald-50 rounded-xl border border-dashed border-orange-200">
                             <p className="text-[9px] font-black text-emerald-700 uppercase tracking-widest mb-1">AI Growth Insight</p>
                             <p className="text-[10px] text-slate-600 leading-relaxed font-medium italic whitespace-normal">"{plot.aiReason}"</p>
                          </div>
@@ -1701,7 +1663,7 @@ export default function LandingPage() {
                   <SelectValue placeholder="Select Service" />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">
-                  {ADVISOR_SERVICES.map(service => (
+                  {["Rental Agreement Portal", "Legal Document Verification", "Home Loan Assistance", "Property Valuation", "Interior Design Consultation", "Construction Advisory", "Property Management", "Packers & Movers Support", "Investment Strategy"].map(service => (
                     <SelectItem key={service} value={service}>{service}</SelectItem>
                   ))}
                 </SelectContent>
