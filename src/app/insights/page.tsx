@@ -52,7 +52,8 @@ import {
   Check,
   BarChart3,
   Layers,
-  Brain
+  Brain,
+  ArrowRight
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
