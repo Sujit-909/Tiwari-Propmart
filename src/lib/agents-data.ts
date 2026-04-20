@@ -34,6 +34,12 @@ export interface Expert {
     successRate: number;
   };
   achievements: string[];
+  criteriaRatings: {
+    knowledge: number;
+    communication: number;
+    negotiation: number;
+    responsiveness: number;
+  };
   cases: { type: string; count: number; success: string }[];
   currentProperties: { 
     id: string; 
@@ -53,7 +59,7 @@ export interface Expert {
     status: 'Closed' | 'In Progress';
     outcome: 'Sold' | 'Dropped' | 'Pending';
   }[];
-  feedback: { user: string; rating: number; comment: string; sentiment: 'Positive' | 'Neutral' | 'Negative' }[];
+  feedback: { user: string; rating: number; comment: string; sentiment: 'Positive' | 'Neutral' | 'Negative'; date: string }[];
   governance: {
     escalations: number;
     resolutionRate: string;
@@ -86,6 +92,12 @@ export const AGENTS: Expert[] = [
       successRate: 96,
       timelineEfficiency: "45 Days"
     },
+    criteriaRatings: {
+      knowledge: 98,
+      communication: 95,
+      negotiation: 92,
+      responsiveness: 90
+    },
     bio: "Siddharth is a distinguished consultant specializing in high-ticket luxury assets in South Mumbai and Bandra. Known for zero-spam communication and a highly analytical approach.",
     email: "siddharth.m@propnavx.com",
     languages: ["English", "Hindi", "Marathi"],
@@ -107,7 +119,10 @@ export const AGENTS: Expert[] = [
       { propertyId: "P-912", title: "Godrej Urban Park", location: "Chandivali", image: "https://picsum.photos/seed/si3/400/300", role: "Lead Handling", status: "In Progress", outcome: "Pending" }
     ],
     feedback: [
-      { user: "Ananya S.", rating: 5, comment: "Extremely professional. Saved us 2 Cr.", sentiment: "Positive" }
+      { user: "Ananya S.", rating: 5, comment: "Extremely professional. Saved us 2 Cr.", sentiment: "Positive", date: "Oct 12, 2024" },
+      { user: "Vikram K.", rating: 5, comment: "Deep market knowledge. Helped with documentation too.", sentiment: "Positive", date: "Sep 28, 2024" },
+      { user: "Rahul M.", rating: 4, comment: "Good response time, very transparent deals.", sentiment: "Positive", date: "Aug 15, 2024" },
+      { user: "Priya P.", rating: 5, comment: "The best in Bandra for luxury floors.", sentiment: "Positive", date: "Jul 22, 2024" }
     ],
     governance: { escalations: 2, resolutionRate: "100%", avgResponseTime: "Under 2 Hours", status: "Clean" }
   },
@@ -133,6 +148,12 @@ export const AGENTS: Expert[] = [
       successRate: 88,
       timelineEfficiency: "18 Months"
     },
+    criteriaRatings: {
+      knowledge: 95,
+      communication: 82,
+      negotiation: 85,
+      responsiveness: 80
+    },
     bio: "Skyline Builders is a prominent developer in the MMR region, focused on sustainable urban living and smart infrastructure.",
     email: "sales@skylinebuilders.in",
     languages: ["English", "Hindi", "Gujarati"],
@@ -151,7 +172,9 @@ export const AGENTS: Expert[] = [
       { propertyId: "P-771", title: "Grand Heritage Sector 1", location: "Greater Noida", image: "https://picsum.photos/seed/si4/400/300", role: "Closure", status: "Closed", outcome: "Sold" }
     ],
     feedback: [
-      { user: "Rahul K.", rating: 4, comment: "Great projects, delay in possession.", sentiment: "Neutral" }
+      { user: "Rahul K.", rating: 4, comment: "Great projects, delay in possession.", sentiment: "Neutral", date: "Nov 05, 2024" },
+      { user: "Suresh G.", rating: 3, comment: "Build quality is good but follow-up is slow.", sentiment: "Neutral", date: "Oct 19, 2024" },
+      { user: "Anita B.", rating: 5, comment: "Loved the smart city concept in Greater Noida.", sentiment: "Positive", date: "Sep 12, 2024" }
     ],
     governance: { escalations: 12, resolutionRate: "85%", avgResponseTime: "24 Hours", status: "Watchlist" }
   },
@@ -177,6 +200,12 @@ export const AGENTS: Expert[] = [
       successRate: 92,
       timelineEfficiency: "15 Days"
     },
+    criteriaRatings: {
+      knowledge: 85,
+      communication: 90,
+      negotiation: 78,
+      responsiveness: 95
+    },
     bio: "End-to-end management solutions for NRI landlords seeking high yield and zero-hassle operations.",
     email: "admin@elitepm.com",
     languages: ["English", "Hindi", "Punjabi"],
@@ -193,7 +222,9 @@ export const AGENTS: Expert[] = [
       { propertyId: "P-661", title: "Sobha Dream Acres", location: "Panathur", image: "https://picsum.photos/seed/si5/400/300", role: "Lead Handling", status: "Closed", outcome: "Sold" }
     ],
     feedback: [
-      { user: "Sunil V.", rating: 4, comment: "Efficient collection service.", sentiment: "Positive" }
+      { user: "Sunil V.", rating: 4, comment: "Efficient collection service.", sentiment: "Positive", date: "Dec 02, 2024" },
+      { user: "Karthik R.", rating: 4, comment: "Handles maintenance well.", sentiment: "Positive", date: "Nov 20, 2024" },
+      { user: "John D.", rating: 3, comment: "Slow in finding new tenants sometimes.", sentiment: "Neutral", date: "Oct 10, 2024" }
     ],
     governance: { escalations: 1, resolutionRate: "100%", avgResponseTime: "4 Hours", status: "Clean" }
   },
@@ -219,6 +250,12 @@ export const AGENTS: Expert[] = [
       successRate: 95,
       timelineEfficiency: "90 Days"
     },
+    criteriaRatings: {
+      knowledge: 99,
+      communication: 88,
+      negotiation: 98,
+      responsiveness: 85
+    },
     bio: "Specialist in Grade-A office spaces in Delhi NCR with a focus on institutional investors.",
     email: "vikram@propnavx.com",
     languages: ["English", "Hindi"],
@@ -235,7 +272,8 @@ export const AGENTS: Expert[] = [
       { propertyId: "P-551", title: "One Horizon Center Unit", location: "Golf Course Road", image: "https://picsum.photos/seed/si6/400/300", role: "Negotiation", status: "Closed", outcome: "Sold" }
     ],
     feedback: [
-      { user: "Priya M.", rating: 5, comment: "Deep market knowledge.", sentiment: "Positive" }
+      { user: "Priya M.", rating: 5, comment: "Deep market knowledge.", sentiment: "Positive", date: "Jan 10, 2024" },
+      { user: "Institutional Inv.", rating: 5, comment: "The go-to person for Delhi commercial hubs.", sentiment: "Positive", date: "Dec 15, 2023" }
     ],
     governance: { escalations: 0, resolutionRate: "100%", avgResponseTime: "Under 1 Hour", status: "Excellent" }
   }

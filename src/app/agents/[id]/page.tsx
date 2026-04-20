@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, use } from 'react';
+import { useState, use, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -37,7 +37,8 @@ import {
   Bot,
   Sparkles,
   BarChart3,
-  CheckCircle
+  CheckCircle,
+  Filter
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -63,6 +64,13 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
   
   const [isConsultOpen, setIsConsultOpen] = useState(false);
   const [isContactMasked, setIsContactMasked] = useState(true);
+  const [ratingFilter, setRatingFilter] = useState<number | 'all'>('all');
+
+  const filteredFeedback = useMemo(() => {
+    if (!expert) return [];
+    if (ratingFilter === 'all') return expert.feedback;
+    return expert.feedback.filter(f => f.rating === ratingFilter);
+  }, [expert, ratingFilter]);
 
   if (!expert) {
     return (
@@ -334,46 +342,103 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                 </Card>
               </TabsContent>
 
+              {/* ENHANCED SENTIMENT TAB */}
               <TabsContent value="feedback" className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                {/* 1. CRITERIA BREAKDOWN */}
                 <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-white">
-                   <div className="flex flex-col sm:flex-row items-center justify-between mb-10 gap-6">
-                      <div className="text-center sm:text-left">
-                        <h3 className="text-xl font-black uppercase tracking-tight">Customer Sentiment</h3>
-                        <p className="text-xs text-muted-foreground font-medium">Aggregate Analysis of 100+ Transactions</p>
-                      </div>
-                      <div className="flex items-center gap-3">
-                         <span className="text-4xl font-black text-primary">{expert.rating}</span>
-                         <div className="space-y-1">
-                            <div className="flex gap-0.5">
-                               {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-4 h-4 fill-primary text-primary", i > expert.rating && "opacity-20")} />)}
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                      <div className="text-center md:text-left space-y-4">
+                         <h3 className="text-xl font-black uppercase tracking-tight">Precision Metrics</h3>
+                         <p className="text-xs text-muted-foreground font-medium">Evaluation based on verified client audits.</p>
+                         <div className="flex items-center justify-center md:justify-start gap-4">
+                            <span className="text-6xl font-black text-primary">{expert.rating}</span>
+                            <div className="space-y-1">
+                               <div className="flex gap-0.5">
+                                  {[1,2,3,4,5].map(i => <Star key={i} className={cn("w-5 h-5 fill-primary text-primary", i > expert.rating && "opacity-20")} />)}
+                               </div>
+                               <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">98% Sentiment Positive</p>
                             </div>
-                            <p className="text-[10px] font-black text-emerald-600 uppercase">98% Sentiment Positive</p>
                          </div>
                       </div>
+                      <div className="space-y-4">
+                         {[
+                           { label: "Market Knowledge", val: expert.criteriaRatings.knowledge, color: "bg-primary" },
+                           { label: "Communication", val: expert.criteriaRatings.communication, color: "bg-emerald-500" },
+                           { label: "Negotiation Skills", val: expert.criteriaRatings.negotiation, color: "bg-amber-500" },
+                           { label: "Responsiveness", val: expert.criteriaRatings.responsiveness, color: "bg-blue-500" }
+                         ].map((c, i) => (
+                           <div key={i} className="space-y-1.5">
+                              <div className="flex justify-between items-center text-[10px] font-black uppercase text-slate-500">
+                                 <span>{c.label}</span>
+                                 <span className="text-slate-900">{c.val}%</span>
+                              </div>
+                              <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                 <div className={cn("h-full transition-all duration-1000", c.color)} style={{ width: `${c.val}%` }} />
+                              </div>
+                           </div>
+                         ))}
+                      </div>
                    </div>
-                   <div className="space-y-4">
-                      {expert.feedback.map((f, i) => (
-                        <div key={i} className="p-6 bg-slate-50 rounded-3xl border space-y-4">
-                           <div className="flex justify-between items-center">
+                </Card>
+
+                {/* 2. FEEDBACK LIST WITH FILTERS */}
+                <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-white">
+                   <div className="flex flex-col sm:flex-row items-center justify-between mb-8 gap-4 border-b pb-6">
+                      <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+                        <MessageSquareText className="w-6 h-6 text-primary" /> Client Feedbacks
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-2 bg-slate-50 p-1.5 rounded-2xl border">
+                         <span className="text-[9px] font-black text-slate-400 uppercase px-3">Filter:</span>
+                         {['all', 5, 4, 3, 2, 1].map(r => (
+                           <button 
+                             key={r}
+                             onClick={() => setRatingFilter(r as any)}
+                             className={cn(
+                               "h-8 px-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
+                               ratingFilter === r ? "bg-slate-900 text-white shadow-lg" : "text-slate-500 hover:bg-white"
+                             )}
+                           >
+                              {r === 'all' ? 'All' : `${r}★`}
+                           </button>
+                         ))}
+                      </div>
+                   </div>
+
+                   <div className="space-y-6">
+                      {filteredFeedback.length > 0 ? filteredFeedback.map((f, i) => (
+                        <div key={i} className="p-6 bg-slate-50 rounded-3xl border border-slate-100 space-y-4 hover:shadow-md transition-all group">
+                           <div className="flex flex-wrap justify-between items-center gap-4">
                               <div className="flex items-center gap-3">
-                                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-black text-[10px]">
+                                 <div className="w-10 h-10 rounded-2xl bg-white border shadow-sm flex items-center justify-center text-primary font-black text-sm">
                                     {f.user.charAt(0)}
                                  </div>
-                                 <p className="font-black text-sm text-slate-900">{f.user}</p>
+                                 <div>
+                                    <p className="font-black text-sm text-slate-900">{f.user}</p>
+                                    <p className="text-[10px] font-bold text-slate-400 uppercase">{f.date}</p>
+                                 </div>
                               </div>
-                              <Badge className={cn(
-                                "border-none font-bold text-[8px] uppercase",
-                                f.sentiment === 'Positive' ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
-                              )}>
-                                 {f.sentiment} Interaction
-                              </Badge>
+                              <div className="flex items-center gap-4">
+                                 <Badge className={cn(
+                                   "border-none font-bold text-[8px] uppercase px-3 py-1",
+                                   f.sentiment === 'Positive' ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"
+                                 )}>
+                                    {f.sentiment} Interaction
+                                 </Badge>
+                                 <div className="flex gap-0.5">
+                                    {[...Array(5)].map((_, idx) => (
+                                      <Star key={idx} className={cn("w-3.5 h-3.5", idx < f.rating ? "fill-primary text-primary" : "text-slate-200")} />
+                                    ))}
+                                 </div>
+                              </div>
                            </div>
-                           <p className="text-sm text-slate-600 font-medium italic leading-relaxed">"{f.comment}"</p>
-                           <div className="flex gap-0.5">
-                              {[...Array(f.rating)].map((_, idx) => <Star key={idx} className="w-3 h-3 fill-primary text-primary" />)}
-                           </div>
+                           <p className="text-sm text-slate-600 font-medium italic leading-relaxed pl-1">"{f.comment}"</p>
                         </div>
-                      ))}
+                      )) : (
+                        <div className="py-20 text-center border-2 border-dashed rounded-[2.5rem] bg-slate-50/50">
+                           <Search className="w-10 h-10 text-slate-300 mx-auto mb-4" />
+                           <p className="text-xs font-black text-slate-400 uppercase tracking-widest">No reviews found for this rating.</p>
+                        </div>
+                      )}
                    </div>
                 </Card>
               </TabsContent>
