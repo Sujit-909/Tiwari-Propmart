@@ -67,10 +67,24 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// --- MOCK DATA ---
+// --- CONSTANTS ---
 const CITIES = ["Mumbai", "Delhi NCR", "Bangalore", "Pune", "Hyderabad", "Noida"];
-const NEWS_CATEGORIES = ["All", "Infrastructure", "Commercial", "Residential", "Home Loan", "Technology", "Investment", "Taxation", "Construction", "Policy Change", "RERA", "Legal"];
+const NEWS_CATEGORIES = [
+  "All", 
+  "Infrastructure", 
+  "Commercial", 
+  "Residential", 
+  "Home Loan", 
+  "Technology", 
+  "Investment", 
+  "Taxation", 
+  "Construction", 
+  "Policy Change", 
+  "RERA", 
+  "Legal"
+];
 
+// --- MOCK DATA ---
 const LOCALITY_DATA = [
   { id: 'l1', name: "Dommasandra", sub: "Bangalore East", zone: "East", type: "Apartment", price: 12300, growth: 278.5, yield: 2.1, tag: "GROWTH AREA", insight: "High growth area in last 5 years", trend: [{v: 10}, {v: 15}, {v: 12}, {v: 18}, {v: 25}, {v: 22}, {v: 30}] },
   { id: 'l2', name: "Indiranagar", sub: "Bangalore East", zone: "East", type: "Apartment", price: 18500, growth: 120.2, yield: 3.5, tag: "PREMIUM", insight: "Top rental yield zone", trend: [{v: 25}, {v: 26}, {v: 28}, {v: 27}, {v: 30}, {v: 32}, {v: 35}] },
@@ -82,13 +96,16 @@ const LOCALITY_DATA = [
 
 const NEWS_FEED = [
   { id: 1, title: "Metro Line 3 Phase 1 Launch: Impact on Bandra Property Prices", summary: "The long-awaited metro connectivity is expected to drive a 15-20% surge in rental yields across Western Suburbs.", category: "Infrastructure", city: "Mumbai", date: "Oct 28, 2024", source: "Market Pulse", readTime: "5 min", trending: true, image: "https://picsum.photos/seed/news1/800/450" },
-  { id: 2, title: "RBI Keeps Repo Rate Unchanged: What it Means for Home Buyers", summary: "Steady interest rates provide a window for first-time buyers to lock in home loans before projected 2025 hikes.", category: "Policy Change", city: "National", date: "Oct 26, 2024", source: "FinTech Daily", readTime: "4 min", trending: false, image: "https://picsum.photos/seed/news2/800/450" },
+  { id: 2, title: "RBI Keeps Repo Rate Unchanged: What it Means for Home Buyers", summary: "Steady interest rates provide a window for first-time buyers to lock in home loans before projected 2025 hikes.", category: "Home Loan", city: "National", date: "Oct 26, 2024", source: "FinTech Daily", readTime: "4 min", trending: false, image: "https://picsum.photos/seed/news2/800/450" },
   { id: 3, title: "Data Center Boom in Navi Mumbai: Commercial Real Estate Trends", summary: "Institutional investors are pivoting towards hyperscale data centers, creating a new demand hub in Airoli.", category: "Commercial", city: "Mumbai", date: "Oct 24, 2024", source: "Asset Weekly", readTime: "7 min", trending: true, image: "https://picsum.photos/seed/news3/800/450" },
   { id: 4, title: "Upcoming Luxury Launches in Whitefield Tech Corridor", summary: "Three major A-grade developers have announced premium residential towers in the heart of Bangalore's tech hub.", category: "Residential", city: "Bangalore", date: "Oct 22, 2024", source: "PropNavX Exclusive", readTime: "3 min", trending: false, image: "https://picsum.photos/seed/news4/800/450" },
   { id: 5, title: "Maharashtra Stamp Duty Rebate: A Final Quarter Boost?", summary: "State government considers temporary stamp duty reduction to clear ready-to-move inventory before the fiscal year ends.", category: "Taxation", city: "Mumbai", date: "Oct 20, 2024", source: "Legal Eagle", readTime: "6 min", trending: true, image: "https://picsum.photos/seed/news5/800/450" },
-  { id: 6, title: "Jewar Airport Connectivity: Expressway Link Real Estate Surge", summary: "New expressways connecting Noida to the upcoming hub have led to a 30% spike in plot demand.", category: "Infrastructure", city: "Noida", date: "Oct 18, 2024", source: "Landmark News", readTime: "5 min", trending: false, image: "https://picsum.photos/seed/news6/800/450" },
-  { id: 7, title: "RERA 2.0: Enhanced Transparency for Under-Construction Projects", summary: "Stricter monitoring of escrow accounts and mandatory quarterly progress videos proposed in the new regulatory framework.", category: "RERA", city: "National", date: "Oct 15, 2024", source: "Policy Watch", readTime: "8 min", trending: false, image: "https://picsum.photos/seed/news7/800/450" },
-  { id: 8, title: "Solar-Powered Townships: The New Sustainable Standard", summary: "Eco-friendly developments in Hyderabad are seeing a 10% premium in pricing due to reduced long-term maintenance costs.", category: "Technology", city: "Hyderabad", date: "Oct 12, 2024", source: "Green Build", readTime: "4 min", trending: true, image: "https://picsum.photos/seed/news8/800/450" },
+  { id: 6, title: "AI-Powered Site Visits: The Future of Property Discovery", summary: "How generative AI and virtual twins are reducing site visit cycles by 40% for premium buyers.", category: "Technology", city: "National", date: "Oct 18, 2024", source: "Tech Realty", readTime: "5 min", trending: true, image: "https://picsum.photos/seed/news_tech/800/450" },
+  { id: 7, title: "Investment Strategy: Diversifying into REITs vs Physical Assets", summary: "A deep dive into why institutional money is moving towards Fractional Ownership in Tier-1 cities.", category: "Investment", city: "National", date: "Oct 15, 2024", source: "Investor Hub", readTime: "8 min", trending: false, image: "https://picsum.photos/seed/news_inv/800/450" },
+  { id: 8, title: "3D Concrete Printing: Accelerating Affordable Housing Projects", summary: "New construction technologies are enabling developers to complete residential shells in under 45 days.", category: "Construction", city: "Pune", date: "Oct 12, 2024", source: "Build Wise", readTime: "6 min", trending: false, image: "https://picsum.photos/seed/news_build/800/450" },
+  { id: 9, title: "Proposed Land Ceiling Changes: Impact on Large Developers", summary: "New policy drafts suggest a restructuring of land acquisition norms in urban outskirts.", category: "Policy Change", city: "Delhi NCR", date: "Oct 10, 2024", source: "Policy Watch", readTime: "7 min", trending: false, image: "https://picsum.photos/seed/news_pol/800/450" },
+  { id: 10, title: "RERA 2.0 Compliance: Stricter Norms for Project Adherence", summary: "Mandatory quarterly audit videos and escrow transparency enhancements coming to state portals.", category: "RERA", city: "National", date: "Oct 08, 2024", source: "Regulatory Review", readTime: "10 min", trending: true, image: "https://picsum.photos/seed/news_rera/800/450" },
+  { id: 11, title: "Understanding Title Insurance: Legal Protection for Buyers", summary: "Why high-ticket property transactions are now increasingly opting for Title Insurance in India.", category: "Legal", city: "Mumbai", date: "Oct 05, 2024", source: "Legal Eagle", readTime: "5 min", trending: false, image: "https://picsum.photos/seed/news_legal/800/450" },
 ];
 
 const GUIDES = [
@@ -207,7 +224,7 @@ export default function InsightsPage() {
            </div>
         </div>
 
-        {/* 2. PRICE TRENDS ANALYTICS (HYBRID DASHBOARD) */}
+        {/* 2. PRICE TRENDS ANALYTICS */}
         <section className="space-y-8">
            <div className="flex flex-col md:flex-row md:items-center justify-between px-2 gap-4">
               <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -241,7 +258,6 @@ export default function InsightsPage() {
               </div>
            </div>
 
-           {/* Market Summary Bar */}
            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { l: "Avg City Price", v: "₹ 11,200/sq.ft", i: Building2 },
@@ -262,7 +278,6 @@ export default function InsightsPage() {
            </div>
 
            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* LEFT: FILTER PANEL */}
               <aside className="lg:col-span-3 space-y-6 lg:sticky lg:top-32">
                  <Card className="border-none shadow-xl rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden">
                     <CardHeader className="bg-slate-50/50 p-6 border-b">
@@ -271,7 +286,6 @@ export default function InsightsPage() {
                        </h4>
                     </CardHeader>
                     <CardContent className="p-6 space-y-8">
-                       {/* Zone Selector */}
                        <div className="space-y-3">
                           <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Zone Priority</Label>
                           <div className="flex flex-wrap gap-2">
@@ -290,7 +304,6 @@ export default function InsightsPage() {
                           </div>
                        </div>
 
-                       {/* Property Type */}
                        <div className="space-y-3">
                           <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Asset Category</Label>
                           <div className="flex flex-wrap gap-2">
@@ -324,7 +337,6 @@ export default function InsightsPage() {
                  </Card>
               </aside>
 
-              {/* RIGHT: LOCALITY CARDS GRID */}
               <div className="lg:col-span-9 space-y-6">
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {filteredLocalities.map((loc) => (
@@ -389,12 +401,6 @@ export default function InsightsPage() {
                                   </div>
                                </div>
                             </div>
-                            
-                            <div className="pt-1">
-                               <p className="text-[9px] font-medium text-slate-500 italic">
-                                  " {loc.insight} "
-                               </p>
-                            </div>
                          </div>
                       </Card>
                     ))}
@@ -403,16 +409,22 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 3. DYNAMIC NEWS FEED */}
-        <section className="space-y-8">
+        {/* 3. DYNAMIC INTELLIGENCE FEED (Blogs/Articles/News) */}
+        <section className="space-y-10">
            <div className="flex flex-col md:flex-row md:items-center justify-between px-2 gap-6">
-              <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
-                 <Globe className="w-7 h-7 text-primary" /> Sector Intelligence Feed
-              </h3>
+              <div className="space-y-2">
+                <h3 className="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
+                   <Globe className="w-7 h-7 text-primary" /> 
+                   {activeCategory === 'All' ? 'Sector Intelligence Feed' : `${activeCategory} Insights`}
+                </h3>
+                <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">
+                  {filteredNews.length} Reports available in {activeCategory}
+                </p>
+              </div>
               <div className="relative w-full md:w-80 group">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4 group-focus-within:text-primary transition-colors" />
                 <Input 
-                  placeholder="Search articles, news, topics..." 
+                  placeholder={`Search in ${activeCategory}...`} 
                   className="pl-11 h-12 rounded-xl bg-white border-2 border-slate-100 shadow-sm focus:border-primary/20" 
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -463,7 +475,7 @@ export default function InsightsPage() {
                               <span className="flex items-center gap-1 text-slate-400"><Clock className="w-3 h-3" /> {news.readTime}</span>
                            </div>
                            <Button variant="ghost" size="sm" className="h-7 rounded-lg text-primary font-black uppercase text-[9px] tracking-widest gap-1 p-0">
-                             Full Report <ChevronRight className="w-3 h-3" />
+                             Full Insight <ChevronRight className="w-3 h-3" />
                            </Button>
                         </div>
                      </CardContent>
@@ -477,9 +489,9 @@ export default function InsightsPage() {
                 </div>
                 <div className="space-y-2">
                    <h3 className="text-2xl font-black text-slate-900">No Intelligence Matches</h3>
-                   <p className="text-slate-500 max-w-sm mx-auto">We couldn't find any articles matching your current filter set. Try broadening your search.</p>
+                   <p className="text-slate-500 max-w-sm mx-auto">We couldn't find any articles in "{activeCategory}" matching your criteria.</p>
                 </div>
-                <Button onClick={handleResetFilters} className="rounded-xl font-black uppercase text-[10px] tracking-widest gap-2">
+                <Button onClick={handleResetFilters} className="rounded-xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-lg">
                    <RotateCcw className="w-3.5 h-3.5" /> Reset All Filters
                 </Button>
              </div>
@@ -492,7 +504,6 @@ export default function InsightsPage() {
               <h3 className="text-3xl font-black uppercase tracking-tight">Professional Playbooks</h3>
               <p className="text-slate-500 max-w-xl mx-auto">Master the real estate process with our end-to-end procedural guides.</p>
            </div>
-
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {GUIDES.map(guide => (
                 <Card key={guide.id} className="group border-none shadow-sm hover:shadow-xl transition-all duration-300 rounded-[2.5rem] bg-white ring-1 ring-slate-100 p-8 flex flex-col text-center items-center space-y-6">
@@ -517,7 +528,6 @@ export default function InsightsPage() {
               </h3>
               <Badge className="bg-emerald-50 text-emerald-700 border-none px-4 py-1.5 font-black uppercase text-[10px]">Real-time Updates</Badge>
            </div>
-
            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {GOV_SCHEMES.map(scheme => (
                 <Card key={scheme.id} className="border-none shadow-xl rounded-[2.5rem] bg-slate-900 text-white p-8 relative overflow-hidden group">
@@ -548,7 +558,7 @@ export default function InsightsPage() {
            </div>
         </section>
 
-        {/* 6. COMPANY MILESTONES */}
+        {/* 6. PLATFORM INTEGRITY INDEX */}
         <section className="py-24 bg-white rounded-[4rem] shadow-sm border ring-1 ring-slate-100 overflow-hidden relative">
            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent pointer-events-none" />
            <div className="container px-12 relative z-10">
@@ -567,20 +577,6 @@ export default function InsightsPage() {
                          <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] mt-2">{m.label}</p>
                       </div>
                    </div>
-                 ))}
-              </div>
-           </div>
-        </section>
-
-        {/* 7. TRENDING TOPICS */}
-        <section className="space-y-8 pb-20">
-           <div className="text-center">
-              <h4 className="text-xl font-black text-slate-400 uppercase tracking-[0.3em] mb-6">Trending Corridors</h4>
-              <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-                 {["High Growth Corridors", "Best Investment Areas", "Ready to Move Hubs", "Metro Connectivity Yields", "Ultra Luxury Segment", "RERA Compliant Projects", "YEIDA Plots Impact"].map(topic => (
-                   <button key={topic} className="px-6 py-3 rounded-2xl bg-white border-2 border-slate-50 font-black text-[10px] uppercase tracking-widest text-slate-500 hover:border-primary hover:text-primary transition-all hover:shadow-xl hover:-translate-y-1">
-                      {topic}
-                   </button>
                  ))}
               </div>
            </div>
@@ -639,3 +635,4 @@ export default function InsightsPage() {
     </div>
   );
 }
+
