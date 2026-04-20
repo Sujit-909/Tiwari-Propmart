@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -58,7 +58,8 @@ import {
   MessageCircle,
   Phone,
   Calendar,
-  Navigation
+  Navigation,
+  Mail
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -109,7 +110,7 @@ export default function LandingPage() {
           </div>
 
           {/* SEARCH CONSOLE */}
-          <div className="container relative z-40 mt-12 px-4 pb-12">
+          <div className="container relative z-40 mt-12 px-4 pb-12 mx-auto">
             <div className="max-w-[1150px] mx-auto">
               <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-100 overflow-hidden p-4 md:p-6">
                 
@@ -594,7 +595,7 @@ export default function LandingPage() {
                      <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest bg-accent hover:bg-accent/90 text-white gap-2 shadow-lg shadow-accent/20 transition-transform hover:scale-[1.02]">
                        <Navigation className="w-4 h-4" /> Get Directions
                      </Button>
-                     <Button variant="outline" className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest border-2 hover:bg-slate-50 transition-all">
+                     <Button variant="outline" className="h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest border-2 hover:bg-slate-50 transition-all">
                        Contact Office
                      </Button>
                   </div>
@@ -621,13 +622,17 @@ export default function LandingPage() {
                       <p className="text-lg text-slate-400 leading-relaxed font-light">
                         "Always available for your property needs. Our expert team is ready to assist you any time of the day."
                       </p>
-                      <div className="grid grid-cols-1 gap-3 pt-4">
-                         <div className="flex items-center gap-4 text-xs font-bold text-slate-300">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Instant Technical Support
-                         </div>
-                         <div className="flex items-center gap-4 text-xs font-bold text-slate-300">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Legal Documentation Help
-                         </div>
+                      
+                      {/* Contact Details */}
+                      <div className="space-y-3 pt-4 border-t border-white/10">
+                        <div className="flex items-center gap-4 text-sm font-bold text-slate-300 hover:text-primary transition-colors">
+                           <Phone className="w-4 h-4 text-primary" />
+                           <a href="tel:01204456969">0120 4456 969</a>
+                        </div>
+                        <div className="flex items-center gap-4 text-sm font-bold text-slate-300 hover:text-primary transition-colors">
+                           <Mail className="w-4 h-4 text-primary" />
+                           <a href="mailto:tiwaripropmart@gmail.com">tiwaripropmart@gmail.com</a>
+                        </div>
                       </div>
                     </div>
                   </div>
