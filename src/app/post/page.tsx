@@ -23,7 +23,6 @@ import {
   Info, 
   ArrowLeft, 
   ArrowRight, 
-  TrendingUp, 
   Map as MapIcon, 
   Train, 
   Plane, 
@@ -101,6 +100,30 @@ export default function PostPropertyPage() {
     email: '',
     aadhar: ''
   });
+
+  // Validation Logic
+  const isStepComplete = (step: number) => {
+    switch (step) {
+      case 1:
+        return !!(formData.purpose && formData.category && formData.type);
+      case 2:
+        return !!(formData.city && formData.locality && formData.pincode && formData.address);
+      case 3:
+        return !!(formData.area && formData.floor);
+      case 4:
+        return true; // Amenities optional
+      case 5:
+        return true; // Connectivity optional
+      case 6:
+        return !!(formData.price);
+      case 7:
+        return true; // Media optional for draft
+      case 8:
+        return !!(formData.fullName && formData.mobile && formData.email && formData.aadhar);
+      default:
+        return false;
+    }
+  };
 
   // Calculate Completeness Score
   useEffect(() => {
