@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -76,6 +75,7 @@ import Image from 'next/image';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
+import ServicePlansDialog from '@/components/services/ServicePlansDialog';
 import { toast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -105,6 +105,7 @@ export default function LandingPage() {
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isPlansOpen, setIsPlansOpen] = useState(false);
 
   // Office Action States
   const [isContactOptionsOpen, setIsContactOptionsOpen] = useState(false);
@@ -182,9 +183,12 @@ export default function LandingPage() {
                     <Link href="/post" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors border-r pr-4 border-slate-100">
                       <Plus className="w-3.5 h-3.5" /> Free Property Post
                     </Link>
-                    <Link href="/services" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors">
+                    <button 
+                      onClick={() => setIsPlansOpen(true)}
+                      className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors"
+                    >
                       <Sparkles className="w-3.5 h-3.5 text-accent" /> Service Plan
-                    </Link>
+                    </button>
                   </div>
                 </div>
 
@@ -543,7 +547,7 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* Support Compact (Synchronized with others) */}
+              {/* Support Compact */}
               <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500 relative overflow-hidden">
                 <div className="flex justify-between items-start">
                    <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg">
@@ -705,6 +709,9 @@ export default function LandingPage() {
           </DialogContent>
         </Dialog>
 
+        {/* 3. Service Plans Dialog */}
+        <ServicePlansDialog isOpen={isPlansOpen} onOpenChange={setIsPlansOpen} />
+
         {/* FOOTER */}
         <footer className="bg-[#020817] text-white py-32 border-t border-white/5">
           <div className="container px-4 max-w-7xl mx-auto">
@@ -716,7 +723,7 @@ export default function LandingPage() {
                   </div>
                   <span className="text-3xl font-black tracking-tighter text-white">PropNavX</span>
                 </div>
-                <p className="text-slate-500 text-lg leading-relaxed font-light">
+                <p className="text-slate-500 text-lg font-light leading-relaxed">
                   India's most advanced real estate intelligence ecosystem, delivering transparency and smart property solutions to millions.
                 </p>
                 <div className="flex gap-3 pt-4">
