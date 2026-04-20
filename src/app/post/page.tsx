@@ -91,6 +91,7 @@ export default function PostPropertyPage() {
     furnishing: 'Semi-Furnished',
     furnishingDetails: [] as string[],
     facing: 'East',
+    description: '',
     amenities: [] as string[],
     connectivity: { metro: '', highway: '', airport: '', school: '', hospital: '', mall: '' },
     price: '',
@@ -113,7 +114,7 @@ export default function PostPropertyPage() {
       case 5: return true;
       case 6: return !!(formData.price);
       case 7: return true;
-      case 8: return !!(formData.fullName && formData.mobile && formData.email && formData.aadhar);
+      case 8: return !!(formData.fullName && formData.mobile && formData.email && formData.aadhar && formData.userRole);
       default: return false;
     }
   };
@@ -121,7 +122,7 @@ export default function PostPropertyPage() {
   useEffect(() => {
     const fields = Object.values(formData).flat();
     const filledFields = fields.filter(f => f !== '' && (Array.isArray(f) ? f.length > 0 : true)).length;
-    setCompleteness(Math.min(Math.round((filledFields / 22) * 100), 100));
+    setCompleteness(Math.min(Math.round((filledFields / 24) * 100), 100));
   }, [formData]);
 
   const handleNext = () => setCurrentStep(prev => Math.min(prev + 1, STEPS.length));
@@ -221,6 +222,8 @@ export default function PostPropertyPage() {
                           <SelectContent>
                             <SelectItem value="residential">Residential</SelectItem>
                             <SelectItem value="commercial">Commercial</SelectItem>
+                            <SelectItem value="industrial">Industrial</SelectItem>
+                            <SelectItem value="agricultural">Agricultural</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -231,6 +234,8 @@ export default function PostPropertyPage() {
                           <SelectContent>
                             <SelectItem value="apartment">Apartment / Flat</SelectItem>
                             <SelectItem value="villa">Independent Villa</SelectItem>
+                            <SelectItem value="plot">Plot / Land</SelectItem>
+                            <SelectItem value="office">Commercial Office</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -288,7 +293,7 @@ export default function PostPropertyPage() {
                         <Select defaultValue={formData.bhk} onValueChange={(v) => setFormData({...formData, bhk: v})}>
                           <SelectTrigger className="h-10 rounded-lg"><SelectValue /></SelectTrigger>
                           <SelectContent>
-                            {['1','2','3','4'].map(v => <SelectItem key={v} value={v}>{v} BHK</SelectItem>)}
+                            {['1','2','3','4','5'].map(v => <SelectItem key={v} value={v}>{v} BHK</SelectItem>)}
                           </SelectContent>
                         </Select>
                       </div>
@@ -305,7 +310,7 @@ export default function PostPropertyPage() {
                         <Select defaultValue={formData.facing} onValueChange={(v) => setFormData({...formData, facing: v})}>
                           <SelectTrigger className="h-10 rounded-lg"><SelectValue /></SelectTrigger>
                           <SelectContent>
-                            {['East','West','North','South'].map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}
+                            {['East','West','North','South','North-East','North-West','South-East','South-West'].map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}
                           </SelectContent>
                         </Select>
                       </div>
@@ -326,6 +331,15 @@ export default function PostPropertyPage() {
                            </button>
                          ))}
                        </div>
+                    </div>
+                    <div className="space-y-2 pt-4 border-t">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Detailed Property Description</Label>
+                      <Textarea 
+                        placeholder="Describe unique features, views, society perks, recent renovations, etc..." 
+                        className="min-h-[120px] rounded-xl text-xs font-medium border-slate-200" 
+                        value={formData.description}
+                        onChange={(e) => setFormData({...formData, description: e.target.value})}
+                      />
                     </div>
                   </div>
                 )}
@@ -417,8 +431,26 @@ export default function PostPropertyPage() {
                 )}
 
                 {currentStep === 8 && (
-                  <div className="space-y-6 animate-in fade-in zoom-in-95 duration-300">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-8 animate-in fade-in zoom-in-95 duration-300">
+                    <div className="space-y-3">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">You are posting as</Label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {['owner', 'agent', 'builder'].map(role => (
+                          <button
+                            key={role}
+                            onClick={() => setFormData({...formData, userRole: role})}
+                            className={cn(
+                              "h-10 rounded-lg border text-[10px] font-black uppercase tracking-widest transition-all",
+                              formData.userRole === role ? "bg-primary text-white border-primary shadow-sm" : "bg-white hover:bg-slate-50 border-slate-200 text-slate-500"
+                            )}
+                          >
+                            {role}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                       <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Legal Name</Label>
                         <Input placeholder="As per PAN" className="h-10" value={formData.fullName} onChange={(e) => setFormData({...formData, fullName: e.target.value})} />
@@ -431,9 +463,19 @@ export default function PostPropertyPage() {
                         </div>
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Government ID (Aadhaar)</Label>
-                      <Input placeholder="XXXX-XXXX-XXXX" className="h-10" value={formData.aadhar} onChange={(e) => setFormData({...formData, aadhar: e.target.value})} />
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email Address</Label>
+                        <div className="relative">
+                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                          <Input placeholder="name@example.com" className="h-10 rounded-xl pl-12" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Government ID (Aadhaar)</Label>
+                        <Input placeholder="XXXX-XXXX-XXXX" className="h-10 font-mono" value={formData.aadhar} onChange={(e) => setFormData({...formData, aadhar: e.target.value})} />
+                      </div>
                     </div>
                   </div>
                 )}
