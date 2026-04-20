@@ -2,6 +2,7 @@
 "use client";
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { User, Menu, PlusCircle, Sparkles, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -31,10 +33,15 @@ export default function Navbar() {
 
   if (!mounted) return null;
 
+  // Logic to determine if navbar should be transparent or solid
+  // Only the home page ("/") supports transparency at the top
+  const isHome = pathname === '/';
+  const showSolid = isScrolled || !isHome;
+
   return (
     <nav className={cn(
       "fixed top-0 w-full z-50 transition-all duration-300",
-      isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-5"
+      showSolid ? "bg-white/95 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-5"
     )}>
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
@@ -43,16 +50,16 @@ export default function Navbar() {
           </div>
           <span className={cn(
             "text-2xl font-black font-headline tracking-tighter transition-colors duration-300",
-            isScrolled ? "text-slate-900" : "text-white"
+            showSolid ? "text-slate-900" : "text-white"
           )}>
             PropNavX
           </span>
         </Link>
 
-        {/* Updated Navigation Menu - 11px font and Scroll-based color logic */}
+        {/* Navigation Menu */}
         <div className={cn(
           "hidden lg:flex items-center gap-7 text-[11px] font-bold tracking-tight transition-colors duration-300",
-          isScrolled ? "text-slate-900" : "text-white"
+          showSolid ? "text-slate-900" : "text-white"
         )}>
           <Link href="/search?type=buy" className="hover:opacity-70 transition-opacity">For Buyers</Link>
           <Link href="/search?type=rent" className="hover:opacity-70 transition-opacity">For Tenants</Link>
@@ -92,7 +99,7 @@ export default function Navbar() {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" className={cn(
                 "rounded-full w-11 h-11 border-2 transition-all",
-                isScrolled ? "border-slate-200 text-slate-900" : "border-white/20 text-white hover:bg-white/10"
+                showSolid ? "border-slate-200 text-slate-900" : "border-white/20 text-white hover:bg-white/10"
               )}>
                 <User className="w-5 h-5" />
               </Button>
@@ -115,7 +122,7 @@ export default function Navbar() {
           </DropdownMenu>
           <Button variant="ghost" size="icon" className={cn(
             "lg:hidden",
-            isScrolled ? "text-slate-900" : "text-white"
+            showSolid ? "text-slate-900" : "text-white"
           )}>
             <Menu className="w-6 h-6" />
           </Button>
