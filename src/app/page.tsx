@@ -403,7 +403,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* THE PROPNAVX ADVANTAGE - MODERN REDESIGN */}
+        {/* THE PROPNAVX ADVANTAGE */}
         <section className="py-32 bg-slate-50/30 border-y border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="text-center max-w-4xl mx-auto mb-24 space-y-6">
@@ -505,32 +505,30 @@ export default function LandingPage() {
           <div className="container px-4 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-20">
               <div className="space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-6 justify-between border-b border-white/5 pb-8">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-2xl">
-                      <Sparkles className="text-white w-7 h-7" />
-                    </div>
-                    <span className="text-3xl font-black tracking-tighter text-white">PropNavX</span>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-2xl">
+                    <Sparkles className="text-white w-7 h-7" />
                   </div>
-                  <div className="flex gap-3">
-                    {[
-                      { Icon: Facebook, color: "hover:bg-[#1877F2]" },
-                      { Icon: MessageCircle, color: "hover:bg-[#1DA1F2]" },
-                      { Icon: Instagram, color: "hover:bg-[#E4405F]" },
-                      { Icon: Youtube, color: "hover:bg-[#FF0000]" }
-                    ].map((item, i) => (
-                      <div key={i} className={cn(
-                        "w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center cursor-pointer transition-all duration-500 border border-white/10 hover:border-transparent hover:-translate-y-2 group shadow-lg shadow-black/20",
-                        item.color
-                      )}>
-                        <item.Icon className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
-                      </div>
-                    ))}
-                  </div>
+                  <span className="text-3xl font-black tracking-tighter text-white">PropNavX</span>
                 </div>
                 <p className="text-slate-500 text-lg leading-relaxed font-light">
                   India's most advanced real estate intelligence ecosystem, delivering transparency and smart property solutions to millions.
                 </p>
+                <div className="flex gap-3 pt-4">
+                  {[
+                    { Icon: Facebook, color: "hover:bg-[#1877F2]" },
+                    { Icon: MessageCircle, color: "hover:bg-[#1DA1F2]" },
+                    { Icon: Instagram, color: "hover:bg-[#E4405F]" },
+                    { Icon: Youtube, color: "hover:bg-[#FF0000]" }
+                  ].map((item, i) => (
+                    <div key={i} className={cn(
+                      "w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center cursor-pointer transition-all duration-500 border border-white/10 hover:border-transparent hover:-translate-y-2 group shadow-lg shadow-black/20",
+                      item.color
+                    )}>
+                      <item.Icon className="w-5 h-5 text-slate-400 group-hover:text-white transition-colors" />
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="space-y-8">
