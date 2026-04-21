@@ -589,10 +589,15 @@ export default function LandingPage() {
                        </div>
                     </div>
 
-                    <div className="flex gap-3">
-                       <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/20">
+                    <div className="flex flex-col gap-6">
+                       <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/30 w-fit">
                           <MessageCircle className="w-4 h-4" /> WhatsApp Chat
                        </Button>
+
+                       <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md w-fit">
+                          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                          <span className="text-[10px] font-black uppercase tracking-[0.2em]">24×7 Support Active</span>
+                       </div>
                     </div>
                  </div>
 
@@ -637,14 +642,6 @@ export default function LandingPage() {
                           </Button>
                        </div>
                     </Card>
-                 </div>
-              </div>
-
-              {/* Status Badge */}
-              <div className="absolute bottom-10 right-10 hidden md:block">
-                 <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">24×7 Support Active</span>
                  </div>
               </div>
            </div>
