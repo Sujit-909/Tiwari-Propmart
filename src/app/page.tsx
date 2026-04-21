@@ -321,7 +321,7 @@ export default function LandingPage() {
                     <ShieldCheck className="w-8 h-8" />
                  </div>
                  <h3 className="text-xl font-black uppercase tracking-tight">Verified by PropNavX</h3>
-                 <p className="text-slate-500 text-sm font-medium leading-relaxed">Every property undergoes a 21-point physical and legal audit before it reaches your screen.</p>
+                 <p className="text-slate-500 text-sm font-medium leading-relaxed">Every property is thoroughly verified by experts and undergoes a comprehensive legal audit before being presented to you.</p>
               </div>
               <div className="space-y-4">
                  <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto text-accent shadow-xl">
@@ -481,3 +481,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
