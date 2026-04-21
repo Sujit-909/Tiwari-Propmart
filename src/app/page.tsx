@@ -555,75 +555,98 @@ export default function LandingPage() {
            </div>
         </section>
 
-        {/* CONTACT & OFFICE INFORMATION ENHANCEMENT */}
+        {/* CONTACT & OFFICE INFORMATION - REDESIGNED */}
         <section className="container py-24 px-4 mx-auto max-w-7xl">
-           <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-xl ring-1 ring-slate-100 space-y-10 border-t-4 border-primary">
-              <div className="flex flex-col md:flex-row justify-between items-center gap-6 border-b pb-8">
-                 <div className="text-center md:text-left">
-                    <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Contact & Office Information</h3>
-                    <p className="text-slate-500 text-sm font-medium mt-1">Serving clients 24×7 with verified property assistance</p>
+           <div className="bg-slate-900 rounded-[4rem] p-10 md:p-16 shadow-3xl relative overflow-hidden border border-white/5">
+              <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px] pointer-events-none" />
+              
+              <div className="relative z-10 flex flex-col lg:flex-row gap-16">
+                 {/* Left: Branding & Direct Connect */}
+                 <div className="lg:w-1/3 space-y-10">
+                    <div className="space-y-4">
+                       <Badge className="bg-primary/20 text-primary border-none px-4 py-1.5 rounded-lg font-black text-[10px] uppercase tracking-[0.2em]">Direct Connect Hub</Badge>
+                       <h3 className="text-4xl font-black text-white uppercase tracking-tight leading-tight">Get in <span className="text-primary">Touch</span></h3>
+                       <p className="text-slate-400 font-medium">Serving clients 24×7 with verified property assistance.</p>
+                    </div>
+
+                    <div className="space-y-6">
+                       <div className="flex items-center gap-6 group">
+                          <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-all">
+                             <Phone className="w-6 h-6 text-primary" />
+                          </div>
+                          <div className="space-y-0.5">
+                             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Customer Support</p>
+                             <p className="text-2xl font-black text-white">0120 4456 969</p>
+                          </div>
+                       </div>
+
+                       <div className="flex items-center gap-6 group">
+                          <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-all">
+                             <Mail className="w-6 h-6 text-accent" />
+                          </div>
+                          <div className="space-y-0.5">
+                             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Inquiry</p>
+                             <p className="text-lg font-bold text-white lowercase">tiwaripropmart@gmail.com</p>
+                          </div>
+                       </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                       <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/20">
+                          <MessageCircle className="w-4 h-4" /> WhatsApp Chat
+                       </Button>
+                    </div>
                  </div>
-                 <Badge className="bg-emerald-50 text-emerald-700 border-none px-6 py-2.5 rounded-full font-black text-[10px] uppercase tracking-[0.2em] shadow-sm">
-                    <Clock className="w-3.5 h-3.5 mr-2 animate-pulse" /> 24 × 7 Support Active
-                 </Badge>
+
+                 {/* Right: Office Matrix */}
+                 <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <Card className="bg-white/5 border-white/10 rounded-[3rem] p-10 hover:bg-white/10 transition-all group">
+                       <div className="space-y-6">
+                          <div className="flex items-center justify-between">
+                             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                                <MapPin className="w-6 h-6 text-primary" />
+                             </div>
+                             <Badge variant="outline" className="text-primary border-primary/20 text-[9px] font-black uppercase">Head Office</Badge>
+                          </div>
+                          <div className="space-y-3">
+                             <h4 className="text-lg font-black text-white uppercase tracking-tight">Greater Noida Alpha</h4>
+                             <p className="text-slate-400 text-sm font-medium leading-relaxed">
+                                F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
+                             </p>
+                          </div>
+                          <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 text-white hover:bg-white/10 font-black uppercase text-[9px] tracking-widest gap-2">
+                             View on Map <Navigation className="w-3.5 h-3.5" />
+                          </Button>
+                       </div>
+                    </Card>
+
+                    <Card className="bg-white/5 border-white/10 rounded-[3rem] p-10 hover:bg-white/10 transition-all group">
+                       <div className="space-y-6">
+                          <div className="flex items-center justify-between">
+                             <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                                <Building2 className="w-6 h-6 text-accent" />
+                             </div>
+                             <Badge variant="outline" className="text-accent border-accent/20 text-[9px] font-black uppercase">Branch Office</Badge>
+                          </div>
+                          <div className="space-y-3">
+                             <h4 className="text-lg font-black text-white uppercase tracking-tight">Techzone Hub</h4>
+                             <p className="text-slate-400 text-sm font-medium leading-relaxed">
+                                C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
+                             </p>
+                          </div>
+                          <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 text-white hover:bg-white/10 font-black uppercase text-[9px] tracking-widest gap-2">
+                             View on Map <Navigation className="w-3.5 h-3.5" />
+                          </Button>
+                       </div>
+                    </Card>
+                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                 {/* Head Office */}
-                 <div className="space-y-4 group">
-                    <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">Head Office</p>
-                    <div className="flex gap-5">
-                       <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center shrink-0 group-hover:bg-primary/5 transition-colors border border-slate-100">
-                          <MapPin className="w-6 h-6 text-primary/40 group-hover:text-primary transition-colors" />
-                       </div>
-                       <div className="space-y-3">
-                          <p className="text-sm font-bold text-slate-700 leading-relaxed">
-                             F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
-                          </p>
-                          <Button variant="link" className="p-0 h-auto text-primary font-black uppercase text-[9px] tracking-widest gap-2 group-hover:underline">
-                             View on Map <Navigation className="w-3 h-3" />
-                          </Button>
-                       </div>
-                    </div>
-                 </div>
-
-                 {/* Branch Office */}
-                 <div className="space-y-4 group">
-                    <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">Branch Office</p>
-                    <div className="flex gap-5">
-                       <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center shrink-0 group-hover:bg-primary/5 transition-colors border border-slate-100">
-                          <Building2 className="w-6 h-6 text-primary/40 group-hover:text-primary transition-colors" />
-                       </div>
-                       <div className="space-y-3">
-                          <p className="text-sm font-bold text-slate-700 leading-relaxed">
-                             C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
-                          </p>
-                          <Button variant="link" className="p-0 h-auto text-primary font-black uppercase text-[9px] tracking-widest gap-2 group-hover:underline">
-                             View on Map <Navigation className="w-3 h-3" />
-                          </Button>
-                       </div>
-                    </div>
-                 </div>
-
-                 {/* Action Center */}
-                 <div className="bg-slate-900 text-white rounded-[2.5rem] p-8 space-y-6 shadow-2xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-4 opacity-10">
-                       <Sparkles className="w-12 h-12 text-primary" />
-                    </div>
-                    <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] relative z-10">Quick Engagement</p>
-                    <div className="grid grid-cols-1 gap-3 relative z-10">
-                       <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-widest gap-2 shadow-lg">
-                          <Phone className="w-4 h-4" /> Call Now
-                       </Button>
-                       <div className="grid grid-cols-2 gap-3">
-                          <Button variant="outline" className="h-12 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2 border-white/20 text-white hover:bg-white/10">
-                             <MessageCircle className="w-4 h-4 text-emerald-400" /> WhatsApp
-                          </Button>
-                          <Button variant="outline" className="h-12 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2 border-white/20 text-white hover:bg-white/10">
-                             <Mail className="w-4 h-4 text-accent" /> Email
-                          </Button>
-                       </div>
-                    </div>
+              {/* Status Badge */}
+              <div className="absolute bottom-10 right-10 hidden md:block">
+                 <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">24×7 Support Active</span>
                  </div>
               </div>
            </div>
