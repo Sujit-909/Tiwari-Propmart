@@ -38,7 +38,8 @@ import {
   Check,
   X,
   Award,
-  Home
+  Home,
+  Sparkles
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
