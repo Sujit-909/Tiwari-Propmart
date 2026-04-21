@@ -128,8 +128,8 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE */}
-          <div className="container relative z-40 -mt-10 md:-mt-16 px-4 pb-12 mx-auto">
+          {/* SEARCH CONSOLE - Pushed down to remove overlap */}
+          <div className="container relative z-40 mt-10 md:mt-16 px-4 pb-12 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-4">
               
               {/* MAIN SEARCH CARD */}
@@ -301,9 +301,6 @@ export default function LandingPage() {
                 </button>
                 <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Sparkles className="w-4 h-4 text-accent opacity-50 group-hover:opacity-100" /> Service Plan
-                </Link>
-                <Link href="/post" className="lg:hidden flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-white transition-colors">
-                    <Plus className="w-3.5 h-3.5" /> Free Property Post
                 </Link>
               </div>
             </div>
