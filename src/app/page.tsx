@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -205,7 +204,6 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* BHK Rooms / Configuration */}
                   <div className="w-full lg:flex-1 space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Bed className="w-2.5 h-2.5" /> Rooms</Label>
                     <Select defaultValue="any">
@@ -614,7 +612,7 @@ export default function LandingPage() {
                                 F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
                              </p>
                           </div>
-                          <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 text-white hover:bg-white/10 font-black uppercase text-[9px] tracking-widest gap-2">
+                          <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
                              View on Map <Navigation className="w-3.5 h-3.5" />
                           </Button>
                        </div>
@@ -634,7 +632,7 @@ export default function LandingPage() {
                                 C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
                              </p>
                           </div>
-                          <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 text-white hover:bg-white/10 font-black uppercase text-[9px] tracking-widest gap-2">
+                          <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
                              View on Map <Navigation className="w-3.5 h-3.5" />
                           </Button>
                        </div>
