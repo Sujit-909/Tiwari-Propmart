@@ -107,7 +107,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   const [internalOpen, setInternalOpen] = useState(false);
   
   // Filter States
-  const [budget, setBudget] = useState([0, 20]);
+  const [budget, setBudget] = useState([5, 500]); // In Lakhs
   const [selectedBHK, setSelectedBHK] = useState<string[]>([]);
   const [selectedType, setSelectedType] = useState('apt');
   const [furnishing, setFurnishing] = useState<string[]>([]);
@@ -142,7 +142,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   };
 
   const handleReset = () => {
-    setBudget([0, 20]);
+    setBudget([5, 500]);
     setSelectedBHK([]);
     setSelectedType('apt');
     setFurnishing([]);
@@ -210,22 +210,22 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   <div className="space-y-6">
                     <div className="flex justify-between items-center">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Banknote className="w-3.5 h-3.5 text-primary" /> Budget Range (Cr)
+                        <Banknote className="w-3.5 h-3.5 text-primary" /> Budget Range (Lakhs)
                       </Label>
                       <span className="text-[10px] font-black text-primary px-2 py-0.5 bg-primary/5 rounded-lg border border-primary/10">
-                        ₹{budget[0]} – ₹{budget[1] >= 20 ? '20+' : budget[1]} Cr
+                        ₹{budget[0]}L – ₹{budget[1]}L
                       </span>
                     </div>
                     <Slider 
                       value={budget} 
                       onValueChange={setBudget} 
                       min={0} 
-                      max={20} 
-                      step={0.5} 
+                      max={1000} 
+                      step={5} 
                     />
                     <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase">
-                      <span>Lower Limit</span>
-                      <span>Higher Limit</span>
+                      <span>Min Lakhs</span>
+                      <span>Max Lakhs</span>
                     </div>
                   </div>
 
@@ -469,4 +469,3 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     </Dialog>
   );
 }
-

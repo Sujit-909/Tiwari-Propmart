@@ -95,7 +95,7 @@ const NEARBY_OPTIONS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetRange, setBudgetRange] = useState([0, 10]); // In Crores
+  const [budgetRange, setBudgetRange] = useState([5, 500]); // In Lakhs
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
@@ -142,8 +142,7 @@ export default function LandingPage() {
                           className={cn(
                             "flex items-center gap-2 h-9 px-4 rounded-full font-black text-[9px] uppercase tracking-widest transition-all border border-transparent shrink-0",
                             "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-md",
-                            "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50",
-                            tab.special && "ring-1 ring-primary/50"
+                            "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
                           )}
                         >
                           <tab.icon className="w-3 h-3" />
@@ -223,9 +222,10 @@ export default function LandingPage() {
                   <div className="w-full lg:flex-1 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
                       <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range</Label>
+                      <span className="text-[9px] font-black text-primary">₹{budgetRange[0]}L - ₹{budgetRange[1]}L</span>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
-                      <Slider value={budgetRange} min={0} max={10} step={0.5} onValueChange={setBudgetRange} className="cursor-pointer" />
+                      <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
                     </div>
                   </div>
 
