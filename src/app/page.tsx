@@ -65,7 +65,8 @@ import {
   FileText,
   Palette,
   Hammer,
-  Calculator
+  Calculator,
+  Headphones
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -293,10 +294,22 @@ export default function LandingPage() {
                       <Filter className="w-3.5 h-3.5" /> Advanced Filters
                     </Button>
                   </div>
-                  <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
-                    <span className="text-primary font-black uppercase mr-1.5">Tip:</span> 
-                    Try "3BHK near metro in Bandra" in AI Search.
-                  </p>
+
+                  <div className="flex items-center gap-4 shrink-0">
+                    <Link href="/services" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors border-r pr-4 border-slate-100">
+                      <Globe className="w-3.5 h-3.5 text-accent" /> Explore Eco System
+                    </Link>
+                    <button 
+                      onClick={() => handleExpertAction('call')}
+                      className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors border-r pr-4 border-slate-100"
+                    >
+                      <Headphones className="w-3.5 h-3.5 text-primary" /> Talk to Advisor
+                    </button>
+                    <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
+                      <span className="text-primary font-black uppercase mr-1.5">Tip:</span> 
+                      Try "3BHK near metro in Bandra" in AI Search.
+                    </p>
+                  </div>
                 </div>
               </Card>
             </div>
