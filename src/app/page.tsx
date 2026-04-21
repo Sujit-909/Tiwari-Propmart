@@ -301,14 +301,10 @@ export default function LandingPage() {
                     </Link>
                     <button 
                       onClick={() => handleExpertAction('call')}
-                      className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors border-r pr-4 border-slate-100"
+                      className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors"
                     >
                       <Headphones className="w-3.5 h-3.5 text-primary" /> Talk to Advisor
                     </button>
-                    <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
-                      <span className="text-primary font-black uppercase mr-1.5">Tip:</span> 
-                      Try "3BHK near metro in Bandra" in AI Search.
-                    </p>
                   </div>
                 </div>
               </Card>
@@ -349,7 +345,7 @@ export default function LandingPage() {
            <div className="container mx-auto max-w-7xl relative z-10">
               <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
                  <div>
-                    <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-tight">Everything Beyond <span className="text-primary">Listings</span></h2>
+                    <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 tracking-tight leading-tight">Everything Beyond <span className="text-primary">List</span>ings</h2>
                     <p className="text-slate-500 text-xl font-light mt-2">End-to-end procedural support for your real estate journey.</p>
                  </div>
                  <Link href="/services">
