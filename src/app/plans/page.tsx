@@ -59,20 +59,21 @@ import Link from 'next/link';
 const PLANS = [
   {
     id: 'basic',
-    name: "Basic",
+    name: "Free",
     price: 0,
     priceStr: "₹ 0",
-    tagline: "Standard Listing",
+    tagline: "Standard Explorer",
     color: "slate",
     features: [
-      "Post up to 2 properties",
       "Standard Search Visibility",
-      "Basic Lead Alerts",
-      "Email Support",
-      "Standard Dashboard"
+      "Save up to 5 properties",
+      "Email Lead Alerts",
+      "Basic Support",
+      "1 Verified Visit included"
     ],
     cta: "Start Free",
-    popular: false
+    popular: false,
+    validity: "Lifetime"
   },
   {
     id: 'standard',
@@ -82,34 +83,36 @@ const PLANS = [
     tagline: "Higher Visibility",
     color: "primary",
     features: [
-      "Post up to 10 properties",
       "Higher Search Visibility",
-      "Verified Badge",
+      "Verified Buyer Badge",
       "Real-time Lead Alerts",
       "Priority Customer Support",
-      "Basic Analytics"
+      "5 Verified Visits credits",
+      "Legal Vetting Assist"
     ],
-    cta: "Buy Standard",
-    popular: true
+    cta: "Select & Upgrade",
+    popular: true,
+    validity: "1 Year"
   },
   {
     id: 'premium',
     name: "Premium",
     price: 4999,
     priceStr: "₹ 4,999",
-    tagline: "Maximum Leads",
+    tagline: "Maximum Intelligence",
     color: "slate-900",
     features: [
       "Unlimited Property Postings",
       "Top Search Visibility",
-      "Featured Listing Badge",
+      "Featured Badge",
       "Advanced ROI Analytics",
-      "Dedicated Relationship Manager",
-      "Instant WhatsApp Alerts",
-      "Priority Customer Support"
+      "Dedicated RM Access",
+      "Unlimited Visits credits",
+      "Tax & Compliance Hub"
     ],
-    cta: "Go Premium",
-    popular: false
+    cta: "Select & Upgrade",
+    popular: false,
+    validity: "1 Year"
   }
 ];
 
@@ -177,7 +180,7 @@ export default function PlansPage() {
 
   const handleBuyNow = (plan: typeof PLANS[0]) => {
     if (plan.price === 0) {
-      toast({ title: "Plan Activated", description: "You are now on the Basic plan." });
+      toast({ title: "Plan Activated", description: "You are now on the Free plan." });
       return;
     }
     setSelectedPlan(plan);
@@ -251,11 +254,14 @@ export default function PlansPage() {
                   )}
                   
                   <CardHeader className={cn("p-10 pt-14 pb-8 text-center", plan.popular ? "bg-primary/5" : "")}>
-                     <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{plan.tagline}</p>
+                     <div className="flex flex-col items-center gap-1 mb-2">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{plan.tagline}</p>
+                        <Badge variant="outline" className="border-slate-200 text-slate-400 font-black text-[8px] uppercase">{plan.validity}</Badge>
+                     </div>
                      <CardTitle className="text-3xl font-black text-slate-900 mb-4">{plan.name}</CardTitle>
                      <div className="flex items-baseline justify-center gap-2">
                         <span className="text-5xl font-black text-primary tracking-tighter">{plan.priceStr}</span>
-                        <span className="text-xs font-bold text-slate-400">/ one-time</span>
+                        <span className="text-xs font-bold text-slate-400">/ setup</span>
                      </div>
                      <p className="text-[9px] font-black text-slate-400 uppercase mt-4 tracking-widest">Incl. GST • Secure Checkout</p>
                   </CardHeader>
@@ -356,7 +362,7 @@ export default function PlansPage() {
                      <thead>
                         <tr className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] border-b bg-slate-50/50">
                            <th className="py-8 text-left pl-10">Platform Feature</th>
-                           <th className="py-8 text-center">Basic</th>
+                           <th className="py-8 text-center">Free</th>
                            <th className="py-8 text-center">Standard</th>
                            <th className="py-8 text-center">Premium</th>
                         </tr>
@@ -565,7 +571,7 @@ export default function PlansPage() {
                            <span>Regulatory Tax (GST 18%)</span>
                            <span className="uppercase tracking-widest text-emerald-500">Inclusive</span>
                         </div>
-                        <Separator className="bg-white/10" />
+                        <Separator className="bg-white/10 my-8" />
                         <div className="flex justify-between items-center text-5xl font-black">
                            <span className="text-3xl">Total</span>
                            <span className="text-primary tracking-tighter">₹ {finalPrice.toFixed(0)}</span>

@@ -44,16 +44,20 @@ import {
   ChevronRight,
   Headphones,
   UserCheck,
-  Smartphone
+  Smartphone,
+  ChevronLeft,
+  Loader2
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from '@/hooks/use-toast';
 
 type DashboardRole = 'buyer' | 'agent' | 'tenant';
@@ -85,6 +89,19 @@ const MOCK_ACTIVITIES: Record<string, ActivityItem[]> = {
   ]
 };
 
+const MOCK_DEALS = [
+  { id: 'D-882', title: 'Piramal Aranya', value: '₹ 5.8 Cr', stage: 'Negotiation', progress: 40, date: 'Oct 28', agent: 'Siddharth M.' },
+  { id: 'D-915', title: 'Oberoi Sky City', value: '₹ 3.2 Cr', stage: 'Token Paid', progress: 60, date: 'Oct 25', agent: 'Amit Singh' },
+  { id: 'D-771', title: 'Lodha World View', value: '₹ 12.5 Cr', stage: 'Agreement', progress: 85, date: 'Oct 20', agent: 'Siddharth M.' }
+];
+
+const ACTIVITY_LOG = [
+  { date: 'Today', action: 'Contacted Agent', property: 'Lodha Park' },
+  { date: 'Today', action: 'Viewed Property', property: 'Oberoi Sky City' },
+  { date: 'Yesterday', action: 'Scheduled Tour', property: 'Godrej Urban Park' },
+  { date: 'Oct 25', action: 'Shortlisted', property: 'Piramal Aranya' }
+];
+
 export default function DashboardPage() {
   const [role, setRole] = useState<DashboardRole>('buyer');
   const [activeTab, setActiveTab] = useState('overview');
@@ -96,6 +113,14 @@ export default function DashboardPage() {
   // Advisor Connect State
   const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
   const [advisorNeed, setAdvisorType] = useState('Investment Advice');
+
+  // Expert State
+  const [isExpertPhoneVisible, setIsExpertPhoneVisible] = useState(false);
+
+  // Tour Interaction State
+  const [isCommLogOpen, setIsCommLogOpen] = useState(false);
+  const [isRescheduleOpen, setIsRescheduleOpen] = useState(false);
+  const [activeTour, setActiveTour] = useState<any>(null);
 
   const openActivity = (type: any) => {
     setActivityType(type);
@@ -172,12 +197,38 @@ export default function DashboardPage() {
           <p className="text-muted-foreground font-medium text-lg">Manage your property ecosystem journey from a single unified portal.</p>
         </div>
         <div className="flex gap-3 shrink-0">
-           <Button variant="outline" className="rounded-xl h-11 px-6 font-bold border-2 gap-2">
-              <History className="w-4 h-4" /> Activity Log
-           </Button>
-           <Button className="rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20 gap-2">
-              <Plus className="w-4 h-4" /> {role === 'agent' ? 'Post Property' : role === 'tenant' ? 'New Request' : 'Find Property'}
-           </Button>
+           <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" className="rounded-xl h-11 px-6 font-bold border-2 gap-2">
+                  <History className="w-4 h-4" /> Activity Log
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="w-full sm:max-w-md p-0 overflow-hidden border-none shadow-3xl bg-slate-50">
+                 <div className="bg-slate-900 p-8 text-white">
+                    <SheetHeader className="text-left">
+                       <SheetTitle className="text-white text-2xl font-black">Audit History</SheetTitle>
+                       <SheetDescription className="text-slate-400">Chronological ledger of your platform interactions.</SheetDescription>
+                    </SheetHeader>
+                 </div>
+                 <div className="p-8 space-y-6">
+                    {ACTIVITY_LOG.map((log, i) => (
+                      <div key={i} className="flex gap-4 items-start pb-4 border-b last:border-0 border-slate-200">
+                         <div className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" />
+                         <div className="space-y-1">
+                            <p className="text-[9px] font-black uppercase text-slate-400">{log.date}</p>
+                            <p className="text-sm font-black text-slate-900">{log.action}</p>
+                            <p className="text-xs text-primary font-bold">{log.property}</p>
+                         </div>
+                      </div>
+                    ))}
+                 </div>
+              </SheetContent>
+           </Sheet>
+           <Link href="/search">
+              <Button className="rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20 gap-2">
+                <Plus className="w-4 h-4" /> {role === 'agent' ? 'Post Property' : role === 'tenant' ? 'New Request' : 'Find Property'}
+              </Button>
+           </Link>
         </div>
       </div>
 
@@ -199,7 +250,10 @@ export default function DashboardPage() {
                 </div>
                 <div className="space-y-1">
                    <h3 className="text-xl font-black text-slate-900">Rahul Sharma</h3>
-                   <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Verified {role}</p>
+                   <div className="flex flex-col items-center gap-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Verified {role}</p>
+                      <Badge className="bg-primary text-white border-none font-black text-[7px] uppercase px-2 py-0.5">Premium Plan</Badge>
+                   </div>
                 </div>
                 <div className="pt-4 border-t space-y-1">
                    <div className="flex justify-between items-center text-[10px] font-black uppercase text-slate-400 px-1">
@@ -214,22 +268,33 @@ export default function DashboardPage() {
           {/* Role Specific Sidebar Content */}
           {role === 'buyer' && (
             <>
-              {/* Subscription Plan */}
+              {/* Plan Visibility Widget */}
               <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 p-6 space-y-4">
                  <div className="flex justify-between items-center">
                     <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Your Plan</h4>
-                    <Badge className="bg-primary/10 text-primary border-none text-[8px] font-black uppercase">Active</Badge>
+                    <Badge className="bg-emerald-50 text-emerald-700 border-none text-[8px] font-black uppercase">Active</Badge>
                  </div>
-                 <div className="space-y-1">
-                    <p className="text-lg font-black text-slate-900">Standard Plan</p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase">Valid till Oct 2025</p>
+                 <div className="space-y-2">
+                    <p className="text-lg font-black text-slate-900 leading-none">Premium Ecosystem Access</p>
+                    <div className="flex justify-between items-center pt-2">
+                       <div className="space-y-0.5">
+                          <p className="text-[8px] font-black text-slate-400 uppercase">Valid Till</p>
+                          <p className="text-[10px] font-bold text-slate-700 uppercase">30 June 2026</p>
+                       </div>
+                       <div className="space-y-0.5 text-right">
+                          <p className="text-[8px] font-black text-slate-400 uppercase">Visits Left</p>
+                          <Badge variant="outline" className="text-primary font-black text-[9px] border-primary/20">05 Credits</Badge>
+                       </div>
+                    </div>
                  </div>
-                 <Button variant="outline" className="w-full h-10 rounded-xl border-2 font-black uppercase text-[9px] tracking-widest text-primary border-primary/20 hover:bg-primary/5">
-                    Upgrade Access
-                 </Button>
+                 <Link href="/plans">
+                   <Button variant="outline" className="w-full h-10 rounded-xl border-2 font-black uppercase text-[9px] tracking-widest text-primary border-primary/20 hover:bg-primary/5">
+                      Upgrade Plan
+                   </Button>
+                 </Link>
               </Card>
 
-              {/* Relationship Manager */}
+              {/* Relationship Manager Widget */}
               <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 overflow-hidden">
                  <CardHeader className="bg-slate-50 p-6 border-b">
                     <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
@@ -237,21 +302,27 @@ export default function DashboardPage() {
                     </h4>
                  </CardHeader>
                  <CardContent className="p-6 space-y-4">
-                    <div className="flex items-center gap-4">
+                    <Link href="/agents/E-4421" className="flex items-center gap-4 group">
                        <div className="w-12 h-12 rounded-2xl overflow-hidden relative border shadow-sm shrink-0">
-                          <Image src="https://picsum.photos/seed/expert/100/100" fill alt="RM" className="object-cover" />
+                          <Image src="https://picsum.photos/seed/expert/100/100" fill alt="RM" className="object-cover group-hover:scale-110 transition-transform" />
                        </div>
                        <div className="min-w-0">
-                          <p className="font-black text-sm text-slate-900 truncate">Amit Singh</p>
+                          <p className="font-black text-sm text-slate-900 truncate group-hover:text-primary transition-colors">Amit Singh</p>
                           <p className="text-[9px] font-bold text-slate-400 uppercase">Senior RM • 5y Exp.</p>
                        </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                       <Button variant="outline" size="sm" className="h-9 rounded-lg border-2 gap-2 text-[9px] font-black uppercase">
-                          <Phone className="w-3 h-3" /> Call
-                       </Button>
-                       <Button variant="outline" size="sm" className="h-9 rounded-lg border-2 gap-2 text-[9px] font-black uppercase text-emerald-600 border-emerald-100 hover:bg-emerald-50">
-                          <MessageCircle className="w-3 h-3" /> Chat
+                    </Link>
+                    <div className="grid grid-cols-1 gap-2">
+                       {!isExpertPhoneVisible ? (
+                         <Button onClick={() => setIsExpertPhoneVisible(true)} variant="outline" size="sm" className="h-10 rounded-lg border-2 gap-2 text-[9px] font-black uppercase">
+                            <Phone className="w-3 h-3" /> Reveal Contact
+                         </Button>
+                       ) : (
+                         <Button variant="outline" size="sm" className="h-10 rounded-lg border-2 gap-2 text-[10px] font-black text-primary border-primary/20 bg-primary/5">
+                            +91 98214 7721
+                         </Button>
+                       )}
+                       <Button variant="outline" size="sm" className="h-10 rounded-lg border-2 gap-2 text-[9px] font-black uppercase text-emerald-600 border-emerald-100 hover:bg-emerald-50">
+                          <MessageCircle className="w-3 h-3" /> Connect on WhatsApp
                        </Button>
                     </div>
                  </CardContent>
@@ -265,7 +336,7 @@ export default function DashboardPage() {
                    onClick={() => setIsAdvisorOpen(true)}
                    className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-widest shadow-xl"
                  >
-                    Request Advisor <ArrowRight className="w-3.5 h-3.5 ml-2" />
+                    Request Callback <ArrowRight className="w-3.5 h-3.5 ml-2" />
                  </Button>
               </Card>
             </>
@@ -380,7 +451,7 @@ export default function DashboardPage() {
                            <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-6">Recently Viewed</h4>
                            <div className="space-y-4">
                               {MOCK_ACTIVITIES.viewed.slice(0, 2).map((p, i) => (
-                                <div key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border group cursor-pointer hover:border-primary/20 transition-all">
+                                <Link href={`/property/${p.id}`} key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border group cursor-pointer hover:border-primary/20 transition-all">
                                    <div className="w-14 h-14 bg-slate-200 rounded-xl relative overflow-hidden shrink-0">
                                       <Image src={p.image} fill alt="P" className="object-cover" />
                                    </div>
@@ -389,7 +460,7 @@ export default function DashboardPage() {
                                       <p className="text-[10px] text-muted-foreground uppercase font-bold">{p.location} • {p.price}</p>
                                    </div>
                                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-all" />
-                                </div>
+                                </Link>
                               ))}
                            </div>
                            <Button 
@@ -410,9 +481,11 @@ export default function DashboardPage() {
                                     <p className="text-xs text-emerald-600 font-medium">+12.4% appreciation in your saved localities.</p>
                                  </div>
                               </div>
-                              <Button variant="outline" className="w-full h-12 rounded-xl border-2 font-bold gap-2">
-                                 Explore Data Hub <TrendingUp className="w-4 h-4" />
-                              </Button>
+                              <Link href="/insights" className="w-full">
+                                <Button variant="outline" className="w-full h-12 rounded-xl border-2 font-bold gap-2">
+                                   Explore Data Hub <TrendingUp className="w-4 h-4" />
+                                </Button>
+                              </Link>
                            </div>
                         </Card>
                      </div>
@@ -438,11 +511,69 @@ export default function DashboardPage() {
                              <p className="text-xs font-bold text-slate-500 uppercase tracking-tighter">{tour.date} • {tour.time}</p>
                           </div>
                           <div className="flex gap-2 w-full md:w-auto">
-                             <Button variant="outline" size="sm" className="flex-1 md:flex-none rounded-xl h-10 border-2 font-bold">Reschedule</Button>
-                             <Button size="sm" className="flex-1 md:flex-none rounded-xl h-10 font-bold px-6 shadow-lg">Start Interaction</Button>
+                             <Button 
+                                variant="outline" 
+                                size="sm" 
+                                className="flex-1 md:flex-none rounded-xl h-10 border-2 font-bold"
+                                onClick={() => { setActiveTour(tour); setIsRescheduleOpen(true); }}
+                             >
+                                Reschedule
+                             </Button>
+                             <Button 
+                                size="sm" 
+                                className="flex-1 md:flex-none rounded-xl h-10 font-bold px-6 shadow-lg"
+                                onClick={() => setIsCommLogOpen(true)}
+                             >
+                                Start Interaction
+                             </Button>
                           </div>
                        </Card>
                      ))}
+                  </TabsContent>
+                  <TabsContent value="deals" className="space-y-6">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {MOCK_DEALS.map((deal) => (
+                          <Card key={deal.id} className="border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden group hover:-translate-y-1 transition-all duration-300">
+                             <div className="p-8 space-y-6">
+                                <div className="flex justify-between items-start">
+                                   <div className="space-y-1">
+                                      <h4 className="text-2xl font-black text-slate-900">{deal.title}</h4>
+                                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Deal ID: {deal.id}</p>
+                                   </div>
+                                   <Badge className="bg-primary/10 text-primary border-none font-black text-[10px] uppercase px-3 py-1">
+                                      {deal.stage}
+                                   </Badge>
+                                </div>
+                                
+                                <div className="space-y-2">
+                                   <div className="flex justify-between text-[10px] font-black uppercase text-slate-400">
+                                      <span>Closure Progress</span>
+                                      <span>{deal.progress}%</span>
+                                   </div>
+                                   <Progress value={deal.progress} className="h-1.5" />
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-6 py-6 border-y border-slate-50">
+                                   <div>
+                                      <p className="text-[9px] font-black uppercase text-slate-400 mb-1">Deal Value</p>
+                                      <p className="text-xl font-black text-slate-900">{deal.value}</p>
+                                   </div>
+                                   <div className="text-right">
+                                      <p className="text-[9px] font-black uppercase text-slate-400 mb-1">Assigned Agent</p>
+                                      <p className="text-sm font-bold text-slate-700">{deal.agent}</p>
+                                   </div>
+                                </div>
+
+                                <div className="flex gap-3">
+                                   <Button variant="outline" className="flex-1 rounded-xl h-12 font-bold border-2">View History</Button>
+                                   <Button className="flex-1 rounded-xl h-12 font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">
+                                      Continue Process <ArrowRight className="w-4 h-4 ml-2" />
+                                   </Button>
+                                </div>
+                             </div>
+                          </Card>
+                        ))}
+                     </div>
                   </TabsContent>
                 </div>
               )}
@@ -638,9 +769,11 @@ export default function DashboardPage() {
 
       {/* MOBILE STICKY ACTION BAR */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t p-4 flex gap-3 shadow-2xl">
-         <Button className="flex-1 h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl">
-            {role === 'agent' ? 'Manage Leads' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
-         </Button>
+         <Link href="/search" className="flex-1">
+            <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl">
+               {role === 'agent' ? 'Manage Leads' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
+            </Button>
+         </Link>
          <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl border-2">
             <Plus className="w-6 h-6" />
          </Button>
@@ -675,7 +808,7 @@ export default function DashboardPage() {
                           <div className="grid grid-cols-1 gap-4">
                              {items.map(item => (
                                <Card key={item.id} className="p-4 border-none shadow-sm hover:shadow-md transition-all group cursor-pointer bg-white">
-                                  <div className="flex gap-4">
+                                  <Link href={`/property/${item.id}`} onClick={() => setIsActivityOpen(false)} className="flex gap-4">
                                      <div className="w-16 h-16 rounded-2xl bg-slate-100 relative overflow-hidden shrink-0 border">
                                         <Image src={item.image} fill alt="P" className="object-cover group-hover:scale-110 transition-transform" />
                                      </div>
@@ -689,14 +822,12 @@ export default function DashboardPage() {
                                         </p>
                                         <div className="flex items-center justify-between mt-2">
                                            <span className="text-xs font-black text-primary">₹ {item.price}</span>
-                                           <Link href={`/property/${item.id}`} onClick={() => setIsActivityOpen(false)}>
-                                              <Button variant="ghost" size="sm" className="h-7 px-3 rounded-lg text-[9px] font-black uppercase tracking-widest text-primary hover:bg-primary/5">
-                                                 Revisit <ArrowRight className="w-3 h-3 ml-1" />
-                                              </Button>
-                                           </Link>
+                                           <div className="flex items-center text-[9px] font-black uppercase tracking-widest text-primary hover:bg-primary/5">
+                                               Revisit <ArrowRight className="w-3 h-3 ml-1" />
+                                           </div>
                                         </div>
                                      </div>
-                                  </div>
+                                  </Link>
                                </Card>
                              ))}
                           </div>
@@ -728,6 +859,20 @@ export default function DashboardPage() {
               </DialogHeader>
            </div>
            <div className="p-8 space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                 <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Name</Label>
+                    <Input placeholder="Enter Name" defaultValue="Rahul Sharma" className="h-11 rounded-xl" />
+                 </div>
+                 <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mobile Number</Label>
+                    <Input placeholder="XXXXX XXXXX" defaultValue="+91 98214 7721" className="h-11 rounded-xl" />
+                 </div>
+              </div>
+              <div className="space-y-2">
+                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email ID</Label>
+                 <Input type="email" placeholder="rahul@example.com" className="h-11 rounded-xl" />
+              </div>
               <div className="space-y-4">
                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Service Category</Label>
                  <div className="grid grid-cols-1 gap-2">
@@ -752,6 +897,10 @@ export default function DashboardPage() {
                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Brief Requirement</Label>
                  <Textarea placeholder="Tell us more to match you with the right expert..." className="rounded-xl min-h-[100px] border-slate-200" />
               </div>
+              <div className="flex items-center space-x-2 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                 <Checkbox id="adv-consent" />
+                 <Label htmlFor="adv-consent" className="text-[10px] font-medium leading-tight text-slate-500 cursor-pointer">I agree to be contacted by an advisor regarding my request.</Label>
+              </div>
               <Button 
                 onClick={() => {
                   setIsAdvisorOpen(false);
@@ -763,6 +912,88 @@ export default function DashboardPage() {
               </Button>
            </div>
         </DialogContent>
+      </Dialog>
+
+      {/* RESCHEDULE TOUR DIALOG */}
+      <Dialog open={isRescheduleOpen} onOpenChange={setIsRescheduleOpen}>
+         <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl">
+            <div className="bg-primary p-8 text-white text-center">
+               <DialogHeader>
+                  <DialogTitle className="text-2xl font-black">Reschedule Visit</DialogTitle>
+                  <DialogDescription className="text-white/70">Proposed new timing for {activeTour?.property}</DialogDescription>
+               </DialogHeader>
+            </div>
+            <div className="p-8 space-y-6">
+               <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                     <Label className="text-[10px] font-black uppercase text-slate-400">New Date</Label>
+                     <Input type="date" className="rounded-xl h-12" />
+                  </div>
+                  <div className="space-y-2">
+                     <Label className="text-[10px] font-black uppercase text-slate-400">New Slot</Label>
+                     <Select defaultValue="morning">
+                        <SelectTrigger className="h-12 rounded-xl">
+                           <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                           <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
+                           <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
+                           <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
+                        </SelectContent>
+                     </Select>
+                  </div>
+               </div>
+               <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase text-slate-400">Reason for Rescheduling</Label>
+                  <Textarea placeholder="Add remarks..." className="rounded-xl min-h-[80px]" />
+               </div>
+               <Button className="w-full h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl" onClick={() => {
+                 setIsRescheduleOpen(false);
+                 toast({ title: "Tour Rescheduled", description: "The agent will confirm the new slot shortly." });
+               }}>
+                  Propose New Timing
+               </Button>
+            </div>
+         </DialogContent>
+      </Dialog>
+
+      {/* COMMUNICATION LOG DIALOG */}
+      <Dialog open={isCommLogOpen} onOpenChange={setIsCommLogOpen}>
+         <DialogContent className="max-w-xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl h-[600px] flex flex-col">
+            <div className="bg-slate-900 p-8 text-white shrink-0">
+               <DialogHeader>
+                  <div className="flex items-center gap-3 mb-2">
+                     <MessageCircle className="w-6 h-6 text-primary" />
+                     <DialogTitle className="text-2xl font-black uppercase tracking-tight">Communication Log</DialogTitle>
+                  </div>
+                  <DialogDescription className="text-slate-400">Live interaction ledger for your ongoing tour lifecycle.</DialogDescription>
+               </DialogHeader>
+            </div>
+            <ScrollArea className="flex-1 p-8 bg-slate-50">
+               <div className="space-y-6">
+                  <div className="flex gap-4 items-start">
+                     <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-black text-[10px] shrink-0">A</div>
+                     <div className="p-4 bg-white rounded-2xl rounded-tl-none border shadow-sm space-y-1">
+                        <p className="text-[9px] font-black uppercase text-slate-400">Agent: Amit Singh • 2 days ago</p>
+                        <p className="text-sm text-slate-700">"Shared floor plan and price breakdown via WhatsApp. Awaiting review."</p>
+                     </div>
+                  </div>
+                  <div className="flex gap-4 items-start flex-row-reverse">
+                     <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-black text-[10px] shrink-0">R</div>
+                     <div className="p-4 bg-primary text-white rounded-2xl rounded-tr-none shadow-md space-y-1">
+                        <p className="text-[9px] font-black uppercase text-white/60">You • Today</p>
+                        <p className="text-sm">"Please share the OC/CC certificates for tower B."</p>
+                     </div>
+                  </div>
+               </div>
+            </ScrollArea>
+            <div className="p-6 bg-white border-t space-y-4">
+               <Textarea placeholder="Add a new remark to the audit trail..." className="rounded-xl border-slate-100 bg-slate-50 min-h-[60px]" />
+               <Button className="w-full h-12 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2">
+                  Post Remark <ArrowRight className="w-4 h-4" />
+               </Button>
+            </div>
+         </DialogContent>
       </Dialog>
 
     </div>
