@@ -598,41 +598,41 @@ export default function LandingPage() {
 
                  {/* Right: Office Matrix */}
                  <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <Card className="bg-white/5 border-white/10 rounded-[3rem] p-10 hover:bg-white/10 transition-all group">
-                       <div className="space-y-6">
+                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group">
+                       <div className="space-y-4">
                           <div className="flex items-center justify-between">
-                             <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                                <MapPin className="w-6 h-6 text-primary" />
+                             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                                <MapPin className="w-5 h-5 text-primary" />
                              </div>
                              <Badge variant="outline" className="text-primary border-primary/20 text-[9px] font-black uppercase">Head Office</Badge>
                           </div>
-                          <div className="space-y-3">
+                          <div className="space-y-2">
                              <h4 className="text-lg font-black text-white uppercase tracking-tight">Greater Noida Alpha</h4>
                              <p className="text-slate-400 text-sm font-medium leading-relaxed">
                                 F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
                              </p>
                           </div>
-                          <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
+                          <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
                              View on Map <Navigation className="w-3.5 h-3.5" />
                           </Button>
                        </div>
                     </Card>
 
-                    <Card className="bg-white/5 border-white/10 rounded-[3rem] p-10 hover:bg-white/10 transition-all group">
-                       <div className="space-y-6">
+                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group">
+                       <div className="space-y-4">
                           <div className="flex items-center justify-between">
-                             <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                                <Building2 className="w-6 h-6 text-accent" />
+                             <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                                <Building2 className="w-5 h-5 text-accent" />
                              </div>
                              <Badge variant="outline" className="text-accent border-accent/20 text-[9px] font-black uppercase">Branch Office</Badge>
                           </div>
-                          <div className="space-y-3">
+                          <div className="space-y-2">
                              <h4 className="text-lg font-black text-white uppercase tracking-tight">Techzone Hub</h4>
                              <p className="text-slate-400 text-sm font-medium leading-relaxed">
                                 C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
                              </p>
                           </div>
-                          <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
+                          <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
                              View on Map <Navigation className="w-3.5 h-3.5" />
                           </Button>
                        </div>
