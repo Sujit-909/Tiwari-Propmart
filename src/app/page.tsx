@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -132,7 +133,7 @@ export default function LandingPage() {
           <div className="container relative z-40 -mt-20 md:-mt-24 px-4 pb-12 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-4">
               
-              {/* SEARCH HEADER: INTENT TABS */}
+              {/* SEARCH HEADER: INTENT TABS (ROW 1) */}
               <div className="flex flex-col lg:flex-row items-center justify-between gap-6 bg-white/90 backdrop-blur-xl p-4 md:p-5 rounded-[2rem] border border-white/20 shadow-2xl ring-1 ring-slate-200">
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-2 shrink-0">Search By:</span>
@@ -164,9 +165,8 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              {/* MAIN SEARCH CARD */}
+              {/* MAIN SEARCH CARD (ROW 2) */}
               <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6 md:p-8">
-                {/* MAIN SEARCH ROW */}
                 <div className="flex flex-col lg:flex-row items-end gap-4 mb-6">
                   <div className="w-full lg:w-[35%] space-y-1.5">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 w-fit px-2 py-0.5 rounded">
@@ -233,7 +233,6 @@ export default function LandingPage() {
                   </Button>
                 </div>
 
-                {/* INTELLIGENCE ROW */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-5 border-slate-50">
                   <div className="flex flex-wrap items-center gap-3">
                     <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2.5 h-9 px-5 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
@@ -296,7 +295,7 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* ACTION LINKS BELOW SEARCH CARD */}
+              {/* ACTION LINKS (ROW 3) - BELOW SEARCH CARD */}
               <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 py-4">
                 <Link href="/services" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Globe className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100" /> Explore Ecosystem
@@ -310,8 +309,8 @@ export default function LandingPage() {
                 <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Sparkles className="w-4 h-4 text-accent opacity-50 group-hover:opacity-100" /> Service Plan
                 </Link>
-                <Link href="/post" className="lg:hidden flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-all group">
-                  <Plus className="w-4 h-4" /> Free Property Post
+                <Link href="/post" className="lg:hidden flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-white transition-colors">
+                    <Plus className="w-3.5 h-3.5" /> Free Property Post
                 </Link>
               </div>
             </div>
@@ -591,7 +590,7 @@ export default function LandingPage() {
                              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Inquiry</p>
                              <p className="text-lg font-bold text-white lowercase">tiwaripropmart@gmail.com</p>
                           </div>
-                       </div>
+                    </div>
                     </div>
 
                     <div className="flex flex-col gap-6">
