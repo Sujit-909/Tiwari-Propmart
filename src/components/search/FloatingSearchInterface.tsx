@@ -68,10 +68,9 @@ const FURNISHING_MODES = ["Furnished", "Semi-Furnished", "Unfurnished"];
 
 export default function FloatingSearchInterface({ trigger, isOpen: controlledOpen, onOpenChange }: FloatingSearchInterfaceProps) {
   const [internalOpen, setInternalOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
   
   // Filter States
-  const [budget, setBudget] = useState([0, 20]); // In Crores
+  const [budget, setBudget] = useState([0, 20]); // In Crores (Higher & Lower range)
   const [selectedBHK, setSelectedBHK] = useState<string[]>([]);
   const [selectedType, setSelectedType] = useState('apt');
   const [furnishing, setFurnishing] = useState<string[]>([]);
@@ -171,8 +170,8 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                       className="cursor-pointer"
                     />
                     <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase">
-                      <span>Low End</span>
-                      <span>High End</span>
+                      <span>Lower Range</span>
+                      <span>Higher Range</span>
                     </div>
                   </div>
 
@@ -198,11 +197,11 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   </div>
                </div>
 
-               {/* 2. CONFIGURATION */}
+               {/* 2. CONFIGURATION (REQUESTED) */}
                <div className="space-y-10">
                   <div className="space-y-4">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Bed className="w-3.5 h-3.5 text-primary" /> BHK Selection
+                       <Bed className="w-3.5 h-3.5 text-primary" /> Configuration (BHK)
                     </Label>
                     <div className="flex flex-wrap gap-2">
                        {BHK_OPTIONS.map(b => (
@@ -238,7 +237,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
                            <Layers className="w-3.5 h-3.5 text-primary" /> Floor Preference
                         </Label>
-                        <Input type="number" placeholder="Prefered Level (e.g. 5)" className="h-10 rounded-xl border-slate-100 bg-slate-50/50" />
+                        <Input type="number" placeholder="Preferred Level (e.g. 5)" className="h-10 rounded-xl border-slate-100 bg-slate-50/50" />
                      </div>
                   </div>
                </div>
@@ -247,7 +246,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                <div className="space-y-10">
                   <div className="space-y-4">
                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Zap className="w-3.5 h-3.5 text-primary" /> Furnishing Status
+                        <Zap className="w-3.5 h-3.5 text-primary" /> Furnishing & Facing
                      </Label>
                      <div className="space-y-2">
                         {FURNISHING_MODES.map(f => (

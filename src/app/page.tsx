@@ -86,7 +86,7 @@ const NEARBY_OPTIONS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetRange, setBudgetRange] = useState([0, 500]); // Dual range for Landing Bar
+  const [budgetRange, setBudgetRange] = useState([0, 500]); // Dual range selection
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
