@@ -124,16 +124,16 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <div className="w-full lg:flex-1 space-y-1 group">
+        <div className="w-full lg:flex-1 space-y-0.5 group">
           <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">Budget Range</Label>
-          <div className="h-11 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
+          <div className="h-10 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
-              <Banknote className="w-4 h-4 text-primary" />
+              <Banknote className="w-3.5 h-3.5 text-primary" />
               <span className="text-sm font-bold text-slate-900 truncate">
                 {formatValue(value[0])} – {formatValue(value[1])}
               </span>
             </div>
-            <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors shrink-0" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary transition-colors shrink-0" />
           </div>
         </div>
       </PopoverTrigger>
@@ -255,7 +255,7 @@ export default function LandingPage() {
           </div>
 
           {/* SEARCH CONSOLE */}
-          <div className="container relative z-40 mt-12 px-4 pb-8 mx-auto">
+          <div className="container relative z-40 mt-16 px-4 pb-8 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-3">
               
               {/* MAIN SEARCH CARD */}
@@ -286,7 +286,7 @@ export default function LandingPage() {
 
                 {/* MAIN FILTER ROW - REFINED HIGH DENSITY */}
                 <div className="flex flex-col lg:flex-row items-end gap-3 mb-3">
-                  <div className="w-full lg:w-[32%] space-y-1">
+                  <div className="w-full lg:w-[32%] space-y-0.5">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
                       <MapPin className="w-2.5 h-2.5" /> Property Location
                     </Label>
@@ -294,7 +294,7 @@ export default function LandingPage() {
                       <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4 transition-transform group-focus-within:scale-110" />
                       <Input 
                         placeholder="Search City, Locality, Project..." 
-                        className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20 pl-10" 
+                        className="h-10 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20 pl-10" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
                         <button className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all"><Mic className="w-3.5 h-3.5" /></button>
@@ -303,10 +303,10 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="w-full lg:flex-1 space-y-1 group">
+                  <div className="w-full lg:flex-1 space-y-0.5 group">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer"><Building2 className="w-2.5 h-2.5" /> Type</Label>
                     <Select defaultValue="apartments">
-                      <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
+                      <SelectTrigger className="h-10 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
                         <SelectValue placeholder="Select Type" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
@@ -320,10 +320,10 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  <div className="w-full lg:flex-1 space-y-1 group">
+                  <div className="w-full lg:flex-1 space-y-0.5 group">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer"><Bed className="w-2.5 h-2.5" /> Rooms</Label>
                     <Select defaultValue="any">
-                      <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
+                      <SelectTrigger className="h-10 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
                         <SelectValue placeholder="BHK" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
@@ -336,10 +336,10 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* MODERN BUDGET DROPDOWN - SAME HEIGHT H-11 */}
+                  {/* MODERN BUDGET DROPDOWN - SAME HEIGHT H-10 */}
                   <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
 
-                  <Button className="h-11 w-full lg:w-auto px-10 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-lg transition-all hover:scale-[1.02] shrink-0">
+                  <Button className="h-10 w-full lg:w-auto px-10 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-lg transition-all hover:scale-[1.02] shrink-0">
                     <Search className="w-4 h-4" /> Search
                   </Button>
                 </div>
@@ -679,7 +679,7 @@ export default function LandingPage() {
                                 <Plus className="w-3.5 h-3.5" /> Free Property Post
                              </Link>
                              <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-colors">
-                                <Sparkles className="w-3.5 h-3.5 text-accent" /> Service Plan
+                                <Sparkles className="w-3.5 h-3.5" /> Service Plan
                              </Link>
                           </div>
                        </div>
