@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -65,7 +66,9 @@ import {
   Headphones,
   BarChart3,
   Layers,
-  Milestone
+  Milestone,
+  RotateCcw,
+  Info
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -92,6 +95,129 @@ const NEARBY_OPTIONS = [
   { id: 'park', label: 'Parks/Greenery' },
   { id: 'bank', label: 'Banks/ATMs' },
 ];
+
+const BUDGET_PRESETS = [
+  { label: "₹50L - ₹1Cr", min: 50, max: 100 },
+  { label: "₹1Cr - ₹2Cr", min: 100, max: 200 },
+  { label: "₹2Cr - ₹5Cr", min: 200, max: 500 },
+  { label: "₹5Cr+", min: 500, max: 1000 },
+];
+
+function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: number[]) => void }) {
+  const formatValue = (val: number) => {
+    if (val >= 100) return `₹${(val / 100).toFixed(1)}Cr`;
+    return `₹${val}L`;
+  };
+
+  const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const min = Number(e.target.value);
+    onChange([min, Math.max(min, value[1])]);
+  };
+
+  const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const max = Number(e.target.value);
+    onChange([Math.min(max, value[0]), max]);
+  };
+
+  const handleReset = () => onChange([50, 500]);
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <div className="w-full lg:flex-1 space-y-1 group">
+          <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors">Budget Range</Label>
+          <div className="h-11 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner">
+            <div className="flex items-center gap-2">
+              <Banknote className="w-4 h-4 text-primary" />
+              <span className="text-sm font-bold text-slate-900 truncate">
+                {formatValue(value[0])} – {formatValue(value[1])}
+              </span>
+            </div>
+            <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors shrink-0" />
+          </div>
+        </div>
+      </PopoverTrigger>
+      <PopoverContent className="w-80 p-6 rounded-[2.5rem] shadow-3xl border-slate-100 ring-1 ring-slate-200 z-50">
+        <div className="space-y-8">
+          <div className="flex justify-between items-center">
+            <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-900">Select Budget</h4>
+            <button onClick={handleReset} className="text-[9px] font-black uppercase text-primary hover:underline flex items-center gap-1">
+              <RotateCcw className="w-3 h-3" /> Reset
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <Label className="text-[9px] font-black uppercase text-slate-400">Min (Lakhs)</Label>
+              <Input 
+                type="number" 
+                value={value[0]} 
+                onChange={handleMinChange}
+                className="h-9 text-xs font-bold rounded-lg border-slate-100 bg-slate-50 shadow-inner"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-[9px] font-black uppercase text-slate-400">Max (Lakhs)</Label>
+              <Input 
+                type="number" 
+                value={value[1]} 
+                onChange={handleMaxChange}
+                className="h-9 text-xs font-bold rounded-lg border-slate-100 bg-slate-50 shadow-inner"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-6 px-1">
+            <div className="relative pt-4 pb-2">
+              <Slider 
+                value={value} 
+                min={0} 
+                max={1000} 
+                step={5} 
+                onValueChange={onChange}
+              />
+            </div>
+            <div className="flex justify-between text-[9px] font-black text-slate-400 uppercase">
+              <span>₹10L</span>
+              <span>₹10Cr</span>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+             <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest px-1">Quick Presets</p>
+             <div className="flex flex-wrap gap-2">
+                {BUDGET_PRESETS.map((p) => (
+                  <button
+                    key={p.label}
+                    onClick={() => onChange([p.min, p.max])}
+                    className={cn(
+                      "px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border",
+                      (value[0] === p.min && value[1] === p.max)
+                        ? "bg-primary text-white border-primary shadow-md"
+                        : "bg-white text-slate-500 border-slate-100 hover:border-primary/20"
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+             </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-50">
+             <div className="flex items-start gap-2 text-[9px] text-slate-500 font-medium leading-relaxed italic">
+                <Info className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                <span>Most users in this area search for ₹60L – ₹90L</span>
+             </div>
+          </div>
+
+          <Button className="w-full h-11 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/30">
+             Apply Filter
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
@@ -128,12 +254,12 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - Pushed down to remove overlap */}
-          <div className="container relative z-40 mt-10 md:mt-16 px-4 pb-12 mx-auto">
+          {/* SEARCH CONSOLE */}
+          <div className="container relative z-40 mt-12 px-4 pb-12 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-4">
               
               {/* MAIN SEARCH CARD */}
-              <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-5 md:p-6">
+              <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6">
                 
                 {/* SEARCH INTENT TABS */}
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-5 pb-3 border-b border-slate-50">
@@ -210,15 +336,8 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  <div className="w-full lg:flex-1 space-y-1">
-                    <div className="flex justify-between items-center px-1 ml-1">
-                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range</Label>
-                      <span className="text-[9px] font-black text-primary">₹{budgetRange[0]}L - ₹{budgetRange[1]}L</span>
-                    </div>
-                    <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
-                      <Slider value={budgetRange} min={0} max={1000} step={5} onValueChange={setBudgetRange} className="cursor-pointer" />
-                    </div>
-                  </div>
+                  {/* MODERN BUDGET DROPDOWN */}
+                  <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
 
                   <Button className="h-11 w-full lg:w-auto px-10 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-lg transition-transform hover:scale-[1.02] shrink-0">
                     <Search className="w-4 h-4" /> Search
@@ -517,43 +636,12 @@ export default function LandingPage() {
            </div>
         </section>
 
-        {/* WHY CHOOSE PROPNAVX - NUMBERED COMMITMENT */}
-        <section className="container py-24 px-4 mx-auto max-w-7xl">
-           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start border-b pb-20">
-              <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
-                 <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 uppercase tracking-tight leading-none">Why Choose <br/><span className="text-primary">PropNavX</span></h2>
-                 <p className="text-slate-500 text-xl font-light leading-relaxed">
-                    We are committed to delivering a smarter, safer, and more transparent property experience for every user.
-                 </p>
-                 <Button className="h-14 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20">Join the Network <ArrowRight className="w-4 h-4 ml-2" /></Button>
-              </div>
-
-              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-                 {[
-                   { n: "01", t: "100% Verified Listings", d: "No fake or misleading properties—only authentic and validated listings." },
-                   { n: "02", t: "Smarter Decisions with AI", d: "Get insights on pricing, demand, and property value before making a move." },
-                   { n: "03", t: "Faster & Easier Journey", d: "From search to site visit to closure—all managed seamlessly." },
-                   { n: "04", t: "Transparent & Secure", d: "Clear information, verified documents, and safe communication channels." },
-                   { n: "05", t: "Access to Verified Experts", d: "Connect with trusted agents, builders, and property managers." },
-                   { n: "06", t: "Advanced Experience", d: "AI search, map-based exploration, and intelligent recommendations." }
-                 ].map((item, i) => (
-                   <div key={i} className="space-y-4 animate-in fade-in duration-700">
-                      <div className="text-5xl font-black text-slate-100 font-headline leading-none">{item.n}</div>
-                      <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight">{item.t}</h4>
-                      <p className="text-slate-500 leading-relaxed font-medium">{item.d}</p>
-                   </div>
-                 ))}
-              </div>
-           </div>
-        </section>
-
         {/* CONTACT & OFFICE INFORMATION */}
         <section className="container py-24 px-4 mx-auto max-w-7xl">
            <div className="bg-slate-900 rounded-[4rem] p-10 md:p-16 shadow-3xl relative overflow-hidden border border-white/5">
               <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px] pointer-events-none" />
               
               <div className="relative z-10 flex flex-col lg:flex-row gap-16">
-                 {/* Left: Branding & Direct Connect */}
                  <div className="lg:w-1/3 space-y-10">
                     <div className="space-y-4">
                        <Badge className="bg-primary/20 text-primary border-none px-4 py-1.5 rounded-lg font-black text-[10px] uppercase tracking-[0.2em]">Direct Connect Hub</Badge>
@@ -609,7 +697,6 @@ export default function LandingPage() {
                     </div>
                  </div>
 
-                 {/* Right: Office Matrix */}
                  <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
                     <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
                        <div className="space-y-4">
