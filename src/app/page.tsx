@@ -423,15 +423,15 @@ export default function LandingPage() {
         {/* VISION & MISSION Matrix */}
         <section className="container py-24 px-4 mx-auto max-w-7xl">
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="space-y-8 p-12 bg-slate-900 text-white rounded-[3rem] shadow-3xl relative overflow-hidden">
+              <div className="space-y-8 p-12 bg-white border-2 border-slate-100 rounded-[3rem] shadow-xl relative overflow-hidden">
                  <div className="absolute top-0 left-0 p-8 opacity-5">
-                    <Milestone className="w-64 h-64" />
+                    <Milestone className="w-64 h-64 text-slate-200" />
                  </div>
-                 <Badge className="bg-primary/20 text-primary border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest">Our Vision 🌟</Badge>
-                 <h3 className="text-3xl font-black font-headline leading-tight italic">
+                 <Badge className="bg-primary/10 text-primary border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest">Our Vision 🌟</Badge>
+                 <h3 className="text-3xl font-black font-headline leading-tight italic text-slate-900 relative z-10">
                     "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
                  </h3>
-                 <div className="pt-6 flex items-center gap-4 text-slate-400">
+                 <div className="pt-6 flex items-center gap-4 text-slate-500 relative z-10">
                     <div className="w-12 h-0.5 bg-primary" />
                     <span className="text-[10px] font-black uppercase tracking-widest">PropNavX Strategy Board</span>
                  </div>
