@@ -86,7 +86,7 @@ const NEARBY_OPTIONS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetRange, setBudgetRange] = useState([0, 500]); // Dual range selection
+  const [budgetRange, setBudgetRange] = useState([0, 1000]); 
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
@@ -164,9 +164,10 @@ export default function LandingPage() {
                       <MapPin className="w-2.5 h-2.5" /> Property Location
                     </Label>
                     <div className="relative group">
+                      <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
                         placeholder="Search City, Locality, Project, or Landmark..." 
-                        className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20" 
+                        className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20 pl-10" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                         <button className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:bg-white hover:text-primary transition-all"><Mic className="w-3 h-3" /></button>
@@ -210,6 +211,16 @@ export default function LandingPage() {
                 {/* INTELLIGENCE ROW */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-4 border-slate-50">
                   <div className="flex flex-wrap items-center gap-2.5">
+                    <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
+                      <ShieldCheck className="w-3.5 h-3.5" /> Verified
+                    </button>
+
+                    <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isSkipSeen ? "bg-slate-900 border-slate-900 text-white shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>{isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}</div>
+                      <EyeOff className="w-3.5 h-3.5" /> Skip Already Seen
+                    </button>
+
                     <Popover>
                       <PopoverTrigger asChild>
                         <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600">
@@ -225,23 +236,13 @@ export default function LandingPage() {
                             {NEARBY_OPTIONS.map((opt) => (
                               <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
                                 <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="h-4 w-4 rounded-md" />
-                                <Label htmlFor={opt.id} className="text-11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
+                                <Label htmlFor={opt.id} className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
                               </div>
                             ))}
                           </div>
                         </div>
                       </PopoverContent>
                     </Popover>
-
-                    <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
-                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
-                      <ShieldCheck className="w-3.5 h-3.5" /> Verified
-                    </button>
-
-                    <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isSkipSeen ? "bg-slate-900 border-slate-900 text-white shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
-                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>{isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}</div>
-                      <EyeOff className="w-3.5 h-3.5" /> Skip Seen
-                    </button>
 
                     <Button 
                       variant="ghost" 
@@ -352,7 +353,7 @@ export default function LandingPage() {
                    <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg">
                       <Clock className="w-5 h-5" />
                    </div>
-                   <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase px-2 py-0.5 animate-pulse">24/7 Support</Badge>
+                   <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[8px] uppercase px-2 py-0.5 animate-pulse">24x7 Support</Badge>
                 </div>
                 <div className="space-y-2 relative z-10">
                    <p className="text-[10px] font-black text-primary uppercase tracking-widest">Support Line</p>
