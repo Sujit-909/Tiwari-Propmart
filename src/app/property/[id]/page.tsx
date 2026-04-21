@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, use } from 'react';
@@ -34,6 +33,7 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import TourScheduler from '@/components/property/TourScheduler';
+import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
 // Mock detailed data - representing a unit that would be fetched via API
 const PROPERTY_DATA = {
@@ -80,6 +80,22 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
   const resolvedParams = use(params);
   const [activeMedia, setActiveTab] = useState('photos');
   const [revealedContact, setRevealedContact] = useState(false);
+  
+  // Lead Capture Interception
+  const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
+  const [leadActionType, setLeadActionType] = useState<LeadActionType>('unlock');
+
+  const handleRevealContact = () => {
+    // Intercept with Lead Capture
+    setLeadActionType('unlock');
+    setIsLeadCaptureOpen(true);
+  };
+
+  const handleLeadSuccess = () => {
+    if (leadActionType === 'unlock') {
+      setRevealedContact(true);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/50 pt-24 pb-20">
@@ -98,7 +114,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* LEFT COLUMN: MEDIA & INFO (Lazy Loaded Logic) */}
+          {/* LEFT COLUMN: MEDIA & INFO */}
           <div className="lg:col-span-8 space-y-12">
             <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white ring-1 ring-slate-100">
                <Tabs defaultValue="photos" className="w-full" onValueChange={setActiveTab}>
@@ -182,7 +198,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                </Card>
             </div>
 
-            {/* AI ADVISOR SECTION - CORE DIFFERENTIATOR */}
+            {/* AI ADVISOR SECTION */}
             <Card className="p-10 border-none shadow-2xl rounded-[3rem] bg-primary text-white overflow-hidden relative">
                <div className="absolute top-0 right-0 p-8 opacity-10">
                   <Brain className="w-40 h-40" />
@@ -245,7 +261,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
             </div>
           </div>
 
-          {/* RIGHT COLUMN: ENGAGEMENT & CRM TRACKING */}
+          {/* RIGHT COLUMN: ENGAGEMENT */}
           <aside className="lg:col-span-4 space-y-8">
             <div className="sticky top-32 space-y-8">
               {/* SMART SCHEDULER WIDGET */}
@@ -257,7 +273,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                  <div className="space-y-4">
                     {!revealedContact ? (
                       <Button 
-                        onClick={() => setRevealedContact(true)}
+                        onClick={handleRevealContact}
                         className="w-full h-16 rounded-2xl bg-slate-900 hover:bg-slate-800 font-black text-[10px] uppercase tracking-widest gap-2 shadow-xl"
                       >
                          <ShieldCheck className="w-4 h-4" /> Reveal Verified Contact
@@ -322,6 +338,16 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
           </aside>
         </div>
       </div>
+
+      {/* Global Lead Capture Dialog */}
+      <LeadCaptureDialog 
+        isOpen={isLeadCaptureOpen} 
+        onOpenChange={setIsLeadCaptureOpen} 
+        actionType={leadActionType}
+        propertyId={PROPERTY_DATA.id}
+        propertyName={PROPERTY_DATA.name}
+        onSuccess={handleLeadSuccess}
+      />
     </div>
   );
 }

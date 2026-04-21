@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -69,7 +68,8 @@ import {
   Navigation,
   Mail,
   User,
-  X
+  X,
+  Loader2
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -78,6 +78,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
 import { toast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
+import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
 const SEARCH_TABS = [
   { id: 'buy', label: 'Buy', icon: Banknote },
@@ -106,11 +107,9 @@ export default function LandingPage() {
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  // Office Action States
-  const [isContactOptionsOpen, setIsContactOptionsOpen] = useState(false);
-  const [isScheduleVisitOpen, setIsScheduleVisitOpen] = useState(false);
-  const [consentGiven, setConsentGiven] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  // Lead Capture State
+  const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
+  const [leadActionType, setLeadActionType] = useState<LeadActionType>('call');
 
   const toggleNearby = (id: string) => {
     setSelectedNearby(prev => 
@@ -118,27 +117,11 @@ export default function LandingPage() {
     );
   };
 
-  const handleScheduleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!consentGiven) {
-      toast({
-        variant: "destructive",
-        title: "Consent Required",
-        description: "Please agree to be contacted to proceed with scheduling."
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsScheduleVisitOpen(false);
-      toast({
-        title: "Visit Scheduled!",
-        description: "An expert will contact you shortly to confirm your visit.",
-      });
-    }, 1500);
+  const handleExpertAction = (type: LeadActionType) => {
+    // In a real app, check if user is logged in
+    // Simulation: Always show for guest
+    setLeadActionType(type);
+    setIsLeadCaptureOpen(true);
   };
 
   return (
@@ -508,10 +491,10 @@ export default function LandingPage() {
                    <p className="text-xs text-slate-500 font-medium leading-relaxed">F-05, Commercial Belt, Greater Noida</p>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2">
-                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsContactOptionsOpen(true)}>
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => handleExpertAction('call')}>
                       <Phone className="w-3 h-3" /> Contact
                    </Button>
-                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsScheduleVisitOpen(true)}>
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => handleExpertAction('visit')}>
                       <Calendar className="w-3 h-3" /> Schedule
                    </Button>
                    <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg bg-white shadow-sm border border-slate-100 hover:text-primary">
@@ -534,10 +517,10 @@ export default function LandingPage() {
                    <p className="text-xs text-slate-500 font-medium leading-relaxed">Opp. Cherry Country, Greater Noida West</p>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2">
-                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsContactOptionsOpen(true)}>
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => handleExpertAction('call')}>
                       <Phone className="w-3 h-3" /> Contact
                    </Button>
-                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => setIsScheduleVisitOpen(true)}>
+                   <Button variant="outline" size="sm" className="rounded-lg h-9 text-[9px] font-black uppercase tracking-widest border-2 gap-2" onClick={() => handleExpertAction('visit')}>
                       <Calendar className="w-3 h-3" /> Schedule
                    </Button>
                    <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg bg-white shadow-sm border border-slate-100 hover:text-accent">
@@ -564,148 +547,13 @@ export default function LandingPage() {
                       <Mail className="w-3.5 h-3.5" /> tiwaripropmart@gmail.com
                    </a>
                 </div>
-                <Button className="w-full h-10 rounded-xl font-black text-[9px] uppercase tracking-widest shadow-lg shadow-primary/10 mt-2">
+                <Button className="w-full h-10 rounded-xl font-black text-[9px] uppercase tracking-widest shadow-lg shadow-primary/10 mt-2" onClick={() => handleExpertAction('call')}>
                    Call Toll Free
                 </Button>
               </Card>
             </div>
           </div>
         </section>
-
-        {/* MODALS / DIALOGS */}
-        
-        {/* 1. Contact Options Dialog */}
-        <Dialog open={isContactOptionsOpen} onOpenChange={setIsContactOptionsOpen}>
-          <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl">
-             <div className="bg-primary p-8 text-white text-center">
-                <DialogHeader>
-                   <DialogTitle className="text-2xl font-black">Choose Contact Method</DialogTitle>
-                   <DialogDescription className="text-white/70 text-sm">How would you like to connect with our experts?</DialogDescription>
-                </DialogHeader>
-             </div>
-             <div className="p-8 space-y-4">
-                <Button variant="outline" className="w-full h-16 rounded-2xl border-2 flex items-center justify-between px-6 group hover:border-primary" onClick={() => { window.location.href="tel:01204456969"; setIsContactOptionsOpen(false); }}>
-                   <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                        <Phone className="w-5 h-5" />
-                      </div>
-                      <div className="text-left">
-                        <p className="font-black text-sm uppercase">Call Now</p>
-                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Immediate Voice Support</p>
-                      </div>
-                   </div>
-                   <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-all" />
-                </Button>
-
-                <Button variant="outline" className="w-full h-16 rounded-2xl border-2 flex items-center justify-between px-6 group hover:border-emerald-500" onClick={() => { window.open("https://wa.me/9101204456969", "_blank"); setIsContactOptionsOpen(false); }}>
-                   <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                        <MessageCircle className="w-5 h-5" />
-                      </div>
-                      <div className="text-left">
-                        <p className="font-black text-sm uppercase">WhatsApp Chat</p>
-                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">Chat with Business Support</p>
-                      </div>
-                   </div>
-                   <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-emerald-500 transition-all" />
-                </Button>
-             </div>
-             <div className="px-8 pb-8 text-center">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">All interactions are logged in our secure audit trail.</p>
-             </div>
-          </DialogContent>
-        </Dialog>
-
-        {/* 2. Schedule Visit Dialog */}
-        <Dialog open={isScheduleVisitOpen} onOpenChange={setIsScheduleVisitOpen}>
-          <DialogContent className="max-w-4xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
-             <div className="bg-slate-900 p-10 text-white relative">
-                <button 
-                  onClick={() => setIsScheduleVisitOpen(false)}
-                  className="absolute right-8 top-8 w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white shadow-xl z-50 group"
-                >
-                  <X className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </button>
-
-                <DialogHeader>
-                   <div className="flex items-center gap-4 mb-2">
-                      <Calendar className="w-10 h-10 text-primary" />
-                      <DialogTitle className="text-4xl font-black tracking-tight">Schedule Site Visit</DialogTitle>
-                   </div>
-                   <DialogDescription className="text-slate-400 text-xl font-light">Coordinate a verified property tour with a dedicated relationship manager.</DialogDescription>
-                </DialogHeader>
-             </div>
-             
-             <form onSubmit={handleScheduleSubmit} className="p-12 space-y-10 max-h-[75vh] overflow-y-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                   <div className="space-y-3">
-                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
-                        <User className="w-3.5 h-3.5 text-primary" /> Full Name
-                      </Label>
-                      <Input placeholder="Enter your name" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" required />
-                   </div>
-                   <div className="space-y-3">
-                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
-                        <Phone className="w-3.5 h-3.5 text-primary" /> Mobile Number
-                      </Label>
-                      <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" required />
-                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                   <div className="space-y-3">
-                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
-                        <Calendar className="w-3.5 h-3.5 text-primary" /> Preferred Date
-                      </Label>
-                      <Input type="date" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" required />
-                   </div>
-                   <div className="space-y-3">
-                      <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400 flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-primary" /> Time Slot
-                      </Label>
-                      <Select required>
-                         <SelectTrigger className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium">
-                            <SelectValue placeholder="Select Window" />
-                         </SelectTrigger>
-                         <SelectContent className="rounded-2xl border-none shadow-3xl">
-                            <SelectItem value="morning">Morning (9 AM - 12 PM)</SelectItem>
-                            <SelectItem value="afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
-                            <SelectItem value="evening">Evening (4 PM - 7 PM)</SelectItem>
-                         </SelectContent>
-                      </Select>
-                   </div>
-                </div>
-
-                <div className="space-y-3">
-                   <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Interested In (Optional)</Label>
-                   <Input placeholder="e.g. 3BHK Apartments in Greater Noida West" className="h-14 rounded-2xl border-slate-100 bg-slate-50/50 text-lg font-medium" />
-                </div>
-
-                <div className="space-y-3">
-                   <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Additional Notes</Label>
-                   <Textarea placeholder="Any specific requirements for the visit..." className="rounded-2xl min-h-[120px] p-6 border-slate-100 bg-slate-50/50 text-lg font-medium" />
-                </div>
-
-                <div className="space-y-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-start space-x-4 p-8 bg-primary/5 rounded-[2rem] border border-primary/10">
-                    <Checkbox id="visit-consent" className="mt-1 w-6 h-6 rounded-lg" checked={consentGiven} onCheckedChange={(c) => setConsentGiven(!!c)} />
-                    <div className="grid gap-2 leading-none">
-                      <label htmlFor="visit-consent" className="text-lg font-bold leading-tight text-slate-900 cursor-pointer">
-                        I agree to be contacted by an expert regarding the requested services and property visits.
-                      </label>
-                      <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">
-                        Your details are <span className="text-primary font-black">सुरक्षित (safe)</span> and will not be shared with third parties.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <Button type="submit" disabled={isSubmitting} className="w-full h-20 rounded-[2.5rem] text-2xl font-black gap-4 shadow-3xl shadow-primary/30 transition-all hover:scale-[1.01] active:scale-95">
-                   {isSubmitting ? <><Loader2 className="w-8 h-8 animate-spin" /> Finalizing Request...</> : <><CheckCircle2 className="w-8 h-8" /> Confirm Visit Request</>}
-                </Button>
-             </form>
-          </DialogContent>
-        </Dialog>
 
         {/* FOOTER */}
         <footer className="bg-[#020817] text-white py-32 border-t border-white/5">
@@ -788,6 +636,13 @@ export default function LandingPage() {
         <FloatingSearchInterface 
           isOpen={isSearchOpen} 
           onOpenChange={setIsSearchOpen} 
+        />
+
+        {/* Global Lead Capture */}
+        <LeadCaptureDialog 
+          isOpen={isLeadCaptureOpen} 
+          onOpenChange={setIsLeadCaptureOpen} 
+          actionType={leadActionType}
         />
       </TooltipProvider>
     </div>

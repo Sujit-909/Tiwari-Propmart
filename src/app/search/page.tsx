@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -58,6 +57,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { Checkbox } from '@/components/ui/checkbox';
 import { Slider } from '@/components/ui/slider';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
+import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
 // Mock Data representing the rich property fields required
 const MOCK_PROPERTIES = [
@@ -133,11 +133,14 @@ export default function SearchPage() {
   const [viewMode, setViewMode] = useState<'list' | 'map' | 'split'>('list');
   const [compareList, setCompareList] = useState<typeof MOCK_PROPERTIES>([]);
   const [isComparing, setIsComparing] = useState(false);
-  const [nlQuery, setNlQuery] = useState('');
-  const [isAiLoading, setIsAiLoading] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  // Lead Capture State
+  const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
+  const [leadActionType, setLeadActionType] = useState<LeadActionType>('info');
+  const [selectedPropertyForLead, setSelectedPropertyForLead] = useState<typeof MOCK_PROPERTIES[0] | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -154,6 +157,12 @@ export default function SearchPage() {
       }
       return [...prev, prop];
     });
+  };
+
+  const handleCaptureAction = (prop: typeof MOCK_PROPERTIES[0], type: LeadActionType) => {
+    setSelectedPropertyForLead(prop);
+    setLeadActionType(type);
+    setIsLeadCaptureOpen(true);
   };
 
   const renderPropertyCard = (prop: typeof MOCK_PROPERTIES[0]) => (
@@ -243,8 +252,22 @@ export default function SearchPage() {
               >
                 {compareList.find(p => p.id === prop.id) ? <CheckCircle2 className="w-4 h-4" /> : <Plus className="w-4 h-4" />} Compare
               </Button>
-              <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 text-slate-400 hover:text-primary"><Phone className="w-4 h-4" /></Button>
-              <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 text-slate-400 hover:text-primary"><Calendar className="w-4 h-4" /></Button>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="rounded-xl h-10 w-10 text-slate-400 hover:text-primary"
+                onClick={() => handleCaptureAction(prop, 'call')}
+              >
+                <Phone className="w-4 h-4" />
+              </Button>
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="rounded-xl h-10 w-10 text-slate-400 hover:text-primary"
+                onClick={() => handleCaptureAction(prop, 'visit')}
+              >
+                <Calendar className="w-4 h-4" />
+              </Button>
            </div>
            <Link href={`/property/${prop.id}`}>
              <Button className="rounded-xl h-11 px-8 font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">
@@ -504,6 +527,15 @@ export default function SearchPage() {
             </DialogFooter>
          </DialogContent>
       </Dialog>
+
+      {/* Global Lead Capture */}
+      <LeadCaptureDialog 
+        isOpen={isLeadCaptureOpen} 
+        onOpenChange={setIsLeadCaptureOpen} 
+        actionType={leadActionType}
+        propertyId={selectedPropertyForLead?.id}
+        propertyName={selectedPropertyForLead?.name}
+      />
     </div>
   );
 }
