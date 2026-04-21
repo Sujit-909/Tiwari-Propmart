@@ -98,7 +98,7 @@ const NEARBY_OPTIONS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetRange, setBudgetRange] = useState([5, 500]); // In Lakhs
+  const [budgetRange, setBudgetRange] = useState([50, 500]); // In Lakhs
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
@@ -590,6 +590,18 @@ export default function LandingPage() {
                     </div>
 
                     <div className="flex flex-col gap-6">
+                       <div className="space-y-3">
+                          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1">Available Now</p>
+                          <div className="flex flex-wrap gap-4">
+                             <Link href="/post" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-white transition-colors">
+                                <Plus className="w-3.5 h-3.5" /> Free Property Post
+                             </Link>
+                             <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-colors">
+                                <Sparkles className="w-3.5 h-3.5 text-accent" /> Service Plan
+                             </Link>
+                          </div>
+                       </div>
+
                        <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/30 w-fit">
                           <MessageCircle className="w-4 h-4" /> WhatsApp Chat
                        </Button>
@@ -603,7 +615,7 @@ export default function LandingPage() {
 
                  {/* Right: Office Matrix */}
                  <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group">
+                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
                        <div className="space-y-4">
                           <div className="flex items-center justify-between">
                              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -623,7 +635,7 @@ export default function LandingPage() {
                        </div>
                     </Card>
 
-                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group">
+                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
                        <div className="space-y-4">
                           <div className="flex items-center justify-between">
                              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
