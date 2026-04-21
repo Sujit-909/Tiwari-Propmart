@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -37,7 +36,9 @@ import {
   Search,
   MoreVertical,
   Check,
-  X
+  X,
+  Award,
+  Home
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -169,7 +170,7 @@ export default function DashboardPage() {
                 <p className="text-sm font-light leading-relaxed italic">
                    "{currentConfig.aiInsight}"
                 </p>
-                <Button variant="outline" className="w-full h-10 rounded-xl bg-white/10 border-white/20 text-white hover:bg-white/20 font-black text-[9px] uppercase tracking-widest">
+                <Button variant="outline" className="w-full h-10 rounded-xl bg-white/10 border-white/20 text-white hover:bg-white/10 font-black text-[9px] uppercase tracking-widest">
                    Get Detailed Analysis
                 </Button>
              </div>
