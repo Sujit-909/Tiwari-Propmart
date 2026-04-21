@@ -48,7 +48,8 @@ import {
   DialogHeader, 
   DialogTitle, 
   DialogDescription,
-  DialogClose
+  DialogClose,
+  DialogFooter
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -599,8 +600,8 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
 
       {/* REFINED CONSULTATION MODAL */}
       <Dialog open={isConsultOpen} onOpenChange={setIsConsultOpen}>
-         <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl">
-            <div className="bg-slate-900 p-10 text-white text-center relative">
+         <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col">
+            <div className="bg-slate-900 p-10 text-white text-center relative shrink-0">
                {/* Explicit Close Button for better availability */}
                <DialogClose className="absolute right-6 top-6 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10 group">
                   <X className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -615,77 +616,79 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                </DialogHeader>
             </div>
             
-            <form onSubmit={handleConsultSubmit} className="p-10 space-y-8">
-               <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                     <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Target Date</Label>
-                     <Input type="date" required className="h-12 rounded-xl border-slate-100 bg-slate-50/50" />
-                  </div>
-                  <div className="space-y-2">
-                     <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Time Window</Label>
-                     <Select required>
-                        <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50">
-                           <SelectValue placeholder="Select" />
-                        </SelectTrigger>
-                        <SelectContent className="rounded-xl border-none shadow-2xl">
-                           <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
-                           <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
-                           <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
-                        </SelectContent>
-                     </Select>
-                  </div>
-               </div>
+            <ScrollArea className="flex-1">
+              <form onSubmit={handleConsultSubmit} id="consult-form" className="p-10 space-y-8">
+                 <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                       <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Target Date</Label>
+                       <Input type="date" required className="h-12 rounded-xl border-slate-100 bg-slate-50/50" />
+                    </div>
+                    <div className="space-y-2">
+                       <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Time Window</Label>
+                       <Select required>
+                          <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50">
+                             <SelectValue placeholder="Select" />
+                          </SelectTrigger>
+                          <SelectContent className="rounded-xl border-none shadow-2xl">
+                             <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
+                             <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
+                             <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
+                          </SelectContent>
+                       </Select>
+                    </div>
+                 </div>
 
-               <div className="space-y-4">
-                  <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Interaction Mode</Label>
-                  <div className="grid grid-cols-3 gap-3">
-                     {[
-                       { id: 'video', label: 'Video Call', icon: Video },
-                       { id: 'phone', label: 'Phone Call', icon: Phone },
-                       { id: 'person', label: 'In-person', icon: Building2 }
-                     ].map(mode => (
-                       <button 
-                        key={mode.id}
-                        type="button"
-                        onClick={() => setInteractionMode(mode.id)}
-                        className={cn(
-                          "flex flex-col items-center justify-center p-4 border-2 rounded-2xl transition-all group",
-                          interactionMode === mode.id 
-                            ? "bg-primary/5 border-primary text-primary" 
-                            : "border-slate-100 bg-white text-slate-500 hover:bg-slate-50"
-                        )}
-                       >
-                          <mode.icon className="w-5 h-5 mb-2 group-hover:scale-110 transition-transform" />
-                          <span className="text-[8px] font-black uppercase tracking-widest">{mode.label}</span>
-                       </button>
-                     ))}
-                  </div>
-               </div>
+                 <div className="space-y-4">
+                    <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Interaction Mode</Label>
+                    <div className="grid grid-cols-3 gap-3">
+                       {[
+                         { id: 'video', label: 'Video Call', icon: Video },
+                         { id: 'phone', label: 'Phone Call', icon: Phone },
+                         { id: 'person', label: 'In-person', icon: Building2 }
+                       ].map(mode => (
+                         <button 
+                          key={mode.id}
+                          type="button"
+                          onClick={() => setInteractionMode(mode.id)}
+                          className={cn(
+                            "flex flex-col items-center justify-center p-4 border-2 rounded-2xl transition-all group",
+                            interactionMode === mode.id 
+                              ? "bg-primary/5 border-primary text-primary" 
+                              : "border-slate-100 bg-white text-slate-500 hover:bg-slate-50"
+                          )}
+                         >
+                            <mode.icon className="w-5 h-5 mb-2 group-hover:scale-110 transition-transform" />
+                            <span className="text-[8px] font-black uppercase tracking-widest">{mode.label}</span>
+                         </button>
+                       ))}
+                    </div>
+                 </div>
 
-               <div className="space-y-2">
-                  <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Requirement Brief</Label>
-                  <Textarea placeholder="Mention property ID or investment target..." className="rounded-2xl min-h-[100px] p-4 border-slate-100 bg-slate-50/50" />
-               </div>
+                 <div className="space-y-2">
+                    <Label className="font-black uppercase text-[10px] tracking-widest text-slate-400">Requirement Brief</Label>
+                    <Textarea placeholder="Mention property ID or investment target..." className="rounded-2xl min-h-[100px] p-4 border-slate-100 bg-slate-50/50" />
+                 </div>
 
-               <div className="space-y-4 pt-4 border-t border-slate-50">
-                  <div className="flex gap-4">
-                    <DialogClose asChild>
-                      <Button variant="ghost" type="button" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400 hover:text-slate-600">
-                         Cancel
-                      </Button>
-                    </DialogClose>
-                    <Button type="submit" className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.1em] shadow-xl shadow-primary/30">
-                       Confirm Engagement Slot <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </div>
-                  
-                  <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                     <p className="text-[9px] text-center text-slate-500 font-medium leading-relaxed italic">
-                        * By submitting, you agree to the PropNavX engagement terms. Consultation slots are verified based on availability and background requirement check. A formal invite will be sent to your registered dashboard.
-                     </p>
-                  </div>
+                 <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                    <p className="text-[9px] text-center text-slate-500 font-medium leading-relaxed italic">
+                       * By submitting, you agree to the PropNavX engagement terms. Consultation slots are verified based on availability and background requirement check. A formal invite will be sent to your registered dashboard.
+                    </p>
+                 </div>
+              </form>
+            </ScrollArea>
+
+            <div className="p-10 bg-slate-50 border-t shrink-0">
+               <div className="flex gap-4">
+                 <DialogClose asChild>
+                   <Button variant="ghost" type="button" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400 hover:text-slate-600">
+                      Cancel
+                   </Button>
+                 </DialogClose>
+                 <Button type="submit" form="consult-form" className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.1em] shadow-xl shadow-primary/30">
+                    Confirm Engagement Slot <ArrowRight className="w-4 h-4 ml-2" />
+                 </Button>
                </div>
-            </form>
+            </div>
          </DialogContent>
       </Dialog>
     </div>

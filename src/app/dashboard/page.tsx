@@ -744,7 +744,7 @@ export default function DashboardPage() {
                        { id: 'SR-842', type: 'Plumbing', status: 'In Progress', date: '2 days ago' },
                        { id: 'SR-840', type: 'Electrical', status: 'Completed', date: '15 days ago' }
                      ].map((req, i) => (
-                       <Card key={i} className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100 flex items-center justify-between gap-6 hover:shadow-md transition-all">
+                       <Card className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100 flex items-center justify-between gap-6 hover:shadow-md transition-all">
                           <div className="flex items-center gap-4">
                              <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-primary">
                                 <Wrench className="w-6 h-6" />
@@ -850,109 +850,135 @@ export default function DashboardPage() {
 
       {/* ADVISOR CONNECT DIALOG */}
       <Dialog open={isAdvisorOpen} onOpenChange={setIsAdvisorOpen}>
-        <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl">
-           <div className="bg-slate-900 p-8 text-white text-center relative">
+        <DialogContent className="max-w-md sm:max-w-lg rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col">
+           <div className="bg-slate-900 p-8 text-white text-center relative shrink-0">
+              <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
+                 <X className="w-4 h-4" />
+              </DialogClose>
               <div className="absolute top-0 right-0 p-6 opacity-10"><Sparkles className="w-16 h-16 text-primary" /></div>
               <DialogHeader>
                  <DialogTitle className="text-2xl font-black tracking-tight">Request Expert Callback</DialogTitle>
                  <DialogDescription className="text-slate-400">Speak with a verified PropNavX senior advisor.</DialogDescription>
               </DialogHeader>
            </div>
-           <div className="p-8 space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                 <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Name</Label>
-                    <Input placeholder="Enter Name" defaultValue="Rahul Sharma" className="h-11 rounded-xl" />
-                 </div>
-                 <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mobile Number</Label>
-                    <Input placeholder="XXXXX XXXXX" defaultValue="+91 98214 7721" className="h-11 rounded-xl" />
-                 </div>
-              </div>
-              <div className="space-y-2">
-                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email ID</Label>
-                 <Input type="email" placeholder="rahul@example.com" className="h-11 rounded-xl" />
-              </div>
-              <div className="space-y-4">
-                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Service Category</Label>
-                 <div className="grid grid-cols-1 gap-2">
-                    {['Investment Advice', 'Site Visit Assistance', 'Home Loan Support'].map(type => (
-                      <button 
-                        key={type}
-                        onClick={() => setAdvisorType(type)}
-                        className={cn(
-                          "w-full h-12 rounded-xl border-2 flex items-center px-4 gap-3 transition-all",
-                          advisorNeed === type ? "border-primary bg-primary/5 text-primary shadow-sm" : "border-slate-100 text-slate-500 hover:bg-slate-50"
-                        )}
-                      >
-                         <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", advisorNeed === type ? "border-primary" : "border-slate-300")}>
-                            {advisorNeed === type && <div className="w-2 h-2 rounded-full bg-primary" />}
-                         </div>
-                         <span className="text-xs font-bold uppercase">{type}</span>
-                      </button>
-                    ))}
-                 </div>
-              </div>
-              <div className="space-y-2">
-                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Brief Requirement</Label>
-                 <Textarea placeholder="Tell us more to match you with the right expert..." className="rounded-xl min-h-[100px] border-slate-200" />
-              </div>
-              <div className="flex items-center space-x-2 p-3 bg-slate-50 rounded-xl border border-slate-100">
-                 <Checkbox id="adv-consent" />
-                 <Label htmlFor="adv-consent" className="text-[10px] font-medium leading-tight text-slate-500 cursor-pointer">I agree to be contacted by an advisor regarding my request.</Label>
-              </div>
-              <Button 
-                onClick={() => {
-                  setIsAdvisorOpen(false);
-                  toast({ title: "Callback Logged", description: "Our advisor will reach out within 24 hours." });
-                }}
-                className="w-full h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.01]"
-              >
-                 Request Instant Callback
-              </Button>
+           
+           <ScrollArea className="flex-1">
+             <div className="p-8 space-y-6">
+                <div className="grid grid-cols-2 gap-4">
+                   <div className="space-y-2">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Name</Label>
+                      <Input placeholder="Enter Name" defaultValue="Rahul Sharma" className="h-11 rounded-xl" />
+                   </div>
+                   <div className="space-y-2">
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mobile Number</Label>
+                      <Input placeholder="XXXXX XXXXX" defaultValue="+91 98214 7721" className="h-11 rounded-xl" />
+                   </div>
+                </div>
+                <div className="space-y-2">
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email ID</Label>
+                   <Input type="email" placeholder="rahul@example.com" className="h-11 rounded-xl" />
+                </div>
+                <div className="space-y-4">
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Service Category</Label>
+                   <div className="grid grid-cols-1 gap-2">
+                      {['Investment Advice', 'Site Visit Assistance', 'Home Loan Support'].map(type => (
+                        <button 
+                          key={type}
+                          onClick={() => setAdvisorType(type)}
+                          className={cn(
+                            "w-full h-12 rounded-xl border-2 flex items-center px-4 gap-3 transition-all",
+                            advisorNeed === type ? "border-primary bg-primary/5 text-primary shadow-sm" : "border-slate-100 text-slate-500 hover:bg-slate-50"
+                          )}
+                        >
+                           <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", advisorNeed === type ? "border-primary" : "border-slate-300")}>
+                              {advisorNeed === type && <div className="w-2 h-2 rounded-full bg-primary" />}
+                           </div>
+                           <span className="text-xs font-bold uppercase">{type}</span>
+                        </button>
+                      ))}
+                   </div>
+                </div>
+                <div className="space-y-2">
+                   <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Brief Requirement</Label>
+                   <Textarea placeholder="Tell us more to match you with the right expert..." className="rounded-xl min-h-[100px] border-slate-200" />
+                </div>
+                <div className="flex items-center space-x-2 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                   <Checkbox id="adv-consent" />
+                   <Label htmlFor="adv-consent" className="text-[10px] font-medium leading-tight text-slate-500 cursor-pointer">I agree to be contacted by an advisor regarding my request.</Label>
+                </div>
+             </div>
+           </ScrollArea>
+
+           <div className="p-8 bg-slate-50 border-t shrink-0">
+             <div className="flex gap-4">
+                <DialogClose asChild>
+                   <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400 hover:text-slate-600">Cancel</Button>
+                </DialogClose>
+                <Button 
+                  onClick={() => {
+                    setIsAdvisorOpen(false);
+                    toast({ title: "Callback Logged", description: "Our advisor will reach out within 24 hours." });
+                  }}
+                  className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.01]"
+                >
+                   Request Callback <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+             </div>
            </div>
         </DialogContent>
       </Dialog>
 
       {/* RESCHEDULE TOUR DIALOG */}
       <Dialog open={isRescheduleOpen} onOpenChange={setIsRescheduleOpen}>
-         <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl">
-            <div className="bg-primary p-8 text-white text-center">
+         <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col">
+            <div className="bg-primary p-8 text-white text-center shrink-0 relative">
+               <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
+                  <X className="w-4 h-4" />
+               </DialogClose>
                <DialogHeader>
                   <DialogTitle className="text-2xl font-black">Reschedule Visit</DialogTitle>
                   <DialogDescription className="text-white/70">Proposed new timing for {activeTour?.property}</DialogDescription>
                </DialogHeader>
             </div>
-            <div className="p-8 space-y-6">
-               <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                     <Label className="text-[10px] font-black uppercase text-slate-400">New Date</Label>
-                     <Input type="date" className="rounded-xl h-12" />
-                  </div>
-                  <div className="space-y-2">
-                     <Label className="text-[10px] font-black uppercase text-slate-400">New Slot</Label>
-                     <Select defaultValue="morning">
-                        <SelectTrigger className="h-12 rounded-xl">
-                           <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                           <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
-                           <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
-                           <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
-                        </SelectContent>
-                     </Select>
-                  </div>
+            <ScrollArea className="flex-1">
+              <div className="p-8 space-y-6">
+                 <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                       <Label className="text-[10px] font-black uppercase text-slate-400">New Date</Label>
+                       <Input type="date" className="rounded-xl h-12" />
+                    </div>
+                    <div className="space-y-2">
+                       <Label className="text-[10px] font-black uppercase text-slate-400">New Slot</Label>
+                       <Select defaultValue="morning">
+                          <SelectTrigger className="h-12 rounded-xl">
+                             <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                             <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
+                             <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
+                             <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
+                          </SelectContent>
+                       </Select>
+                    </div>
+                 </div>
+                 <div className="space-y-2">
+                    <Label className="text-[10px] font-black uppercase text-slate-400">Reason for Rescheduling</Label>
+                    <Textarea placeholder="Add remarks..." className="rounded-xl min-h-[80px]" />
+                 </div>
+              </div>
+            </ScrollArea>
+            <div className="p-8 bg-slate-50 border-t shrink-0">
+               <div className="flex gap-4">
+                  <DialogClose asChild>
+                    <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400">Cancel</Button>
+                  </DialogClose>
+                  <Button className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl" onClick={() => {
+                    setIsRescheduleOpen(false);
+                    toast({ title: "Tour Rescheduled", description: "The agent will confirm the new slot shortly." });
+                  }}>
+                     Propose New Timing
+                  </Button>
                </div>
-               <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase text-slate-400">Reason for Rescheduling</Label>
-                  <Textarea placeholder="Add remarks..." className="rounded-xl min-h-[80px]" />
-               </div>
-               <Button className="w-full h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl" onClick={() => {
-                 setIsRescheduleOpen(false);
-                 toast({ title: "Tour Rescheduled", description: "The agent will confirm the new slot shortly." });
-               }}>
-                  Propose New Timing
-               </Button>
             </div>
          </DialogContent>
       </Dialog>
@@ -960,7 +986,10 @@ export default function DashboardPage() {
       {/* COMMUNICATION LOG DIALOG */}
       <Dialog open={isCommLogOpen} onOpenChange={setIsCommLogOpen}>
          <DialogContent className="max-w-xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl h-[600px] flex flex-col">
-            <div className="bg-slate-900 p-8 text-white shrink-0">
+            <div className="bg-slate-900 p-8 text-white shrink-0 relative">
+               <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
+                  <X className="w-4 h-4" />
+               </DialogClose>
                <DialogHeader>
                   <div className="flex items-center gap-3 mb-2">
                      <MessageCircle className="w-6 h-6 text-primary" />
@@ -987,7 +1016,7 @@ export default function DashboardPage() {
                   </div>
                </div>
             </ScrollArea>
-            <div className="p-6 bg-white border-t space-y-4">
+            <div className="p-6 bg-white border-t space-y-4 shrink-0">
                <Textarea placeholder="Add a new remark to the audit trail..." className="rounded-xl border-slate-100 bg-slate-50 min-h-[60px]" />
                <Button className="w-full h-12 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2">
                   Post Remark <ArrowRight className="w-4 h-4" />
