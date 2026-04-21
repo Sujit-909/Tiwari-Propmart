@@ -131,6 +131,8 @@ export default function DashboardPage() {
     return MOCK_ACTIVITIES[activityType] || [];
   }, [activityType]);
 
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
+
   const ROLE_CONFIG = {
     buyer: {
       label: "Buyer Dashboard",
@@ -321,9 +323,11 @@ export default function DashboardPage() {
                             +91 98214 7721
                          </Button>
                        )}
-                       <Button variant="outline" size="sm" className="h-10 rounded-lg border-2 gap-2 text-[9px] font-black uppercase text-emerald-600 border-emerald-100 hover:bg-emerald-50">
-                          <MessageCircle className="w-3 h-3" /> Connect on WhatsApp
-                       </Button>
+                       <Link href={WHATSAPP_URL} target="_blank">
+                         <Button variant="outline" size="sm" className="w-full h-10 rounded-lg border-2 gap-2 text-[9px] font-black uppercase text-emerald-600 border-emerald-100 hover:bg-emerald-50">
+                            <MessageCircle className="w-3 h-3" /> Connect on WhatsApp
+                         </Button>
+                       </Link>
                     </div>
                  </CardContent>
               </Card>
@@ -463,13 +467,12 @@ export default function DashboardPage() {
                                 </Link>
                               ))}
                            </div>
-                           <Button 
-                            variant="ghost" 
+                           <button 
                             onClick={() => openActivity('viewed')}
-                            className="w-full mt-6 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-xl h-12"
+                            className="w-full mt-6 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-xl h-12 text-center"
                            >
-                              See all activity <ChevronRight className="w-4 h-4 ml-2" />
-                           </Button>
+                              See all activity <ChevronRight className="w-4 h-4 ml-2 inline-block" />
+                           </button>
                         </Card>
                         <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white">
                            <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-6">Market Trends</h4>
@@ -744,7 +747,7 @@ export default function DashboardPage() {
                        { id: 'SR-842', type: 'Plumbing', status: 'In Progress', date: '2 days ago' },
                        { id: 'SR-840', type: 'Electrical', status: 'Completed', date: '15 days ago' }
                      ].map((req, i) => (
-                       <Card className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100 flex items-center justify-between gap-6 hover:shadow-md transition-all">
+                       <Card key={i} className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100 flex items-center justify-between gap-6 hover:shadow-md transition-all">
                           <div className="flex items-center gap-4">
                              <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-primary">
                                 <Wrench className="w-6 h-6" />
@@ -867,16 +870,16 @@ export default function DashboardPage() {
                 <div className="grid grid-cols-2 gap-4">
                    <div className="space-y-2">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Full Name</Label>
-                      <Input placeholder="Enter Name" defaultValue="Rahul Sharma" className="h-11 rounded-xl" />
+                      <Input placeholder="Enter Name" defaultValue="Rahul Sharma" className="h-11 rounded-xl border-slate-200" />
                    </div>
                    <div className="space-y-2">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Mobile Number</Label>
-                      <Input placeholder="XXXXX XXXXX" defaultValue="+91 98214 7721" className="h-11 rounded-xl" />
+                      <Input placeholder="XXXXX XXXXX" defaultValue="+91 98214 7721" className="h-11 rounded-xl border-slate-200" />
                    </div>
                 </div>
                 <div className="space-y-2">
                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email ID</Label>
-                   <Input type="email" placeholder="rahul@example.com" className="h-11 rounded-xl" />
+                   <Input type="email" placeholder="rahul@example.com" className="h-11 rounded-xl border-slate-200" />
                 </div>
                 <div className="space-y-4">
                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Service Category</Label>
@@ -945,12 +948,12 @@ export default function DashboardPage() {
                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                        <Label className="text-[10px] font-black uppercase text-slate-400">New Date</Label>
-                       <Input type="date" className="rounded-xl h-12" />
+                       <Input type="date" className="rounded-xl h-12 border-slate-200" />
                     </div>
                     <div className="space-y-2">
                        <Label className="text-[10px] font-black uppercase text-slate-400">New Slot</Label>
                        <Select defaultValue="morning">
-                          <SelectTrigger className="h-12 rounded-xl">
+                          <SelectTrigger className="h-12 rounded-xl border-slate-200">
                              <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -963,7 +966,7 @@ export default function DashboardPage() {
                  </div>
                  <div className="space-y-2">
                     <Label className="text-[10px] font-black uppercase text-slate-400">Reason for Rescheduling</Label>
-                    <Textarea placeholder="Add remarks..." className="rounded-xl min-h-[80px]" />
+                    <Textarea placeholder="Add remarks..." className="rounded-xl min-h-[80px] border-slate-200" />
                  </div>
               </div>
             </ScrollArea>

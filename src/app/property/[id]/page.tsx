@@ -85,6 +85,8 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
   const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
   const [leadActionType, setLeadActionType] = useState<LeadActionType>('unlock');
 
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
+
   const handleRevealContact = () => {
     // Intercept with Lead Capture
     setLeadActionType('unlock');
@@ -99,7 +101,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
 
   return (
     <div className="min-h-screen bg-slate-50/50 pt-24 pb-20">
-      <div className="container px-4 max-w-7xl mx-auto">
+      <div className="container px-4 max-7xl mx-auto">
         {/* BACK & ACTIONS BAR */}
         <div className="flex justify-between items-center mb-8">
           <Link href="/search">
@@ -290,10 +292,12 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                             <Badge className="bg-emerald-600 text-white border-none text-[8px] font-black uppercase">Active</Badge>
                          </div>
                          <div className="grid grid-cols-2 gap-3">
-                            <Button variant="outline" className="h-12 rounded-xl border-2 gap-2 text-emerald-600 border-emerald-100 hover:bg-emerald-50">
-                               <MessageCircle className="w-4 h-4 fill-emerald-600/10" /> WhatsApp
-                            </Button>
-                            <Button variant="outline" className="h-12 rounded-xl border-2 gap-2 text-primary border-primary/20">
+                            <Link href={WHATSAPP_URL} target="_blank" className="flex-1">
+                              <Button variant="outline" className="w-full h-12 rounded-xl border-2 gap-2 text-emerald-600 border-emerald-100 hover:bg-emerald-50">
+                                 <MessageCircle className="w-4 h-4 fill-emerald-600/10" /> WhatsApp
+                              </Button>
+                            </Link>
+                            <Button variant="outline" className="flex-1 h-12 rounded-xl border-2 gap-2 text-primary border-primary/20">
                                <Phone className="w-4 h-4" /> Call Now
                             </Button>
                          </div>

@@ -112,6 +112,8 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
     setIsConsultOpen(false);
   };
 
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
+
   return (
     <div className="min-h-screen bg-[#F9FAFB] pb-24 md:pb-0">
       {/* HEADER NAVIGATION */}
@@ -542,9 +544,11 @@ export default function ExpertProfilePage({ params }: { params: Promise<{ id: st
                        <Button className="w-full h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-700 font-black gap-3 text-sm">
                           <Phone className="w-5 h-5" /> +91 XXXX XXX{expert.id.slice(-3)}
                        </Button>
-                       <Button variant="outline" className="w-full h-14 rounded-2xl border-2 border-emerald-100 text-emerald-600 hover:bg-emerald-50 font-black gap-3 text-sm">
-                          <MessageCircle className="w-5 h-5 fill-emerald-600/10" /> WhatsApp Direct
-                       </Button>
+                       <Link href={WHATSAPP_URL} target="_blank">
+                         <Button variant="outline" className="w-full h-14 rounded-2xl border-2 border-emerald-100 text-emerald-600 hover:bg-emerald-50 font-black gap-3 text-sm">
+                            <MessageCircle className="w-5 h-5 fill-emerald-600/10" /> WhatsApp Direct
+                         </Button>
+                       </Link>
                     </div>
                   ) : (
                     <Button 

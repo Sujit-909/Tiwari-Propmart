@@ -120,6 +120,8 @@ export default function LandingPage() {
     setIsLeadCaptureOpen(true);
   };
 
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <TooltipProvider>
@@ -156,14 +158,8 @@ export default function LandingPage() {
                   </Tabs>
 
                   <div className="flex items-center gap-4 px-2 shrink-0">
-                    <Link href="/post" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors border-r pr-4 border-slate-100">
+                    <Link href="/post" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors">
                       <Plus className="w-3.5 h-3.5" /> Free Property Post
-                    </Link>
-                    <Link 
-                      href="/plans"
-                      className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-accent" /> Service Plan
                     </Link>
                   </div>
                 </div>
@@ -295,20 +291,33 @@ export default function LandingPage() {
                       <Filter className="w-3.5 h-3.5" /> Advanced Filters
                     </Button>
                   </div>
-
-                  <div className="flex items-center gap-4 shrink-0">
-                    <Link href="/services" className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors border-r pr-4 border-slate-100">
-                      <Globe className="w-3.5 h-3.5 text-accent" /> Explore Eco System
-                    </Link>
-                    <button 
-                      onClick={() => handleExpertAction('call')}
-                      className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors"
-                    >
-                      <Headphones className="w-3.5 h-3.5 text-primary" /> Talk to Advisor
-                    </button>
-                  </div>
                 </div>
               </Card>
+
+              {/* QUICK LINKS BELOW SEARCH */}
+              <div className="flex flex-wrap items-center justify-center gap-12 mt-8 animate-in fade-in slide-in-from-bottom-2 duration-700">
+                 <Link href="/services" className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.1em] text-slate-500 hover:text-primary transition-all group">
+                    <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                       <Globe className="w-4 h-4" />
+                    </div>
+                    Explore Eco System
+                 </Link>
+                 <button 
+                   onClick={() => handleExpertAction('call')}
+                   className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.1em] text-slate-500 hover:text-primary transition-all group"
+                 >
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                       <Headphones className="w-4 h-4" />
+                    </div>
+                    Talk to Advisor
+                 </button>
+                 <Link href="/plans" className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.1em] text-slate-500 hover:text-primary transition-all group">
+                    <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                       <Sparkles className="w-4 h-4" />
+                    </div>
+                    Service Plan
+                 </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -341,7 +350,7 @@ export default function LandingPage() {
         </section>
 
         {/* SERVICES GRID */}
-        <section className="bg-slate-50 py-24 px-4 overflow-hidden relative">
+        <section className="bg-slate-50 py-24 px-4 overflow-hidden relative border-y border-slate-100">
            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full -mr-48 -mt-48 blur-3xl" />
            <div className="container mx-auto max-w-7xl relative z-10">
               <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
@@ -602,9 +611,11 @@ export default function LandingPage() {
                           </div>
                        </div>
 
-                       <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/30 w-fit">
-                          <MessageCircle className="w-4 h-4" /> WhatsApp Chat
-                       </Button>
+                       <Link href={WHATSAPP_URL} target="_blank">
+                         <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/30 w-fit">
+                            <MessageCircle className="w-4 h-4" /> WhatsApp Chat
+                         </Button>
+                       </Link>
 
                        <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md w-fit">
                           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

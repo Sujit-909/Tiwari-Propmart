@@ -64,6 +64,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const PARTNERS = [
   {
@@ -312,6 +313,8 @@ export default function PackersMoversPage() {
   const [activeFilter, setActiveTab] = useState('all');
   const [searchCity, setSearchCity] = useState('');
 
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
+
   const filteredPartners = useMemo(() => {
     return PARTNERS.filter(p => {
       const cityMatch = !searchCity || p.areas.some(a => a.toLowerCase().includes(searchCity.toLowerCase()));
@@ -471,15 +474,16 @@ export default function PackersMoversPage() {
                 
                 <div className="px-8 pb-8 pt-0 space-y-4">
                   <div className="flex gap-2">
-                    <Button 
-                      variant="outline" 
-                      size="icon" 
-                      className="rounded-xl h-12 w-12 border-emerald-100 text-emerald-600 hover:bg-emerald-50" 
-                      title="WhatsApp Chat"
-                      onClick={() => toast({ title: "WhatsApp Chat", description: `Starting chat with ${p.name}...` })}
-                    >
-                      <MessageCircle className="w-5 h-5 fill-emerald-600/10" />
-                    </Button>
+                    <Link href={WHATSAPP_URL} target="_blank">
+                      <Button 
+                        variant="outline" 
+                        size="icon" 
+                        className="rounded-xl h-12 w-12 border-emerald-100 text-emerald-600 hover:bg-emerald-50" 
+                        title="WhatsApp Chat"
+                      >
+                        <MessageCircle className="w-5 h-5 fill-emerald-600/10" />
+                      </Button>
+                    </Link>
                     <Button 
                       variant="outline" 
                       size="icon" 
@@ -614,14 +618,14 @@ export default function PackersMoversPage() {
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Pickup Location</Label>
                   <div className="relative">
                     <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <Input placeholder="City, Area, Building" className="h-14 rounded-2xl pl-12" />
+                    <Input placeholder="City, Area, Building" className="h-14 rounded-2xl pl-12 border-slate-200" />
                   </div>
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Drop Location</Label>
                   <div className="relative">
                     <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
-                    <Input placeholder="City, Area, Building" className="h-14 rounded-2xl pl-12" />
+                    <Input placeholder="City, Area, Building" className="h-14 rounded-2xl pl-12 border-slate-200" />
                   </div>
                 </div>
               </div>
@@ -632,14 +636,14 @@ export default function PackersMoversPage() {
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Moving Date</Label>
                   <div className="relative">
                     <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary" />
-                    <Input type="date" className="h-14 rounded-2xl pl-12" />
+                    <Input type="date" className="h-14 rounded-2xl pl-12 border-slate-200" />
                   </div>
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Property Configuration</Label>
                   <Select>
-                    <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select Type" /></SelectTrigger>
-                    <SelectContent>
+                    <SelectTrigger className="h-14 rounded-2xl border-slate-200"><SelectValue placeholder="Select Type" /></SelectTrigger>
+                    <SelectContent className="rounded-xl border-none shadow-2xl">
                       <SelectItem value="1bhk">1 BHK</SelectItem>
                       <SelectItem value="2bhk">2 BHK</SelectItem>
                       <SelectItem value="3bhk">3 BHK+</SelectItem>
@@ -651,8 +655,8 @@ export default function PackersMoversPage() {
                 <div className="space-y-3">
                   <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Service Level</Label>
                   <Select defaultValue="standard">
-                    <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
-                    <SelectContent>
+                    <SelectTrigger className="h-14 rounded-2xl border-slate-200"><SelectValue /></SelectTrigger>
+                    <SelectContent className="rounded-xl border-none shadow-2xl">
                       <SelectItem value="standard">Standard Move</SelectItem>
                       <SelectItem value="premium">Premium (White-Glove)</SelectItem>
                       <SelectItem value="economy">Economy (Packing Only)</SelectItem>
@@ -664,7 +668,7 @@ export default function PackersMoversPage() {
               {/* Items Inventory */}
               <div className="space-y-3">
                 <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Brief Inventory / Major Items</Label>
-                <Textarea placeholder="e.g. 1 Fridge, 2 ACs, 1 King Size Bed, 10-12 medium boxes..." className="min-h-[120px] rounded-2xl p-6" />
+                <Textarea placeholder="e.g. 1 Fridge, 2 ACs, 1 King Size Bed, 10-12 medium boxes..." className="min-h-[120px] rounded-2xl p-6 border-slate-200" />
               </div>
 
               {/* Contact */}
@@ -675,13 +679,13 @@ export default function PackersMoversPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-3">
                     <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
-                    <Input placeholder="Enter your name" className="h-14 rounded-2xl" />
+                    <Input placeholder="Enter your name" className="h-14 rounded-2xl border-slate-200" />
                   </div>
                   <div className="space-y-3">
                     <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email ID</Label>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl pl-12" />
+                      <Input type="email" placeholder="name@example.com" className="h-14 rounded-2xl pl-12 border-slate-200" />
                     </div>
                   </div>
                 </div>
@@ -690,16 +694,16 @@ export default function PackersMoversPage() {
                     <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
                     <div className="relative">
                       <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                      <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12" />
+                      <Input placeholder="+91 XXXXX XXXXX" className="h-14 rounded-2xl pl-12 border-slate-200" />
                     </div>
                   </div>
                   <div className="space-y-3">
                     <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Preferred Time to Connect</Label>
                     <Select>
-                      <SelectTrigger className="h-14 rounded-2xl">
+                      <SelectTrigger className="h-14 rounded-2xl border-slate-200">
                         <SelectValue placeholder="Select Slot" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="rounded-xl border-none shadow-2xl">
                         <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
                         <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                         <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
@@ -754,11 +758,11 @@ export default function PackersMoversPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold">Company Name</Label>
-                <Input placeholder="Enter registered name" className="rounded-xl h-12" />
+                <Input placeholder="Enter registered name" className="rounded-xl h-12 border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold">Owner Name</Label>
-                <Input placeholder="Enter owner name" className="rounded-xl h-12" />
+                <Input placeholder="Enter owner name" className="rounded-xl h-12 border-slate-200" />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -766,25 +770,25 @@ export default function PackersMoversPage() {
                 <Label className="font-bold">Email ID</Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input type="email" placeholder="vendor@company.com" className="rounded-xl h-12 pl-10" />
+                  <Input type="email" placeholder="vendor@company.com" className="rounded-xl h-12 pl-10 border-slate-200" />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label className="font-bold">Mobile Number</Label>
                 <div className="relative">
                   <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12 pl-10" />
+                  <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12 pl-10 border-slate-200" />
                 </div>
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold">Experience (Years)</Label>
-                <Input type="number" placeholder="e.g. 5" className="rounded-xl h-12" />
+                <Input type="number" placeholder="e.g. 5" className="rounded-xl h-12 border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold">Total Assignments Served</Label>
-                <Input type="number" placeholder="e.g. 500" className="rounded-xl h-12" />
+                <Input type="number" placeholder="e.g. 500" className="rounded-xl h-12 border-slate-200" />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -793,32 +797,32 @@ export default function PackersMoversPage() {
                   <Label className="font-bold">GST Number</Label>
                   <span className="text-[10px] text-green-600 font-bold uppercase">Business ID</span>
                 </div>
-                <Input placeholder="27XXXXX..." className="rounded-xl h-12 uppercase" />
+                <Input placeholder="27XXXXX..." className="rounded-xl h-12 uppercase border-slate-200" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
                   <Label className="font-bold">PAN Number</Label>
                   <span className="text-[10px] text-green-600 font-bold uppercase">Tax ID</span>
                 </div>
-                <Input placeholder="ABCDE1234F" className="rounded-xl h-12 uppercase" />
+                <Input placeholder="ABCDE1234F" className="rounded-xl h-12 uppercase border-slate-200" />
               </div>
             </div>
             <div className="space-y-2">
               <Label className="font-bold">Primary Office Address</Label>
-              <Textarea placeholder="Full registered office address" className="rounded-xl min-h-[100px] p-4" />
+              <Textarea placeholder="Full registered office address" className="rounded-xl min-h-[100px] p-4 border-slate-200" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold">Primary Service Areas (Cities)</Label>
-                <Input placeholder="e.g. Mumbai, Pune, Thane" className="rounded-xl h-12" />
+                <Input placeholder="e.g. Mumbai, Pune, Thane" className="rounded-xl h-12 border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold">Preferred Connect Slot</Label>
                 <Select>
-                  <SelectTrigger className="h-12 rounded-xl">
+                  <SelectTrigger className="h-12 rounded-xl border-slate-200">
                     <SelectValue placeholder="Select Slot" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="rounded-xl border-none shadow-2xl">
                     <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
                     <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                     <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
@@ -831,15 +835,15 @@ export default function PackersMoversPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
                   <Upload className="w-5 h-5 text-slate-400" />
-                  <span className="text-[10px] font-bold">Business License</span>
+                  <span className="text-[10px] font-bold leading-tight">Business License</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
                   <Upload className="w-5 h-5 text-slate-400" />
-                  <span className="text-[10px] font-bold">GST Certificate</span>
+                  <span className="text-[10px] font-bold leading-tight">GST Certificate</span>
                 </div>
                 <div className="flex flex-col items-center justify-center p-4 border rounded-xl bg-white text-center gap-2 cursor-pointer hover:border-primary transition-colors">
                   <Upload className="w-5 h-5 text-slate-400" />
-                  <span className="text-[10px] font-bold">Identity Proof</span>
+                  <span className="text-[10px] font-bold leading-tight">Identity Proof</span>
                 </div>
               </div>
             </div>
@@ -889,11 +893,11 @@ export default function PackersMoversPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
-                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+                <Input placeholder="Enter your name" className="rounded-xl h-12 border-slate-200" required />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
-                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12 border-slate-200" required />
               </div>
             </div>
 
@@ -902,16 +906,16 @@ export default function PackersMoversPage() {
                 <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
-                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12 border-slate-200" required />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Slot</Label>
                 <Select>
-                  <SelectTrigger className="h-12 rounded-xl">
+                  <SelectTrigger className="h-12 rounded-xl border-slate-200">
                     <SelectValue placeholder="Select Slot" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="rounded-xl border-none shadow-2xl">
                     <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
                     <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                     <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
@@ -922,7 +926,7 @@ export default function PackersMoversPage() {
 
             <div className="space-y-2">
               <Label className="font-bold flex items-center gap-2"><FileText className="w-3.5 h-3.5" /> Message / Requirement</Label>
-              <Textarea placeholder="Describe your moving needs or any specific items requiring special care..." className="rounded-xl min-h-[100px] p-4" required />
+              <Textarea placeholder="Describe your moving needs or any specific items requiring special care..." className="rounded-xl min-h-[100px] p-4 border-slate-200" required />
             </div>
 
             <div className="flex items-start space-x-3 p-4 bg-primary/5 rounded-2xl border border-primary/10">
@@ -946,9 +950,11 @@ export default function PackersMoversPage() {
                 <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-primary border-primary/20">
                   <Phone className="w-4 h-4" /> Call Now
                 </Button>
-                <Button variant="outline" className="h-12 rounded-xl font-bold gap-2 text-emerald-600 border-emerald-100 bg-emerald-50">
-                  <MessageSquare className="w-4 h-4" /> Chat Now
-                </Button>
+                <Link href={WHATSAPP_URL} target="_blank" className="flex-1">
+                  <Button variant="outline" className="w-full h-12 rounded-xl font-bold gap-2 text-emerald-600 border-emerald-100 bg-emerald-50">
+                    <MessageCircle className="w-4 h-4" /> Chat Now
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>

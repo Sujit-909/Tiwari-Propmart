@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -55,10 +54,12 @@ import {
   CreditCard,
   Check,
   Plus,
-  Quote
+  Quote,
+  MessageCircle
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const CATEGORIES = [
   { id: 'deep', label: 'Deep Cleaning', icon: Sparkles, basePrice: 1499 },
@@ -196,6 +197,8 @@ export default function HomeCleaningPage() {
     email: '',
     consent: false
   });
+
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
 
   const estimatedCost = useMemo(() => {
     let total = 0;
@@ -538,8 +541,8 @@ export default function HomeCleaningPage() {
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Property Size</Label>
                         <Select defaultValue={bookingData.size} onValueChange={(v) => setBookingData({...bookingData, size: v})}>
-                          <SelectTrigger className="h-14 rounded-2xl"><SelectValue /></SelectTrigger>
-                          <SelectContent>
+                          <SelectTrigger className="h-14 rounded-2xl border-slate-200"><SelectValue /></SelectTrigger>
+                          <SelectContent className="rounded-xl border-none shadow-2xl">
                             <SelectItem value="1BHK">1 BHK</SelectItem>
                             <SelectItem value="2BHK">2 BHK</SelectItem>
                             <SelectItem value="3BHK">3 BHK</SelectItem>
@@ -549,7 +552,7 @@ export default function HomeCleaningPage() {
                       </div>
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Preferred Date</Label>
-                        <Input type="date" required className="h-14 rounded-2xl" value={bookingData.date} onChange={(e) => setBookingData({...bookingData, date: e.target.value})} />
+                        <Input type="date" required className="h-14 rounded-2xl border-slate-200" value={bookingData.date} onChange={(e) => setBookingData({...bookingData, date: e.target.value})} />
                       </div>
                     </div>
 
@@ -557,8 +560,8 @@ export default function HomeCleaningPage() {
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Time Slot</Label>
                         <Select onValueChange={(v) => setBookingData({...bookingData, time: v})}>
-                          <SelectTrigger className="h-14 rounded-2xl"><SelectValue placeholder="Select Slot" /></SelectTrigger>
-                          <SelectContent>
+                          <SelectTrigger className="h-14 rounded-2xl border-slate-200"><SelectValue placeholder="Select Slot" /></SelectTrigger>
+                          <SelectContent className="rounded-xl border-none shadow-2xl">
                             <SelectItem value="morning">Morning (9 AM - 12 PM)</SelectItem>
                             <SelectItem value="afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                             <SelectItem value="evening">Evening (4 PM - 8 PM)</SelectItem>
@@ -567,23 +570,23 @@ export default function HomeCleaningPage() {
                       </div>
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Name</Label>
-                        <Input placeholder="Enter name" required className="h-14 rounded-2xl" value={bookingData.name} onChange={(e) => setBookingData({...bookingData, name: e.target.value})} />
+                        <Input placeholder="Enter name" required className="h-14 rounded-2xl border-slate-200" value={bookingData.name} onChange={(e) => setBookingData({...formData, name: e.target.value})} />
                       </div>
                     </div>
 
                     <div className="space-y-3">
                       <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Full Address</Label>
-                      <Textarea placeholder="House No, Society, Area, Landmark" required className="min-h-[100px] rounded-2xl p-4" value={bookingData.address} onChange={(e) => setBookingData({...bookingData, address: e.target.value})} />
+                      <Textarea placeholder="House No, Society, Area, Landmark" required className="min-h-[100px] rounded-2xl p-4 border-slate-200" value={bookingData.address} onChange={(e) => setBookingData({...bookingData, address: e.target.value})} />
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t">
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Mobile Number</Label>
-                        <Input placeholder="+91 XXXXX XXXXX" required className="h-14 rounded-2xl" value={bookingData.mobile} onChange={(e) => setBookingData({...bookingData, mobile: e.target.value})} />
+                        <Input placeholder="+91 XXXXX XXXXX" required className="h-14 rounded-2xl border-slate-200" value={bookingData.mobile} onChange={(e) => setBookingData({...bookingData, mobile: e.target.value})} />
                       </div>
                       <div className="space-y-3">
                         <Label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Email ID</Label>
-                        <Input type="email" placeholder="Email" required className="h-14 rounded-2xl" value={bookingData.email} onChange={(e) => setBookingData({...bookingData, email: e.target.value})} />
+                        <Input type="email" placeholder="Email" required className="h-14 rounded-2xl border-slate-200" value={bookingData.email} onChange={(e) => setBookingData({...bookingData, email: e.target.value})} />
                       </div>
                     </div>
 
@@ -734,11 +737,11 @@ export default function HomeCleaningPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><User className="w-3.5 h-3.5" /> Full Name</Label>
-                <Input placeholder="Enter your name" className="rounded-xl h-12" required />
+                <Input placeholder="Enter your name" className="rounded-xl h-12 border-slate-200" required />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Email ID</Label>
-                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12" required />
+                <Input type="email" placeholder="name@example.com" className="rounded-xl h-12 border-slate-200" required />
               </div>
             </div>
 
@@ -747,16 +750,16 @@ export default function HomeCleaningPage() {
                 <Label className="font-bold flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> Mobile Number</Label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">+91</span>
-                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12" required />
+                  <Input placeholder="XXXXX XXXXX" className="rounded-xl h-12 pl-12 border-slate-200" required />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label className="font-bold flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> Preferred Callback Slot</Label>
                 <Select>
-                  <SelectTrigger className="h-12 rounded-xl">
+                  <SelectTrigger className="h-12 rounded-xl border-slate-200">
                     <SelectValue placeholder="Select Slot" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="rounded-xl border-none shadow-2xl">
                     <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
                     <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                     <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
@@ -767,7 +770,7 @@ export default function HomeCleaningPage() {
 
             <div className="space-y-2">
               <Label className="font-bold flex items-center gap-2"><Hammer className="w-3.5 h-3.5" /> Requirement</Label>
-              <Textarea placeholder="Describe your maintenance or cleaning needs..." className="rounded-xl min-h-[100px] p-4" required />
+              <Textarea placeholder="Describe your maintenance or cleaning needs..." className="rounded-xl min-h-[100px] p-4 border-slate-200" required />
             </div>
 
             <Button onClick={handleExpertConsultSubmit} className="w-full h-14 rounded-xl text-lg font-black shadow-xl shadow-primary/20">
@@ -794,13 +797,13 @@ export default function HomeCleaningPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold">Business Name</Label>
-                <Input placeholder="Registered business name" className="rounded-xl h-12" />
+                <Input placeholder="Registered business name" className="rounded-xl h-12 border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold">Service Type</Label>
                 <Select>
-                  <SelectTrigger className="h-12 rounded-xl"><SelectValue placeholder="Select Primary" /></SelectTrigger>
-                  <SelectContent>
+                  <SelectTrigger className="h-12 rounded-xl border-slate-200"><SelectValue placeholder="Select Primary" /></SelectTrigger>
+                  <SelectContent className="rounded-xl border-none shadow-2xl">
                     {CATEGORIES.map(c => <SelectItem key={c.id} value={c.label}>{c.label}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -809,25 +812,25 @@ export default function HomeCleaningPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold">Email ID</Label>
-                <Input type="email" placeholder="vendor@company.com" className="rounded-xl h-12" />
+                <Input type="email" placeholder="vendor@company.com" className="rounded-xl h-12 border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold">Mobile Number</Label>
-                <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12" />
+                <Input placeholder="+91 XXXXX XXXXX" className="rounded-xl h-12 border-slate-200" />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase">GST (Optional)</Label>
-                <Input placeholder="GSTIN" className="rounded-xl h-12 uppercase" />
+                <Input placeholder="GSTIN" className="rounded-xl h-12 uppercase border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase">PAN Card</Label>
-                <Input placeholder="ABCDE1234F" className="rounded-xl h-12 uppercase" />
+                <Input placeholder="ABCDE1234F" className="rounded-xl h-12 uppercase border-slate-200" />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase">Experience</Label>
-                <Input type="number" placeholder="Years" className="rounded-xl h-12" />
+                <Input type="number" placeholder="Years" className="rounded-xl h-12 border-slate-200" />
               </div>
             </div>
             <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed space-y-4 text-center">
