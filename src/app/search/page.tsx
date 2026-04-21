@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -288,7 +289,7 @@ export default function SearchPage() {
         <div className="container px-4 mx-auto">
           <div className="flex items-center gap-4">
              <div 
-               className="flex-1 h-14 bg-slate-50 rounded-2xl border-2 border-transparent hover:border-primary/20 transition-all flex items-center px-6 gap-4 cursor-pointer"
+               className="w-full lg:w-[70%] h-14 bg-slate-50 rounded-2xl border-2 border-transparent hover:border-primary/20 transition-all flex items-center px-6 gap-4 cursor-pointer"
                onClick={() => setIsSearchOpen(true)}
              >
                 <Search className="w-5 h-5 text-primary" />
@@ -297,7 +298,7 @@ export default function SearchPage() {
              </div>
              <Button 
                variant="outline" 
-               className="h-14 w-14 sm:w-auto gap-2 rounded-2xl border-2 px-0 sm:px-8 font-black uppercase text-[10px] tracking-widest shadow-sm"
+               className="h-14 flex-1 sm:flex-none gap-2 rounded-2xl border-2 px-8 font-black uppercase text-[10px] tracking-widest shadow-sm"
                onClick={() => setIsSearchOpen(true)}
              >
                <Filter className="w-4 h-4" /> <span className="hidden sm:inline">Advanced Filters</span>

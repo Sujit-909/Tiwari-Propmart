@@ -160,7 +160,7 @@ export default function LandingPage() {
 
                 {/* MAIN SEARCH ROW */}
                 <div className="flex flex-col lg:flex-row items-end gap-3 mb-5">
-                  <div className="flex-1 w-full space-y-1">
+                  <div className="w-full lg:w-[70%] space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 w-fit px-2 py-0.5 rounded">
                       <MapPin className="w-2.5 h-2.5" /> Property Location
                     </Label>
@@ -177,25 +177,24 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="w-full lg:w-44 space-y-1">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Building2 className="w-2.5 h-2.5" /> Property Type</Label>
+                  <div className="w-full lg:flex-1 space-y-1">
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Building2 className="w-2.5 h-2.5" /> Type</Label>
                     <Select defaultValue="apartments">
                       <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
                         <SelectValue placeholder="Select Type" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
-                        <SelectItem value="apartments">Apartment / Flat</SelectItem>
-                        <SelectItem value="villas">Independent Villa</SelectItem>
-                        <SelectItem value="plots">Plots / Land</SelectItem>
-                        <SelectItem value="commercial">Commercial Space</SelectItem>
-                        <SelectItem value="office">Offices</SelectItem>
-                        <SelectItem value="industrial">Industrial</SelectItem>
+                        <SelectItem value="apartments">Apartment</SelectItem>
+                        <SelectItem value="villas">Villa</SelectItem>
+                        <SelectItem value="plots">Plot</SelectItem>
+                        <SelectItem value="commercial">Commercial</SelectItem>
+                        <SelectItem value="office">Office</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   {/* BHK Rooms / Configuration */}
-                  <div className="w-full lg:w-36 space-y-1">
+                  <div className="w-full lg:flex-1 space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Bed className="w-2.5 h-2.5" /> Rooms</Label>
                     <Select defaultValue="any">
                       <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
@@ -211,10 +210,9 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  <div className="w-full lg:w-56 space-y-1.5">
+                  <div className="w-full lg:flex-1 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
-                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range (Cr)</Label>
-                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">₹{budgetRange[0]} - ₹{budgetRange[1] >= 10 ? '10+' : budgetRange[1]} Cr</span>
+                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget</Label>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
                       <Slider value={budgetRange} min={0} max={10} step={0.5} onValueChange={setBudgetRange} className="cursor-pointer" />

@@ -311,7 +311,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                     "Searching in Mumbai? West-facing units with 3 BHK configuration are seeing a +12% price velocity in current market trends."
                   </p>
                </div>
-               <Button variant="link" className="text-primary font-black uppercase text-[10px] tracking-widest">Apply AI Filters</Button>
+               <button className="text-primary font-black uppercase text-[10px] tracking-widest hover:underline">Apply AI Filters</button>
             </div>
           </div>
         </ScrollArea>
