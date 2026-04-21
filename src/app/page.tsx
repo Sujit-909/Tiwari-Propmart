@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -133,9 +132,11 @@ export default function LandingPage() {
           <div className="container relative z-40 -mt-20 md:-mt-24 px-4 pb-12 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-4">
               
-              {/* SEARCH HEADER: INTENT TABS (ROW 1) */}
-              <div className="flex flex-col lg:flex-row items-center justify-between gap-6 bg-white/90 backdrop-blur-xl p-4 md:p-5 rounded-[2rem] border border-white/20 shadow-2xl ring-1 ring-slate-200">
-                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full">
+              {/* MAIN SEARCH CARD */}
+              <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6 md:p-8">
+                
+                {/* SEARCH INTENT TABS - NOW INSIDE CARD ABOVE LOCATION */}
+                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-8 pb-2 border-b border-slate-50">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-2 shrink-0">Search By:</span>
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
@@ -156,17 +157,7 @@ export default function LandingPage() {
                     </TabsList>
                   </Tabs>
                 </div>
-                <div className="hidden lg:flex shrink-0">
-                  <Link href="/post">
-                    <Button className="h-9 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-lg">
-                      <Plus className="w-3.5 h-3.5" /> Free Property Post
-                    </Button>
-                  </Link>
-                </div>
-              </div>
 
-              {/* MAIN SEARCH CARD (ROW 2) */}
-              <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6 md:p-8">
                 <div className="flex flex-col lg:flex-row items-end gap-4 mb-6">
                   <div className="w-full lg:w-[35%] space-y-1.5">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 w-fit px-2 py-0.5 rounded">
@@ -295,7 +286,7 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* ACTION LINKS (ROW 3) - BELOW SEARCH CARD */}
+              {/* ACTION LINKS BELOW SEARCH CARD */}
               <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 py-4">
                 <Link href="/services" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Globe className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100" /> Explore Ecosystem
