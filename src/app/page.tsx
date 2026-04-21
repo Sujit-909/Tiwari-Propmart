@@ -57,7 +57,8 @@ import {
   Phone,
   Calendar,
   Navigation,
-  Mail
+  Mail,
+  Bed
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -86,7 +87,7 @@ const NEARBY_OPTIONS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budgetRange, setBudgetRange] = useState([0, 1000]); 
+  const [budgetRange, setBudgetRange] = useState([0, 10]); // In Crores
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
@@ -118,7 +119,7 @@ export default function LandingPage() {
 
           {/* SEARCH CONSOLE */}
           <div className="container relative z-40 mt-12 px-4 pb-12 mx-auto">
-            <div className="max-w-[1150px] mx-auto">
+            <div className="max-w-[1200px] mx-auto">
               <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-100 overflow-hidden p-4 md:p-6">
                 
                 {/* TABS ROW */}
@@ -176,15 +177,15 @@ export default function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="w-full lg:w-52 space-y-1">
+                  <div className="w-full lg:w-44 space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Building2 className="w-2.5 h-2.5" /> Property Type</Label>
                     <Select defaultValue="apartments">
                       <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
                         <SelectValue placeholder="Select Type" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
-                        <SelectItem value="apartments">Apartments / Flats</SelectItem>
-                        <SelectItem value="villas">Independent Villas</SelectItem>
+                        <SelectItem value="apartments">Apartment / Flat</SelectItem>
+                        <SelectItem value="villas">Independent Villa</SelectItem>
                         <SelectItem value="plots">Plots / Land</SelectItem>
                         <SelectItem value="commercial">Commercial Space</SelectItem>
                         <SelectItem value="office">Offices</SelectItem>
@@ -193,13 +194,30 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  <div className="w-full lg:w-60 space-y-1.5">
+                  {/* BHK Rooms / Configuration */}
+                  <div className="w-full lg:w-36 space-y-1">
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1"><Bed className="w-2.5 h-2.5" /> Rooms</Label>
+                    <Select defaultValue="any">
+                      <SelectTrigger className="h-11 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
+                        <SelectValue placeholder="BHK" />
+                      </SelectTrigger>
+                      <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
+                        <SelectItem value="any">Any BHK</SelectItem>
+                        <SelectItem value="1">1 BHK</SelectItem>
+                        <SelectItem value="2">2 BHK</SelectItem>
+                        <SelectItem value="3">3 BHK</SelectItem>
+                        <SelectItem value="4">4+ BHK</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="w-full lg:w-56 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
-                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range (L)</Label>
-                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">₹{budgetRange[0]} - ₹{budgetRange[1]} L</span>
+                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range (Cr)</Label>
+                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">₹{budgetRange[0]} - ₹{budgetRange[1] >= 10 ? '10+' : budgetRange[1]} Cr</span>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
-                      <Slider value={budgetRange} min={0} max={1000} step={10} onValueChange={setBudgetRange} className="cursor-pointer" />
+                      <Slider value={budgetRange} min={0} max={10} step={0.5} onValueChange={setBudgetRange} className="cursor-pointer" />
                     </div>
                   </div>
 
