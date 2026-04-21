@@ -128,14 +128,14 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE */}
-          <div className="container relative z-40 -mt-20 md:-mt-24 px-4 pb-12 mx-auto">
+          {/* SEARCH CONSOLE - PUSHED DOWN BY ADJUSTING NEGATIVE MARGIN */}
+          <div className="container relative z-40 -mt-8 md:-mt-12 px-4 pb-12 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-4">
               
               {/* MAIN SEARCH CARD */}
               <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6 md:p-8">
                 
-                {/* SEARCH INTENT TABS - NOW INSIDE CARD ABOVE LOCATION */}
+                {/* SEARCH INTENT TABS - INSIDE CARD ABOVE LOCATION */}
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-8 pb-2 border-b border-slate-50">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-2 shrink-0">Search By:</span>
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
@@ -667,7 +667,7 @@ export default function LandingPage() {
                        </div>
                        <span className="text-2xl font-black font-headline tracking-tighter text-slate-900">PropNavX</span>
                     </Link>
-                    <p className="text-slate-500 text-sm leading-relaxed max-w-sm">
+                    <p className="text-slate-500 text-sm leading-relaxed max-sm">
                        India's smartest property ecosystem. Zero fake listings, AI-powered matching, and professional end-to-end procedural support.
                     </p>
                     <div className="flex gap-4">
