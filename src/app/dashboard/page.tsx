@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -39,48 +40,100 @@ import {
   X,
   Award,
   Home,
-  Sparkles
+  Sparkles,
+  ChevronRight,
+  Headphones,
+  UserCheck,
+  Smartphone
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/hooks/use-toast';
 
 type DashboardRole = 'buyer' | 'agent' | 'tenant';
+
+interface ActivityItem {
+  id: string;
+  title: string;
+  location: string;
+  city: string;
+  price: string;
+  date: string;
+  image: string;
+  type: string;
+}
+
+const MOCK_ACTIVITIES: Record<string, ActivityItem[]> = {
+  viewed: [
+    { id: '1', title: 'Oberoi Sky City', location: 'Borivali East', city: 'Mumbai', price: '3.2 Cr', date: 'Today', image: 'https://picsum.photos/seed/view1/100/100', type: 'Apartment' },
+    { id: '2', title: 'Lodha Park', location: 'Worli', city: 'Mumbai', price: '12.5 Cr', date: 'Today', image: 'https://picsum.photos/seed/view2/100/100', type: 'Apartment' },
+    { id: '3', title: 'Godrej Urban Park', location: 'Chandivali', city: 'Mumbai', price: '1.8 Cr', date: 'Yesterday', image: 'https://picsum.photos/seed/view3/100/100', type: 'Apartment' },
+    { id: '4', title: 'Prestige Ferns', location: 'HSR Layout', city: 'Bangalore', price: '2.5 Cr', date: 'Last Week', image: 'https://picsum.photos/seed/view4/100/100', type: 'Apartment' },
+  ],
+  shortlisted: [
+    { id: 's1', title: 'Piramal Aranya', location: 'Byculla', city: 'Mumbai', price: '5.8 Cr', date: 'Oct 25', image: 'https://picsum.photos/seed/s1/100/100', type: 'Apartment' },
+    { id: 's2', title: 'Sobha Dream Acres', location: 'Panathur', city: 'Bangalore', price: '1.2 Cr', date: 'Oct 24', image: 'https://picsum.photos/seed/s2/100/100', type: 'Apartment' },
+  ],
+  contacted: [
+    { id: 'c1', title: 'Skyline Cyber City', location: 'Noida 62', city: 'Noida', price: '85 L', date: 'Oct 22', image: 'https://picsum.photos/seed/c1/100/100', type: 'Apartment' },
+  ]
+};
 
 export default function DashboardPage() {
   const [role, setRole] = useState<DashboardRole>('buyer');
   const [activeTab, setActiveTab] = useState('overview');
+  
+  // Activity Sheet State
+  const [isActivityOpen, setIsActivityOpen] = useState(false);
+  const [activityType, setActivityType] = useState<'searched' | 'viewed' | 'shortlisted' | 'contacted'>('viewed');
+  
+  // Advisor Connect State
+  const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
+  const [advisorNeed, setAdvisorType] = useState('Investment Advice');
 
-  // --- MOCK DATA FOR ROLES ---
+  const openActivity = (type: any) => {
+    setActivityType(type);
+    setIsActivityOpen(true);
+  };
+
+  const currentActivityList = useMemo(() => {
+    return MOCK_ACTIVITIES[activityType] || [];
+  }, [activityType]);
+
   const ROLE_CONFIG = {
     buyer: {
       label: "Buyer Dashboard",
       kpis: [
-        { label: "Views", val: "12", icon: Eye, color: "text-blue-600" },
-        { label: "Saved", val: "08", icon: Star, color: "text-amber-500" },
-        { label: "Tours", val: "03", icon: Calendar, color: "text-emerald-600" },
-        { label: "Deals", val: "01", icon: Target, color: "text-primary" }
+        { id: 'searched', label: "Searched", val: "15", icon: Search, color: "text-blue-600", sub: "Last: Today" },
+        { id: 'viewed', label: "Viewed", val: "24", icon: Eye, color: "text-purple-600", sub: "Last: 2h ago" },
+        { id: 'shortlisted', label: "Shortlisted", val: "12", icon: Star, color: "text-amber-500", sub: "Last: Yesterday" },
+        { id: 'contacted', label: "Contacted", val: "08", icon: Phone, color: "text-emerald-600", sub: "Last: 3 days ago" }
       ],
       aiInsight: "High-floor units in Borivali are seeing 8% monthly demand growth. Best time to finalize your bid on 'Sky City' is this week."
     },
     agent: {
       label: "Agent Command",
       kpis: [
-        { label: "New Leads", val: "42", icon: Users, color: "text-blue-600" },
-        { label: "Active", val: "15", icon: TrendingUp, color: "text-emerald-600" },
-        { label: "Closed", val: "08", icon: Award, color: "text-primary" },
-        { label: "Listings", val: "05", icon: Building2, color: "text-purple-600" }
+        { id: 'leads', label: "New Leads", val: "42", icon: Users, color: "text-blue-600" },
+        { id: 'active', label: "Active", val: "15", icon: TrendingUp, color: "text-emerald-600" },
+        { id: 'closed', label: "Closed", val: "08", icon: Award, color: "text-primary" },
+        { id: 'listings', label: "Listings", val: "05", icon: Building2, color: "text-purple-600" }
       ],
       aiInsight: "You have 3 'Hot Leads' interested in luxury villas. Follow up within 2 hours to maintain a 92% conversion probability."
     },
     tenant: {
       label: "Tenant Hub",
       kpis: [
-        { label: "Saved", val: "05", icon: Star, color: "text-blue-600" },
-        { label: "Requests", val: "02", icon: Wrench, color: "text-amber-600" },
-        { label: "Visits", val: "03", icon: MapPin, color: "text-emerald-600" },
-        { label: "Agreements", val: "01", icon: FileText, color: "text-primary" }
+        { id: 'saved', label: "Saved", val: "05", icon: Star, color: "text-blue-600" },
+        { id: 'requests', label: "Requests", val: "02", icon: Wrench, color: "text-amber-600" },
+        { id: 'visits', label: "Visits", val: "03", icon: MapPin, color: "text-emerald-600" },
+        { id: 'agreements', label: "Agreements", val: "01", icon: FileText, color: "text-primary" }
       ],
       aiInsight: "Your agreement for 'Lodha Belmondo' expires in 45 days. Renew now to lock in current rental rates before the annual hike."
     }
@@ -91,7 +144,7 @@ export default function DashboardPage() {
   return (
     <div className="container py-32 px-4 max-w-7xl mx-auto min-h-screen">
       
-      {/* 1. ROLE SWITCHER & HEADER */}
+      {/* ROLE SWITCHER & HEADER */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-12">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
@@ -130,8 +183,9 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
-        {/* 2. SIDEBAR - PROFILE & AI */}
+        {/* SIDEBAR - PROFILE, AI & SERVICES */}
         <aside className="lg:col-span-3 space-y-6 lg:sticky lg:top-32 h-fit">
+          {/* Profile Card */}
           <Card className="border-none shadow-xl rounded-[2.5rem] overflow-hidden bg-white ring-1 ring-slate-100">
              <div className="p-8 text-center space-y-6">
                 <div className="relative w-24 h-24 mx-auto">
@@ -157,6 +211,67 @@ export default function DashboardPage() {
              </div>
           </Card>
 
+          {/* Role Specific Sidebar Content */}
+          {role === 'buyer' && (
+            <>
+              {/* Subscription Plan */}
+              <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 p-6 space-y-4">
+                 <div className="flex justify-between items-center">
+                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Your Plan</h4>
+                    <Badge className="bg-primary/10 text-primary border-none text-[8px] font-black uppercase">Active</Badge>
+                 </div>
+                 <div className="space-y-1">
+                    <p className="text-lg font-black text-slate-900">Standard Plan</p>
+                    <p className="text-[10px] font-bold text-slate-500 uppercase">Valid till Oct 2025</p>
+                 </div>
+                 <Button variant="outline" className="w-full h-10 rounded-xl border-2 font-black uppercase text-[9px] tracking-widest text-primary border-primary/20 hover:bg-primary/5">
+                    Upgrade Access
+                 </Button>
+              </Card>
+
+              {/* Relationship Manager */}
+              <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 overflow-hidden">
+                 <CardHeader className="bg-slate-50 p-6 border-b">
+                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                       <UserCheck className="w-3.5 h-3.5 text-primary" /> Dedicated Expert
+                    </h4>
+                 </CardHeader>
+                 <CardContent className="p-6 space-y-4">
+                    <div className="flex items-center gap-4">
+                       <div className="w-12 h-12 rounded-2xl overflow-hidden relative border shadow-sm shrink-0">
+                          <Image src="https://picsum.photos/seed/expert/100/100" fill alt="RM" className="object-cover" />
+                       </div>
+                       <div className="min-w-0">
+                          <p className="font-black text-sm text-slate-900 truncate">Amit Singh</p>
+                          <p className="text-[9px] font-bold text-slate-400 uppercase">Senior RM • 5y Exp.</p>
+                       </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                       <Button variant="outline" size="sm" className="h-9 rounded-lg border-2 gap-2 text-[9px] font-black uppercase">
+                          <Phone className="w-3 h-3" /> Call
+                       </Button>
+                       <Button variant="outline" size="sm" className="h-9 rounded-lg border-2 gap-2 text-[9px] font-black uppercase text-emerald-600 border-emerald-100 hover:bg-emerald-50">
+                          <MessageCircle className="w-3 h-3" /> Chat
+                       </Button>
+                    </div>
+                 </CardContent>
+              </Card>
+
+              {/* Advisor Connect */}
+              <Card className="border-none shadow-lg rounded-[2rem] bg-slate-900 text-white p-6 space-y-5">
+                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Service Connect</h4>
+                 <p className="text-xs font-light leading-relaxed">Need professional investment or legal advice for your next move?</p>
+                 <Button 
+                   onClick={() => setIsAdvisorOpen(true)}
+                   className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-widest shadow-xl"
+                 >
+                    Request Advisor <ArrowRight className="w-3.5 h-3.5 ml-2" />
+                 </Button>
+              </Card>
+            </>
+          )}
+
+          {/* AI Intelligence Card */}
           <Card className="border-none shadow-xl rounded-[2.5rem] bg-primary text-white p-8 relative overflow-hidden group">
              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform duration-500">
                 <Bot className="w-32 h-32" />
@@ -178,23 +293,36 @@ export default function DashboardPage() {
           </Card>
         </aside>
 
-        {/* 3. MAIN DASHBOARD AREA */}
+        {/* MAIN DASHBOARD AREA */}
         <main className="lg:col-span-9 space-y-8">
            
            {/* KPI GRID */}
-           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {currentConfig.kpis.map((kpi, i) => (
-                <Card key={i} className="p-6 border-none shadow-sm rounded-2xl bg-white ring-1 ring-slate-100 group hover:shadow-md transition-all">
-                   <div className="flex justify-between items-start mb-2">
-                      <div className={cn("p-2 rounded-lg bg-slate-50 group-hover:bg-primary/5 transition-colors", kpi.color)}>
-                         <kpi.icon className="w-4 h-4" />
-                      </div>
-                      <MoreVertical className="w-4 h-4 text-slate-300" />
-                   </div>
-                   <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{kpi.label}</p>
-                   <p className="text-3xl font-black text-slate-900">{kpi.val}</p>
-                </Card>
-              ))}
+           <div className="space-y-4">
+              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 px-2">Property Activity Matrix</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {currentConfig.kpis.map((kpi, i) => (
+                  <Card 
+                    key={i} 
+                    className="p-6 border-none shadow-sm rounded-2xl bg-white ring-1 ring-slate-100 group hover:shadow-md hover:ring-primary/20 transition-all cursor-pointer"
+                    onClick={() => role === 'buyer' && openActivity(kpi.id)}
+                  >
+                    <div className="flex justify-between items-start mb-2">
+                        <div className={cn("p-2 rounded-lg bg-slate-50 group-hover:bg-primary/5 transition-colors", kpi.color)}>
+                          <kpi.icon className="w-4 h-4" />
+                        </div>
+                        <MoreVertical className="w-4 h-4 text-slate-300" />
+                    </div>
+                    <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{kpi.label}</p>
+                    <div className="flex items-baseline gap-2">
+                       <p className="text-3xl font-black text-slate-900">{kpi.val}</p>
+                       <span className="text-[8px] font-bold text-emerald-500 uppercase">+12%</span>
+                    </div>
+                    {(kpi as any).sub && (
+                       <p className="text-[8px] font-bold text-slate-400 uppercase mt-1">{(kpi as any).sub}</p>
+                    )}
+                  </Card>
+                ))}
+              </div>
            </div>
 
            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -251,22 +379,26 @@ export default function DashboardPage() {
                         <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white">
                            <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-6">Recently Viewed</h4>
                            <div className="space-y-4">
-                              {[
-                                { title: "Oberoi Sky City", price: "₹ 4.5 Cr", loc: "Borivali East" },
-                                { title: "Lodha Park", price: "₹ 8.2 Cr", loc: "Worli" }
-                              ].map((p, i) => (
+                              {MOCK_ACTIVITIES.viewed.slice(0, 2).map((p, i) => (
                                 <div key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border group cursor-pointer hover:border-primary/20 transition-all">
                                    <div className="w-14 h-14 bg-slate-200 rounded-xl relative overflow-hidden shrink-0">
-                                      <Image src={`https://picsum.photos/seed/prop${i}/100/100`} fill alt="P" className="object-cover" />
+                                      <Image src={p.image} fill alt="P" className="object-cover" />
                                    </div>
                                    <div className="flex-1">
                                       <p className="font-black text-sm text-slate-900 group-hover:text-primary transition-colors">{p.title}</p>
-                                      <p className="text-[10px] text-muted-foreground uppercase font-bold">{p.loc} • {p.price}</p>
+                                      <p className="text-[10px] text-muted-foreground uppercase font-bold">{p.location} • {p.price}</p>
                                    </div>
                                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-all" />
                                 </div>
                               ))}
                            </div>
+                           <Button 
+                            variant="ghost" 
+                            onClick={() => openActivity('viewed')}
+                            className="w-full mt-6 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-xl h-12"
+                           >
+                              See all activity <ChevronRight className="w-4 h-4 ml-2" />
+                           </Button>
                         </Card>
                         <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white">
                            <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-6">Market Trends</h4>
@@ -516,6 +648,123 @@ export default function DashboardPage() {
             <Bot className="w-6 h-6" />
          </Button>
       </div>
+
+      {/* ACTIVITY DETAIL DRAWER */}
+      <Sheet open={isActivityOpen} onOpenChange={setIsActivityOpen}>
+        <SheetContent side="right" className="w-full sm:max-w-xl p-0 overflow-hidden border-none shadow-3xl bg-slate-50 flex flex-col">
+          <div className="bg-slate-900 p-8 text-white relative shrink-0">
+             <div className="absolute top-0 right-0 p-6 opacity-10"><History className="w-24 h-24 text-primary" /></div>
+             <SheetHeader className="text-left">
+                <Badge className="bg-primary/20 text-primary border-none w-fit mb-2 uppercase font-black text-[9px] tracking-widest">Audit Ledger</Badge>
+                <SheetTitle className="text-3xl font-black tracking-tight capitalize text-white">{activityType} Properties</SheetTitle>
+                <SheetDescription className="text-slate-400 font-medium">Historical timeline of your property lifecycle interactions.</SheetDescription>
+             </SheetHeader>
+          </div>
+          
+          <ScrollArea className="flex-1 p-8">
+            <div className="space-y-10 pb-20">
+               {currentActivityList.length > 0 ? (
+                 <>
+                   {/* GROUP BY DATE */}
+                   {['Today', 'Yesterday', 'Last Week'].map(time => {
+                     const items = currentActivityList.filter(i => i.date === time);
+                     if (items.length === 0) return null;
+                     return (
+                       <div key={time} className="space-y-4">
+                          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 border-b pb-2">{time}</h4>
+                          <div className="grid grid-cols-1 gap-4">
+                             {items.map(item => (
+                               <Card key={item.id} className="p-4 border-none shadow-sm hover:shadow-md transition-all group cursor-pointer bg-white">
+                                  <div className="flex gap-4">
+                                     <div className="w-16 h-16 rounded-2xl bg-slate-100 relative overflow-hidden shrink-0 border">
+                                        <Image src={item.image} fill alt="P" className="object-cover group-hover:scale-110 transition-transform" />
+                                     </div>
+                                     <div className="flex-1 min-w-0">
+                                        <div className="flex justify-between items-start">
+                                           <h5 className="font-black text-sm text-slate-900 truncate group-hover:text-primary transition-colors">{item.title}</h5>
+                                           <Badge variant="outline" className="text-[8px] font-black uppercase border-slate-100 text-slate-400">{item.type}</Badge>
+                                        </div>
+                                        <p className="text-[10px] text-muted-foreground font-bold flex items-center gap-1 mt-0.5">
+                                           <MapPin className="w-3 h-3" /> {item.location}, {item.city}
+                                        </p>
+                                        <div className="flex items-center justify-between mt-2">
+                                           <span className="text-xs font-black text-primary">₹ {item.price}</span>
+                                           <Link href={`/property/${item.id}`} onClick={() => setIsActivityOpen(false)}>
+                                              <Button variant="ghost" size="sm" className="h-7 px-3 rounded-lg text-[9px] font-black uppercase tracking-widest text-primary hover:bg-primary/5">
+                                                 Revisit <ArrowRight className="w-3 h-3 ml-1" />
+                                              </Button>
+                                           </Link>
+                                        </div>
+                                     </div>
+                                  </div>
+                               </Card>
+                             ))}
+                          </div>
+                       </div>
+                     );
+                   })}
+                 </>
+               ) : (
+                 <div className="py-20 text-center space-y-4">
+                    <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-300">
+                       <History className="w-8 h-8" />
+                    </div>
+                    <p className="text-slate-400 font-bold uppercase text-[10px] tracking-widest">No interactions logged for this category.</p>
+                 </div>
+               )}
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
+
+      {/* ADVISOR CONNECT DIALOG */}
+      <Dialog open={isAdvisorOpen} onOpenChange={setIsAdvisorOpen}>
+        <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl">
+           <div className="bg-slate-900 p-8 text-white text-center relative">
+              <div className="absolute top-0 right-0 p-6 opacity-10"><Sparkles className="w-16 h-16 text-primary" /></div>
+              <DialogHeader>
+                 <DialogTitle className="text-2xl font-black tracking-tight">Request Expert Callback</DialogTitle>
+                 <DialogDescription className="text-slate-400">Speak with a verified PropNavX senior advisor.</DialogDescription>
+              </DialogHeader>
+           </div>
+           <div className="p-8 space-y-6">
+              <div className="space-y-4">
+                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Service Category</Label>
+                 <div className="grid grid-cols-1 gap-2">
+                    {['Investment Advice', 'Site Visit Assistance', 'Home Loan Support'].map(type => (
+                      <button 
+                        key={type}
+                        onClick={() => setAdvisorType(type)}
+                        className={cn(
+                          "w-full h-12 rounded-xl border-2 flex items-center px-4 gap-3 transition-all",
+                          advisorNeed === type ? "border-primary bg-primary/5 text-primary shadow-sm" : "border-slate-100 text-slate-500 hover:bg-slate-50"
+                        )}
+                      >
+                         <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center", advisorNeed === type ? "border-primary" : "border-slate-300")}>
+                            {advisorNeed === type && <div className="w-2 h-2 rounded-full bg-primary" />}
+                         </div>
+                         <span className="text-xs font-bold uppercase">{type}</span>
+                      </button>
+                    ))}
+                 </div>
+              </div>
+              <div className="space-y-2">
+                 <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Brief Requirement</Label>
+                 <Textarea placeholder="Tell us more to match you with the right expert..." className="rounded-xl min-h-[100px] border-slate-200" />
+              </div>
+              <Button 
+                onClick={() => {
+                  setIsAdvisorOpen(false);
+                  toast({ title: "Callback Logged", description: "Our advisor will reach out within 24 hours." });
+                }}
+                className="w-full h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.01]"
+              >
+                 Request Instant Callback
+              </Button>
+           </div>
+        </DialogContent>
+      </Dialog>
+
     </div>
   );
 }
