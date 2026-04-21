@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Switch } from '@/components/ui/switch';
 import {
   Select,
   SelectContent,
@@ -23,6 +24,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Search,
   Mic,
@@ -43,7 +49,12 @@ import {
   Calendar,
   ShieldCheck,
   EyeOff,
-  Zap
+  Zap,
+  Users,
+  Maximize2,
+  Car,
+  ChevronDown,
+  Brain
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -62,6 +73,17 @@ const PROPERTY_TYPES = [
   { id: 'ind', label: 'Industrial', icon: Factory }
 ];
 
+const NEARBY_OPTIONS = [
+  { id: 'metro', label: 'Near Metro' },
+  { id: 'bus', label: 'Near Bus Stop' },
+  { id: 'school', label: 'Near School' },
+  { id: 'hospital', label: 'Near Hospital' },
+  { id: 'office', label: 'Near Office Hub' },
+  { id: 'mall', label: 'Shopping Malls' },
+  { id: 'park', label: 'Parks/Greenery' },
+  { id: 'bank', label: 'Banks/ATMs' },
+];
+
 const BHK_OPTIONS = ["1 BHK", "2 BHK", "3 BHK", "4+ BHK"];
 const FACING_DIRECTIONS = ["East", "West", "North", "South", "NE", "NW", "SE", "SW"];
 const FURNISHING_MODES = ["Furnished", "Semi-Furnished", "Unfurnished"];
@@ -76,6 +98,11 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   const [furnishing, setFurnishing] = useState<string[]>([]);
   const [facing, setFacing] = useState<string>('');
   const [availability, setAvailability] = useState<string>('all');
+  const [postedBy, setPostedBy] = useState('all');
+  const [minArea, setMinArea] = useState('');
+  const [maxArea, setMaxArea] = useState('');
+  const [parkingRequired, setParkingRequired] = useState(false);
+  const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
   
   // Quick Filters
   const [isRtm, setIsRtm] = useState(false);
@@ -91,6 +118,12 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     setSelectedBHK(prev => prev.includes(val) ? prev.filter(v => v !== val) : [...prev, val]);
   };
 
+  const toggleNearby = (id: string) => {
+    setSelectedNearby(prev => 
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    );
+  };
+
   const handleReset = () => {
     setBudget([0, 20]);
     setSelectedBHK([]);
@@ -98,6 +131,11 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     setFurnishing([]);
     setFacing('');
     setAvailability('all');
+    setPostedBy('all');
+    setMinArea('');
+    setMaxArea('');
+    setParkingRequired(false);
+    setSelectedNearby([]);
     setIsRtm(false);
     setIsUc(false);
     setIsRera(false);
@@ -132,7 +170,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
           <div className="flex flex-col gap-4">
              <div className="flex items-center justify-between px-1">
-                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Quick Filters</p>
+                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Quick Intelligence Filters</p>
              </div>
              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                 <button onClick={() => setIsRtm(!isRtm)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isRtm ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100")}>Ready to Move</button>
@@ -170,14 +208,14 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                       className="cursor-pointer"
                     />
                     <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase">
-                      <span>Lower Range</span>
-                      <span>Higher Range</span>
+                      <span>Min Limit</span>
+                      <span>Max Limit</span>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Home className="w-3.5 h-3.5 text-primary" /> Property Type
+                        <Home className="w-3.5 h-3.5 text-primary" /> Asset Type
                      </Label>
                      <div className="grid grid-cols-2 gap-2">
                         {PROPERTY_TYPES.map(type => (
@@ -195,13 +233,30 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         ))}
                      </div>
                   </div>
+
+                  <div className="space-y-4">
+                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                        <Users className="w-3.5 h-3.5 text-primary" /> Posted By
+                     </Label>
+                     <Select value={postedBy} onValueChange={setPostedBy}>
+                        <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50">
+                           <SelectValue placeholder="Select Seller" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-xl">
+                           <SelectItem value="all">All Sellers</SelectItem>
+                           <SelectItem value="owner">Owner Only</SelectItem>
+                           <SelectItem value="agent">Agent Only</SelectItem>
+                           <SelectItem value="builder">Builder Only</SelectItem>
+                        </SelectContent>
+                     </Select>
+                  </div>
                </div>
 
-               {/* 2. CONFIGURATION (REQUESTED) */}
+               {/* 2. CONFIGURATION & AREA */}
                <div className="space-y-10">
                   <div className="space-y-4">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Bed className="w-3.5 h-3.5 text-primary" /> Configuration (BHK)
+                       <Bed className="w-3.5 h-3.5 text-primary" /> Rooms (BHK)
                     </Label>
                     <div className="flex flex-wrap gap-2">
                        {BHK_OPTIONS.map(b => (
@@ -219,6 +274,34 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                     </div>
                   </div>
 
+                  <div className="space-y-4">
+                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                        <Maximize2 className="w-3.5 h-3.5 text-primary" /> Area in Sq.Ft
+                     </Label>
+                     <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                           <span className="text-[8px] font-black text-slate-400 uppercase">Min Area</span>
+                           <Input 
+                             placeholder="e.g. 500" 
+                             type="number" 
+                             className="h-10 rounded-xl border-slate-100 bg-slate-50/50" 
+                             value={minArea}
+                             onChange={(e) => setMinArea(e.target.value)}
+                           />
+                        </div>
+                        <div className="space-y-1.5">
+                           <span className="text-[8px] font-black text-slate-400 uppercase">Max Area</span>
+                           <Input 
+                             placeholder="e.g. 5000" 
+                             type="number" 
+                             className="h-10 rounded-xl border-slate-100 bg-slate-50/50" 
+                             value={maxArea}
+                             onChange={(e) => setMaxArea(e.target.value)}
+                           />
+                        </div>
+                     </div>
+                  </div>
+
                   <div className="grid grid-cols-1 gap-4">
                      <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
@@ -226,7 +309,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         </Label>
                         <Select>
                            <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50">
-                              <SelectValue placeholder="Number of Bathrooms" />
+                              <SelectValue placeholder="No. of Bathrooms" />
                            </SelectTrigger>
                            <SelectContent>
                               {["1", "2", "3", "4+"].map(n => <SelectItem key={n} value={n}>{n} Bathrooms</SelectItem>)}
@@ -235,20 +318,20 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                      </div>
                      <div className="space-y-2">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                           <Layers className="w-3.5 h-3.5 text-primary" /> Floor Preference
+                           <Layers className="w-3.5 h-3.5 text-primary" /> Floor Level
                         </Label>
-                        <Input type="number" placeholder="Preferred Level (e.g. 5)" className="h-10 rounded-xl border-slate-100 bg-slate-50/50" />
+                        <Input type="number" placeholder="Preferred Floor" className="h-10 rounded-xl border-slate-100 bg-slate-50/50" />
                      </div>
                   </div>
                </div>
 
-               {/* 3. PROPERTY DETAILS */}
+               {/* 3. DETAILS & AMENITIES */}
                <div className="space-y-10">
                   <div className="space-y-4">
                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Zap className="w-3.5 h-3.5 text-primary" /> Furnishing & Facing
+                        <Zap className="w-3.5 h-3.5 text-primary" /> Furnishing
                      </Label>
-                     <div className="space-y-2">
+                     <div className="space-y-1.5">
                         {FURNISHING_MODES.map(f => (
                           <div key={f} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer group" onClick={() => setFurnishing(prev => prev.includes(f) ? prev.filter(v => v !== f) : [...prev, f])}>
                              <Checkbox checked={furnishing.includes(f)} onCheckedChange={() => {}} className="h-4 w-4 rounded-md" />
@@ -260,7 +343,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
                   <div className="space-y-4">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Compass className="w-3.5 h-3.5 text-primary" /> Facing Direction
+                       <Compass className="w-3.5 h-3.5 text-primary" /> Facing
                     </Label>
                     <div className="flex flex-wrap gap-1.5">
                        {FACING_DIRECTIONS.map(d => (
@@ -280,44 +363,60 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
                   <div className="space-y-4">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Calendar className="w-3.5 h-3.5 text-primary" /> Availability
+                       <Popover>
+                        <PopoverTrigger asChild>
+                           <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600">
+                             <MapPin className="w-3 h-3 text-primary" />
+                             {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Search Nearby'}
+                             <ChevronDown className="w-2.5 h-2.5 opacity-50" />
+                           </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-64 p-3 rounded-2xl bg-white border border-slate-100 shadow-2xl z-50">
+                           <div className="space-y-2">
+                             <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity Targets</p>
+                             <div className="grid grid-cols-1 gap-0.5">
+                               {NEARBY_OPTIONS.map((opt) => (
+                                 <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
+                                   <Checkbox id={`nb-${opt.id}`} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="h-4 w-4 rounded-md" />
+                                   <Label htmlFor={`nb-${opt.id}`} className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
+                                 </div>
+                               ))}
+                             </div>
+                           </div>
+                        </PopoverContent>
+                       </Popover>
                     </Label>
-                    <div className="grid grid-cols-2 gap-2">
-                       {['Ready', 'Under Construction'].map(av => (
-                         <button
-                           key={av}
-                           onClick={() => setAvailability(av)}
-                           className={cn(
-                             "h-10 rounded-xl border text-[10px] font-bold uppercase transition-all",
-                             availability === av ? "bg-slate-900 text-white border-slate-900 shadow-md" : "bg-white text-slate-400 border-slate-100"
-                           )}
-                         >
-                           {av}
-                         </button>
-                       ))}
+                    
+                    <div className="p-4 bg-slate-50 rounded-2xl border flex items-center justify-between">
+                       <div className="flex items-center gap-3">
+                          <Car className="w-5 h-5 text-primary" />
+                          <span className="text-xs font-bold text-slate-700 uppercase">Parking Included</span>
+                       </div>
+                       <Switch checked={parkingRequired} onCheckedChange={setParkingRequired} />
                     </div>
                   </div>
                </div>
             </div>
 
-            {/* AI SUGGESTION BANNER */}
-            <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10 flex flex-col sm:flex-row items-center gap-6">
-               <div className="w-12 h-12 rounded-2xl bg-white shadow-xl flex items-center justify-center shrink-0">
-                  <Sparkles className="w-6 h-6 text-primary" />
+            {/* AI STRATEGY BLOCK */}
+            <div className="p-8 bg-slate-900 text-white rounded-[3rem] border-2 border-white/5 flex flex-col sm:flex-row items-center gap-8 relative overflow-hidden">
+               <div className="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full -mr-24 -mt-24 blur-3xl" />
+               <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-2xl relative z-10">
+                  <Brain className="w-8 h-8 text-white" />
                </div>
-               <div className="flex-1 text-center sm:text-left">
-                  <p className="text-sm font-black text-slate-900 leading-tight">AI Strategy Matching</p>
-                  <p className="text-xs text-slate-600 font-medium italic leading-relaxed">
-                    "Searching in Mumbai? West-facing units with 3 BHK configuration are seeing a +12% price velocity in current market trends."
+               <div className="flex-1 text-center sm:text-left relative z-10">
+                  <p className="text-lg font-black text-white leading-tight uppercase tracking-widest">AI Market Matched Search</p>
+                  <p className="text-sm text-slate-400 font-light mt-1 italic">
+                    "Searching for {selectedBHK[0] || 'your ideal'} unit? High-floor, East-facing apartments in your current locality are seeing 15% higher resale velocity."
                   </p>
                </div>
-               <button className="text-primary font-black uppercase text-[10px] tracking-widest hover:underline">Apply AI Filters</button>
+               <Button className="h-12 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest bg-white text-slate-900 hover:bg-slate-100 shrink-0 relative z-10">Apply AI Insight</Button>
             </div>
           </div>
         </ScrollArea>
 
         {/* STICKY FOOTER */}
-        <div className="p-6 sm:p-10 bg-white border-t shadow-2xl relative z-20 flex flex-col sm:flex-row items-center justify-between gap-6 shrink-0">
+        <div className="p-6 sm:p-10 bg-white border-t shadow-3xl relative z-20 flex flex-col sm:flex-row items-center justify-between gap-6 shrink-0">
            <div className="flex flex-col items-center sm:items-start">
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Intelligence Yield</span>
               <p className="text-2xl font-black text-slate-900">1,248 <span className="text-primary">Verified</span> Options</p>

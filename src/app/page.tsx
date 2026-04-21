@@ -58,7 +58,8 @@ import {
   Calendar,
   Navigation,
   Mail,
-  Bed
+  Bed,
+  Filter
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -189,6 +190,7 @@ export default function LandingPage() {
                         <SelectItem value="plots">Plot</SelectItem>
                         <SelectItem value="commercial">Commercial</SelectItem>
                         <SelectItem value="office">Office</SelectItem>
+                        <SelectItem value="industrial">Industrial</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -212,7 +214,7 @@ export default function LandingPage() {
 
                   <div className="w-full lg:flex-1 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
-                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget</Label>
+                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range</Label>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
                       <Slider value={budgetRange} min={0} max={10} step={0.5} onValueChange={setBudgetRange} className="cursor-pointer" />
@@ -260,13 +262,28 @@ export default function LandingPage() {
                       </PopoverContent>
                     </Popover>
 
+                    <Select defaultValue="all">
+                      <SelectTrigger className="h-8 w-40 rounded-full border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest text-slate-600 focus:ring-0">
+                        <div className="flex items-center gap-2">
+                          <Users className="w-3 h-3 text-primary" />
+                          <SelectValue placeholder="Posted By" />
+                        </div>
+                      </SelectTrigger>
+                      <SelectContent className="rounded-xl border-none shadow-2xl">
+                        <SelectItem value="all">All Sellers</SelectItem>
+                        <SelectItem value="owner">By Owner</SelectItem>
+                        <SelectItem value="agent">By Agent</SelectItem>
+                        <SelectItem value="builder">By Builder</SelectItem>
+                      </SelectContent>
+                    </Select>
+
                     <Button 
-                      variant="ghost" 
+                      variant="outline" 
                       size="sm" 
-                      className="h-8 px-4 rounded-full font-black text-[9px] uppercase tracking-widest text-primary hover:bg-primary/5"
+                      className="h-8 px-4 rounded-full font-black text-[9px] uppercase tracking-widest text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-2"
                       onClick={() => setIsSearchOpen(true)}
                     >
-                      Advanced Filters <ChevronDown className="ml-1 w-3 h-3" />
+                      <Filter className="w-3.5 h-3.5" /> Advanced Filters
                     </Button>
                   </div>
                   <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
