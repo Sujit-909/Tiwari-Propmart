@@ -124,7 +124,7 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <div className="w-full lg:flex-1 space-y-0.5 group">
+        <div className="w-full space-y-0.5 group">
           <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">Budget Range</Label>
           <div className="h-10 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
@@ -177,7 +177,7 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
                 onValueChange={onChange}
               />
             </div>
-            <div className="flex justify-between text-[9px] font-black text-slate-400 uppercase">
+            <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase">
               <span>₹10L</span>
               <span>₹10Cr</span>
             </div>
@@ -255,14 +255,14 @@ export default function LandingPage() {
           </div>
 
           {/* SEARCH CONSOLE */}
-          <div className="container relative z-40 mt-16 px-4 pb-8 mx-auto">
+          <div className="container relative z-40 mt-20 px-4 pb-8 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-3">
               
               {/* MAIN SEARCH CARD */}
               <Card className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-5">
                 
                 {/* SEARCH INTENT TABS */}
-                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-4 pb-2.5 border-b border-slate-50">
+                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-5 pb-2.5 border-b border-slate-50">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">Search By:</span>
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
@@ -284,8 +284,8 @@ export default function LandingPage() {
                   </Tabs>
                 </div>
 
-                {/* MAIN FILTER ROW - REFINED HIGH DENSITY */}
-                <div className="flex flex-col lg:flex-row items-end gap-3 mb-3">
+                {/* MAIN FILTER ROW - STACKED FOR SEARCH */}
+                <div className="flex flex-col lg:flex-row items-start gap-3 mb-3">
                   <div className="w-full lg:w-[32%] space-y-0.5">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
                       <MapPin className="w-2.5 h-2.5" /> Property Location
@@ -336,16 +336,17 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* MODERN BUDGET DROPDOWN - SAME HEIGHT H-10 */}
-                  <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
-
-                  <Button className="h-10 w-full lg:w-auto px-10 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-lg transition-all hover:scale-[1.02] shrink-0">
-                    <Search className="w-4 h-4" /> Search
-                  </Button>
+                  {/* BUDGET + SEARCH STACKED */}
+                  <div className="w-full lg:flex-1 flex flex-col gap-2">
+                    <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
+                    <Button className="h-10 w-full rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-lg transition-all hover:scale-[1.02] shrink-0">
+                      <Search className="w-4 h-4" /> Search
+                    </Button>
+                  </div>
                 </div>
 
-                {/* FILTER CHIPS ROW - TIGHT ALIGNMENT */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-3 border-slate-50">
+                {/* FILTER CHIPS ROW */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-4 border-slate-50">
                   <div className="flex flex-wrap items-center gap-2">
                     <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-8 px-3 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400 hover:bg-slate-100")}>
                       <div className={cn("w-3 h-3 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
@@ -407,7 +408,7 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* ACTION LINKS BELOW SEARCH CARD - HIGH DENSITY */}
+              {/* ACTION LINKS BELOW SEARCH CARD */}
               <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 py-2">
                 <Link href="/services" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Globe className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" /> Explore Ecosystem
