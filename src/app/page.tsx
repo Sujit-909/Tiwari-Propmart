@@ -66,7 +66,10 @@ import {
   Palette,
   Hammer,
   Calculator,
-  Headphones
+  Headphones,
+  BarChart3,
+  Layers,
+  Milestone
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -79,7 +82,7 @@ const SEARCH_TABS = [
   { id: 'rent', label: 'Rent', icon: Zap },
   { id: 'commercial', label: 'Commercial', icon: Building2 },
   { id: 'new-projects', label: 'New Projects', icon: Home },
-  { id: 'yeida', label: 'YEIDA', icon: Sparkles, special: true },
+  { id: 'yeida', label: 'YEIDA', icon: Sparkles },
   { id: 'lease', label: 'Lease', icon: FileText },
 ];
 
@@ -148,7 +151,6 @@ export default function LandingPage() {
                         >
                           <tab.icon className="w-3 h-3" />
                           {tab.label}
-                          {tab.special && <Badge className="ml-1.5 h-3.5 px-1 bg-primary text-white text-[6px] font-black border-none uppercase">Special</Badge>}
                         </TabsTrigger>
                       ))}
                     </TabsList>
@@ -359,7 +361,7 @@ export default function LandingPage() {
                    { t: "Legal Due Diligence", d: "Scan RERA and litigation history", i: Landmark, link: "/legal-check", c: "bg-orange-50 text-orange-600" },
                    { t: "Instant Valuation", d: "AI market value in 30 seconds", i: Calculator, link: "/ai-valuation", c: "bg-blue-50 text-blue-600" },
                    { t: "Home Loan Assist", d: "15+ Banks, single application", i: Landmark, link: "/loan-assistance", c: "bg-indigo-50 text-indigo-600" },
-                   { t: "Rental Agreement", d: "Digital signature & e-stamping", i: FileText, link: "/rental-agreement", c: "bg-emerald-50 text-emerald-600" },
+                   { t: "Rental Agreement", d: "Digital signature & e-stamping", i: FileText, link: "/rental-agreement", c: "bg-emerald-50 text-emerald-700" },
                    { t: "Interior Design", d: "AI-led concepts and execution", i: Palette, link: "/interior-ai", c: "bg-pink-50 text-pink-600" },
                    { t: "Packers & Movers", d: "Vetted logistics for safe moves", i: Truck, link: "/packers-movers", c: "bg-cyan-50 text-cyan-600" },
                    { t: "Home Construction", d: "End-to-end building experts", i: Hammer, link: "/home-construction", c: "bg-slate-50 text-slate-600" },
@@ -395,6 +397,161 @@ export default function LandingPage() {
               <Link href="/lifestyle-quiz" className="shrink-0">
                 <Button className="h-16 px-12 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-lg shadow-2xl">Start Quiz</Button>
               </Link>
+           </div>
+        </section>
+
+        {/* PLATFORM INTEGRITY INDEX (STATS) */}
+        <section className="py-24 bg-slate-50/50 border-y border-slate-100">
+           <div className="container mx-auto max-w-7xl px-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                 {[
+                   { v: "35L+", l: "Verified Listings", i: Building2 },
+                   { v: "850+", l: "Cities Covered", i: Globe },
+                   { v: "2.1Cr+", l: "Trusted Users", i: Users },
+                   { v: "100%", l: "Transparency", i: ShieldCheck }
+                 ].map((stat, i) => (
+                   <div key={i} className="space-y-3 group">
+                      <div className="w-12 h-12 bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center mx-auto text-primary group-hover:scale-110 transition-transform">
+                         <stat.i className="w-6 h-6" />
+                      </div>
+                      <div className="text-4xl font-black text-slate-900 tracking-tighter">{stat.v}</div>
+                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{stat.l}</p>
+                   </div>
+                 ))}
+              </div>
+           </div>
+        </section>
+
+        {/* VISION & MISSION Matrix */}
+        <section className="container py-24 px-4 mx-auto max-w-7xl">
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div className="space-y-8 p-12 bg-slate-900 text-white rounded-[3rem] shadow-3xl relative overflow-hidden">
+                 <div className="absolute top-0 left-0 p-8 opacity-5">
+                    <Milestone className="w-64 h-64" />
+                 </div>
+                 <Badge className="bg-primary/20 text-primary border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest">Our Vision 🌟</Badge>
+                 <h3 className="text-3xl font-black font-headline leading-tight italic">
+                    "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
+                 </h3>
+                 <div className="pt-6 flex items-center gap-4 text-slate-400">
+                    <div className="w-12 h-0.5 bg-primary" />
+                    <span className="text-[10px] font-black uppercase tracking-widest">PropNavX Strategy Board</span>
+                 </div>
+              </div>
+
+              <div className="space-y-10">
+                 <div className="space-y-2">
+                    <Badge variant="outline" className="text-primary font-black uppercase text-[10px] tracking-widest border-primary/20">Our Mission 🎯</Badge>
+                    <h3 className="text-4xl font-black text-slate-900 uppercase tracking-tight">The Verification Protocol</h3>
+                 </div>
+                 <div className="space-y-6">
+                    {[
+                      "Eliminate fake listings with a fully verified marketplace",
+                      "Empower users with AI-driven, data-backed decisions",
+                      "Simplify the property journey from search to closure",
+                      "Integrate professionals on a single unified platform",
+                      "Deliver a secure, technology-first experience"
+                    ].map((m, i) => (
+                      <div key={i} className="flex gap-4 items-center group">
+                         <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <Check className="w-4 h-4" />
+                         </div>
+                         <p className="text-slate-600 font-bold text-lg">{m}</p>
+                      </div>
+                    ))}
+                 </div>
+              </div>
+           </div>
+        </section>
+
+        {/* WHY CHOOSE PROPNAVX - KEY DIFFERENTIATORS */}
+        <section className="bg-slate-50 py-24 px-4 border-y">
+           <div className="container mx-auto max-w-7xl">
+              <div className="text-center space-y-4 mb-16">
+                 <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest">Why Choose PropNavX</Badge>
+                 <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 uppercase tracking-tight">Our Key Differentiators</h2>
+                 <p className="text-slate-500 text-xl max-w-2xl mx-auto font-light leading-relaxed">
+                    We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.
+                 </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                 {[
+                   { 
+                     t: "Intelligence First", 
+                     d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
+                     i: Brain, 
+                     list: ["Smart behavior-based picks", "Predictive price trends"],
+                     c: "bg-blue-50 text-blue-600"
+                   },
+                   { 
+                     t: "Trust & Transparency", 
+                     d: "Verified listings and sellers with advanced document validation and risk scoring.", 
+                     i: ShieldCheck, 
+                     list: ["Fraud identification", "Document validation"],
+                     c: "bg-emerald-50 text-emerald-600"
+                   },
+                   { 
+                     t: "Data Decisions", 
+                     d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
+                     i: BarChart3, 
+                     list: ["Historical property data", "Investment analytics"],
+                     c: "bg-orange-50 text-orange-600"
+                   },
+                   { 
+                     t: "Complete Ecosystem", 
+                     d: "Agents, builders, and service providers all integrated into one secure platform.", 
+                     i: Layers, 
+                     list: ["Immersive virtual tours", "End-to-end journey"],
+                     c: "bg-purple-50 text-purple-600"
+                   }
+                 ].map((item, i) => (
+                   <Card key={i} className="border-none shadow-sm rounded-[2.5rem] bg-white p-8 group hover:shadow-xl transition-all duration-500">
+                      <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:rotate-6 group-hover:scale-110", item.c)}>
+                         <item.i className="w-8 h-8" />
+                      </div>
+                      <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-4">{item.t}</h4>
+                      <p className="text-slate-500 text-sm leading-relaxed mb-6 font-medium">{item.d}</p>
+                      <div className="space-y-3 pt-6 border-t border-slate-50">
+                         {item.list.map((li, idx) => (
+                           <div key={idx} className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400">
+                              <div className="w-1.5 h-1.5 rounded-full bg-primary" /> {li}
+                           </div>
+                         ))}
+                      </div>
+                   </Card>
+                 ))}
+              </div>
+           </div>
+        </section>
+
+        {/* WHY CHOOSE PROPNAVX - NUMBERED COMMITMENT */}
+        <section className="container py-24 px-4 mx-auto max-w-7xl">
+           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+              <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
+                 <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 uppercase tracking-tight leading-none">Why Choose <br/><span className="text-primary">PropNavX</span></h2>
+                 <p className="text-slate-500 text-xl font-light leading-relaxed">
+                    We are committed to delivering a smarter, safer, and more transparent property experience for every user.
+                 </p>
+                 <Button className="h-14 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20">Join the Network <ArrowRight className="w-4 h-4 ml-2" /></Button>
+              </div>
+
+              <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+                 {[
+                   { n: "01", t: "100% Verified Listings", d: "No fake or misleading properties—only authentic and validated listings." },
+                   { n: "02", t: "Smarter Decisions with AI", d: "Get insights on pricing, demand, and property value before making a move." },
+                   { n: "03", t: "Faster & Easier Journey", d: "From search to site visit to closure—all managed seamlessly." },
+                   { n: "04", t: "Transparent & Secure", d: "Clear information, verified documents, and safe communication channels." },
+                   { n: "05", t: "Access to Verified Experts", d: "Connect with trusted agents, builders, and property managers." },
+                   { n: "06", t: "Advanced Experience", d: "AI search, map-based exploration, and intelligent recommendations." }
+                 ].map((item, i) => (
+                   <div key={i} className="space-y-4 animate-in fade-in duration-700">
+                      <div className="text-5xl font-black text-slate-100 font-headline leading-none">{item.n}</div>
+                      <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight">{item.t}</h4>
+                      <p className="text-slate-500 leading-relaxed font-medium">{item.d}</p>
+                   </div>
+                 ))}
+              </div>
            </div>
         </section>
 
@@ -481,4 +638,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
