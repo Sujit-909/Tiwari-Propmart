@@ -15,7 +15,6 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Switch } from '@/components/ui/switch';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Select,
@@ -25,22 +24,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import {
   Search,
   Mic,
-  ChevronDown,
-  Filter,
-  Map as MapIcon,
-  Grid,
   RotateCcw,
   Sparkles,
   Check,
   Building2,
-  Zap,
   ArrowRight,
   Home,
   Briefcase,
@@ -49,9 +38,13 @@ import {
   Bed,
   Bath,
   MapPin,
-  Banknote
+  Banknote,
+  Layers,
+  Calendar,
+  ShieldCheck,
+  EyeOff,
+  Zap
 } from 'lucide-react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 interface FloatingSearchInterfaceProps {
@@ -60,15 +53,6 @@ interface FloatingSearchInterfaceProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-const QUICK_FILTERS = [
-  { id: 'rtm', label: 'Ready to Move' },
-  { id: 'uc', label: 'Under Construction' },
-  { id: 'rera', label: 'RERA Approved' },
-  { id: 'verified', label: 'Verified Listings' },
-  { id: 'skip', label: 'Skip Seen' }
-];
-
-const BHK_OPTIONS = ["1 BHK", "2 BHK", "3 BHK", "4+ BHK"];
 const PROPERTY_TYPES = [
   { id: 'apt', label: 'Apartment / Flat', icon: Home },
   { id: 'villa', label: 'Villa', icon: Sparkles },
@@ -78,21 +62,28 @@ const PROPERTY_TYPES = [
   { id: 'ind', label: 'Industrial', icon: Factory }
 ];
 
+const BHK_OPTIONS = ["1 BHK", "2 BHK", "3 BHK", "4+ BHK"];
 const FACING_DIRECTIONS = ["East", "West", "North", "South", "NE", "NW", "SE", "SW"];
 const FURNISHING_MODES = ["Furnished", "Semi-Furnished", "Unfurnished"];
 
 export default function FloatingSearchInterface({ trigger, isOpen: controlledOpen, onOpenChange }: FloatingSearchInterfaceProps) {
   const [internalOpen, setInternalOpen] = useState(false);
-  const [isAdvancedOpen, setIsAdvancedOpen] = useState(true);
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
   
   // Filter States
   const [budget, setBudget] = useState([0, 20]); // In Crores
   const [selectedBHK, setSelectedBHK] = useState<string[]>([]);
   const [selectedType, setSelectedType] = useState('apt');
-  const [selectedQuick, setSelectedQuick] = useState<string[]>([]);
   const [furnishing, setFurnishing] = useState<string[]>([]);
   const [facing, setFacing] = useState<string>('');
+  const [availability, setAvailability] = useState<string>('all');
+  
+  // Quick Filters
+  const [isRtm, setIsRtm] = useState(false);
+  const [isUc, setIsUc] = useState(false);
+  const [isRera, setIsRera] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
+  const [isSkipSeen, setIsSkipSeen] = useState(false);
 
   const isOpen = controlledOpen ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
@@ -101,23 +92,24 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     setSelectedBHK(prev => prev.includes(val) ? prev.filter(v => v !== val) : [...prev, val]);
   };
 
-  const toggleQuick = (id: string) => {
-    setSelectedQuick(prev => prev.includes(id) ? prev.filter(v => v !== id) : [...prev, id]);
-  };
-
   const handleReset = () => {
     setBudget([0, 20]);
     setSelectedBHK([]);
     setSelectedType('apt');
-    setSelectedQuick([]);
     setFurnishing([]);
     setFacing('');
+    setAvailability('all');
+    setIsRtm(false);
+    setIsUc(false);
+    setIsRera(false);
+    setIsVerified(false);
+    setIsSkipSeen(false);
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={setOpen}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className="max-w-[900px] w-full p-0 overflow-hidden border border-slate-100 ring-1 ring-slate-100 shadow-3xl rounded-none sm:rounded-[3rem] h-full sm:h-auto max-h-screen sm:max-h-[90vh] flex flex-col bg-white">
+      <DialogContent className="max-w-[950px] w-full p-0 overflow-hidden border border-slate-100 ring-1 ring-slate-100 shadow-3xl rounded-none sm:rounded-[3rem] h-full sm:h-auto max-h-screen sm:max-h-[92vh] flex flex-col bg-white">
         
         {/* HEADER / SEARCH BAR */}
         <div className="p-6 sm:p-8 bg-slate-50/50 border-b space-y-6 shrink-0">
@@ -132,22 +124,9 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   <Mic className="w-5 h-5" />
                 </button>
              </div>
-             <div className="bg-white p-1 rounded-2xl border shadow-sm flex shrink-0">
-                <Button 
-                  variant={viewMode === 'list' ? 'secondary' : 'ghost'} 
-                  size="sm" 
-                  onClick={() => setViewMode('list')}
-                  className={cn("h-10 px-4 rounded-xl font-black text-[10px] uppercase tracking-widest", viewMode === 'list' ? "bg-slate-100 shadow-inner" : "")}
-                >
-                  <Grid className="w-4 h-4 mr-2" /> List
-                </Button>
-                <Button 
-                  variant={viewMode === 'map' ? 'secondary' : 'ghost'} 
-                  size="sm" 
-                  onClick={() => setViewMode('map')}
-                  className={cn("h-10 px-4 rounded-xl font-black text-[10px] uppercase tracking-widest", viewMode === 'map' ? "bg-slate-100 shadow-inner" : "")}
-                >
-                  <MapIcon className="w-4 h-4 mr-2" /> Map
+             <div className="hidden sm:flex bg-white p-1 rounded-2xl border shadow-sm shrink-0">
+                <Button variant="ghost" onClick={handleReset} className="h-10 px-4 rounded-xl font-black text-[10px] uppercase tracking-widest text-slate-400 hover:text-primary">
+                  <RotateCcw className="w-4 h-4 mr-2" /> Reset All
                 </Button>
              </div>
           </div>
@@ -155,23 +134,13 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
           <div className="flex flex-col gap-4">
              <div className="flex items-center justify-between px-1">
                 <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Quick Filters</p>
-                <button onClick={handleReset} className="text-[10px] font-black uppercase text-primary hover:underline flex items-center gap-1">
-                  <RotateCcw className="w-3 h-3" /> Reset
-                </button>
              </div>
              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                {QUICK_FILTERS.map(f => (
-                  <button
-                    key={f.id}
-                    onClick={() => toggleQuick(f.id)}
-                    className={cn(
-                      "px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap",
-                      selectedQuick.includes(f.id) ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100 hover:border-primary/20"
-                    )}
-                  >
-                    {f.label}
-                  </button>
-                ))}
+                <button onClick={() => setIsRtm(!isRtm)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isRtm ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100")}>Ready to Move</button>
+                <button onClick={() => setIsUc(!isUc)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isUc ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100")}>Under Construction</button>
+                <button onClick={() => setIsRera(!isRera)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isRera ? "bg-emerald-600 text-white border-emerald-600 shadow-md" : "bg-white text-slate-400 border-slate-100")}>RERA Approved</button>
+                <button onClick={() => setIsVerified(!isVerified)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isVerified ? "bg-emerald-600 text-white border-emerald-600 shadow-md" : "bg-white text-slate-400 border-slate-100")}>Verified</button>
+                <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isSkipSeen ? "bg-slate-900 text-white border-slate-900 shadow-md" : "bg-white text-slate-400 border-slate-100")}>Skip Seen</button>
              </div>
           </div>
         </div>
@@ -182,12 +151,12 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                
-               {/* 1. FINANCIALS & BUDGET */}
-               <div className="space-y-8">
+               {/* 1. FINANCIALS & PROPERTY TYPE */}
+               <div className="space-y-10">
                   <div className="space-y-6">
                     <div className="flex justify-between items-center">
                       <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Banknote className="w-3 h-3" /> Budget Range
+                        <Banknote className="w-3.5 h-3.5 text-primary" /> Budget Range (Cr)
                       </Label>
                       <span className="text-[10px] font-black text-primary px-2 py-0.5 bg-primary/5 rounded-lg border border-primary/10">
                         ₹{budget[0]} – ₹{budget[1] >= 20 ? '20+' : budget[1]} Cr
@@ -202,14 +171,14 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                       className="cursor-pointer"
                     />
                     <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase">
-                      <span>Min Limit</span>
-                      <span>Upper Limit</span>
+                      <span>Low End</span>
+                      <span>High End</span>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Home className="w-3 h-3" /> Property Type
+                        <Home className="w-3.5 h-3.5 text-primary" /> Property Type
                      </Label>
                      <div className="grid grid-cols-2 gap-2">
                         {PROPERTY_TYPES.map(type => (
@@ -230,10 +199,10 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                </div>
 
                {/* 2. CONFIGURATION */}
-               <div className="space-y-8">
+               <div className="space-y-10">
                   <div className="space-y-4">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Bed className="w-3 h-3" /> BHK Selection
+                       <Bed className="w-3.5 h-3.5 text-primary" /> BHK Selection
                     </Label>
                     <div className="flex flex-wrap gap-2">
                        {BHK_OPTIONS.map(b => (
@@ -251,30 +220,34 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4">
                      <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Bathrooms</Label>
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                           <Bath className="w-3.5 h-3.5 text-primary" /> Bathrooms
+                        </Label>
                         <Select>
                            <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50">
-                              <SelectValue placeholder="No." />
+                              <SelectValue placeholder="Number of Bathrooms" />
                            </SelectTrigger>
                            <SelectContent>
-                              {["1", "2", "3", "4+"].map(n => <SelectItem key={n} value={n}>{n}</SelectItem>)}
+                              {["1", "2", "3", "4+"].map(n => <SelectItem key={n} value={n}>{n} Bathrooms</SelectItem>)}
                            </SelectContent>
                         </Select>
                      </div>
                      <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Floor Preference</Label>
-                        <Input type="number" placeholder="Level" className="h-10 rounded-xl border-slate-100 bg-slate-50/50" />
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                           <Layers className="w-3.5 h-3.5 text-primary" /> Floor Preference
+                        </Label>
+                        <Input type="number" placeholder="Prefered Level (e.g. 5)" className="h-10 rounded-xl border-slate-100 bg-slate-50/50" />
                      </div>
                   </div>
                </div>
 
                {/* 3. PROPERTY DETAILS */}
-               <div className="space-y-8">
+               <div className="space-y-10">
                   <div className="space-y-4">
                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Zap className="w-3 h-3" /> Furnishing Status
+                        <Zap className="w-3.5 h-3.5 text-primary" /> Furnishing Status
                      </Label>
                      <div className="space-y-2">
                         {FURNISHING_MODES.map(f => (
@@ -288,7 +261,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
                   <div className="space-y-4">
                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Compass className="w-3 h-3" /> Facing Direction
+                       <Compass className="w-3.5 h-3.5 text-primary" /> Facing Direction
                     </Label>
                     <div className="flex flex-wrap gap-1.5">
                        {FACING_DIRECTIONS.map(d => (
@@ -305,6 +278,26 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                        ))}
                     </div>
                   </div>
+
+                  <div className="space-y-4">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                       <Calendar className="w-3.5 h-3.5 text-primary" /> Availability
+                    </Label>
+                    <div className="grid grid-cols-2 gap-2">
+                       {['Ready', 'Under Construction'].map(av => (
+                         <button
+                           key={av}
+                           onClick={() => setAvailability(av)}
+                           className={cn(
+                             "h-10 rounded-xl border text-[10px] font-bold uppercase transition-all",
+                             availability === av ? "bg-slate-900 text-white border-slate-900 shadow-md" : "bg-white text-slate-400 border-slate-100"
+                           )}
+                         >
+                           {av}
+                         </button>
+                       ))}
+                    </div>
+                  </div>
                </div>
             </div>
 
@@ -314,35 +307,35 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   <Sparkles className="w-6 h-6 text-primary" />
                </div>
                <div className="flex-1 text-center sm:text-left">
-                  <p className="text-sm font-black text-slate-900 leading-tight">AI Strategy Insight</p>
+                  <p className="text-sm font-black text-slate-900 leading-tight">AI Strategy Matching</p>
                   <p className="text-xs text-slate-600 font-medium italic leading-relaxed">
-                    "Properties matching 3 BHK + East Facing in this budget are currently seeing 15% higher demand velocity."
+                    "Searching in Mumbai? West-facing units with 3 BHK configuration are seeing a +12% price velocity in current market trends."
                   </p>
                </div>
-               <Button variant="link" className="text-primary font-black uppercase text-[10px] tracking-widest">Apply Suggested Filters</Button>
+               <Button variant="link" className="text-primary font-black uppercase text-[10px] tracking-widest">Apply AI Filters</Button>
             </div>
           </div>
         </ScrollArea>
 
         {/* STICKY FOOTER */}
-        <div className="p-6 sm:p-8 bg-white border-t shadow-2xl relative z-20 flex flex-col sm:flex-row items-center justify-between gap-6 shrink-0">
+        <div className="p-6 sm:p-10 bg-white border-t shadow-2xl relative z-20 flex flex-col sm:flex-row items-center justify-between gap-6 shrink-0">
            <div className="flex flex-col items-center sm:items-start">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Intelligence Matrix</span>
-              <p className="text-xl font-black text-slate-900">842 <span className="text-primary">Verified</span> Matches</p>
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Intelligence Yield</span>
+              <p className="text-2xl font-black text-slate-900">1,248 <span className="text-primary">Verified</span> Options</p>
            </div>
            <div className="flex items-center gap-4 w-full sm:w-auto">
               <Button 
                 variant="ghost" 
                 onClick={handleReset}
-                className="flex-1 sm:flex-initial h-14 px-8 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2"
+                className="flex-1 sm:flex-initial h-16 px-8 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2"
               >
-                <RotateCcw className="w-4 h-4" /> Reset All
+                <RotateCcw className="w-4 h-4" /> Reset Filters
               </Button>
               <Button 
-                className="flex-[2] sm:flex-initial h-14 px-12 rounded-2xl font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-primary/30 active:scale-95 transition-all"
+                className="flex-[2] sm:flex-initial h-16 px-14 rounded-2xl font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-primary/30 active:scale-95 transition-all"
                 onClick={() => setOpen(false)}
               >
-                Reveal Discoveries <ArrowRight className="w-4 h-4 ml-2" />
+                Show Results <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
            </div>
         </div>

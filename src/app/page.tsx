@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -22,14 +23,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from '@/components/ui/dialog';
 import { 
   Search, 
   ShieldCheck, 
@@ -52,8 +45,6 @@ import {
   Plus,
   Globe,
   Brain,
-  LineChart,
-  Layers,
   Star,
   Award,
   ShieldAlert,
@@ -66,18 +57,12 @@ import {
   Phone,
   Calendar,
   Navigation,
-  Mail,
-  User,
-  X,
-  Loader2
+  Mail
 } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import { Checkbox } from '@/components/ui/checkbox';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
-import { toast } from '@/hooks/use-toast';
-import { Textarea } from '@/components/ui/textarea';
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
 const SEARCH_TABS = [
@@ -101,7 +86,7 @@ const NEARBY_OPTIONS = [
 
 export default function LandingPage() {
   const [activeIntent, setActiveIntent] = useState('buy');
-  const [budget, setBudget] = useState([500]);
+  const [budgetRange, setBudgetRange] = useState([0, 500]); // Dual range for Landing Bar
   const [isVerifiedOnly, setIsVerifiedOnly] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedNearby, setSelectedNearby] = useState<string[]>([]);
@@ -118,8 +103,6 @@ export default function LandingPage() {
   };
 
   const handleExpertAction = (type: LeadActionType) => {
-    // In a real app, check if user is logged in
-    // Simulation: Always show for guest
     setLeadActionType(type);
     setIsLeadCaptureOpen(true);
   };
@@ -199,21 +182,23 @@ export default function LandingPage() {
                         <SelectValue placeholder="Select Type" />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-none shadow-2xl ring-1 ring-slate-100">
-                        <SelectItem value="apartments">Flats / Apartments</SelectItem>
+                        <SelectItem value="apartments">Apartments / Flats</SelectItem>
                         <SelectItem value="villas">Independent Villas</SelectItem>
                         <SelectItem value="plots">Plots / Land</SelectItem>
                         <SelectItem value="commercial">Commercial Space</SelectItem>
+                        <SelectItem value="office">Offices</SelectItem>
+                        <SelectItem value="industrial">Industrial</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
-                  <div className="w-full lg:w-52 space-y-1.5">
+                  <div className="w-full lg:w-60 space-y-1.5">
                     <div className="flex justify-between items-center px-1">
-                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Spectrum</Label>
-                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">Max ₹{budget[0]} L</span>
+                      <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400">Budget Range (L)</Label>
+                      <span className="text-[9px] font-black text-slate-900 px-2 py-0.5 bg-primary/10 rounded border border-primary/20">₹{budgetRange[0]} - ₹{budgetRange[1]} L</span>
                     </div>
                     <div className="h-11 flex items-center px-4 bg-slate-50/50 rounded-xl shadow-inner">
-                      <Slider value={budget} min={20} max={1000} step={10} onValueChange={setBudget} className="cursor-pointer" />
+                      <Slider value={budgetRange} min={0} max={1000} step={10} onValueChange={setBudgetRange} className="cursor-pointer" />
                     </div>
                   </div>
 
@@ -240,7 +225,7 @@ export default function LandingPage() {
                             {NEARBY_OPTIONS.map((opt) => (
                               <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
                                 <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="h-4 w-4 rounded-md" />
-                                <Label htmlFor={opt.id} className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
+                                <Label htmlFor={opt.id} className="text-11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
                               </div>
                             ))}
                           </div>
@@ -250,17 +235,26 @@ export default function LandingPage() {
 
                     <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
                       <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
-                      <ShieldCheck className="w-3.5 h-3.5" /> Legally Verified Only
+                      <ShieldCheck className="w-3.5 h-3.5" /> Verified
                     </button>
 
                     <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2.5 h-8 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isSkipSeen ? "bg-slate-900 border-slate-900 text-white shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400")}>
                       <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>{isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}</div>
                       <EyeOff className="w-3.5 h-3.5" /> Skip Seen
                     </button>
+
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="h-8 px-4 rounded-full font-black text-[9px] uppercase tracking-widest text-primary hover:bg-primary/5"
+                      onClick={() => setIsSearchOpen(true)}
+                    >
+                      Advanced Filters <ChevronDown className="ml-1 w-3 h-3" />
+                    </Button>
                   </div>
                   <p className="text-[9px] font-medium text-slate-400 text-center md:text-right">
                     <span className="text-primary font-black uppercase mr-1.5">Tip:</span> 
-                    Filter by "Infrastructure" to see projects near Expressways.
+                    Try "3BHK near metro in Bandra" in AI Search.
                   </p>
                 </div>
               </Card>
@@ -293,180 +287,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* OUR PURPOSE SECTION */}
-        <section className="py-32 bg-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full -mr-48 -mt-48 blur-[120px]" />
-          <div className="container px-4 max-w-7xl mx-auto relative z-10">
-            <div className="max-w-3xl space-y-8 text-center md:text-left mx-auto md:mx-0">
-              <Badge className="bg-primary text-white border-none uppercase font-black tracking-[0.3em] text-[10px] px-5 py-2 rounded-xl shadow-lg w-fit">Our Vision 🌟</Badge>
-              <h2 className="text-5xl md:text-7xl font-black font-headline text-slate-900 leading-[1.05] tracking-tighter">
-                Redefining <span className="text-primary">Trust</span> through Intelligence.
-              </h2>
-              <p className="text-2xl text-slate-500 leading-relaxed font-light italic border-l-4 border-primary pl-8 py-2">
-                "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* OUR MISSION SECTION */}
-        <section className="py-32 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
-          <div className="container px-4 max-w-7xl mx-auto relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-              <div className="relative">
-                <div className="p-12 bg-white text-slate-900 rounded-[4rem] shadow-xl relative overflow-hidden group ring-1 ring-slate-200">
-                  <div className="absolute top-0 right-0 p-12 opacity-5 group-hover:scale-110 transition-transform duration-1000">
-                    <Target className="w-64 h-64 text-primary" />
-                  </div>
-                  <div className="relative z-10 space-y-10">
-                    <div className="space-y-2">
-                       <h3 className="text-3xl md:text-4xl font-black font-headline flex items-center gap-4">
-                        <Sparkles className="w-10 h-10 text-primary" /> Our Mission 🎯
-                      </h3>
-                      <p className="text-slate-500 font-medium text-lg">Building the gold standard for real estate tech.</p>
-                    </div>
-                    <div className="space-y-6">
-                      {[
-                        "Eliminate fake listings with a fully verified marketplace",
-                        "Empower users with AI-driven, data-backed decisions",
-                        "Simplify the property journey from search to closure",
-                        "Integrate professionals on a single unified platform",
-                        "Deliver a secure, technology-first experience"
-                      ].map((item, i) => (
-                        <div key={i} className="flex gap-5 items-start group/item">
-                          <div className="mt-1 w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover/item:bg-primary group-hover/item:text-white transition-all duration-300">
-                            <Check className="w-3.5 h-3.5" />
-                          </div>
-                          <p className="text-lg text-slate-600 font-medium leading-tight group-hover/item:text-slate-900 transition-colors">{item}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-12">
-                <h3 className="text-3xl md:text-5xl font-black font-headline text-slate-900 leading-tight text-center lg:text-left">
-                  Driving <span className="text-primary">Clarity</span> in a Complex Market
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div className="p-10 bg-white rounded-[3rem] border border-slate-100 flex flex-col items-center text-center space-y-4 shadow-sm hover:shadow-xl transition-all duration-500">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center text-primary mb-2">
-                      <Target className="w-8 h-8" />
-                    </div>
-                    <h5 className="font-black text-xl uppercase tracking-tight text-slate-900">User Centric</h5>
-                    <p className="text-sm text-slate-500 font-medium leading-relaxed">Decisions driven by your specific lifestyle needs and behaviors.</p>
-                  </div>
-                  <div className="p-10 bg-white rounded-[3rem] border border-slate-100 flex flex-col items-center text-center space-y-4 shadow-sm hover:shadow-xl transition-all duration-500">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center text-primary mb-2">
-                      <ShieldCheck className="w-8 h-8" />
-                    </div>
-                    <h5 className="font-black text-xl uppercase tracking-tight text-slate-900">100% Vetted</h5>
-                    <p className="text-sm text-slate-500 font-medium leading-relaxed">Rigorous multi-layer verification for every listing on the platform.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* THE PROPNAVX ADVANTAGE */}
-        <section className="py-32 bg-slate-50/30 border-y border-slate-100">
-          <div className="container px-4 max-w-7xl mx-auto">
-            <div className="text-center max-w-4xl mx-auto mb-24 space-y-6">
-               <Badge className="bg-primary/5 text-primary border-primary/20 px-6 py-2 font-black text-[10px] uppercase tracking-[0.3em] rounded-xl">Commitment Framework</Badge>
-               <h3 className="text-5xl md:text-6xl font-black font-headline text-slate-900 tracking-tighter leading-none">The PropNavX <span className="text-primary">Advantage</span></h3>
-               <p className="text-slate-500 text-2xl font-light leading-relaxed">Setting a new benchmark for the real estate experience in India.</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-               {[
-                 { num: "01", title: "100% Verified Listings", desc: "No fake or misleading properties—only authentic and validated listings.", icon: ShieldCheck },
-                 { num: "02", title: "Smarter Decisions with AI", desc: "Get insights on pricing, demand, and property value before making a move.", icon: Brain },
-                 { num: "03", title: "Faster & Easier Journey", desc: "From search to site visit to closure—all managed seamlessly.", icon: Zap },
-                 { num: "04", title: "Transparent & Secure", desc: "Clear information, verified documents, and safe communication channels.", icon: ShieldAlert },
-                 { num: "05", title: "Access to Verified Experts", desc: "Connect with trusted agents, builders, and property managers.", icon: UserCheck },
-                 { num: "06", title: "Advanced Experience", desc: "AI search, map-based exploration, and intelligent recommendations.", icon: Maximize2 }
-               ].map((item, i) => (
-                 <Card key={i} className="group relative bg-white border-none shadow-sm rounded-[2.5rem] p-10 overflow-hidden ring-1 ring-slate-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                    <span className="absolute -top-4 -left-4 text-9xl font-black text-slate-500/5 group-hover:text-primary/10 transition-all duration-700 select-none">
-                       {item.num}
-                    </span>
-                    <div className="relative z-10 space-y-6">
-                       <div className="w-16 h-16 bg-primary/5 text-primary rounded-2xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-500 shadow-sm border border-primary/10">
-                         <item.icon className="w-8 h-8" />
-                       </div>
-                       <div className="space-y-3">
-                         <h4 className="text-2xl font-black text-slate-900 group-hover:text-primary transition-colors tracking-tight">{item.title}</h4>
-                         <p className="text-slate-500 text-lg font-medium leading-relaxed">{item.desc}</p>
-                       </div>
-                       <div className="pt-4 flex items-center gap-2 text-[10px] font-black uppercase text-primary tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-500">
-                         Explore Feature <ArrowRight className="w-4 h-4" />
-                       </div>
-                    </div>
-                 </Card>
-               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CRM SECTION */}
-        <section className="py-32 bg-slate-900 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
-          <div className="container px-4 max-w-7xl mx-auto relative z-10">
-            <div className="flex flex-col lg:flex-row gap-20 items-center">
-              <div className="flex-1 space-y-10">
-                <div className="space-y-6">
-                  <div className="inline-flex items-center gap-3 px-6 py-2.5 bg-primary/20 rounded-2xl text-primary font-black text-[10px] uppercase tracking-[0.2em] shadow-xl border border-primary/20">
-                    <Sparkles className="w-4 h-4" /> The CRM Architecture
-                  </div>
-                  <h2 className="text-5xl md:text-7xl font-black font-headline text-white tracking-tighter leading-[1.05]">
-                    Every Interaction <span className="text-primary">Logged.</span>
-                  </h2>
-                  <p className="text-2xl md:text-3xl text-slate-400 leading-relaxed font-light max-w-2xl">
-                    Our governance layer records every call, chat, and site tour in a secure audit trail, eliminating fake leads and ensuring compliance.
-                  </p>
-                </div>
-                <div className="flex gap-4">
-                   <Button className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] shadow-3xl shadow-primary/40">
-                      Learn About Governance
-                   </Button>
-                   <Button variant="outline" className="h-16 px-10 rounded-[2rem] font-black uppercase text-[11px] tracking-[0.2em] border-white/20 text-white hover:bg-white/10 bg-transparent">
-                      View Demo
-                   </Button>
-                </div>
-              </div>
-              <div className="flex-1 w-full">
-                 <Card className="border-none shadow-3xl rounded-[4rem] bg-white/5 backdrop-blur-3xl p-12 ring-1 ring-white/10">
-                   <div className="space-y-12">
-                     <h3 className="text-2xl font-black text-white uppercase tracking-widest flex items-center gap-4">
-                       <Target className="w-8 h-8 text-primary" /> Lifecycle Governance
-                     </h3>
-                     <div className="grid grid-cols-1 gap-10">
-                       {[
-                         { t: "Zero Fake Listings", d: "All units validated via RERA + Local SRO registry search.", i: ShieldCheck },
-                         { t: "Audit Trail Protocol", d: "Immutable logs from tour request to digital closing.", i: Clock },
-                         { t: "Verified Experts Only", d: "Background-checked professionals with performance ratings.", i: UserCheck },
-                         { t: "AI Decision Integrity", d: "Transparent reasoning provided for every matched result.", i: Brain }
-                       ].map((item, i) => (
-                         <div key={i} className="flex gap-8 items-start group">
-                            <div className="mt-1 flex-shrink-0 w-12 h-12 rounded-3xl bg-white/5 text-primary flex items-center justify-center border border-white/10 shadow-inner group-hover:bg-primary group-hover:text-white transition-all duration-500">
-                              <item.i className="w-6 h-6" />
-                            </div>
-                            <div className="space-y-1">
-                               <h5 className="text-xl font-black text-white group-hover:text-primary transition-colors tracking-tight leading-none">{item.t}</h5>
-                               <p className="text-lg font-light text-slate-500 leading-relaxed">{item.d}</p>
-                            </div>
-                         </div>
-                       ))}
-                     </div>
-                   </div>
-                 </Card>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* OFFICE PRESENCE SECTION */}
         <section className="py-24 bg-white border-t border-slate-100">
           <div className="container px-4 max-w-7xl mx-auto">
@@ -477,7 +297,6 @@ export default function LandingPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Head Office Compact */}
               <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500">
                 <div className="flex justify-between items-start">
                    <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg">
@@ -503,7 +322,6 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* Branch Office Compact */}
               <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500">
                 <div className="flex justify-between items-start">
                    <div className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shadow-lg">
@@ -529,7 +347,6 @@ export default function LandingPage() {
                 </div>
               </Card>
 
-              {/* Support Compact */}
               <Card className="group border-none shadow-sm rounded-3xl bg-slate-50 ring-1 ring-slate-100 p-6 space-y-6 hover:shadow-xl transition-all duration-500 relative overflow-hidden">
                 <div className="flex justify-between items-start">
                    <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-lg">
