@@ -254,15 +254,15 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE */}
-          <div className="container relative z-40 mt-20 px-4 pb-8 mx-auto">
+          {/* SEARCH CONSOLE - Positioned just below hero with minimal gap */}
+          <div className="container relative z-40 mt-4 px-4 pb-8 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-3">
               
               {/* MAIN SEARCH CARD */}
-              <Card className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-5">
+              <Card className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6">
                 
                 {/* SEARCH INTENT TABS */}
-                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-5 pb-2.5 border-b border-slate-50">
+                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-4 pb-2.5 border-b border-slate-50">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">Search By:</span>
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
@@ -284,7 +284,7 @@ export default function LandingPage() {
                   </Tabs>
                 </div>
 
-                {/* MAIN FILTER ROW - STACKED FOR SEARCH */}
+                {/* MAIN FILTER ROW - COMPACT baseline */}
                 <div className="flex flex-col lg:flex-row items-start gap-3 mb-3">
                   <div className="w-full lg:w-[32%] space-y-0.5">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
@@ -336,17 +336,13 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  {/* BUDGET + SEARCH STACKED */}
-                  <div className="w-full lg:flex-1 flex flex-col gap-2">
+                  <div className="w-full lg:flex-1 space-y-0.5 group">
                     <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
-                    <Button className="h-10 w-full rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-lg transition-all hover:scale-[1.02] shrink-0">
-                      <Search className="w-4 h-4" /> Search
-                    </Button>
                   </div>
                 </div>
 
-                {/* FILTER CHIPS ROW */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-4 border-slate-50">
+                {/* FILTER CHIPS ROW - Search button moved here for alignment */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-3 border-slate-50">
                   <div className="flex flex-wrap items-center gap-2">
                     <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-8 px-3 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400 hover:bg-slate-100")}>
                       <div className={cn("w-3 h-3 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
@@ -403,6 +399,11 @@ export default function LandingPage() {
                       onClick={() => setIsSearchOpen(true)}
                     >
                       <Filter className="w-3.5 h-3.5" /> Advanced
+                    </Button>
+
+                    {/* SEARCH ACTION - Unified on the bottom row */}
+                    <Button className="h-8 px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] ml-1">
+                      <Search className="w-3.5 h-3.5" /> Search Property
                     </Button>
                   </div>
                 </div>
