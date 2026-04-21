@@ -80,6 +80,7 @@ const SEARCH_TABS = [
   { id: 'commercial', label: 'Commercial', icon: Building2 },
   { id: 'new-projects', label: 'New Projects', icon: Home },
   { id: 'yeida', label: 'YEIDA', icon: Sparkles, special: true },
+  { id: 'lease', label: 'Lease', icon: FileText },
 ];
 
 const NEARBY_OPTIONS = [
