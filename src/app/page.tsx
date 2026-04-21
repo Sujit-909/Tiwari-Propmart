@@ -132,9 +132,9 @@ export default function LandingPage() {
           <div className="container relative z-40 -mt-20 md:-mt-24 px-4 pb-12 mx-auto">
             <div className="max-w-[1200px] mx-auto space-y-4">
               
-              {/* SEARCH HEADER: TABS & QUICK LINKS */}
+              {/* SEARCH HEADER: INTENT TABS */}
               <div className="flex flex-col lg:flex-row items-center justify-between gap-6 bg-white/90 backdrop-blur-xl p-4 md:p-5 rounded-[2rem] border border-white/20 shadow-2xl ring-1 ring-slate-200">
-                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full lg:w-auto">
+                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full">
                   <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-2 shrink-0">Search By:</span>
                   <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                     <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
@@ -155,22 +155,11 @@ export default function LandingPage() {
                     </TabsList>
                   </Tabs>
                 </div>
-
-                <div className="flex flex-wrap items-center justify-center lg:justify-end gap-6 md:gap-8 px-2 shrink-0">
-                  <Link href="/services" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors group">
-                    <Globe className="w-3.5 h-3.5 text-primary opacity-50 group-hover:opacity-100" /> Explore Ecosystem
-                  </Link>
-                  <button 
-                    onClick={() => handleExpertAction('call')}
-                    className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors group"
-                  >
-                    <Headphones className="w-3.5 h-3.5 text-primary opacity-50 group-hover:opacity-100" /> Talk to Advisor
-                  </button>
-                  <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-colors group">
-                    <Sparkles className="w-3.5 h-3.5 text-accent opacity-50 group-hover:opacity-100" /> Service Plan
-                  </Link>
-                  <Link href="/post" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-colors group">
-                    <Plus className="w-3.5 h-3.5" /> Free Property Post
+                <div className="hidden lg:flex shrink-0">
+                  <Link href="/post">
+                    <Button className="h-9 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-lg">
+                      <Plus className="w-3.5 h-3.5" /> Free Property Post
+                    </Button>
                   </Link>
                 </div>
               </div>
@@ -306,6 +295,25 @@ export default function LandingPage() {
                   </div>
                 </div>
               </Card>
+
+              {/* ACTION LINKS BELOW SEARCH CARD */}
+              <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 py-4">
+                <Link href="/services" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
+                  <Globe className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100" /> Explore Ecosystem
+                </Link>
+                <button 
+                  onClick={() => handleExpertAction('call')}
+                  className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group"
+                >
+                  <Headphones className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100" /> Talk to Advisor
+                </button>
+                <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
+                  <Sparkles className="w-4 h-4 text-accent opacity-50 group-hover:opacity-100" /> Service Plan
+                </Link>
+                <Link href="/post" className="lg:hidden flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-primary/80 transition-all group">
+                  <Plus className="w-4 h-4" /> Free Property Post
+                </Link>
+              </div>
             </div>
           </div>
         </section>
