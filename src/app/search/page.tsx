@@ -289,11 +289,11 @@ export default function SearchPage() {
         <div className="container px-4 mx-auto">
           <div className="flex items-center gap-4">
              <div 
-               className="w-full lg:w-[70%] h-14 bg-slate-50 rounded-2xl border-2 border-transparent hover:border-primary/20 transition-all flex items-center px-6 gap-4 cursor-pointer"
+               className="w-full lg:w-[35%] h-14 bg-slate-50 rounded-2xl border-2 border-transparent hover:border-primary/20 transition-all flex items-center px-6 gap-4 cursor-pointer"
                onClick={() => setIsSearchOpen(true)}
              >
                 <Search className="w-5 h-5 text-primary" />
-                <span className="text-slate-400 font-medium">Search by city, locality, project or landmark...</span>
+                <span className="text-slate-400 font-medium">Search by city, locality, project...</span>
                 <Badge className="ml-auto bg-primary/5 text-primary border-none font-black text-[9px] uppercase tracking-widest hidden sm:flex">Press / to Search</Badge>
              </div>
              <Button 

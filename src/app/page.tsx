@@ -160,14 +160,14 @@ export default function LandingPage() {
 
                 {/* MAIN SEARCH ROW */}
                 <div className="flex flex-col lg:flex-row items-end gap-3 mb-5">
-                  <div className="w-full lg:w-[70%] space-y-1">
+                  <div className="w-full lg:w-[35%] space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/10 w-fit px-2 py-0.5 rounded">
                       <MapPin className="w-2.5 h-2.5" /> Property Location
                     </Label>
                     <div className="relative group">
                       <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
                       <Input 
-                        placeholder="Search City, Locality, Project, or Landmark..." 
+                        placeholder="Search City, Locality, Project..." 
                         className="h-11 rounded-xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20 pl-10" 
                       />
                       <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
