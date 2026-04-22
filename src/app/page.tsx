@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -254,9 +253,9 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - Width constrained to 70% for premium desktop view */}
+          {/* SEARCH CONSOLE - Width constrained to 80% for premium desktop view */}
           <div className="container relative z-40 mt-4 px-4 pb-8 mx-auto">
-            <div className="lg:w-[70%] mx-auto space-y-3">
+            <div className="lg:w-[80%] mx-auto space-y-3">
               
               {/* MAIN SEARCH CARD */}
               <Card className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6">
