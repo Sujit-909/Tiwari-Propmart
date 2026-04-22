@@ -642,7 +642,7 @@ export default function LandingPage() {
               <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px] pointer-events-none" />
               
               <div className="relative z-10 flex flex-col lg:flex-row gap-16">
-                 <div className="lg:w-1/3 space-y-10">
+                 <div className="lg:w-full space-y-10">
                     <div className="space-y-4">
                        <Badge className="bg-primary/20 text-primary border-none px-4 py-1.5 rounded-lg font-black text-[10px] uppercase tracking-[0.2em]">Direct Connect Hub</Badge>
                        <h3 className="text-4xl font-black text-white uppercase tracking-tight leading-tight">Get in <span className="text-primary">Touch</span></h3>
@@ -671,9 +671,9 @@ export default function LandingPage() {
                     </div>
                     </div>
 
-                    <div className="flex flex-col gap-6">
-                       <div className="space-y-3">
-                          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1">Available Now</p>
+                    <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-white/5">
+                       <div className="flex items-center gap-4">
+                          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1 shrink-0">Available Now:</p>
                           <div className="flex flex-wrap gap-4">
                              <Link href="/post" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-white transition-colors">
                                 <Plus className="w-3.5 h-3.5" /> Free Property Post
@@ -690,54 +690,54 @@ export default function LandingPage() {
                          </Button>
                        </Link>
 
-                       <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md w-fit">
+                       <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md w-fit shrink-0">
                           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                           <span className="text-[10px] font-black uppercase tracking-[0.2em]">24×7 Support Active</span>
                        </div>
                     </div>
                  </div>
+              </div>
 
-                 <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
-                       <div className="space-y-4">
-                          <div className="flex items-center justify-between">
-                             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                                <MapPin className="w-5 h-5 text-primary" />
-                             </div>
-                             <Badge variant="outline" className="text-primary border-primary/20 text-[9px] font-black uppercase">Head Office</Badge>
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+                 <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
+                    <div className="space-y-4">
+                       <div className="flex items-center justify-between">
+                          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                             <MapPin className="w-5 h-5 text-primary" />
                           </div>
-                          <div className="space-y-2">
-                             <h4 className="text-lg font-black text-white uppercase tracking-tight">Greater Noida Alpha</h4>
-                             <p className="text-slate-400 text-sm font-medium leading-relaxed">
-                                F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
-                             </p>
-                          </div>
-                          <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
-                             View on Map <Navigation className="w-3.5 h-3.5" />
-                          </Button>
+                          <Badge variant="outline" className="text-primary border-primary/20 text-[9px] font-black uppercase">Head Office</Badge>
                        </div>
-                    </Card>
+                       <div className="space-y-2">
+                          <h4 className="text-lg font-black text-white uppercase tracking-tight">Greater Noida Alpha</h4>
+                          <p className="text-slate-400 text-sm font-medium leading-relaxed">
+                             F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
+                          </p>
+                       </div>
+                       <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
+                          View on Map <Navigation className="w-3.5 h-3.5" />
+                       </Button>
+                    </div>
+                 </Card>
 
-                    <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
-                       <div className="space-y-4">
-                          <div className="flex items-center justify-between">
-                             <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                                <Building2 className="w-5 h-5 text-accent" />
-                             </div>
-                             <Badge variant="outline" className="text-accent border-accent/20 text-[9px] font-black uppercase">Branch Office</Badge>
+                 <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
+                    <div className="space-y-4">
+                       <div className="flex items-center justify-between">
+                          <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                             <Building2 className="w-5 h-5 text-accent" />
                           </div>
-                          <div className="space-y-2">
-                             <h4 className="text-lg font-black text-white uppercase tracking-tight">Techzone Hub</h4>
-                             <p className="text-slate-400 text-sm font-medium leading-relaxed">
-                                C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
-                             </p>
-                          </div>
-                          <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
-                             View on Map <Navigation className="w-3.5 h-3.5" />
-                          </Button>
+                          <Badge variant="outline" className="text-accent border-accent/20 text-[9px] font-black uppercase">Branch Office</Badge>
                        </div>
-                    </Card>
-                 </div>
+                       <div className="space-y-2">
+                          <h4 className="text-lg font-black text-white uppercase tracking-tight">Techzone Hub</h4>
+                          <p className="text-slate-400 text-sm font-medium leading-relaxed">
+                             C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
+                          </p>
+                       </div>
+                       <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
+                          View on Map <Navigation className="w-3.5 h-3.5" />
+                       </Button>
+                    </div>
+                 </Card>
               </div>
            </div>
         </section>
