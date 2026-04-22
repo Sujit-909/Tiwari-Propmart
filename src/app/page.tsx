@@ -103,6 +103,8 @@ const BUDGET_PRESETS = [
   { label: "₹5Cr+", min: 500, max: 1000 },
 ];
 
+const WHATSAPP_URL = "https://wa.me/9101204456969";
+
 function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: number[]) => void }) {
   const formatValue = (val: number) => {
     if (val >= 100) return `₹${(val / 100).toFixed(1)}Cr`;
@@ -243,8 +245,6 @@ export default function LandingPage() {
     setIsLeadCaptureOpen(true);
   };
 
-  const WHATSAPP_URL = "https://wa.me/9101204456969";
-
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <TooltipProvider>
@@ -254,9 +254,9 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - Positioned just below hero with minimal gap */}
+          {/* SEARCH CONSOLE - Width constrained to 70% for premium desktop view */}
           <div className="container relative z-40 mt-4 px-4 pb-8 mx-auto">
-            <div className="max-w-[1200px] mx-auto space-y-3">
+            <div className="lg:w-[70%] mx-auto space-y-3">
               
               {/* MAIN SEARCH CARD */}
               <Card className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6">
@@ -284,7 +284,7 @@ export default function LandingPage() {
                   </Tabs>
                 </div>
 
-                {/* MAIN FILTER ROW - COMPACT baseline */}
+                {/* MAIN FILTER ROW */}
                 <div className="flex flex-col lg:flex-row items-start gap-3 mb-3">
                   <div className="w-full lg:w-[32%] space-y-0.5">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
@@ -341,7 +341,7 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                {/* FILTER CHIPS ROW - Search button moved here for alignment */}
+                {/* FILTER CHIPS ROW */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-3 border-slate-50">
                   <div className="flex flex-wrap items-center gap-2">
                     <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-8 px-3 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400 hover:bg-slate-100")}>
@@ -401,7 +401,6 @@ export default function LandingPage() {
                       <Filter className="w-3.5 h-3.5" /> Advanced
                     </Button>
 
-                    {/* SEARCH ACTION - Unified on the bottom row */}
                     <Button className="h-8 px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] ml-1">
                       <Search className="w-3.5 h-3.5" /> Search Property
                     </Button>
