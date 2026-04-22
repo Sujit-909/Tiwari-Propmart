@@ -757,9 +757,26 @@ export default function LandingPage() {
                        India's smartest property ecosystem. Zero fake listings, AI-powered matching, and professional end-to-end procedural support.
                     </p>
                     <div className="flex gap-4">
-                       {[Facebook, Instagram, Youtube, MessageCircle].map((Icon, i) => (
-                         <Button key={i} variant="ghost" size="icon" className="w-10 h-10 rounded-xl bg-slate-50 text-slate-400 hover:text-primary hover:bg-primary/5 transition-all"><Icon className="w-5 h-5" /></Button>
-                       ))}
+                      <Link href="https://www.facebook.com/tiwaripromart?mibextid=LQQJ4d" target="_blank">
+                        <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl bg-slate-50 text-[#1877F2] hover:bg-[#1877F2]/10 transition-all">
+                          <Facebook className="w-5 h-5 fill-current" />
+                        </Button>
+                      </Link>
+                      <Link href="https://www.instagram.com/tiwari_propmart?igshid=OGQ5ZDc2ODk2ZA%3D%3D" target="_blank">
+                        <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl bg-slate-50 text-[#E4405F] hover:bg-[#E4405F]/10 transition-all">
+                          <Instagram className="w-5 h-5" />
+                        </Button>
+                      </Link>
+                      <Link href="https://www.youtube.com/@tiwaripropmart" target="_blank">
+                        <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl bg-slate-50 text-[#FF0000] hover:bg-[#FF0000]/10 transition-all">
+                          <Youtube className="w-5 h-5 fill-current" />
+                        </Button>
+                      </Link>
+                      <Link href="https://api.whatsapp.com/send/?phone=%2B919821866200&text&type=phone_number&app_absent=0" target="_blank">
+                        <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl bg-slate-50 text-[#25D366] hover:bg-[#25D366]/10 transition-all">
+                          <MessageCircle className="w-5 h-5 fill-current" />
+                        </Button>
+                      </Link>
                     </div>
                  </div>
                  <div className="space-y-6">
