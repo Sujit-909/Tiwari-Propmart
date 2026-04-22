@@ -409,16 +409,16 @@ export default function LandingPage() {
 
               {/* ACTION LINKS BELOW SEARCH CARD */}
               <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 py-2">
-                <Link href="/services" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
+                <Link href="/services" className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Globe className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" /> Explore Eco System
                 </Link>
                 <button 
                   onClick={() => handleExpertAction('call')}
-                  className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group"
+                  className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group"
                 >
                   <Headphones className="w-4 h-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" /> Talk to Advisor
                 </button>
-                <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
+                <Link href="/plans" className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-primary transition-all group">
                   <Sparkles className="w-4 h-4 text-accent opacity-50 group-hover:opacity-100 transition-opacity" /> Service Plan
                 </Link>
               </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -58,7 +57,7 @@ export default function Navbar() {
 
         {/* Navigation Menu */}
         <div className={cn(
-          "hidden lg:flex items-center gap-7 text-[11px] font-bold tracking-tight transition-colors duration-300",
+          "hidden lg:flex items-center gap-7 text-[13px] font-bold tracking-tight transition-colors duration-300",
           showSolid ? "text-slate-900" : "text-white"
         )}>
           <Link href="/search?type=buy" className="hover:opacity-70 transition-opacity">For Buyers</Link>
