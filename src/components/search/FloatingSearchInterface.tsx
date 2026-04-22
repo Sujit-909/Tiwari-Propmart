@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -60,7 +59,9 @@ import {
   Bus,
   Landmark,
   Wrench,
-  Info
+  Info,
+  X,
+  Clock
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -178,44 +179,43 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   <Mic className="w-5 h-5" />
                 </button>
              </div>
-             <div className="hidden sm:flex bg-white p-1 rounded-2xl border shadow-sm shrink-0 ml-auto">
-                <Button variant="ghost" onClick={handleReset} className="h-10 px-4 rounded-xl font-black text-[10px] uppercase tracking-widest text-slate-400 hover:text-primary">
-                  <RotateCcw className="w-4 h-4 mr-2" /> Reset All Filters
+             <div className="hidden sm:flex bg-white p-1 rounded-2xl border shadow-sm shrink-0 ml-auto group">
+                <Button variant="ghost" onClick={handleReset} className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest text-slate-400 hover:text-primary hover:bg-primary/5 transition-all">
+                  <RotateCcw className="w-4 h-4 mr-2 group-hover:rotate-180 transition-transform duration-500" /> Reset All Filters
                 </Button>
              </div>
           </div>
 
-          <div className="flex flex-col gap-4">
-             <div className="flex items-center justify-between px-1">
-                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Intelligence Quick Filters</p>
-             </div>
+          <div className="space-y-4">
+             <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest px-1">Intelligence Quick Filters</p>
              <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                <button onClick={() => setIsRtm(!isRtm)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isRtm ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100")}>Ready to Move</button>
-                <button onClick={() => setIsUc(!isUc)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isUc ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100")}>Under Construction</button>
-                <button onClick={() => setIsRera(!isRera)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isRera ? "bg-emerald-600 text-white border-emerald-600 shadow-md" : "bg-white text-slate-400 border-slate-100")}>RERA Approved</button>
-                <button onClick={() => setIsVerified(!isVerified)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isVerified ? "bg-emerald-600 text-white border-emerald-600 shadow-md" : "bg-white text-slate-400 border-slate-100")}>Verified Only</button>
-                <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap", isSkipSeen ? "bg-slate-900 text-white border-slate-900 shadow-md" : "bg-white text-slate-400 border-slate-100")}>Skip Already Seen</button>
+                <button onClick={() => setIsRtm(!isRtm)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap shadow-sm", isRtm ? "bg-primary text-white border-primary" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50")}>Ready to Move</button>
+                <button onClick={() => setIsUc(!isUc)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap shadow-sm", isUc ? "bg-primary text-white border-primary" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50")}>Under Construction</button>
+                <button onClick={() => setIsRera(!isRera)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap shadow-sm", isRera ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50")}>RERA Approved</button>
+                <button onClick={() => setIsVerified(!isVerified)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap shadow-sm", isVerified ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50")}>Verified Only</button>
+                <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("px-5 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border whitespace-nowrap shadow-sm", isSkipSeen ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50")}>Skip Already Seen</button>
              </div>
           </div>
         </div>
 
-        {/* FILTERS BODY */}
-        <ScrollArea className="flex-1 px-6 sm:px-8 py-8 bg-white">
-          <div className="space-y-12 pb-12">
+        {/* FILTERS BODY - SCROLLABLE */}
+        <ScrollArea className="flex-1 px-6 sm:px-10 py-10 bg-white min-h-0">
+          <div className="space-y-16 pb-16">
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {/* ROW 1: BUDGET | BHK | FURNISHING */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-16 items-start">
                
-               {/* COLUMN 1: FINANCIALS & TYPE */}
-               <div className="space-y-10">
-                  <div className="space-y-6">
-                    <div className="flex justify-between items-center">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Banknote className="w-3.5 h-3.5 text-primary" /> Budget Range (Lakhs)
-                      </Label>
-                      <span className="text-[10px] font-black text-primary px-2 py-0.5 bg-primary/5 rounded-lg border border-primary/10">
-                        ₹{budget[0]}L – ₹{budget[1]}L
-                      </span>
-                    </div>
+               {/* BUDGET RANGE */}
+               <div className="space-y-8">
+                  <div className="flex justify-between items-center px-1">
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                      <Banknote className="w-4 h-4 text-primary" /> Budget Range (Lakhs)
+                    </Label>
+                    <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black text-[10px] px-3 py-1">
+                      ₹{budget[0]}L – ₹{budget[1]}L
+                    </Badge>
+                  </div>
+                  <div className="px-1 space-y-6">
                     <Slider 
                       value={budget} 
                       onValueChange={setBudget} 
@@ -223,182 +223,153 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                       max={1000} 
                       step={5} 
                     />
-                    <div className="flex justify-between text-[8px] font-black text-slate-400 uppercase">
+                    <div className="flex justify-between text-[9px] font-black text-slate-400 uppercase">
                       <span>Min Lakhs</span>
                       <span>Max Lakhs</span>
                     </div>
                   </div>
+               </div>
 
-                  <div className="space-y-4">
-                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Home className="w-3.5 h-3.5 text-primary" /> Property Type
-                     </Label>
-                     <div className="grid grid-cols-2 gap-2">
-                        {PROPERTY_TYPES.map(type => (
-                          <button
-                            key={type.id}
-                            onClick={() => setSelectedType(type.id)}
-                            className={cn(
-                              "flex items-center gap-2 px-3 h-10 rounded-xl border text-[10px] font-bold uppercase transition-all",
-                              selectedType === type.id ? "bg-slate-900 text-white border-slate-900 shadow-lg" : "bg-white text-slate-500 border-slate-100 hover:bg-slate-50"
-                            )}
-                          >
-                             <type.icon className="w-3 h-3" />
-                             {type.label}
-                          </button>
-                        ))}
-                     </div>
-                  </div>
-
-                  <div className="space-y-4">
-                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Users className="w-3.5 h-3.5 text-primary" /> Posted By
-                     </Label>
-                     <Select value={postedBy} onValueChange={setPostedBy}>
-                        <SelectTrigger className="h-11 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-xs">
-                           <SelectValue placeholder="Select Seller" />
-                        </SelectTrigger>
-                        <SelectContent className="rounded-xl">
-                           <SelectItem value="all">All Sellers</SelectItem>
-                           <SelectItem value="owner">Owner Only</SelectItem>
-                           <SelectItem value="agent">Agent Only</SelectItem>
-                           <SelectItem value="builder">Builder Only</SelectItem>
-                        </SelectContent>
-                     </Select>
+               {/* BHK SELECTION */}
+               <div className="space-y-6">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 px-1">
+                     <Bed className="w-4 h-4 text-primary" /> BHK Selection
+                  </Label>
+                  <div className="grid grid-cols-2 gap-3">
+                     {BHK_OPTIONS.map(b => (
+                       <button
+                         key={b}
+                         onClick={() => toggleBHK(b)}
+                         className={cn(
+                           "h-12 rounded-2xl border-2 font-black text-[11px] uppercase tracking-widest transition-all shadow-sm",
+                           selectedBHK.includes(b) ? "bg-primary border-primary text-white shadow-lg" : "bg-white text-slate-500 border-slate-50 hover:bg-slate-100"
+                         )}
+                       >
+                         {b}
+                       </button>
+                     ))}
                   </div>
                </div>
 
-               {/* COLUMN 2: CONFIGURATION */}
-               <div className="space-y-10">
+               {/* FURNISHING */}
+               <div className="space-y-6">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 px-1">
+                     <Zap className="w-4 h-4 text-primary" /> Furnishing
+                  </Label>
                   <div className="space-y-4">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Bed className="w-3.5 h-3.5 text-primary" /> BHK Selection
-                    </Label>
-                    <div className="flex flex-wrap gap-2">
-                       {BHK_OPTIONS.map(b => (
-                         <button
-                           key={b}
-                           onClick={() => toggleBHK(b)}
-                           className={cn(
-                             "px-4 h-10 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all",
-                             selectedBHK.includes(b) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-500 border-slate-100 hover:bg-slate-100"
-                           )}
-                         >
-                           {b}
-                         </button>
-                       ))}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                     <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-2">
-                           <Bath className="w-3.5 h-3.5 text-primary" /> Bathrooms
-                        </Label>
-                        <Select>
-                           <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50 text-xs font-bold">
-                              <SelectValue placeholder="Select" />
-                           </SelectTrigger>
-                           <SelectContent>
-                              {["1", "2", "3", "4+"].map(n => <SelectItem key={n} value={n}>{n} Baths</SelectItem>)}
-                           </SelectContent>
-                        </Select>
-                     </div>
-                     <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-2">
-                           <Layers className="w-3.5 h-3.5 text-primary" /> Floor Level
-                        </Label>
-                        <Input type="number" placeholder="Level" className="h-10 rounded-xl border-slate-100 bg-slate-50/50 text-xs font-bold" />
-                     </div>
-                  </div>
-
-                  <div className="space-y-4">
-                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Maximize2 className="w-3.5 h-3.5 text-primary" /> Required Area (Sq.Ft)
-                     </Label>
-                     <div className="grid grid-cols-2 gap-3">
-                        <Input 
-                          placeholder="Min Area" 
-                          type="number" 
-                          className="h-11 rounded-xl border-slate-100 bg-slate-50/50 text-xs font-bold" 
-                          value={minArea}
-                          onChange={(e) => setMinArea(e.target.value)}
-                        />
-                        <Input 
-                          placeholder="Max Area" 
-                          type="number" 
-                          className="h-11 rounded-xl border-slate-100 bg-slate-50/50 text-xs font-bold" 
-                          value={maxArea}
-                          onChange={(e) => setMaxArea(e.target.value)}
-                        />
-                     </div>
-                  </div>
-               </div>
-
-               {/* COLUMN 3: DETAILS */}
-               <div className="space-y-10">
-                  <div className="space-y-4">
-                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                        <Zap className="w-3.5 h-3.5 text-primary" /> Furnishing
-                     </Label>
-                     <div className="space-y-1.5">
-                        {FURNISHING_MODES.map(f => (
-                          <div key={f} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer group" onClick={() => setFurnishing(prev => prev.includes(f) ? prev.filter(v => v !== f) : [...prev, f])}>
-                             <Checkbox checked={furnishing.includes(f)} onCheckedChange={() => {}} className="h-4 w-4 rounded-md" />
-                             <Label className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{f}</Label>
-                          </div>
-                        ))}
-                     </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <Compass className="w-3.5 h-3.5 text-primary" /> Facing Direction
-                    </Label>
-                    <div className="flex flex-wrap gap-1.5">
-                       {FACING_DIRECTIONS.map(d => (
-                         <button
-                           key={d}
-                           onClick={() => setFacing(d)}
-                           className={cn(
-                             "w-10 h-8 rounded-lg border text-[8px] font-black uppercase transition-all",
-                             facing === d ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50"
-                           )}
-                         >
-                            {d}
-                         </button>
-                       ))}
-                    </div>
-                  </div>
-
-                  <div className="p-4 bg-slate-50 rounded-2xl border flex items-center justify-between">
-                     <div className="flex items-center gap-3">
-                        <Car className="w-5 h-5 text-primary" />
-                        <span className="text-xs font-bold text-slate-700 uppercase">Parking Required</span>
-                     </div>
-                     <Switch />
+                     {FURNISHING_MODES.map(f => (
+                       <div key={f} className="flex items-center space-x-4 p-3 hover:bg-slate-50 rounded-2xl transition-all cursor-pointer group" onClick={() => setFurnishing(prev => prev.includes(f) ? prev.filter(v => v !== f) : [...prev, f])}>
+                          <Checkbox checked={furnishing.includes(f)} className="h-5 w-5 rounded-lg border-2 border-slate-200" />
+                          <Label className="text-sm font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{f}</Label>
+                       </div>
+                     ))}
                   </div>
                </div>
             </div>
 
-            {/* FULL WIDTH: AMENITIES & NEARBY */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-4 border-t">
+            {/* ROW 2: PROPERTY TYPE & DETAILED FILTERS */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 pt-4 border-t border-slate-50">
                <div className="space-y-6">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 px-1">
-                     <Layers className="w-3.5 h-3.5 text-primary" /> Property Amenities
+                     <Home className="w-4 h-4 text-primary" /> Property Type
                   </Label>
                   <div className="grid grid-cols-2 gap-3">
+                     {PROPERTY_TYPES.map(type => (
+                       <button
+                         key={type.id}
+                         onClick={() => setSelectedType(type.id)}
+                         className={cn(
+                           "flex items-center gap-3 px-5 h-12 rounded-2xl border-2 text-[10px] font-black uppercase transition-all shadow-sm",
+                           selectedType === type.id ? "bg-slate-900 text-white border-slate-900 shadow-xl" : "bg-white text-slate-500 border-slate-50 hover:bg-slate-100"
+                         )}
+                       >
+                          <type.icon className="w-4 h-4" />
+                          {type.label}
+                       </button>
+                     ))}
+                  </div>
+               </div>
+
+               <div className="space-y-6">
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                        <Label className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-2">
+                           <Maximize2 className="w-4 h-4 text-primary" /> Required Area (Sq.Ft)
+                        </Label>
+                        <div className="flex gap-3">
+                           <Input placeholder="Min" type="number" className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner" value={minArea} onChange={(e) => setMinArea(e.target.value)} />
+                           <Input placeholder="Max" type="number" className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner" value={maxArea} onChange={(e) => setMaxArea(e.target.value)} />
+                        </div>
+                    </div>
+                    <div className="space-y-3">
+                        <Label className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-2">
+                           <Compass className="w-4 h-4 text-primary" /> Facing
+                        </Label>
+                        <Select onValueChange={setFacing} defaultValue={facing}>
+                           <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner">
+                              <SelectValue placeholder="Any" />
+                           </SelectTrigger>
+                           <SelectContent className="rounded-xl">
+                              {FACING_DIRECTIONS.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+                           </SelectContent>
+                        </Select>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                        <Label className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-2">
+                           <Users className="w-4 h-4 text-primary" /> Posted By
+                        </Label>
+                        <Select value={postedBy} onValueChange={setPostedBy}>
+                           <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner">
+                              <SelectValue placeholder="All" />
+                           </SelectTrigger>
+                           <SelectContent className="rounded-xl">
+                              <SelectItem value="all">All Sellers</SelectItem>
+                              <SelectItem value="owner">Owner Only</SelectItem>
+                              <SelectItem value="agent">Agent Only</SelectItem>
+                              <SelectItem value="builder">Builder Only</SelectItem>
+                           </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="space-y-3">
+                        <Label className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-2">
+                           <Clock className="w-4 h-4 text-primary" /> Availability
+                        </Label>
+                        <Select value={availability} onValueChange={setAvailability}>
+                           <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner">
+                              <SelectValue placeholder="All" />
+                           </SelectTrigger>
+                           <SelectContent className="rounded-xl">
+                              <SelectItem value="all">Anytime</SelectItem>
+                              <SelectItem value="rtm">Ready to Move</SelectItem>
+                              <SelectItem value="uc">Under Construction</SelectItem>
+                           </SelectContent>
+                        </Select>
+                    </div>
+                  </div>
+               </div>
+            </div>
+
+            {/* ROW 3: AMENITIES & PROXIMITY */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 pt-4 border-t border-slate-50">
+               <div className="space-y-6">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 px-1">
+                     <Layers className="w-4 h-4 text-primary" /> Property Amenities
+                  </Label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                      {AMENITIES.map((a) => (
                        <div 
                          key={a.id} 
                          onClick={() => toggleAmenity(a.id)}
                          className={cn(
-                           "flex items-center gap-3 p-3 rounded-xl border-2 transition-all cursor-pointer",
-                           selectedAmenities.includes(a.id) ? "border-primary bg-primary/5 text-primary" : "border-slate-50 bg-white text-slate-500"
+                           "flex flex-col items-center justify-center p-4 rounded-3xl border-2 transition-all cursor-pointer gap-2",
+                           selectedAmenities.includes(a.id) ? "border-primary bg-primary/5 text-primary shadow-md" : "border-slate-50 bg-white text-slate-500 hover:bg-slate-100"
                          )}
                        >
-                          <a.icon className="w-4 h-4" />
-                          <span className="text-[10px] font-bold uppercase">{a.label}</span>
+                          <a.icon className="w-5 h-5" />
+                          <span className="text-[9px] font-black uppercase text-center">{a.label}</span>
                        </div>
                      ))}
                   </div>
@@ -406,20 +377,20 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
                <div className="space-y-6">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2 px-1">
-                     <MapPin className="w-3.5 h-3.5 text-primary" /> Proximity & Neighborhood
+                     <MapPin className="w-4 h-4 text-primary" /> Neighborhood Intelligence
                   </Label>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                      {NEARBY.map((n) => (
                        <div 
                          key={n.id} 
                          onClick={() => toggleNearby(n.id)}
                          className={cn(
-                           "flex items-center gap-3 p-3 rounded-xl border-2 transition-all cursor-pointer",
-                           selectedNearby.includes(n.id) ? "border-primary bg-primary/5 text-primary" : "border-slate-50 bg-white text-slate-500"
+                           "flex flex-col items-center justify-center p-4 rounded-3xl border-2 transition-all cursor-pointer gap-2",
+                           selectedNearby.includes(n.id) ? "border-primary bg-primary/5 text-primary shadow-md" : "border-slate-50 bg-white text-slate-500 hover:bg-slate-100"
                          )}
                        >
-                          <n.icon className="w-4 h-4" />
-                          <span className="text-[10px] font-bold uppercase">{n.label}</span>
+                          <n.icon className="w-5 h-5" />
+                          <span className="text-[9px] font-black uppercase text-center">{n.label}</span>
                        </div>
                      ))}
                   </div>
@@ -427,41 +398,42 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
             </div>
 
             {/* AI STRATEGY BLOCK */}
-            <div className="p-8 bg-slate-900 text-white rounded-[3rem] border-2 border-white/5 flex flex-col sm:flex-row items-center gap-8 relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-48 h-48 bg-primary/20 rounded-full -mr-24 -mt-24 blur-3xl" />
-               <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-2xl relative z-10">
-                  <Brain className="w-8 h-8 text-white" />
+            <div className="p-10 bg-slate-900 text-white rounded-[4rem] border-2 border-white/5 flex flex-col md:flex-row items-center gap-10 relative overflow-hidden shadow-3xl">
+               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -mr-32 -mt-32 blur-[100px] pointer-events-none" />
+               <div className="w-20 h-20 rounded-3xl bg-primary flex items-center justify-center shrink-0 shadow-2xl relative z-10 animate-pulse">
+                  <Brain className="w-10 h-10 text-white" />
                </div>
-               <div className="flex-1 text-center sm:text-left relative z-10">
-                  <p className="text-lg font-black text-white leading-tight uppercase tracking-widest">AI Market Intelligence</p>
-                  <p className="text-sm text-slate-400 font-light mt-1 italic">
-                    "Applying these filters will match you against high-velocity properties in the MMR region. Properties with these exact specs are seeing 12% faster closure rates."
+               <div className="flex-1 text-center md:text-left relative z-10">
+                  <p className="text-2xl font-black text-white leading-tight uppercase tracking-widest">AI Search Optimization</p>
+                  <p className="text-base text-slate-400 font-light mt-2 italic leading-relaxed">
+                    "Applying these intelligence vectors will refine your search by 84%. Properties in this category are showing a +6.5% rental yield delta in current market conditions."
                   </p>
                </div>
-               <Button className="h-12 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest bg-white text-slate-900 hover:bg-slate-100 shrink-0 relative z-10">Optimize Search</Button>
+               <Button className="h-14 px-10 rounded-2xl font-black uppercase text-xs tracking-widest bg-white text-slate-900 hover:bg-slate-100 shrink-0 relative z-10 active:scale-95 transition-all">Optimize My Path</Button>
             </div>
           </div>
         </ScrollArea>
 
         {/* STICKY FOOTER */}
-        <div className="p-6 sm:p-10 bg-slate-50 border-t relative z-20 flex flex-col sm:flex-row items-center justify-between gap-6 shrink-0">
-           <div className="flex flex-col items-center sm:items-start">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Verified Yield</span>
-              <p className="text-2xl font-black text-slate-900">1,248 <span className="text-primary uppercase tracking-widest">Matches Found</span></p>
+        <div className="p-8 sm:p-12 bg-slate-50 border-t relative z-20 flex flex-col sm:flex-row items-center justify-between gap-10 shrink-0">
+           <div className="flex flex-col items-center sm:items-start space-y-1">
+              <span className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Total Verified Yield</span>
+              <p className="text-5xl font-black text-slate-900 tracking-tighter">1,248 <span className="text-primary text-2xl uppercase tracking-widest ml-1">Matches</span></p>
            </div>
-           <div className="flex items-center gap-4 w-full sm:w-auto">
-              <Button 
-                variant="ghost" 
+           
+           <div className="flex items-center gap-8 w-full sm:w-auto">
+              <button 
                 onClick={handleReset}
-                className="flex-1 sm:flex-initial h-16 px-8 rounded-2xl font-black uppercase text-[10px] tracking-widest gap-2 text-slate-500"
+                className="text-xs font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all flex items-center gap-2 group underline-offset-4 hover:underline"
               >
-                <RotateCcw className="w-4 h-4" /> Reset Filters
-              </Button>
+                <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" /> Reset Filters
+              </button>
+              
               <Button 
-                className="flex-[2] sm:flex-initial h-16 px-14 rounded-2xl font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-primary/30 active:scale-95 transition-all"
+                className="flex-1 sm:flex-initial h-20 px-16 rounded-[2rem] font-black uppercase text-sm tracking-[0.2em] shadow-2xl shadow-primary/30 active:scale-[0.98] transition-all bg-primary hover:bg-primary/90 text-white gap-4"
                 onClick={() => setOpen(false)}
               >
-                Apply Intelligence <ArrowRight className="w-5 h-5 ml-2" />
+                Apply Intelligence <ArrowRight className="w-6 h-6" />
               </Button>
            </div>
         </div>
