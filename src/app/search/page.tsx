@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
@@ -33,7 +32,8 @@ import {
   Grid,
   Filter,
   Check,
-  Brain
+  Brain,
+  Loader2
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -122,7 +122,7 @@ function SearchContent() {
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
                   <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Price Range</Label>
-                  <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black text-[10px]">
+                  <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black text-[9px] px-2 py-0.5">
                     {formatPrice(budget[0])} – {formatPrice(budget[1])}
                   </Badge>
                 </div>
@@ -288,4 +288,3 @@ export default function SearchPage() {
     </Suspense>
   );
 }
-
