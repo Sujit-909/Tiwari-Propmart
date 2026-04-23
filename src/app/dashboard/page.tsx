@@ -45,7 +45,12 @@ import {
   UserCheck,
   Smartphone,
   ChevronLeft,
-  Loader2
+  Loader2,
+  ShieldAlert,
+  ShieldX,
+  AlertTriangle,
+  Fingerprint,
+  Ban
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -60,7 +65,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from '@/hooks/use-toast';
 import { Checkbox } from '@/components/ui/checkbox';
 
-type DashboardRole = 'buyer' | 'agent' | 'tenant';
+type DashboardRole = 'buyer' | 'agent' | 'tenant' | 'admin';
 
 interface ActivityItem {
   id: string;
@@ -100,6 +105,12 @@ const ACTIVITY_LOG = [
   { date: 'Today', action: 'Viewed Property', property: 'Oberoi Sky City' },
   { date: 'Yesterday', action: 'Scheduled Tour', property: 'Godrej Urban Park' },
   { date: 'Oct 25', action: 'Shortlisted', property: 'Piramal Aranya' }
+];
+
+const ADMIN_RISK_ZONES = [
+  { sector: 'Sector 62, Noida', level: 'High', reason: 'Abnormal spam traffic detected from 3 IPs.', trend: 'Increasing' },
+  { sector: 'Bandra West, Mumbai', level: 'Low', reason: '98% verified transaction rate.', trend: 'Stable' },
+  { sector: 'Indiranagar, Bangalore', level: 'Medium', reason: 'High duplicate listing signal in plots.', trend: 'Decreasing' }
 ];
 
 export default function DashboardPage() {
@@ -163,6 +174,16 @@ export default function DashboardPage() {
         { id: 'agreements', label: "Agreements", val: "01", icon: FileText, color: "text-primary" }
       ],
       aiInsight: "Your agreement for 'Lodha Belmondo' expires in 45 days. Renew now to lock in current rental rates before the annual hike."
+    },
+    admin: {
+      label: "Admin Command",
+      kpis: [
+        { id: 'total-leads', label: "System Leads", val: "1,240", icon: Users, color: "text-blue-600", sub: "Free: 840 | Plan: 400" },
+        { id: 'fake-identified', label: "Fake Flagged", val: "84", icon: ShieldX, color: "text-red-600", sub: "Resolved: 72" },
+        { id: 'blocked', label: "Blocked Users", val: "12", icon: Ban, color: "text-slate-900", sub: "Last: 2h ago" },
+        { id: 'risk-zones', label: "High Risk Zones", val: "05", icon: AlertTriangle, color: "text-amber-600", sub: "Audit Active" }
+      ],
+      aiInsight: "Heuristic analysis indicates a 14% increase in suspicious listings in Noida Extension. Triggering automated KYC re-verification for all posts in this sector."
     }
   };
 
@@ -179,7 +200,7 @@ export default function DashboardPage() {
                {currentConfig.label}
              </Badge>
              <div className="flex bg-slate-100 p-1 rounded-xl border">
-                {(['buyer', 'agent', 'tenant'] as DashboardRole[]).map((r) => (
+                {(['buyer', 'agent', 'tenant', 'admin'] as DashboardRole[]).map((r) => (
                   <button
                     key={r}
                     onClick={() => { setRole(r); setActiveTab('overview'); }}
@@ -194,9 +215,11 @@ export default function DashboardPage() {
              </div>
           </div>
           <h1 className="text-4xl font-black font-headline text-slate-900 tracking-tight">
-            Welcome back, <span className="text-primary">Rahul</span>
+            Welcome back, <span className="text-primary">{role === 'admin' ? 'Super Admin' : 'Rahul'}</span>
           </h1>
-          <p className="text-muted-foreground font-medium text-lg">Manage your property ecosystem journey from a single unified portal.</p>
+          <p className="text-muted-foreground font-medium text-lg">
+            {role === 'admin' ? 'Ecosystem integrity and lead oversight command center.' : 'Manage your property ecosystem journey from a single unified portal.'}
+          </p>
         </div>
         <div className="flex gap-3 shrink-0">
            <Sheet>
@@ -209,7 +232,7 @@ export default function DashboardPage() {
                  <div className="bg-slate-900 p-8 text-white">
                     <SheetHeader className="text-left">
                        <SheetTitle className="text-white text-2xl font-black">Audit History</SheetTitle>
-                       <SheetDescription className="text-slate-400">Chronological ledger of your platform interactions.</SheetDescription>
+                       <SheetDescription className="text-slate-400">Chronological ledger of platform interactions.</SheetDescription>
                     </SheetHeader>
                  </div>
                  <div className="p-8 space-y-6">
@@ -228,7 +251,7 @@ export default function DashboardPage() {
            </Sheet>
            <Link href="/search">
               <Button className="rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20 gap-2">
-                <Plus className="w-4 h-4" /> {role === 'agent' ? 'Post Property' : role === 'tenant' ? 'New Request' : 'Find Property'}
+                <Plus className="w-4 h-4" /> {role === 'admin' ? 'Generate Report' : role === 'agent' ? 'Post Property' : role === 'tenant' ? 'New Request' : 'Find Property'}
               </Button>
            </Link>
         </div>
@@ -244,25 +267,25 @@ export default function DashboardPage() {
                 <div className="relative w-24 h-24 mx-auto">
                    <div className="absolute inset-0 bg-primary/10 rounded-full animate-pulse" />
                    <div className="relative w-24 h-24 rounded-3xl overflow-hidden border-4 border-white shadow-xl">
-                      <Image src="https://picsum.photos/seed/rahul/200/200" fill alt="User" className="object-cover" />
+                      <Image src={role === 'admin' ? "https://picsum.photos/seed/admin/200/200" : "https://picsum.photos/seed/rahul/200/200"} fill alt="User" className="object-cover" />
                    </div>
                    <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-emerald-500 rounded-xl border-4 border-white flex items-center justify-center text-white shadow-lg">
-                      <ShieldCheck className="w-4 h-4" />
+                      {role === 'admin' ? <ShieldCheck className="w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
                    </div>
                 </div>
                 <div className="space-y-1">
-                   <h3 className="text-xl font-black text-slate-900">Rahul Sharma</h3>
+                   <h3 className="text-xl font-black text-slate-900">{role === 'admin' ? 'Master Admin' : 'Rahul Sharma'}</h3>
                    <div className="flex flex-col items-center gap-1">
                       <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Verified {role}</p>
-                      <Badge className="bg-primary text-white border-none font-black text-[7px] uppercase px-2 py-0.5">Premium Plan</Badge>
+                      <Badge className="bg-primary text-white border-none font-black text-[7px] uppercase px-2 py-0.5">{role === 'admin' ? 'System Access' : 'Premium Plan'}</Badge>
                    </div>
                 </div>
                 <div className="pt-4 border-t space-y-1">
                    <div className="flex justify-between items-center text-[10px] font-black uppercase text-slate-400 px-1">
-                      <span>Trust Score</span>
-                      <span>85%</span>
+                      <span>{role === 'admin' ? 'System Health' : 'Trust Score'}</span>
+                      <span>{role === 'admin' ? '100%' : '85%'}</span>
                    </div>
-                   <Progress value={85} className="h-1.5" />
+                   <Progress value={role === 'admin' ? 100 : 85} className="h-1.5" />
                 </div>
              </div>
           </Card>
@@ -270,7 +293,6 @@ export default function DashboardPage() {
           {/* Role Specific Sidebar Content */}
           {role === 'buyer' && (
             <>
-              {/* Plan Visibility Widget */}
               <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 p-6 space-y-4">
                  <div className="flex justify-between items-center">
                     <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400">Your Plan</h4>
@@ -283,67 +305,27 @@ export default function DashboardPage() {
                           <p className="text-[8px] font-black text-slate-400 uppercase">Valid Till</p>
                           <p className="text-[10px] font-bold text-slate-700 uppercase">30 June 2026</p>
                        </div>
-                       <div className="space-y-0.5 text-right">
-                          <p className="text-[8px] font-black text-slate-400 uppercase">Visits Left</p>
-                          <Badge variant="outline" className="text-primary font-black text-[9px] border-primary/20">05 Credits</Badge>
-                       </div>
                     </div>
                  </div>
-                 <Link href="/plans">
-                   <Button variant="outline" className="w-full h-10 rounded-xl border-2 font-black uppercase text-[9px] tracking-widest text-primary border-primary/20 hover:bg-primary/5">
-                      Upgrade Plan
-                   </Button>
-                 </Link>
-              </Card>
-
-              {/* Relationship Manager Widget */}
-              <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 overflow-hidden">
-                 <CardHeader className="bg-slate-50 p-6 border-b">
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                       <UserCheck className="w-3.5 h-3.5 text-primary" /> Dedicated Expert
-                    </h4>
-                 </CardHeader>
-                 <CardContent className="p-6 space-y-4">
-                    <Link href="/agents/E-4421" className="flex items-center gap-4 group">
-                       <div className="w-12 h-12 rounded-2xl overflow-hidden relative border shadow-sm shrink-0">
-                          <Image src="https://picsum.photos/seed/expert/100/100" fill alt="RM" className="object-cover group-hover:scale-110 transition-transform" />
-                       </div>
-                       <div className="min-w-0">
-                          <p className="font-black text-sm text-slate-900 truncate group-hover:text-primary transition-colors">Amit Singh</p>
-                          <p className="text-[9px] font-bold text-slate-400 uppercase">Senior RM • 5y Exp.</p>
-                       </div>
-                    </Link>
-                    <div className="grid grid-cols-1 gap-2">
-                       {!isExpertPhoneVisible ? (
-                         <Button onClick={() => setIsExpertPhoneVisible(true)} variant="outline" size="sm" className="h-10 rounded-lg border-2 gap-2 text-[9px] font-black uppercase">
-                            <Phone className="w-3 h-3" /> Reveal Contact
-                         </Button>
-                       ) : (
-                         <Button variant="outline" size="sm" className="h-10 rounded-lg border-2 gap-2 text-[10px] font-black text-primary border-primary/20 bg-primary/5">
-                            +91 98214 7721
-                         </Button>
-                       )}
-                       <Link href={WHATSAPP_URL} target="_blank">
-                         <Button variant="outline" size="sm" className="w-full h-10 rounded-lg border-2 gap-2 text-[9px] font-black uppercase text-emerald-600 border-emerald-100 hover:bg-emerald-50">
-                            <MessageCircle className="w-3 h-3" /> Connect on WhatsApp
-                         </Button>
-                       </Link>
-                    </div>
-                 </CardContent>
-              </Card>
-
-              {/* Advisor Connect */}
-              <Card className="border-none shadow-lg rounded-[2rem] bg-slate-900 text-white p-6 space-y-5">
-                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Service Connect</h4>
-                 <p className="text-xs font-light leading-relaxed">Need professional investment or legal advice for your next move?</p>
-                 <Button 
-                   onClick={() => setIsAdvisorOpen(true)}
-                   className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-widest shadow-xl"
-                 >
-                    Request Callback <ArrowRight className="w-3.5 h-3.5 ml-2" />
-                 </Button>
               </Card>
             </>
+          )}
+
+          {role === 'admin' && (
+            <Card className="border-none shadow-lg rounded-[2rem] bg-slate-900 text-white p-6 space-y-5">
+               <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Admin Quick Actions</h4>
+               <div className="space-y-2">
+                  <Button variant="outline" className="w-full h-10 rounded-xl border-white/10 text-white hover:bg-white/5 font-bold text-[10px] uppercase tracking-widest justify-start gap-3">
+                     <ShieldCheck className="w-4 h-4 text-emerald-500" /> Verify Pending Posts
+                  </Button>
+                  <Button variant="outline" className="w-full h-10 rounded-xl border-white/10 text-white hover:bg-white/5 font-bold text-[10px] uppercase tracking-widest justify-start gap-3">
+                     <Users className="w-4 h-4 text-blue-500" /> Audit Agents
+                  </Button>
+                  <Button variant="outline" className="w-full h-10 rounded-xl border-white/10 text-white hover:bg-white/5 font-bold text-[10px] uppercase tracking-widest justify-start gap-3">
+                     <Ban className="w-4 h-4 text-red-500" /> User Blacklist
+                  </Button>
+               </div>
+            </Card>
           )}
 
           {/* AI Intelligence Card */}
@@ -362,7 +344,7 @@ export default function DashboardPage() {
                    "{currentConfig.aiInsight}"
                 </p>
                 <Button variant="outline" className="w-full h-10 rounded-xl bg-white/10 border-white/20 text-white hover:bg-white/10 font-black text-[9px] uppercase tracking-widest">
-                   Get Detailed Analysis
+                   {role === 'admin' ? 'View Threat Model' : 'Get Detailed Analysis'}
                 </Button>
              </div>
           </Card>
@@ -373,13 +355,14 @@ export default function DashboardPage() {
            
            {/* KPI GRID */}
            <div className="space-y-4">
-              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 px-2">Property Activity Matrix</h3>
+              <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 px-2">
+                 {role === 'admin' ? 'Ecosystem Integrity Matrix' : 'Property Activity Matrix'}
+              </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {currentConfig.kpis.map((kpi, i) => (
                   <Card 
                     key={i} 
                     className="p-6 border-none shadow-sm rounded-2xl bg-white ring-1 ring-slate-100 group hover:shadow-md hover:ring-primary/20 transition-all cursor-pointer"
-                    onClick={() => role === 'buyer' && openActivity(kpi.id)}
                   >
                     <div className="flex justify-between items-start mb-2">
                         <div className={cn("p-2 rounded-lg bg-slate-50 group-hover:bg-primary/5 transition-colors", kpi.color)}>
@@ -390,10 +373,9 @@ export default function DashboardPage() {
                     <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{kpi.label}</p>
                     <div className="flex items-baseline gap-2">
                        <p className="text-3xl font-black text-slate-900">{kpi.val}</p>
-                       <span className="text-[8px] font-bold text-emerald-500 uppercase">+12%</span>
                     </div>
                     {(kpi as any).sub && (
-                       <p className="text-[8px] font-bold text-slate-400 uppercase mt-1">{(kpi as any).sub}</p>
+                       <p className="text-[8px] font-bold text-slate-500 uppercase mt-1">{(kpi as any).sub}</p>
                     )}
                   </Card>
                 ))}
@@ -411,40 +393,149 @@ export default function DashboardPage() {
                       <TabsTrigger value="tours" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
                         <Calendar className="w-3.5 h-3.5" /> Tour Lifecycle
                       </TabsTrigger>
-                      <TabsTrigger value="deals" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Target className="w-3.5 h-3.5" /> My Deals
+                    </>
+                  )}
+                  {role === 'admin' && (
+                    <>
+                      <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                        <Fingerprint className="w-3.5 h-3.5" /> Lead Oversight
+                      </TabsTrigger>
+                      <TabsTrigger value="risks" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                        <AlertTriangle className="w-3.5 h-3.5" /> Risk Assessment
+                      </TabsTrigger>
+                      <TabsTrigger value="services" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                        <Zap className="w-3.5 h-3.5" /> Service Audit
                       </TabsTrigger>
                     </>
                   )}
                   {role === 'agent' && (
-                    <>
-                      <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Users className="w-3.5 h-3.5" /> Lead Pipeline
-                      </TabsTrigger>
-                      <TabsTrigger value="listings" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Building2 className="w-3.5 h-3.5" /> Listings
-                      </TabsTrigger>
-                      <TabsTrigger value="calendar" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Calendar className="w-3.5 h-3.5" /> Calendar
-                      </TabsTrigger>
-                    </>
+                    <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Users className="w-3.5 h-3.5" /> Lead Pipeline
+                    </TabsTrigger>
                   )}
                   {role === 'tenant' && (
-                    <>
-                      <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Home className="w-3.5 h-3.5" /> Rental Search
-                      </TabsTrigger>
-                      <TabsTrigger value="agreements" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <FileText className="w-3.5 h-3.5" /> Agreements
-                      </TabsTrigger>
-                      <TabsTrigger value="maintenance" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Wrench className="w-3.5 h-3.5" /> Service Requests
-                      </TabsTrigger>
-                    </>
+                    <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Home className="w-3.5 h-3.5" /> Rental Hub
+                    </TabsTrigger>
                   )}
                 </TabsList>
                 <ScrollBar orientation="horizontal" />
               </ScrollArea>
+
+              {/* ADMIN CONTENT */}
+              {role === 'admin' && (
+                <div className="space-y-8 animate-in fade-in duration-500">
+                  <TabsContent value="overview" className="space-y-6">
+                     <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
+                        <CardHeader className="bg-slate-50/50 p-10 border-b">
+                           <div className="flex justify-between items-center">
+                              <div>
+                                 <CardTitle className="text-2xl font-black uppercase tracking-tight">System Lead Ledger</CardTitle>
+                                 <CardDescription className="text-xs font-medium uppercase tracking-widest mt-1">Free vs Service Integrated Tracking</CardDescription>
+                              </div>
+                              <div className="flex gap-2">
+                                 <Badge className="bg-blue-50 text-blue-700 border-none px-4 py-1.5 rounded-lg text-[9px] font-black uppercase">Free: 840</Badge>
+                                 <Badge className="bg-emerald-50 text-emerald-700 border-none px-4 py-1.5 rounded-lg text-[9px] font-black uppercase">Plan: 400</Badge>
+                              </div>
+                           </div>
+                        </CardHeader>
+                        <div className="p-0">
+                           <table className="w-full">
+                              <thead className="bg-slate-50 border-b">
+                                 <tr>
+                                    <th className="px-10 py-5 text-left text-[10px] font-black uppercase text-slate-400">User / Source</th>
+                                    <th className="px-10 py-5 text-left text-[10px] font-black uppercase text-slate-400">Lead Category</th>
+                                    <th className="px-10 py-5 text-left text-[10px] font-black uppercase text-slate-400">Integrity Status</th>
+                                    <th className="px-10 py-5 text-right text-[10px] font-black uppercase text-slate-400">Action</th>
+                                 </tr>
+                              </thead>
+                              <tbody className="divide-y">
+                                 {[
+                                   { name: "Anil Kapoor", source: "Free", cat: "Site Visit", status: "Verified", time: "10m ago", risk: 'Low' },
+                                   { name: "Unknown User", source: "Free", cat: "Price Quote", status: "Suspect", time: "2h ago", risk: 'High' },
+                                   { name: "Vikram J.", source: "Premium Plan", cat: "Home Loan", status: "Verified", time: "Yesterday", risk: 'Low' },
+                                   { name: "Spam Signal #9", source: "Free", cat: "Bulk Inquiry", status: "Blocked", time: "4h ago", risk: 'High' }
+                                 ].map((lead, i) => (
+                                   <tr key={i} className="hover:bg-slate-50 transition-colors">
+                                      <td className="px-10 py-6">
+                                         <div className="flex items-center gap-3">
+                                            <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center font-black text-xs text-primary">{lead.name.charAt(0)}</div>
+                                            <div>
+                                               <p className="font-black text-sm text-slate-900">{lead.name}</p>
+                                               <p className="text-[9px] text-slate-400 uppercase font-bold">{lead.time} • Source: {lead.source}</p>
+                                            </div>
+                                         </div>
+                                      </td>
+                                      <td className="px-10 py-6">
+                                         <Badge variant="outline" className="border-slate-200 text-slate-600 text-[9px] font-bold uppercase">{lead.cat}</Badge>
+                                      </td>
+                                      <td className="px-10 py-6">
+                                         <Badge className={cn(
+                                           "border-none text-[8px] font-black uppercase px-2",
+                                           lead.status === 'Verified' ? 'bg-emerald-50 text-emerald-700' : lead.status === 'Suspect' ? 'bg-amber-50 text-amber-700' : 'bg-red-50 text-red-700'
+                                         )}>{lead.status}</Badge>
+                                      </td>
+                                      <td className="px-10 py-6 text-right">
+                                         <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-white border"><MoreVertical className="w-4 h-4" /></Button>
+                                      </td>
+                                   </tr>
+                                 ))}
+                              </tbody>
+                           </table>
+                        </div>
+                     </Card>
+                  </TabsContent>
+
+                  <TabsContent value="risks" className="space-y-8">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-white">
+                           <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-8">Location Threat Model</h4>
+                           <div className="space-y-6">
+                              {ADMIN_RISK_ZONES.map((zone, i) => (
+                                <div key={i} className="p-6 bg-slate-50 rounded-2xl border border-slate-100 space-y-4">
+                                   <div className="flex justify-between items-start">
+                                      <div className="space-y-1">
+                                         <h5 className="font-black text-slate-900">{zone.sector}</h5>
+                                         <p className="text-[10px] text-slate-500 font-bold uppercase">Signal: {zone.reason}</p>
+                                      </div>
+                                      <Badge className={cn(
+                                        "border-none text-[8px] font-black uppercase px-3",
+                                        zone.level === 'High' ? 'bg-red-500 text-white' : zone.level === 'Medium' ? 'bg-amber-500 text-white' : 'bg-emerald-500 text-white'
+                                      )}>{zone.level} Risk</Badge>
+                                   </div>
+                                   <div className="flex justify-between items-center pt-3 border-t">
+                                      <span className="text-[9px] font-black text-slate-400 uppercase">Threat Trend</span>
+                                      <span className="text-xs font-black text-slate-900">{zone.trend}</span>
+                                   </div>
+                                </div>
+                              ))}
+                           </div>
+                        </Card>
+
+                        <Card className="p-10 border-none shadow-xl rounded-[2.5rem] bg-slate-900 text-white relative overflow-hidden">
+                           <div className="absolute top-0 right-0 p-8 opacity-10"><ShieldAlert className="w-40 h-40" /></div>
+                           <div className="relative z-10 space-y-8">
+                              <div className="space-y-2">
+                                 <Badge className="bg-primary text-white border-none font-black text-[9px] uppercase px-3">Protocol Update</Badge>
+                                 <h4 className="text-2xl font-black">Fraud Prevention Algorithm</h4>
+                              </div>
+                              <p className="text-slate-400 font-light leading-relaxed">
+                                 The system has successfully blocked 12 bot-driven bulk inquiries in the last 24 hours. Behavioral matching is currently at 99.8% precision.
+                              </p>
+                              <div className="space-y-4">
+                                 <div className="flex justify-between items-center text-[10px] font-black uppercase text-slate-500">
+                                    <span>Sync Efficiency</span>
+                                    <span>99.8%</span>
+                                 </div>
+                                 <Progress value={99.8} className="h-1 bg-white/10" />
+                              </div>
+                              <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-widest shadow-xl">Update Threat DB</Button>
+                           </div>
+                        </Card>
+                     </div>
+                  </TabsContent>
+                </div>
+              )}
 
               {/* BUYER CONTENT */}
               {role === 'buyer' && (
@@ -471,7 +562,7 @@ export default function DashboardPage() {
                             onClick={() => openActivity('viewed')}
                             className="w-full mt-6 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-xl h-12 text-center"
                            >
-                              See all activity <ChevronRight className="w-4 h-4 ml-2 inline-block" />
+                              See all activity <ChevronRight className="w-4 h-4 ml-2" />
                            </button>
                         </Card>
                         <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white">
@@ -493,277 +584,6 @@ export default function DashboardPage() {
                         </Card>
                      </div>
                   </TabsContent>
-                  <TabsContent value="tours" className="space-y-6">
-                     {[
-                       { id: 'T-102', property: 'Piramal Aranya', status: 'Confirmed', date: 'Oct 28, 2024', time: '11:00 AM' },
-                       { id: 'T-101', property: 'Godrej Urban Park', status: 'Pending', date: 'Nov 02, 2024', time: '04:30 PM' }
-                     ].map((tour, i) => (
-                       <Card key={i} className="border-none shadow-lg rounded-3xl bg-white p-6 flex flex-col md:flex-row items-center gap-8 group hover:shadow-xl transition-all">
-                          <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-primary border shrink-0">
-                             <Calendar className="w-8 h-8" />
-                          </div>
-                          <div className="flex-1 space-y-1">
-                             <div className="flex items-center gap-3">
-                                <Badge className={cn(
-                                  "border-none font-black text-[8px] uppercase tracking-widest px-2",
-                                  tour.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
-                                )}>{tour.status}</Badge>
-                                <span className="text-[10px] font-black text-slate-400 uppercase">{tour.id}</span>
-                             </div>
-                             <h4 className="text-xl font-black text-slate-900 group-hover:text-primary transition-colors">{tour.property}</h4>
-                             <p className="text-xs font-bold text-slate-500 uppercase tracking-tighter">{tour.date} • {tour.time}</p>
-                          </div>
-                          <div className="flex gap-2 w-full md:w-auto">
-                             <Button 
-                                variant="outline" 
-                                size="sm" 
-                                className="flex-1 md:flex-none rounded-xl h-10 border-2 font-bold"
-                                onClick={() => { setActiveTour(tour); setIsRescheduleOpen(true); }}
-                             >
-                                Reschedule
-                             </Button>
-                             <Button 
-                                size="sm" 
-                                className="flex-1 md:flex-none rounded-xl h-10 font-bold px-6 shadow-lg"
-                                onClick={() => setIsCommLogOpen(true)}
-                             >
-                                Start Interaction
-                             </Button>
-                          </div>
-                       </Card>
-                     ))}
-                  </TabsContent>
-                  <TabsContent value="deals" className="space-y-6">
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {MOCK_DEALS.map((deal) => (
-                          <Card key={deal.id} className="border-none shadow-xl rounded-[2.5rem] bg-white overflow-hidden group hover:-translate-y-1 transition-all duration-300">
-                             <div className="p-8 space-y-6">
-                                <div className="flex justify-between items-start">
-                                   <div className="space-y-1">
-                                      <h4 className="text-2xl font-black text-slate-900">{deal.title}</h4>
-                                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Deal ID: {deal.id}</p>
-                                   </div>
-                                   <Badge className="bg-primary/10 text-primary border-none font-black text-[10px] uppercase px-3 py-1">
-                                      {deal.stage}
-                                   </Badge>
-                                </div>
-                                
-                                <div className="space-y-2">
-                                   <div className="flex justify-between text-[10px] font-black uppercase text-slate-400">
-                                      <span>Closure Progress</span>
-                                      <span>{deal.progress}%</span>
-                                   </div>
-                                   <Progress value={deal.progress} className="h-1.5" />
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-6 py-6 border-y border-slate-50">
-                                   <div>
-                                      <p className="text-[9px] font-black uppercase text-slate-400 mb-1">Deal Value</p>
-                                      <p className="text-xl font-black text-slate-900">{deal.value}</p>
-                                   </div>
-                                   <div className="text-right">
-                                      <p className="text-[9px] font-black uppercase text-slate-400 mb-1">Assigned Agent</p>
-                                      <p className="text-sm font-bold text-slate-700">{deal.agent}</p>
-                                   </div>
-                                </div>
-
-                                <div className="flex gap-3">
-                                   <Button variant="outline" className="flex-1 rounded-xl h-12 font-bold border-2">View History</Button>
-                                   <Button className="flex-1 rounded-xl h-12 font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">
-                                      Continue Process <ArrowRight className="w-4 h-4 ml-2" />
-                                   </Button>
-                                </div>
-                             </div>
-                          </Card>
-                        ))}
-                     </div>
-                  </TabsContent>
-                </div>
-              )}
-
-              {/* AGENT CONTENT */}
-              {role === 'agent' && (
-                <div className="space-y-8 animate-in fade-in duration-500">
-                  <TabsContent value="overview" className="space-y-6">
-                     <Card className="border-none shadow-2xl rounded-[3rem] overflow-hidden bg-white">
-                        <CardHeader className="bg-slate-50/50 p-10 border-b">
-                           <div className="flex justify-between items-center">
-                              <CardTitle className="text-2xl font-black uppercase tracking-tight">Lead Pipeline</CardTitle>
-                              <Badge className="bg-primary text-white px-3 py-1 rounded-lg text-[9px] font-black uppercase">LIVE</Badge>
-                           </div>
-                        </CardHeader>
-                        <div className="p-0">
-                           <table className="w-full">
-                              <thead className="bg-slate-50 border-b">
-                                 <tr>
-                                    <th className="px-10 py-5 text-left text-[10px] font-black uppercase text-slate-400">Prospect</th>
-                                    <th className="px-10 py-5 text-left text-[10px] font-black uppercase text-slate-400">Property Interest</th>
-                                    <th className="px-10 py-5 text-left text-[10px] font-black uppercase text-slate-400">Status</th>
-                                    <th className="px-10 py-5 text-right text-[10px] font-black uppercase text-slate-400">Actions</th>
-                                 </tr>
-                              </thead>
-                              <tbody className="divide-y">
-                                 {[
-                                   { name: "Anil K.", property: "Skyline Tower A", status: "New", time: "10m ago" },
-                                   { name: "Megha S.", property: "Cyber City Phase 2", status: "Contacted", time: "2h ago" },
-                                   { name: "Vikram J.", property: "Villa Royale", status: "Converted", time: "Yesterday" }
-                                 ].map((lead, i) => (
-                                   <tr key={i} className="hover:bg-slate-50 transition-colors">
-                                      <td className="px-10 py-6">
-                                         <div className="flex items-center gap-3">
-                                            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-xs text-primary">{lead.name.charAt(0)}</div>
-                                            <div>
-                                               <p className="font-black text-sm text-slate-900">{lead.name}</p>
-                                               <p className="text-[9px] text-slate-400 uppercase font-bold">{lead.time}</p>
-                                            </div>
-                                         </div>
-                                      </td>
-                                      <td className="px-10 py-6">
-                                         <Badge variant="outline" className="border-slate-200 text-slate-600 text-[9px] font-bold uppercase">{lead.property}</Badge>
-                                      </td>
-                                      <td className="px-10 py-6">
-                                         <Badge className={cn(
-                                           "border-none text-[8px] font-black uppercase px-2",
-                                           lead.status === 'New' ? 'bg-blue-50 text-blue-700' : lead.status === 'Converted' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
-                                         )}>{lead.status}</Badge>
-                                      </td>
-                                      <td className="px-10 py-6 text-right">
-                                         <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-white border"><MoreVertical className="w-4 h-4" /></Button>
-                                      </td>
-                                   </tr>
-                                 ))}
-                              </tbody>
-                           </table>
-                        </div>
-                     </Card>
-                  </TabsContent>
-                  <TabsContent value="listings" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                     {[
-                       { title: "Skyline Cyber City", status: "Live", views: 420, leads: 12 },
-                       { title: "Villa Royale", status: "Pending", views: 85, leads: 2 }
-                     ].map((item, i) => (
-                       <Card key={i} className="overflow-hidden border-none shadow-md rounded-[2rem] bg-white group hover:shadow-xl transition-all">
-                          <div className="relative aspect-video w-full">
-                             <Image src={`https://picsum.photos/seed/list${i}/400/300`} fill alt="L" className="object-cover group-hover:scale-105 transition-transform" />
-                             <div className="absolute top-4 left-4">
-                                <Badge className={cn(
-                                  "border-none font-black text-[9px] uppercase px-3 shadow-lg",
-                                  item.status === 'Live' ? 'bg-emerald-500 text-white' : 'bg-slate-900 text-white'
-                                )}>{item.status}</Badge>
-                             </div>
-                          </div>
-                          <div className="p-6 space-y-4">
-                             <h4 className="text-xl font-black text-slate-900">{item.title}</h4>
-                             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-50">
-                                <div>
-                                   <p className="text-[9px] font-black uppercase text-slate-400">Total Views</p>
-                                   <p className="text-lg font-black text-slate-900">{item.views}</p>
-                                </div>
-                                <div>
-                                   <p className="text-[9px] font-black uppercase text-slate-400">Inquiries</p>
-                                   <p className="text-lg font-black text-primary">{item.leads}</p>
-                                </div>
-                             </div>
-                             <Button className="w-full h-12 rounded-xl font-bold gap-2">Manage Listing <ArrowRight className="w-4 h-4" /></Button>
-                          </div>
-                       </Card>
-                     ))}
-                  </TabsContent>
-                </div>
-              )}
-
-              {/* TENANT CONTENT */}
-              {role === 'tenant' && (
-                <div className="space-y-8 animate-in fade-in duration-500">
-                  <TabsContent value="overview" className="space-y-6">
-                     <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white">
-                        <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-6">Recent Visits Scheduled</h4>
-                        <div className="space-y-4">
-                           {[
-                             { property: "HSR Layout Studio", date: "Tomorrow, 10:30 AM", status: "Confirmed" },
-                             { property: "Koramangala Flat", date: "Friday, 02:00 PM", status: "Requested" }
-                           ].map((visit, i) => (
-                             <div key={i} className="p-6 bg-slate-50 rounded-3xl border flex items-center justify-between gap-6 group cursor-default">
-                                <div className="flex items-center gap-4">
-                                   <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary shadow-sm">
-                                      <Clock className="w-6 h-6" />
-                                   </div>
-                                   <div>
-                                      <p className="font-black text-slate-900 group-hover:text-primary transition-colors">{visit.property}</p>
-                                      <p className="text-[10px] text-slate-400 font-bold uppercase">{visit.date}</p>
-                                   </div>
-                                </div>
-                                <Badge className={cn(
-                                  "border-none text-[8px] font-black uppercase px-3 py-1",
-                                  visit.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-200 text-slate-600'
-                                )}>{visit.status}</Badge>
-                             </div>
-                           ))}
-                        </div>
-                     </Card>
-                  </TabsContent>
-                  <TabsContent value="agreements" className="space-y-6">
-                     <Card className="p-10 border-none shadow-xl rounded-[3rem] bg-slate-900 text-white relative overflow-hidden">
-                        <div className="absolute top-0 right-0 p-12 opacity-5">
-                           <ShieldCheck className="w-48 h-48" />
-                        </div>
-                        <div className="relative z-10 space-y-8">
-                           <div className="space-y-2">
-                              <Badge className="bg-emerald-500 text-white border-none font-black text-[9px] uppercase px-4">Active Lease</Badge>
-                              <h3 className="text-3xl font-black font-headline">Lodha Belmondo - Unit 4B</h3>
-                              <p className="text-slate-400 text-sm font-medium uppercase tracking-widest">Lease ID: PNX-AG-99214</p>
-                           </div>
-                           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 border-y border-white/10">
-                              <div>
-                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Monthly Rent</p>
-                                 <p className="text-xl font-black text-emerald-400">₹ 45,000</p>
-                              </div>
-                              <div>
-                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Due Date</p>
-                                 <p className="text-xl font-black text-white">5th Oct</p>
-                              </div>
-                              <div>
-                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Expiry</p>
-                                 <p className="text-xl font-black text-amber-400">45 Days</p>
-                              </div>
-                              <div>
-                                 <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Status</p>
-                                 <p className="text-xl font-black text-emerald-400">Paid</p>
-                              </div>
-                           </div>
-                           <div className="flex gap-4">
-                              <Button className="h-12 px-8 rounded-xl font-bold bg-white text-slate-900 hover:bg-slate-100 shadow-xl">Pay Rent Online</Button>
-                              <Button variant="outline" className="h-12 px-8 rounded-xl border-white/20 text-white hover:bg-white/10 font-bold">Download Agreement</Button>
-                           </div>
-                        </div>
-                     </Card>
-                  </TabsContent>
-                  <TabsContent value="maintenance" className="space-y-6">
-                     <div className="flex justify-between items-center mb-6">
-                        <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight">Active Service Requests</h4>
-                        <Button className="rounded-xl h-10 font-bold gap-2">Raise Ticket <Plus className="w-4 h-4" /></Button>
-                     </div>
-                     {[
-                       { id: 'SR-842', type: 'Plumbing', status: 'In Progress', date: '2 days ago' },
-                       { id: 'SR-840', type: 'Electrical', status: 'Completed', date: '15 days ago' }
-                     ].map((req, i) => (
-                       <Card key={i} className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100 flex items-center justify-between gap-6 hover:shadow-md transition-all">
-                          <div className="flex items-center gap-4">
-                             <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-primary">
-                                <Wrench className="w-6 h-6" />
-                             </div>
-                             <div>
-                                <p className="font-black text-slate-900">{req.type}</p>
-                                <p className="text-[10px] text-slate-400 font-bold uppercase">{req.id} • {req.date}</p>
-                             </div>
-                          </div>
-                          <Badge className={cn(
-                            "border-none text-[8px] font-black uppercase px-3 py-1",
-                            req.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
-                          )}>{req.status}</Badge>
-                       </Card>
-                     ))}
-                  </TabsContent>
                 </div>
               )}
            </Tabs>
@@ -774,7 +594,7 @@ export default function DashboardPage() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t p-4 flex gap-3 shadow-2xl">
          <Link href="/search" className="flex-1">
             <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl">
-               {role === 'agent' ? 'Manage Leads' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
+               {role === 'admin' ? 'Reports' : role === 'agent' ? 'Manage Leads' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
             </Button>
          </Link>
          <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl border-2">
@@ -930,104 +750,6 @@ export default function DashboardPage() {
            </div>
         </DialogContent>
       </Dialog>
-
-      {/* RESCHEDULE TOUR DIALOG */}
-      <Dialog open={isRescheduleOpen} onOpenChange={setIsRescheduleOpen}>
-         <DialogContent className="max-w-md rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col">
-            <div className="bg-primary p-8 text-white text-center shrink-0 relative">
-               <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
-                  <X className="w-4 h-4" />
-               </DialogClose>
-               <DialogHeader>
-                  <DialogTitle className="text-2xl font-black">Reschedule Visit</DialogTitle>
-                  <DialogDescription className="text-white/70">Proposed new timing for {activeTour?.property}</DialogDescription>
-               </DialogHeader>
-            </div>
-            <ScrollArea className="flex-1">
-              <div className="p-8 space-y-6">
-                 <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase text-slate-400">New Date</Label>
-                       <Input type="date" className="rounded-xl h-12 border-slate-200" />
-                    </div>
-                    <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase text-slate-400">New Slot</Label>
-                       <Select defaultValue="morning">
-                          <SelectTrigger className="h-12 rounded-xl border-slate-200">
-                             <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                             <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
-                             <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
-                             <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
-                          </SelectContent>
-                       </Select>
-                    </div>
-                 </div>
-                 <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase text-slate-400">Reason for Rescheduling</Label>
-                    <Textarea placeholder="Add remarks..." className="rounded-xl min-h-[80px] border-slate-200" />
-                 </div>
-              </div>
-            </ScrollArea>
-            <div className="p-8 bg-slate-50 border-t shrink-0">
-               <div className="flex gap-4">
-                  <DialogClose asChild>
-                    <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400">Cancel</Button>
-                  </DialogClose>
-                  <Button className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl" onClick={() => {
-                    setIsRescheduleOpen(false);
-                    toast({ title: "Tour Rescheduled", description: "The agent will confirm the new slot shortly." });
-                  }}>
-                     Propose New Timing
-                  </Button>
-               </div>
-            </div>
-         </DialogContent>
-      </Dialog>
-
-      {/* COMMUNICATION LOG DIALOG */}
-      <Dialog open={isCommLogOpen} onOpenChange={setIsCommLogOpen}>
-         <DialogContent className="max-w-xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl h-[600px] flex flex-col">
-            <div className="bg-slate-900 p-8 text-white shrink-0 relative">
-               <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
-                  <X className="w-4 h-4" />
-               </DialogClose>
-               <DialogHeader>
-                  <div className="flex items-center gap-3 mb-2">
-                     <MessageCircle className="w-6 h-6 text-primary" />
-                     <DialogTitle className="text-2xl font-black uppercase tracking-tight">Communication Log</DialogTitle>
-                  </div>
-                  <DialogDescription className="text-slate-400">Live interaction ledger for your ongoing tour lifecycle.</DialogDescription>
-               </DialogHeader>
-            </div>
-            <ScrollArea className="flex-1 p-8 bg-slate-50">
-               <div className="space-y-6">
-                  <div className="flex gap-4 items-start">
-                     <div className="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center font-black text-[10px] shrink-0">A</div>
-                     <div className="p-4 bg-white rounded-2xl rounded-tl-none border shadow-sm space-y-1">
-                        <p className="text-[9px] font-black uppercase text-slate-400">Agent: Amit Singh • 2 days ago</p>
-                        <p className="text-sm text-slate-700">"Shared floor plan and price breakdown via WhatsApp. Awaiting review."</p>
-                     </div>
-                  </div>
-                  <div className="flex gap-4 items-start flex-row-reverse">
-                     <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-black text-[10px] shrink-0">R</div>
-                     <div className="p-4 bg-primary text-white rounded-2xl rounded-tr-none shadow-md space-y-1">
-                        <p className="text-[9px] font-black uppercase text-white/60">You • Today</p>
-                        <p className="text-sm">"Please share the OC/CC certificates for tower B."</p>
-                     </div>
-                  </div>
-               </div>
-            </ScrollArea>
-            <div className="p-6 bg-white border-t space-y-4 shrink-0">
-               <Textarea placeholder="Add a new remark to the audit trail..." className="rounded-xl border-slate-100 bg-slate-50 min-h-[60px]" />
-               <Button className="w-full h-12 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2">
-                  Post Remark <ArrowRight className="w-4 h-4" />
-               </Button>
-            </div>
-         </DialogContent>
-      </Dialog>
-
     </div>
   );
 }
