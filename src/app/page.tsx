@@ -67,7 +67,8 @@ import {
   Layers,
   Milestone,
   RotateCcw,
-  Info
+  Info,
+  Map as MapIcon
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -102,7 +103,7 @@ const BUDGET_PRESETS = [
   { label: "₹5Cr+", min: 500, max: 1000 },
 ];
 
-const WHATSAPP_URL = "https://wa.me/9101204456969";
+const WHATSAPP_URL = "https://api.whatsapp.com/send/?phone=%2B919821866200&text&type=phone_number&app_absent=0";
 
 function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: number[]) => void }) {
   const formatValue = (val: number) => {
@@ -261,26 +262,34 @@ export default function LandingPage() {
               <Card className="bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6">
                 
                 {/* SEARCH INTENT TABS - RE-INSERTED INSIDE CARD */}
-                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar w-full mb-4 pb-2.5 border-b border-slate-50">
-                  <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">Search By:</span>
-                  <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
-                    <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
-                      {SEARCH_TABS.map((tab) => (
-                        <TabsTrigger 
-                          key={tab.id}
-                          value={tab.id} 
-                          className={cn(
-                            "flex items-center gap-2 h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest transition-all border border-transparent shrink-0",
-                            "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
-                            "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
-                          )}
-                        >
-                          <tab.icon className="w-3 h-3" />
-                          {tab.label}
-                        </TabsTrigger>
-                      ))}
-                    </TabsList>
-                  </Tabs>
+                <div className="flex items-center justify-between gap-4 w-full mb-4 pb-2.5 border-b border-slate-50">
+                  <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
+                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">Search By:</span>
+                    <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
+                      <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
+                        {SEARCH_TABS.map((tab) => (
+                          <TabsTrigger 
+                            key={tab.id}
+                            value={tab.id} 
+                            className={cn(
+                              "flex items-center gap-2 h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest transition-all border border-transparent shrink-0",
+                              "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
+                              "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
+                            )}
+                          >
+                            <tab.icon className="w-3 h-3" />
+                            {tab.label}
+                          </TabsTrigger>
+                        ))}
+                      </TabsList>
+                    </Tabs>
+                  </div>
+                  <Link href="/search?view=map" className="shrink-0">
+                    <Button variant="ghost" className="h-8 px-3 rounded-xl font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5">
+                      <MapIcon className="w-3.5 h-3.5" />
+                      Search using map
+                    </Button>
+                  </Link>
                 </div>
 
                 {/* MAIN FILTER ROW */}
@@ -671,7 +680,7 @@ export default function LandingPage() {
                     </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-white/5">
+                    <div className="flex flex-wrap items-center justify-center gap-10 py-6 border-t border-white/5">
                        <div className="flex items-center gap-4">
                           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1 shrink-0">Available Now:</p>
                           <div className="flex flex-wrap gap-4">
