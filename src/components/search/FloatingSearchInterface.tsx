@@ -110,8 +110,6 @@ const NEARBY = [
 ];
 
 const BHK_OPTIONS = ["1", "2", "3", "4", "5+"];
-const BATH_OPTIONS = ["1", "2", "3", "4+"];
-const AGE_OPTIONS = ["New Launch", "0-1 Years", "1-5 Years", "5-10 Years", "10+ Years"];
 
 export default function FloatingSearchInterface({ trigger, isOpen: controlledOpen, onOpenChange }: FloatingSearchInterfaceProps) {
   const [internalOpen, setInternalOpen] = useState(false);
@@ -120,7 +118,6 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   const [budget, setBudget] = useState([10, 1000]); // In Lakhs
   const [pricePerSqft, setPricePerSqft] = useState([2000, 50000]);
   const [selectedBHK, setSelectedBHK] = useState<string[]>(['3']);
-  const [selectedBath, setSelectedBath] = useState<string>('');
   const [selectedType, setSelectedType] = useState('apt');
   const [area, setArea] = useState({ min: '', max: '' });
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
@@ -153,7 +150,6 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     setBudget([10, 1000]);
     setPricePerSqft([2000, 50000]);
     setSelectedBHK(['3']);
-    setSelectedBath('');
     setSelectedType('apt');
     setArea({ min: '', max: '' });
     setSelectedAmenities([]);
@@ -169,10 +165,6 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   const formatPrice = (val: number) => {
     if (val >= 100) return `₹${(val / 100).toFixed(1)}Cr`;
     return `₹${val}L`;
-  };
-
-  const formatSqft = (val: number) => {
-    return `${val}`;
   };
 
   return (
@@ -266,7 +258,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                       <TrendingUp className="w-5 h-5 text-primary" /> Price / Sq.ft
                     </Label>
                     <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black text-[10px] px-3 py-1.5 rounded-lg">
-                      {formatSqft(pricePerSqft[0])} – {formatSqft(pricePerSqft[1])}
+                      ₹{pricePerSqft[0]} – ₹{pricePerSqft[1]}
                     </Badge>
                   </div>
                   <div className="px-1 space-y-6">
@@ -378,7 +370,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                </div>
             </div>
 
-            {/* AI STRATEGY BLOCK (MIRRORING IMAGE STYLE) */}
+            {/* AI STRATEGY BLOCK */}
             <div className="p-16 bg-slate-900 text-white rounded-[4rem] border-2 border-white/5 flex flex-col md:flex-row items-center gap-16 relative overflow-hidden shadow-3xl">
                <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[150px] pointer-events-none" />
                <div className="w-28 h-24 rounded-[2.5rem] bg-primary flex items-center justify-center shrink-0 shadow-2xl relative z-10 animate-pulse">
