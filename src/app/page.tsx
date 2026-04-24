@@ -127,8 +127,8 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <div className="w-full space-y-1.5 group">
-          <Label className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">BUDGET RANGE</Label>
+        <div className="w-full space-y-2 group">
+          <Label className="text-[11px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">BUDGET RANGE</Label>
           <div className="h-11 flex items-center justify-between px-4 bg-slate-50/50 rounded-2xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
               <Banknote className="w-3.5 h-3.5 text-primary" />
@@ -248,12 +248,12 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - Width constrained to match mockup */}
+          {/* SEARCH CONSOLE - High Density & Professional Alignment */}
           <div className="container relative z-40 mt-[-100px] px-4 pb-8 mx-auto">
             <div className="lg:w-[92%] mx-auto">
               
-              {/* MAIN SEARCH CARD */}
-              <Card className="bg-white rounded-[3rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-8 sm:p-10">
+              {/* MAIN SEARCH CARD - Apple-style minimalist aesthetics */}
+              <Card className="bg-white rounded-[3rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 ring-1 ring-slate-200/50 overflow-hidden p-8 sm:p-10">
                 
                 {/* ROW 1: SEARCH INTENT TABS */}
                 <div className="flex items-center gap-6 w-full mb-10 pb-2 overflow-x-auto no-scrollbar">
@@ -282,14 +282,14 @@ export default function LandingPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-end mb-12">
                   {/* Location Input */}
                   <div className="lg:col-span-4 space-y-2">
-                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-3 py-1 rounded-lg ml-1">
+                    <Label className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-3 py-1 rounded-lg ml-1">
                       <MapPin className="w-3 h-3" /> PROPERTY LOCATION
                     </Label>
                     <div className="relative group">
                       <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Input 
                         placeholder="Search City, Locality, Project..." 
-                        className="h-12 rounded-2xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all shadow-inner pr-24 pl-12" 
+                        className="h-11 rounded-2xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all shadow-inner pr-24 pl-12" 
                       />
                       <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
                         <button className="text-slate-300 hover:text-primary transition-colors"><Mic className="w-5 h-5" /></button>
@@ -300,11 +300,11 @@ export default function LandingPage() {
 
                   {/* Type Selector */}
                   <div className="lg:col-span-3 space-y-2">
-                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1">
+                    <Label className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1">
                       <Building2 className="w-3 h-3" /> TYPE
                     </Label>
                     <Select defaultValue="apartment">
-                      <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner hover:bg-slate-100/50 transition-all">
+                      <SelectTrigger className="h-11 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner hover:bg-slate-100/50 transition-all">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="rounded-2xl border-none shadow-3xl ring-1 ring-slate-100">
@@ -318,11 +318,11 @@ export default function LandingPage() {
 
                   {/* Rooms Selector */}
                   <div className="lg:col-span-2 space-y-2">
-                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1">
+                    <Label className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1">
                       <Bed className="w-3 h-3" /> ROOMS
                     </Label>
                     <Select defaultValue="any">
-                      <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner hover:bg-slate-100/50 transition-all">
+                      <SelectTrigger className="h-11 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner hover:bg-slate-100/50 transition-all">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="rounded-2xl border-none shadow-3xl ring-1 ring-slate-100">
@@ -341,14 +341,14 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                {/* ROW 3: REFINED ACTION ROW */}
+                {/* ROW 3: REFINED ACTION ROW - Consistent Single Line */}
                 <div className="flex items-center justify-between gap-4 border-t pt-8 border-slate-100 overflow-x-auto no-scrollbar">
                   <div className="flex items-center gap-4 shrink-0">
-                    {/* Verified Chip */}
+                    {/* Verified Chip with radio-style indicator */}
                     <button 
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
                       className={cn(
-                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-widest bg-white shadow-sm shrink-0", 
+                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
                         isVerifiedOnly ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
                       )}
                     >
@@ -358,11 +358,11 @@ export default function LandingPage() {
                       <ShieldCheck className="w-4 h-4" /> VERIFIED
                     </button>
 
-                    {/* Skip Already Seen Chip */}
+                    {/* Skip Already Seen Chip with radio-style indicator */}
                     <button 
                       onClick={() => setIsSkipSeen(!isSkipSeen)} 
                       className={cn(
-                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-widest bg-white shadow-sm shrink-0", 
+                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
                         isSkipSeen ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
                       )}
                     >
@@ -374,7 +374,7 @@ export default function LandingPage() {
 
                     {/* All Sellers Dropdown */}
                     <Select value={postedBy} onValueChange={setPostedBy}>
-                      <SelectTrigger className="h-11 px-6 rounded-full border-slate-100 bg-slate-50/50 font-black text-[10px] uppercase tracking-widest text-slate-500 focus:ring-0 hover:bg-slate-100 transition-all shadow-inner shrink-0 gap-3 border-none">
+                      <SelectTrigger className="h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-[0.15em] text-slate-500 focus:ring-0 hover:bg-slate-100 transition-all shadow-inner shrink-0 gap-3">
                         <div className="flex items-center gap-2">
                           <Users className="w-4 h-4 text-primary" />
                           <SelectValue placeholder="ALL SELLERS" />
@@ -391,7 +391,7 @@ export default function LandingPage() {
                     {/* Nearby Dropdown */}
                     <Popover>
                       <PopoverTrigger asChild>
-                        <button className="flex items-center gap-3 h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-widest hover:bg-slate-100 transition-all text-slate-500 shadow-inner shrink-0">
+                        <button className="flex items-center gap-3 h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-[0.15em] hover:bg-slate-100 transition-all text-slate-500 shadow-inner shrink-0">
                           <MapPin className="w-4 h-4 text-primary" />
                           NEARBY
                           <ChevronDown className="w-3.5 h-3.5 opacity-40 ml-1" />
@@ -415,18 +415,18 @@ export default function LandingPage() {
 
                   <div className="flex-1" />
 
-                  {/* Primary Actions Cluster */}
+                  {/* Primary Actions Cluster - Right Aligned */}
                   <div className="flex items-center gap-4 shrink-0">
                     <Button 
                       variant="outline" 
-                      className="h-11 px-8 rounded-full font-black text-[10px] uppercase tracking-[0.15em] text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-3 border-2"
+                      className="h-11 px-8 rounded-full font-black text-[10px] uppercase tracking-[0.2em] text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-3 border-2"
                       onClick={() => setIsSearchOpen(true)}
                     >
                       <Filter className="w-4 h-4" /> ADVANCED
                     </Button>
 
-                    <Button className="h-11 px-10 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.2em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.03] active:scale-95">
-                      <Search className="w-4.5 h-4.5" /> SEARCH PROPERTY
+                    <Button className="h-11 px-10 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.25em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.25)] transition-all hover:scale-[1.03] active:scale-95">
+                      <Search className="w-4 h-4" /> SEARCH PROPERTY
                     </Button>
                   </div>
                 </div>
@@ -434,16 +434,16 @@ export default function LandingPage() {
 
               {/* ACTION LINKS */}
               <div className="flex flex-wrap items-center justify-center gap-12 py-8">
-                <Link href="/services" className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all group">
+                <Link href="/services" className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-[0.1em] text-slate-400 hover:text-primary transition-all group">
                   <Globe className="w-4 h-4 text-primary opacity-40 group-hover:opacity-100 transition-opacity" /> Explore Ecosystem
                 </Link>
                 <button 
                   onClick={() => handleExpertAction('call')}
-                  className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all group"
+                  className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-[0.1em] text-slate-400 hover:text-primary transition-all group"
                 >
                   <Headphones className="w-4 h-4 text-primary opacity-40 group-hover:opacity-100 transition-opacity" /> Talk to Advisor
                 </button>
-                <Link href="/plans" className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-accent transition-all group">
+                <Link href="/plans" className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-[0.1em] text-slate-400 hover:text-accent transition-all group">
                   <Sparkles className="w-4 h-4 text-accent opacity-40 group-hover:opacity-100 transition-opacity" /> Premium Plan
                 </Link>
               </div>
