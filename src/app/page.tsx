@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -127,8 +128,8 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
     <Popover>
       <PopoverTrigger asChild>
         <div className="w-full space-y-0.5 group">
-          <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">Budget Range</Label>
-          <div className="h-10 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
+          <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">BUDGET RANGE</Label>
+          <div className="h-11 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
               <Banknote className="w-3.5 h-3.5 text-primary" />
               <span className="text-sm font-bold text-slate-900 truncate">
@@ -264,7 +265,7 @@ export default function LandingPage() {
                 {/* ROW 1: SEARCH INTENT TABS */}
                 <div className="flex items-center justify-between gap-4 w-full mb-6 pb-4 border-b border-slate-50">
                   <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
-                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">Search By:</span>
+                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">SEARCH BY:</span>
                     <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
                       <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
                         {SEARCH_TABS.map((tab) => (
@@ -296,7 +297,7 @@ export default function LandingPage() {
                 <div className="flex flex-col lg:flex-row items-start gap-4 mb-8">
                   <div className="w-full lg:w-[32%] space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
-                      <MapPin className="w-2.5 h-2.5" /> Location
+                      <MapPin className="w-2.5 h-2.5" /> PROPERTY LOCATION
                     </Label>
                     <div className="relative group">
                       <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4 transition-transform group-focus-within:scale-110" />
@@ -312,7 +313,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="w-full lg:flex-1 space-y-1 group">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer"><Building2 className="w-2.5 h-2.5" /> Type</Label>
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">TYPE</Label>
                     <Select defaultValue="apartments">
                       <SelectTrigger className="h-11 rounded-2xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
                         <SelectValue placeholder="Select Type" />
@@ -327,10 +328,10 @@ export default function LandingPage() {
                   </div>
 
                   <div className="w-full lg:flex-1 space-y-1 group">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer"><Bed className="w-2.5 h-2.5" /> Rooms</Label>
+                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">ROOMS</Label>
                     <Select defaultValue="any">
                       <SelectTrigger className="h-11 rounded-2xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
-                        <SelectValue placeholder="BHK" />
+                        <SelectValue placeholder="Any BHK" />
                       </SelectTrigger>
                       <SelectContent className="rounded-2xl border-none shadow-2xl ring-1 ring-slate-100">
                         <SelectItem value="any">Any BHK</SelectItem>
@@ -429,7 +430,7 @@ export default function LandingPage() {
                     </Button>
 
                     <Button className="h-11 px-12 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.2em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.03] active:scale-95">
-                      <Search className="w-4.5 h-4.5" /> SEARCH
+                      <Search className="w-4.5 h-4.5" /> SEARCH PROPERTY
                     </Button>
                   </div>
                 </div>
