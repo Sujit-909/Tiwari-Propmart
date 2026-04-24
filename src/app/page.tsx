@@ -244,7 +244,7 @@ export default function LandingPage() {
       <TooltipProvider>
         {/* HERO SECTION */}
         <section className="relative w-full bg-background">
-          <div className="h-[45vh] md:h-[55vh] w-full overflow-hidden relative border-b">
+          <div className="h-[70vh] w-full overflow-hidden relative border-b">
             <HeroCarousel />
           </div>
 
