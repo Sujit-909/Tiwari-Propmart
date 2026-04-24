@@ -204,7 +204,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
             </div>
 
             <div className="flex items-center gap-2">
-               <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 text-[9px] font-black uppercase text-slate-400 hover:text-primary gap-1.5 border border-slate-100 rounded-xl px-4">
+               <Button variant="outline" size="sm" onClick={handleReset} className="h-8 text-[9px] font-black uppercase text-slate-400 hover:text-primary gap-1.5 border border-slate-100 rounded-xl px-4">
                   <RotateCcw className="w-3.5 h-3.5" /> RESET ALL
                </Button>
                <button onClick={() => setOpen(false)} className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100">
@@ -305,28 +305,20 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
                      <Bed className="w-4 h-4 text-primary" /> Rooms (BHK)
                   </Label>
-                  <TooltipProvider>
-                    <div className="flex flex-wrap gap-1.5">
-                       {BHK_OPTIONS.map(b => (
-                         <Tooltip key={b.val}>
-                           <TooltipTrigger asChild>
-                             <button
-                               onClick={() => setSelectedBHK(prev => prev.includes(b.val) ? prev.filter(v => v !== b.val) : [...prev, b.val])}
-                               className={cn(
-                                 "h-9 px-3 rounded-full border-2 text-[10px] font-black transition-all flex items-center justify-center min-w-[36px]",
-                                 selectedBHK.includes(b.val) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-slate-300"
-                               )}
-                             >
-                               {b.val}
-                             </button>
-                           </TooltipTrigger>
-                           <TooltipContent className="rounded-lg bg-slate-900 text-white text-[10px] font-bold uppercase border-none px-2 py-1">
-                             {b.label}
-                           </TooltipContent>
-                         </Tooltip>
-                       ))}
-                    </div>
-                  </TooltipProvider>
+                  <div className="flex flex-wrap gap-1.5">
+                     {BHK_OPTIONS.map(b => (
+                        <button
+                          key={b.val}
+                          onClick={() => setSelectedBHK(prev => prev.includes(b.val) ? prev.filter(v => v !== b.val) : [...prev, b.val])}
+                          className={cn(
+                            "h-8 px-2.5 rounded-lg border text-[9px] font-black transition-all flex items-center justify-center min-w-[40px] uppercase",
+                            selectedBHK.includes(b.val) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-slate-300"
+                          )}
+                        >
+                          {b.label}
+                        </button>
+                     ))}
+                  </div>
                </div>
             </div>
 
@@ -469,8 +461,8 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
         {/* 🔻 STICKY FOOTER */}
         <div className="px-6 py-4 sm:px-10 bg-slate-50 border-t sticky bottom-0 z-50 shrink-0 flex items-center justify-between gap-6 shadow-[0_-10px_40px_rgba(0,0,0,0.03)]">
            <div className="flex flex-col">
-              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Data Points Synced</span>
-              <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-[10px] font-bold text-primary ml-1 uppercase">RESULTS</span></p>
+              <span className="text-[7px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Data Points Synced</span>
+              <p className="text-xl sm:text-2xl font-black text-slate-900 tracking-tighter leading-none uppercase">2,482 <span className="text-[8px] font-bold text-primary ml-1">RESULTS</span></p>
            </div>
            
            <div className="flex items-center gap-6">
