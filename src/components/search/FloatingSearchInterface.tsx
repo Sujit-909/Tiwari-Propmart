@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -128,8 +127,8 @@ const BHK_OPTIONS = [
   { val: "3", label: "3 BHK" },
   { val: "4", label: "4 BHK" },
   { val: "5+", label: "5+ BHK" },
-  { val: "Studio", label: "Studio Apartment" },
-  { val: "Duplex", label: "Duplex House" }
+  { val: "Studio", label: "Studio" },
+  { val: "Duplex", label: "Duplex" }
 ];
 
 export default function FloatingSearchInterface({ trigger, isOpen: controlledOpen, onOpenChange }: FloatingSearchInterfaceProps) {
@@ -227,9 +226,9 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
              <div className="w-full md:w-auto overflow-x-auto no-scrollbar">
                 <div className="flex gap-2 min-w-max">
                   {[
-                    { id: 'verified', label: 'Verified', icon: ShieldCheck, active: isVerified, action: () => setIsVerified(!isVerified) },
-                    { id: 'rera', label: 'RERA', active: isRera, action: () => setIsRera(!isRera) },
-                    { id: 'rtm', label: 'Ready', active: isRtm, action: () => setIsRtm(!isRtm) },
+                    { id: 'verified', label: 'Verified Only', icon: ShieldCheck, active: isVerified, action: () => setIsVerified(!isVerified) },
+                    { id: 'rera', label: 'RERA Compliant', active: isRera, action: () => setIsRera(!isRera) },
+                    { id: 'rtm', label: 'Ready to Move', active: isRtm, action: () => setIsRtm(!isRtm) },
                     { id: 'skip', label: 'Skip Already Seen', active: isSkipSeen, action: () => setIsSkipSeen(!isSkipSeen) }
                   ].map(chip => (
                     <button 
@@ -468,27 +467,27 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
         </div>
 
         {/* 🔻 STICKY FOOTER */}
-        <div className="px-6 py-5 sm:px-10 bg-slate-50 border-t sticky bottom-0 z-50 shrink-0 flex items-center justify-between gap-6 shadow-[0_-10px_40px_rgba(0,0,0,0.03)]">
+        <div className="px-6 py-4 sm:px-10 bg-slate-50 border-t sticky bottom-0 z-50 shrink-0 flex items-center justify-between gap-6 shadow-[0_-10px_40px_rgba(0,0,0,0.03)]">
            <div className="flex flex-col">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Data Points Synced</span>
-              <p className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-xs sm:text-sm font-bold text-primary ml-1 uppercase">RESULTS</span></p>
+              <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Data Points Synced</span>
+              <p className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-[10px] font-bold text-primary ml-1 uppercase">RESULTS</span></p>
            </div>
            
-           <div className="flex items-center gap-8">
+           <div className="flex items-center gap-6">
               <button 
                 onClick={handleReset}
-                className="hidden sm:flex text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all items-center gap-2 group"
+                className="hidden sm:flex text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all items-center gap-2 group"
               >
-                <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-all duration-500" /> Clear Filters
+                <RotateCcw className="w-3.5 h-3.5 group-hover:rotate-180 transition-all duration-500" /> Clear Filters
               </button>
               
               <Button 
-                className="h-14 px-12 rounded-2xl font-black uppercase text-sm tracking-[0.1em] shadow-2xl shadow-primary/30 active:scale-95 transition-all bg-primary hover:bg-primary/95 text-white gap-4 group"
+                className="h-10 px-8 rounded-xl font-black uppercase text-[10px] tracking-[0.1em] shadow-lg shadow-primary/20 active:scale-95 transition-all bg-primary hover:bg-primary/95 text-white gap-3 group"
                 onClick={() => setOpen(false)}
                 disabled={isSearching}
               >
-                {isSearching ? <Loader2 className="w-5 h-5 animate-spin" /> : "APPLY INTELLIGENCE"}
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : "APPLY INTELLIGENCE"}
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Button>
            </div>
         </div>
