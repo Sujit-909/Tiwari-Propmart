@@ -76,7 +76,8 @@ import {
   HardHat,
   Loader2,
   Plane,
-  Leaf
+  Leaf,
+  Trash2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -127,8 +128,8 @@ const BHK_OPTIONS = [
   { val: "3", label: "3 BHK" },
   { val: "4", label: "4 BHK" },
   { val: "5+", label: "5+ BHK" },
-  { val: "S", label: "Studio" },
-  { val: "D", label: "Duplex" }
+  { val: "Studio", label: "Studio Apartment" },
+  { val: "Duplex", label: "Duplex House" }
 ];
 
 export default function FloatingSearchInterface({ trigger, isOpen: controlledOpen, onOpenChange }: FloatingSearchInterfaceProps) {
@@ -313,7 +314,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                              <button
                                onClick={() => setSelectedBHK(prev => prev.includes(b.val) ? prev.filter(v => v !== b.val) : [...prev, b.val])}
                                className={cn(
-                                 "w-9 h-9 rounded-full border-2 text-[10px] font-black transition-all flex items-center justify-center",
+                                 "h-9 px-3 rounded-full border-2 text-[10px] font-black transition-all flex items-center justify-center min-w-[36px]",
                                  selectedBHK.includes(b.val) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-slate-300"
                                )}
                              >
@@ -410,7 +411,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                            {AMENITIES.map(a => (
                              <button
                                key={a.id}
-                               onClick={() => setSelectedAmenities(prev => prev.includes(a.id) ? prev.filter(i => i !== a.id) : [...prev, a.id])}
+                               onClick={() => setSelectedAmenities(prev => prev.includes(a.id) ? prev.filter(v => v !== a.id) : [...prev, a.id])}
                                className={cn(
                                  "flex items-center gap-3 p-3 rounded-xl border text-left transition-all",
                                  selectedAmenities.includes(a.id) ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-500 hover:border-slate-200"
@@ -441,7 +442,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         {NEARBY.map(n => (
                            <button
                              key={n.id}
-                             onClick={() => setSelectedNearby(prev => prev.includes(n.id) ? prev.filter(i => i !== n.id) : [...prev, n.id])}
+                             onClick={() => setSelectedNearby(prev => prev.includes(n.id) ? prev.filter(v => v !== n.id) : [...prev, n.id])}
                              className={cn(
                                "px-4 h-9 rounded-xl border flex items-center gap-3 transition-all",
                                selectedNearby.includes(n.id) ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-100"
