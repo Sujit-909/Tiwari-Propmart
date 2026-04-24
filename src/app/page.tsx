@@ -349,81 +349,80 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                {/* ROW 3: REFINED ACTION ROW - Consistent Single Line */}
-                <div className="flex items-center justify-between gap-4 border-t pt-8 border-slate-100 overflow-x-auto no-scrollbar">
-                  <div className="flex items-center gap-4 shrink-0">
-                    {/* Verified Chip with radio-style indicator */}
-                    <button 
-                      onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
-                      className={cn(
-                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
-                        isVerifiedOnly ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
-                      )}
-                    >
-                      <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0", isVerifiedOnly ? "border-primary" : "border-slate-200")}>
-                        {isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                {/* ROW 3: REFINED ACTION ROW - All elements in one line */}
+                <div className="flex items-center gap-4 border-t pt-8 border-slate-100 overflow-x-auto no-scrollbar flex-nowrap">
+                  {/* Verified Chip */}
+                  <button 
+                    onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
+                    className={cn(
+                      "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
+                      isVerifiedOnly ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
+                    )}
+                  >
+                    <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0", isVerifiedOnly ? "border-primary" : "border-slate-200")}>
+                      {isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                    </div>
+                    <ShieldCheck className="w-4 h-4" /> VERIFIED
+                  </button>
+
+                  {/* Skip Already Seen Chip */}
+                  <button 
+                    onClick={() => setIsSkipSeen(!isSkipSeen)} 
+                    className={cn(
+                      "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
+                      isSkipSeen ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
+                    )}
+                  >
+                    <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0", isSkipSeen ? "border-primary" : "border-slate-200")}>
+                      {isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                    </div>
+                    <EyeOff className="w-4 h-4" /> SKIP ALREADY SEEN
+                  </button>
+
+                  {/* All Sellers Dropdown */}
+                  <Select value={postedBy} onValueChange={setPostedBy}>
+                    <SelectTrigger className="h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-[0.15em] text-slate-500 focus:ring-0 hover:bg-slate-100 transition-all shadow-inner shrink-0 gap-3">
+                      <div className="flex items-center gap-2">
+                        <Users className="w-4 h-4 text-primary" />
+                        <SelectValue placeholder="ALL SELLERS" />
                       </div>
-                      <ShieldCheck className="w-4 h-4" /> VERIFIED
-                    </button>
+                    </SelectTrigger>
+                    <SelectContent className="rounded-2xl border-none shadow-3xl">
+                      <SelectItem value="all">ALL SELLERS</SelectItem>
+                      <SelectItem value="owner">BY OWNER</SelectItem>
+                      <SelectItem value="agent">BY AGENT</SelectItem>
+                      <SelectItem value="builder">BY BUILDER</SelectItem>
+                    </SelectContent>
+                  </Select>
 
-                    {/* Skip Already Seen Chip with radio-style indicator */}
-                    <button 
-                      onClick={() => setIsSkipSeen(!isSkipSeen)} 
-                      className={cn(
-                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
-                        isSkipSeen ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
-                      )}
-                    >
-                      <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0", isSkipSeen ? "border-primary" : "border-slate-200")}>
-                        {isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                  {/* Nearby Dropdown */}
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <button className="flex items-center gap-3 h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-[0.15em] hover:bg-slate-100 transition-all text-slate-500 shadow-inner shrink-0">
+                        <MapPin className="w-4 h-4 text-primary" />
+                        NEARBY
+                        <ChevronDown className="w-3.5 h-3.5 opacity-40 ml-1" />
+                      </button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-64 p-3 rounded-[1.5rem] bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
+                      <div className="space-y-2">
+                        <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity Features</p>
+                        <div className="grid grid-cols-1 gap-0.5">
+                          {NEARBY_OPTIONS.map((opt) => (
+                            <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
+                              <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="h-4 w-4 rounded-md" />
+                              <Label htmlFor={opt.id} className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <EyeOff className="w-4 h-4" /> SKIP ALREADY SEEN
-                    </button>
+                    </PopoverContent>
+                  </Popover>
 
-                    {/* All Sellers Dropdown */}
-                    <Select value={postedBy} onValueChange={setPostedBy}>
-                      <SelectTrigger className="h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-[0.15em] text-slate-500 focus:ring-0 hover:bg-slate-100 transition-all shadow-inner shrink-0 gap-3">
-                        <div className="flex items-center gap-2">
-                          <Users className="w-4 h-4 text-primary" />
-                          <SelectValue placeholder="ALL SELLERS" />
-                        </div>
-                      </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-none shadow-3xl">
-                        <SelectItem value="all">ALL SELLERS</SelectItem>
-                        <SelectItem value="owner">BY OWNER</SelectItem>
-                        <SelectItem value="agent">BY AGENT</SelectItem>
-                        <SelectItem value="builder">BY BUILDER</SelectItem>
-                      </SelectContent>
-                    </Select>
+                  {/* Spacer to push Advanced and Search to the right */}
+                  <div className="flex-1 min-w-0" />
 
-                    {/* Nearby Dropdown */}
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <button className="flex items-center gap-3 h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-[0.15em] hover:bg-slate-100 transition-all text-slate-500 shadow-inner shrink-0">
-                          <MapPin className="w-4 h-4 text-primary" />
-                          NEARBY
-                          <ChevronDown className="w-3.5 h-3.5 opacity-40 ml-1" />
-                        </button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-64 p-3 rounded-[1.5rem] bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
-                        <div className="space-y-2">
-                          <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity Features</p>
-                          <div className="grid grid-cols-1 gap-0.5">
-                            {NEARBY_OPTIONS.map((opt) => (
-                              <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
-                                <Checkbox id={opt.id} checked={selectedNearby.includes(opt.id)} onCheckedChange={() => toggleNearby(opt.id)} className="h-4 w-4 rounded-md" />
-                                <Label htmlFor={opt.id} className="text-[11px] font-bold text-slate-600 group-hover:text-slate-900 cursor-pointer">{opt.label}</Label>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-
-                  <div className="flex-1" />
-
-                  {/* Primary Actions Cluster - Right Aligned */}
+                  {/* Primary Actions Cluster */}
                   <div className="flex items-center gap-4 shrink-0">
                     <Button 
                       variant="outline" 
@@ -434,7 +433,7 @@ export default function LandingPage() {
                     </Button>
 
                     <Button className="h-11 px-10 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.25em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.25)] transition-all hover:scale-[1.03] active:scale-95">
-                      <Search className="w-4 h-4" /> SEARCH PROPERTY
+                      <Search className="w-4 h-4" /> SEARCH
                     </Button>
                   </div>
                 </div>
