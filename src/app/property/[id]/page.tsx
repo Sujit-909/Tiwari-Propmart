@@ -56,7 +56,8 @@ import {
   Flame,
   Gamepad2,
   Music,
-  TentTree
+  TentTree,
+  Heart
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -212,7 +213,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                  Contact RM <ArrowRight className="w-4 h-4 ml-3" />
               </Button>
               <div className="grid grid-cols-2 gap-3">
-                 <Button variant="outline" className="h-14 rounded-2xl border-2 font-black uppercase text-[10px] tracking-widest">Connect Person</Button>
+                 <Button variant="outline" className="h-14 rounded-2xl border-2 font-black uppercase text-[10px] tracking-widest">Connect Responsible Person</Button>
                  <Button variant="outline" className="h-14 rounded-2xl border-2 font-black uppercase text-[10px] tracking-widest" onClick={() => handleLeadAction('visit')}>Arrange Tour</Button>
               </div>
            </div>
@@ -418,7 +419,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
                        <ResponsiveContainer width="100%" height="100%">
                           <AreaChart data={MOCK_PROPERTY.trendData}>
                              <defs>
-                                <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
+                                <linearGradient id="colorPrice" x1="0" x1="0" x2="0" y2="1">
                                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3}/>
                                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
                                 </linearGradient>
@@ -594,7 +595,7 @@ export default function PropertyDetailPage({ params }: { params: Promise<{ id: s
 
                  <div className="pt-8 border-t space-y-6">
                     <div className="flex items-center gap-4 group cursor-default">
-                       <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform">
+                       <div className="w-12 h-12 bg-emerald-50 text-emerald-700 rounded-2xl flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform">
                           <ShieldCheck className="w-6 h-6" />
                        </div>
                        <div>
