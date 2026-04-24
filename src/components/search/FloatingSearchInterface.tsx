@@ -30,6 +30,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   Search,
   Mic,
   RotateCcw,
@@ -68,9 +74,12 @@ import {
   TrendingUp,
   Palette,
   HardHat,
-  Loader2
+  Loader2,
+  Plane,
+  Leaf
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface FloatingSearchInterfaceProps {
   trigger?: React.ReactNode;
@@ -82,9 +91,11 @@ const PROPERTY_TYPES = [
   { id: 'apt', label: 'Apartment', icon: Home },
   { id: 'villa', label: 'Villa', icon: Sparkles },
   { id: 'plot', label: 'Plot', icon: MapPin },
-  { id: 'comm', label: 'Commercial', icon: Building2 },
+  { id: 'independent', label: 'Independent House', icon: Home },
+  { id: 'comm', label: 'Commercial Property', icon: Building2 },
   { id: 'office', label: 'Office', icon: Briefcase },
-  { id: 'ind', label: 'Industrial', icon: Factory }
+  { id: 'ind', label: 'Industrial', icon: Factory },
+  { id: 'agri', label: 'Agricultural', icon: Leaf }
 ];
 
 const AMENITIES = [
@@ -102,6 +113,7 @@ const AMENITIES = [
 
 const NEARBY = [
   { id: 'metro', label: 'Metro', icon: Train },
+  { id: 'airport', label: 'Airport', icon: Plane },
   { id: 'school', label: 'School', icon: School },
   { id: 'hospital', label: 'Hospital', icon: Hospital },
   { id: 'mall', label: 'Mall', icon: ShoppingBag },
@@ -109,7 +121,15 @@ const NEARBY = [
   { id: 'bank', label: 'Bank/ATM', icon: Landmark }
 ];
 
-const BHK_OPTIONS = ["1", "2", "3", "4", "5+", "S", "D"];
+const BHK_OPTIONS = [
+  { val: "1", label: "1 BHK" },
+  { val: "2", label: "2 BHK" },
+  { val: "3", label: "3 BHK" },
+  { val: "4", label: "4 BHK" },
+  { val: "5+", label: "5+ BHK" },
+  { val: "S", label: "Studio" },
+  { val: "D", label: "Duplex" }
+];
 
 export default function FloatingSearchInterface({ trigger, isOpen: controlledOpen, onOpenChange }: FloatingSearchInterfaceProps) {
   const [internalOpen, setInternalOpen] = useState(false);
@@ -128,6 +148,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   const [isRtm, setIsRtm] = useState(false);
   const [isSkipSeen, setIsSkipSeen] = useState(false);
   const [selectedType, setSelectedType] = useState('apt');
+  const [postedBy, setPostedBy] = useState('all');
   const [isSearching, setIsSearching] = useState(false);
 
   const isOpen = controlledOpen ?? internalOpen;
@@ -144,6 +165,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     setIsRtm(false);
     setIsSkipSeen(false);
     setSelectedType('apt');
+    setPostedBy('all');
   };
 
   const formatPrice = (val: number) => {
@@ -182,8 +204,8 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
             </div>
 
             <div className="flex items-center gap-2">
-               <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 text-[9px] font-black uppercase text-slate-400 hover:text-primary gap-1.5">
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset All
+               <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 text-[9px] font-black uppercase text-slate-400 hover:text-primary gap-1.5 border border-slate-100 rounded-xl px-4">
+                  <RotateCcw className="w-3.5 h-3.5" /> RESET ALL
                </Button>
                <button onClick={() => setOpen(false)} className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100">
                   <X className="w-4 h-4" />
@@ -207,7 +229,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                     { id: 'verified', label: 'Verified', icon: ShieldCheck, active: isVerified, action: () => setIsVerified(!isVerified) },
                     { id: 'rera', label: 'RERA', active: isRera, action: () => setIsRera(!isRera) },
                     { id: 'rtm', label: 'Ready', active: isRtm, action: () => setIsRtm(!isRtm) },
-                    { id: 'skip', label: 'Skip Seen', active: isSkipSeen, action: () => setIsSkipSeen(!isSkipSeen) }
+                    { id: 'skip', label: 'Skip Already Seen', active: isSkipSeen, action: () => setIsSkipSeen(!isSkipSeen) }
                   ].map(chip => (
                     <button 
                       key={chip.id}
@@ -231,7 +253,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
           className="flex-1 overflow-y-auto bg-white overscroll-contain"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          <div className="px-6 py-6 sm:px-10 sm:py-8 space-y-10">
+          <div className="px-6 py-6 sm:px-10 sm:py-8 space-y-8">
             
             {/* CORE FILTERS ROW */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
@@ -265,7 +287,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                <div className="space-y-4">
                   <div className="flex items-center justify-between">
                      <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
-                        <Maximize2 className="w-4 h-4 text-primary" /> Area (Sq.ft)
+                        <Maximize2 className="w-4 h-4 text-primary" /> Area ({areaUnit === 'sqft' ? 'Sq.ft' : 'Sq.m'})
                      </Label>
                      <div className="flex bg-slate-100 p-0.5 rounded-lg scale-90">
                         <button onClick={() => setAreaUnit('sqft')} className={cn("px-2 py-0.5 rounded-md text-[8px] font-black uppercase", areaUnit === 'sqft' ? "bg-white shadow-sm text-slate-900" : "text-slate-400")}>Sq.Ft</button>
@@ -273,8 +295,8 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                      </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                     <Input placeholder="Min" type="number" className="h-9 text-xs font-bold bg-slate-50 border-none shadow-inner" />
-                     <Input placeholder="Max" type="number" className="h-9 text-xs font-bold bg-slate-50 border-none shadow-inner" />
+                     <Input placeholder="Min" type="number" className="h-10 text-xs font-bold bg-slate-50 border-none shadow-inner" />
+                     <Input placeholder="Max" type="number" className="h-10 text-xs font-bold bg-slate-50 border-none shadow-inner" />
                   </div>
                </div>
 
@@ -283,20 +305,28 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
                      <Bed className="w-4 h-4 text-primary" /> Rooms (BHK)
                   </Label>
-                  <div className="flex flex-wrap gap-1.5">
-                     {BHK_OPTIONS.map(b => (
-                       <button
-                         key={b}
-                         onClick={() => setSelectedBHK(prev => prev.includes(b) ? prev.filter(v => v !== b) : [...prev, b])}
-                         className={cn(
-                           "w-9 h-9 rounded-full border-2 text-[10px] font-black transition-all flex items-center justify-center",
-                           selectedBHK.includes(b) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-slate-300"
-                         )}
-                       >
-                         {b}
-                       </button>
-                     ))}
-                  </div>
+                  <TooltipProvider>
+                    <div className="flex flex-wrap gap-1.5">
+                       {BHK_OPTIONS.map(b => (
+                         <Tooltip key={b.val}>
+                           <TooltipTrigger asChild>
+                             <button
+                               onClick={() => setSelectedBHK(prev => prev.includes(b.val) ? prev.filter(v => v !== b.val) : [...prev, b.val])}
+                               className={cn(
+                                 "w-9 h-9 rounded-full border-2 text-[10px] font-black transition-all flex items-center justify-center",
+                                 selectedBHK.includes(b.val) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-slate-300"
+                               )}
+                             >
+                               {b.val}
+                             </button>
+                           </TooltipTrigger>
+                           <TooltipContent className="rounded-lg bg-slate-900 text-white text-[10px] font-bold uppercase border-none px-2 py-1">
+                             {b.label}
+                           </TooltipContent>
+                         </Tooltip>
+                       ))}
+                    </div>
+                  </TooltipProvider>
                </div>
             </div>
 
@@ -308,13 +338,13 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary shadow-sm">
                            <Building2 className="w-4 h-4" />
                         </div>
-                        <span className="text-[13px] font-black uppercase tracking-widest text-slate-900">Property Artifacts</span>
+                        <span className="text-[13px] font-black uppercase tracking-widest text-slate-900">Property Details</span>
                      </div>
                   </AccordionTrigger>
                   <AccordionContent className="px-8 pb-8 space-y-6">
                      <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                           <Label className="text-[10px] font-black uppercase text-slate-400">Type</Label>
+                           <Label className="text-[10px] font-black uppercase text-slate-400">Classification</Label>
                            <Select value={selectedType} onValueChange={setSelectedType}>
                               <SelectTrigger className="h-10 bg-white text-xs font-bold border-slate-100"><SelectValue /></SelectTrigger>
                               <SelectContent className="rounded-xl border-none shadow-2xl">
@@ -338,14 +368,14 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                      </div>
                      <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                           <Label className="text-[10px] font-black uppercase text-slate-400">Age</Label>
-                           <Select defaultValue="any">
+                           <Label className="text-[10px] font-black uppercase text-slate-400">Added By</Label>
+                           <Select value={postedBy} onValueChange={setPostedBy}>
                               <SelectTrigger className="h-10 bg-white text-xs font-bold border-slate-100"><SelectValue /></SelectTrigger>
                               <SelectContent className="rounded-xl border-none shadow-2xl">
-                                 <SelectItem value="any">Any Age</SelectItem>
-                                 <SelectItem value="new">New / Resale</SelectItem>
-                                 <SelectItem value="1-5">1-5 Years</SelectItem>
-                                 <SelectItem value="5-10">5-10 Years</SelectItem>
+                                 <SelectItem value="all">All</SelectItem>
+                                 <SelectItem value="owner">Owner</SelectItem>
+                                 <SelectItem value="agent">Agent</SelectItem>
+                                 <SelectItem value="builder">Builder</SelectItem>
                               </SelectContent>
                            </Select>
                         </div>
@@ -375,21 +405,23 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                      </div>
                   </AccordionTrigger>
                   <AccordionContent className="px-8 pb-8">
-                     <div className="grid grid-cols-2 gap-2">
-                        {AMENITIES.map(a => (
-                          <button
-                            key={a.id}
-                            onClick={() => setSelectedAmenities(prev => prev.includes(a.id) ? prev.filter(i => i !== a.id) : [...prev, a.id])}
-                            className={cn(
-                              "flex items-center gap-3 p-3 rounded-xl border text-left transition-all",
-                              selectedAmenities.includes(a.id) ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-500 hover:border-slate-200"
-                            )}
-                          >
-                             <a.icon className="w-4 h-4" />
-                             <span className="text-[10px] font-bold uppercase">{a.label}</span>
-                          </button>
-                        ))}
-                     </div>
+                     <ScrollArea className="h-48 pr-4">
+                        <div className="grid grid-cols-2 gap-2">
+                           {AMENITIES.map(a => (
+                             <button
+                               key={a.id}
+                               onClick={() => setSelectedAmenities(prev => prev.includes(a.id) ? prev.filter(i => i !== a.id) : [...prev, a.id])}
+                               className={cn(
+                                 "flex items-center gap-3 p-3 rounded-xl border text-left transition-all",
+                                 selectedAmenities.includes(a.id) ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-500 hover:border-slate-200"
+                               )}
+                             >
+                                <a.icon className="w-4 h-4" />
+                                <span className="text-[10px] font-bold uppercase">{a.label}</span>
+                             </button>
+                           ))}
+                        </div>
+                     </ScrollArea>
                   </AccordionContent>
                </AccordionItem>
             </Accordion>
@@ -412,7 +444,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                              onClick={() => setSelectedNearby(prev => prev.includes(n.id) ? prev.filter(i => i !== n.id) : [...prev, n.id])}
                              className={cn(
                                "px-4 h-9 rounded-xl border flex items-center gap-3 transition-all",
-                               selectedNearby.includes(n.id) ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-50"
+                               selectedNearby.includes(n.id) ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-100"
                              )}
                            >
                               <n.icon className="w-3.5 h-3.5" />
@@ -426,7 +458,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         <Brain className="w-6 h-6" />
                      </div>
                      <p className="text-xs text-slate-600 font-medium leading-relaxed italic">
-                        "Location matching considers real-time traffic data and peak-hour commute cycles to major employment centers."
+                        "Location matching considers real-time traffic data, airport connectivity, and peak-hour commute cycles to major employment centers."
                      </p>
                   </div>
                </div>
@@ -438,13 +470,13 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
         <div className="px-6 py-5 sm:px-10 bg-slate-50 border-t sticky bottom-0 z-50 shrink-0 flex items-center justify-between gap-6 shadow-[0_-10px_40px_rgba(0,0,0,0.03)]">
            <div className="flex flex-col">
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Data Points Synced</span>
-              <p className="text-3xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-xs font-bold text-primary ml-1 uppercase">RESULTS</span></p>
+              <p className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-xs sm:text-sm font-bold text-primary ml-1 uppercase">RESULTS</span></p>
            </div>
            
            <div className="flex items-center gap-8">
               <button 
                 onClick={handleReset}
-                className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all flex items-center gap-2 group"
+                className="hidden sm:flex text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all items-center gap-2 group"
               >
                 <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-all duration-500" /> Clear Filters
               </button>
