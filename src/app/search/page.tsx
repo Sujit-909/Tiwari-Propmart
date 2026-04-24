@@ -33,7 +33,8 @@ import {
   Filter,
   Check,
   Brain,
-  Loader2
+  Loader2,
+  ChevronLeft
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -199,9 +200,17 @@ function SearchContent() {
     return (
       <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-white animate-in fade-in duration-500">
         <aside className="w-[380px] border-r flex flex-col bg-white shadow-xl z-10 shrink-0">
-          <div className="p-8 border-b bg-slate-50/50">
-            <h2 className="text-2xl font-black font-headline tracking-tight text-slate-900 mb-1">GeoLiving</h2>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-0.5">Matching Engine Active</p>
+          <div className="p-8 border-b bg-slate-50/50 flex flex-col gap-4">
+            <button 
+              onClick={() => setViewMode('list')}
+              className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:opacity-70 transition-opacity w-fit"
+            >
+              <ChevronLeft className="w-4 h-4" /> Back to List
+            </button>
+            <div>
+              <h2 className="text-2xl font-black font-headline tracking-tight text-slate-900 mb-1">GeoLiving</h2>
+              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-0.5">Matching Engine Active</p>
+            </div>
           </div>
 
           <ScrollArea className="flex-1 p-8">
@@ -284,6 +293,20 @@ function SearchContent() {
         </aside>
 
         <main className="flex-1 relative bg-slate-100">
+          {/* Floating Top Header for Map Only */}
+          <div className="absolute top-8 left-8 z-40 flex items-center gap-4">
+            <button 
+              onClick={() => setViewMode('list')}
+              className="w-12 h-12 rounded-2xl bg-white shadow-2xl flex items-center justify-center text-slate-900 hover:text-primary transition-all active:scale-95 ring-1 ring-slate-100"
+              title="Close Map and return to list"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <div className="bg-white/90 backdrop-blur-md px-6 h-12 rounded-2xl shadow-2xl flex items-center border border-white/20 ring-1 ring-slate-100">
+               <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-900">Map View: {MAP_PROPERTIES.length} Properties</span>
+            </div>
+          </div>
+
           {isLoaded ? (
             <GoogleMap
               mapContainerStyle={mapContainerStyle}
