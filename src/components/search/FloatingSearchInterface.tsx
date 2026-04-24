@@ -138,14 +138,6 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
     setSelectedBHK(prev => prev.includes(val) ? prev.filter(v => v !== val) : [...prev, val]);
   };
 
-  const toggleAmenity = (id: string) => {
-    setSelectedAmenities(prev => prev.includes(id) ? prev.filter(v => v !== id) : [...prev, id]);
-  };
-
-  const toggleNearby = (id: string) => {
-    setSelectedNearby(prev => prev.includes(id) ? prev.filter(v => v !== id) : [...prev, id]);
-  };
-
   const handleReset = () => {
     setBudget([10, 1000]);
     setPricePerSqft([2000, 50000]);
@@ -172,10 +164,10 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent className="max-w-[1200px] w-full p-0 overflow-hidden border-none shadow-3xl rounded-none sm:rounded-[3rem] h-full sm:h-auto max-h-screen sm:max-h-[92vh] flex flex-col bg-white">
         
-        {/* 🟢 HEADER: SEARCH & RESET (MIRRORING IMAGE) */}
-        <div className="p-8 sm:p-12 bg-white space-y-10 shrink-0">
+        {/* 🟢 HEADER: SEARCH & RESET */}
+        <div className="p-8 sm:p-14 bg-white space-y-12 shrink-0">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-             <div className="relative w-full md:w-[65%] group">
+             <div className="relative w-full md:w-[70%] group">
                 <div className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center justify-center">
                    <Search className="w-6 h-6 text-primary group-focus-within:scale-110 transition-transform" />
                 </div>
@@ -197,7 +189,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
           </div>
 
           <div className="space-y-6">
-             <p className="text-[10px] font-black uppercase text-slate-300 tracking-[0.3em] px-1">Quick Intelligence Filters</p>
+             <p className="text-[11px] font-black uppercase text-slate-300 tracking-[0.3em] px-1">Quick Intelligence Filters</p>
              <div className="flex flex-wrap gap-4">
                 {[
                   { id: 'verified', label: 'Verified Only', icon: ShieldCheck, active: isVerified, action: () => setIsVerified(!isVerified) },
@@ -225,7 +217,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
           </div>
         </div>
 
-        {/* 🟡 FILTERS BODY: HIGH DENSITY MATRIX (MIRRORING IMAGE) */}
+        {/* 🟡 FILTERS BODY: LEVELED 4-COLUMN MATRIX */}
         <ScrollArea className="flex-1 px-8 sm:px-14 py-12 bg-white min-h-0 border-t border-slate-50">
           <div className="space-y-20 pb-20">
             
@@ -235,7 +227,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                {/* TOTAL BUDGET */}
                <div className="space-y-8">
                   <div className="flex justify-between items-center px-1">
-                    <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3">
+                    <Label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3">
                       <Banknote className="w-5 h-5 text-primary" /> Total Budget
                     </Label>
                     <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black text-[10px] px-3 py-1.5 rounded-lg">
@@ -254,7 +246,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                {/* PRICE PER SQFT */}
                <div className="space-y-8">
                   <div className="flex justify-between items-center px-1">
-                    <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3">
+                    <Label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3">
                       <TrendingUp className="w-5 h-5 text-primary" /> Price / Sq.ft
                     </Label>
                     <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-black text-[10px] px-3 py-1.5 rounded-lg">
@@ -272,7 +264,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
                {/* AREA RANGE (SOFT INPUTS) */}
                <div className="space-y-6">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3 px-1">
+                  <Label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3 px-1">
                      <Maximize2 className="w-5 h-5 text-primary" /> Area (Sq.ft)
                   </Label>
                   <div className="grid grid-cols-2 gap-4">
@@ -299,7 +291,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
                {/* BHK SELECTION (ROUND BUTTONS) */}
                <div className="space-y-6">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3 px-1">
+                  <Label className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-3 px-1">
                      <Bed className="w-5 h-5 text-primary" /> Rooms (BHK)
                   </Label>
                   <div className="flex gap-3">
@@ -321,73 +313,24 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                </div>
             </div>
 
-            {/* ROW 2: INTEGRATED LIFESTYLE & NEIGHBORHOOD */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-20 pt-12 border-t border-slate-100">
-               <div className="space-y-10">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300 flex items-center gap-4 px-1">
-                     <Layers className="w-6 h-6 text-primary" /> Integrated Lifestyle
-                  </Label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
-                     {AMENITIES.map((a) => (
-                       <div 
-                         key={a.id} 
-                         onClick={() => toggleAmenity(a.id)}
-                         className={cn(
-                           "flex items-center gap-4 p-5 rounded-[1.5rem] border-2 transition-all cursor-pointer group shadow-sm",
-                           selectedAmenities.includes(a.id) 
-                            ? "border-primary bg-primary/5 text-primary" 
-                            : "border-slate-50 bg-white text-slate-500 hover:border-slate-200"
-                         )}
-                       >
-                          <a.icon className="w-6 h-6 shrink-0 group-hover:scale-110 transition-transform" />
-                          <span className="text-[11px] font-black uppercase truncate tracking-tight">{a.label}</span>
-                       </div>
-                     ))}
-                  </div>
-               </div>
-
-               <div className="space-y-10">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300 flex items-center gap-4 px-1">
-                     <MapPin className="w-6 h-6 text-primary" /> Neighborhood Intelligence
-                  </Label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
-                     {NEARBY.map((n) => (
-                       <div 
-                         key={n.id} 
-                         onClick={() => toggleNearby(n.id)}
-                         className={cn(
-                           "flex items-center gap-4 p-5 rounded-[1.5rem] border-2 transition-all cursor-pointer group shadow-sm",
-                           selectedNearby.includes(n.id) 
-                            ? "border-primary bg-primary/5 text-primary" 
-                            : "border-slate-50 bg-white text-slate-500 hover:border-slate-200"
-                         )}
-                       >
-                          <n.icon className="w-6 h-6 shrink-0 group-hover:scale-110 transition-transform" />
-                          <span className="text-[11px] font-black uppercase truncate tracking-tight">{n.label}</span>
-                       </div>
-                     ))}
-                  </div>
-               </div>
-            </div>
-
             {/* AI STRATEGY BLOCK */}
-            <div className="p-16 bg-slate-900 text-white rounded-[4rem] border-2 border-white/5 flex flex-col md:flex-row items-center gap-16 relative overflow-hidden shadow-3xl">
+            <div className="p-14 bg-slate-900 text-white rounded-[4rem] border-2 border-white/5 flex flex-col md:flex-row items-center gap-16 relative overflow-hidden shadow-3xl">
                <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[150px] pointer-events-none" />
-               <div className="w-28 h-24 rounded-[2.5rem] bg-primary flex items-center justify-center shrink-0 shadow-2xl relative z-10 animate-pulse">
-                  <Brain className="w-14 h-14 text-white" />
+               <div className="w-24 h-20 rounded-[2rem] bg-primary flex items-center justify-center shrink-0 shadow-2xl relative z-10">
+                  <Brain className="w-12 h-12 text-white" />
                </div>
-               <div className="flex-1 text-center md:text-left relative z-10 space-y-3">
-                  <p className="text-3xl font-black text-white leading-tight uppercase tracking-[0.1em]">AI Market Strategy</p>
-                  <p className="text-xl text-slate-400 font-light italic leading-relaxed max-w-2xl">
-                    "Configuring these filters isolates the top 1.5% of high-yield properties in your selected city. Currently, demand for this segment is trending upwards by +18%."
+               <div className="flex-1 text-center md:text-left relative z-10 space-y-2">
+                  <p className="text-2xl font-black text-white leading-tight uppercase tracking-[0.1em]">AI Market Insight</p>
+                  <p className="text-lg text-slate-400 font-light italic leading-relaxed max-w-2xl">
+                    "These configurations target the top 1.5% of high-yield properties. Current market signals indicate a +12% YoY appreciation in this segment."
                   </p>
                </div>
-               <Button className="h-16 px-14 rounded-2xl font-black uppercase text-sm tracking-widest bg-white text-slate-900 hover:bg-slate-100 shrink-0 relative z-10 transition-all hover:scale-105 active:scale-95 shadow-3xl">Refine Match</Button>
+               <Button className="h-14 px-12 rounded-2xl font-black uppercase text-[10px] tracking-widest bg-white text-slate-900 hover:bg-slate-100 shrink-0 relative z-10 shadow-xl">Detailed Analysis</Button>
             </div>
           </div>
         </ScrollArea>
 
-        {/* 🔵 FOOTER: RESULTS & PRIMARY ACTION (EXACT MIRROR) */}
+        {/* 🔵 FOOTER: RESULTS & PRIMARY ACTION */}
         <div className="p-10 sm:p-14 bg-white border-t relative z-20 flex flex-col sm:flex-row items-center justify-between gap-16 shrink-0 shadow-[0_-30px_60px_rgba(0,0,0,0.04)]">
            <div className="flex flex-col items-center sm:items-start space-y-2 group">
               <span className="text-[12px] font-black text-slate-400 uppercase tracking-[0.4em]">Data Points Synced</span>
