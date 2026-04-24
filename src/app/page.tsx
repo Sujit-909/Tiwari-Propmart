@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -409,7 +410,7 @@ export default function LandingPage() {
                       <Filter className="w-3.5 h-3.5" /> Advanced
                     </Button>
 
-                    <Button className="h-8 px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] ml-1">
+                    <Button className="h-8 px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] ml-4">
                       <Search className="w-3.5 h-3.5" /> Search
                     </Button>
                   </div>
