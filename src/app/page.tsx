@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -255,14 +254,14 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - Width constrained to 80% for premium desktop view */}
+          {/* SEARCH CONSOLE - Width constrained to 85% for premium desktop view */}
           <div className="container relative z-40 mt-4 px-4 pb-8 mx-auto">
             <div className="lg:w-[85%] mx-auto space-y-3">
               
               {/* MAIN SEARCH CARD */}
               <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6 sm:p-8">
                 
-                {/* SEARCH INTENT TABS */}
+                {/* ROW 1: SEARCH INTENT TABS */}
                 <div className="flex items-center justify-between gap-4 w-full mb-6 pb-4 border-b border-slate-50">
                   <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
                     <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">Search By:</span>
@@ -293,7 +292,7 @@ export default function LandingPage() {
                   </Link>
                 </div>
 
-                {/* MAIN FILTER ROW */}
+                {/* ROW 2: MAIN FILTER ROW */}
                 <div className="flex flex-col lg:flex-row items-start gap-4 mb-8">
                   <div className="w-full lg:w-[32%] space-y-1">
                     <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
@@ -348,7 +347,7 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                {/* 🎯 REFINED SINGLE-LINE FILTER & ACTION ROW */}
+                {/* ROW 3: REFINED SINGLE-LINE FILTER & ACTION ROW */}
                 <div className="flex items-center justify-between gap-4 border-t pt-6 border-slate-50">
                   <div className="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
                     {/* Verified Chip */}
@@ -365,7 +364,7 @@ export default function LandingPage() {
                       <ShieldCheck className="w-4 h-4" /> VERIFIED
                     </button>
 
-                    {/* Skip Seen Chip */}
+                    {/* Skip Already Seen Chip */}
                     <button 
                       onClick={() => setIsSkipSeen(!isSkipSeen)} 
                       className={cn(
