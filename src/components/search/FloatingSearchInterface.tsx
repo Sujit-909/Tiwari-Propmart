@@ -15,7 +15,6 @@ import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Switch } from '@/components/ui/switch';
 import {
   Select,
@@ -155,16 +154,16 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
   return (
     <Dialog open={isOpen} onOpenChange={setOpen}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className="max-w-[1000px] w-full p-0 overflow-hidden border-none shadow-3xl rounded-none sm:rounded-3xl h-full sm:h-auto max-h-screen sm:max-h-[90vh] flex flex-col bg-white">
+      <DialogContent className="max-w-[1000px] w-full p-0 overflow-hidden border-none shadow-3xl rounded-none sm:rounded-[3rem] h-full sm:h-[90vh] flex flex-col bg-white">
         
-        {/* 🔝 COMPACT STICKY HEADER */}
-        <div className="px-6 py-4 sm:px-10 sm:py-6 bg-white border-b sticky top-0 z-30 shrink-0">
+        {/* 🔝 STICKY HEADER */}
+        <div className="px-6 py-4 sm:px-10 sm:py-6 bg-white border-b sticky top-0 z-50 shrink-0">
           <div className="flex items-center justify-between gap-4 mb-5">
             <div className="flex items-center gap-2">
                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                   <Search className="w-4 h-4" />
                </div>
-               <DialogTitle className="text-xl font-black tracking-tight text-slate-900">Advanced Search</DialogTitle>
+               <DialogTitle className="text-lg font-black tracking-tight text-slate-900">Advanced Search</DialogTitle>
             </div>
             
             <div className="bg-slate-100 p-1 rounded-xl border flex items-center gap-1 shrink-0">
@@ -184,7 +183,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
 
             <div className="flex items-center gap-2">
                <Button variant="ghost" size="sm" onClick={handleReset} className="h-8 text-[9px] font-black uppercase text-slate-400 hover:text-primary gap-1.5">
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  <RotateCcw className="w-3.5 h-3.5" /> Reset All
                </Button>
                <button onClick={() => setOpen(false)} className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100">
                   <X className="w-4 h-4" />
@@ -196,7 +195,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
              <div className="relative flex-1 group w-full">
                 <Input 
                   placeholder="City, Locality, or Project name..." 
-                  className="h-11 pl-6 pr-12 rounded-xl border-2 border-slate-100 bg-white text-sm font-medium"
+                  className="h-10 pl-6 pr-12 rounded-xl border-2 border-slate-100 bg-white text-sm font-medium"
                 />
                 <button className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-primary transition-colors">
                   <Mic className="w-5 h-5" />
@@ -214,11 +213,11 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                       key={chip.id}
                       onClick={chip.action}
                       className={cn(
-                        "px-4 h-9 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm flex items-center gap-2",
+                        "px-3 h-8 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm flex items-center gap-2",
                         chip.active ? "bg-primary text-white border-primary shadow-md" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50"
                       )}
                     >
-                      {chip.icon && <chip.icon className="w-3.5 h-3.5" />}
+                      {chip.icon && <chip.icon className="w-3 h-3" />}
                       {chip.label}
                     </button>
                   ))}
@@ -227,17 +226,20 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
           </div>
         </div>
 
-        {/* 📊 HIGH-DENSITY FILTERS */}
-        <ScrollArea className="flex-1 bg-white">
-          <div className="px-6 py-6 sm:px-10 sm:py-8 space-y-8">
+        {/* 📊 SCROLLABLE CONTENT BODY */}
+        <div 
+          className="flex-1 overflow-y-auto bg-white overscroll-contain"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          <div className="px-6 py-6 sm:px-10 sm:py-8 space-y-10">
             
             {/* CORE FILTERS ROW */}
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
                {/* BUDGET */}
                <div className="space-y-4">
                   <div className="flex justify-between items-center">
                      <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
-                       <Banknote className="w-4 h-4 text-primary" /> Budget
+                       <Banknote className="w-4 h-4 text-primary" /> Total Budget
                      </Label>
                      <Badge className="bg-primary/10 text-primary border-none font-bold text-[10px]">
                        {formatPrice(budget[0])} – {formatPrice(budget[1])}
@@ -250,7 +252,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                <div className="space-y-4">
                   <div className="flex justify-between items-center">
                      <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
-                       <TrendingUp className="w-4 h-4 text-primary" /> ₹ / Sq.ft
+                       <TrendingUp className="w-4 h-4 text-primary" /> Price / Sq.ft
                      </Label>
                      <Badge variant="outline" className="text-[10px] font-bold border-slate-200">
                        ₹{(pricePerSqft[0]/1000).toFixed(1)}k – ₹{(pricePerSqft[1]/1000).toFixed(1)}k
@@ -263,7 +265,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                <div className="space-y-4">
                   <div className="flex items-center justify-between">
                      <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
-                        <Maximize2 className="w-4 h-4 text-primary" /> Area
+                        <Maximize2 className="w-4 h-4 text-primary" /> Area (Sq.ft)
                      </Label>
                      <div className="flex bg-slate-100 p-0.5 rounded-lg scale-90">
                         <button onClick={() => setAreaUnit('sqft')} className={cn("px-2 py-0.5 rounded-md text-[8px] font-black uppercase", areaUnit === 'sqft' ? "bg-white shadow-sm text-slate-900" : "text-slate-400")}>Sq.Ft</button>
@@ -271,15 +273,15 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                      </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                     <Input placeholder="Min" type="number" className="h-9 text-xs font-bold bg-slate-50 border-none" />
-                     <Input placeholder="Max" type="number" className="h-9 text-xs font-bold bg-slate-50 border-none" />
+                     <Input placeholder="Min" type="number" className="h-9 text-xs font-bold bg-slate-50 border-none shadow-inner" />
+                     <Input placeholder="Max" type="number" className="h-9 text-xs font-bold bg-slate-50 border-none shadow-inner" />
                   </div>
                </div>
 
                {/* BHK */}
                <div className="space-y-4">
                   <Label className="text-[12px] font-bold text-slate-500 uppercase tracking-tight flex items-center gap-2">
-                     <Bed className="w-4 h-4 text-primary" /> BHK
+                     <Bed className="w-4 h-4 text-primary" /> Rooms (BHK)
                   </Label>
                   <div className="flex flex-wrap gap-1.5">
                      {BHK_OPTIONS.map(b => (
@@ -287,8 +289,8 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                          key={b}
                          onClick={() => setSelectedBHK(prev => prev.includes(b) ? prev.filter(v => v !== b) : [...prev, b])}
                          className={cn(
-                           "w-9 h-9 rounded-lg border text-[10px] font-black transition-all flex items-center justify-center",
-                           selectedBHK.includes(b) ? "bg-primary text-white border-primary shadow-sm" : "bg-white text-slate-400 border-slate-100"
+                           "w-9 h-9 rounded-full border-2 text-[10px] font-black transition-all flex items-center justify-center",
+                           selectedBHK.includes(b) ? "bg-primary text-white border-primary shadow-lg" : "bg-white text-slate-400 border-slate-100 hover:border-slate-300"
                          )}
                        >
                          {b}
@@ -298,33 +300,33 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                </div>
             </div>
 
-            {/* ACCORDION SECTIONS */}
-            <Accordion type="multiple" defaultValue={['details']} className="grid grid-cols-1 md:grid-cols-2 gap-6 space-y-0">
-               <AccordionItem value="details" className="border rounded-2xl bg-slate-50/30 overflow-hidden">
-                  <AccordionTrigger className="px-6 py-4 hover:no-underline hover:bg-slate-50 transition-all">
+            {/* EXPANDABLE ACCORDIONS */}
+            <Accordion type="multiple" defaultValue={['details']} className="grid grid-cols-1 md:grid-cols-2 gap-8">
+               <AccordionItem value="details" className="border rounded-3xl bg-slate-50/50 overflow-hidden shadow-sm">
+                  <AccordionTrigger className="px-8 py-5 hover:no-underline hover:bg-slate-100/50 transition-all">
                      <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary shadow-sm">
                            <Building2 className="w-4 h-4" />
                         </div>
-                        <span className="text-[13px] font-bold uppercase tracking-tight">Property Details</span>
+                        <span className="text-[13px] font-black uppercase tracking-widest text-slate-900">Property Artifacts</span>
                      </div>
                   </AccordionTrigger>
-                  <AccordionContent className="p-6 pt-0 space-y-6">
+                  <AccordionContent className="px-8 pb-8 space-y-6">
                      <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                           <Label className="text-[11px] font-bold text-slate-400">Type</Label>
+                           <Label className="text-[10px] font-black uppercase text-slate-400">Type</Label>
                            <Select value={selectedType} onValueChange={setSelectedType}>
-                              <SelectTrigger className="h-9 bg-white text-xs font-bold"><SelectValue /></SelectTrigger>
-                              <SelectContent>
+                              <SelectTrigger className="h-10 bg-white text-xs font-bold border-slate-100"><SelectValue /></SelectTrigger>
+                              <SelectContent className="rounded-xl border-none shadow-2xl">
                                  {PROPERTY_TYPES.map(t => <SelectItem key={t.id} value={t.id}>{t.label}</SelectItem>)}
                               </SelectContent>
                            </Select>
                         </div>
                         <div className="space-y-2">
-                           <Label className="text-[11px] font-bold text-slate-400">Facing</Label>
+                           <Label className="text-[10px] font-black uppercase text-slate-400">Facing</Label>
                            <Select defaultValue="any">
-                              <SelectTrigger className="h-9 bg-white text-xs font-bold"><SelectValue /></SelectTrigger>
-                              <SelectContent>
+                              <SelectTrigger className="h-10 bg-white text-xs font-bold border-slate-100"><SelectValue /></SelectTrigger>
+                              <SelectContent className="rounded-xl border-none shadow-2xl">
                                  <SelectItem value="any">Any</SelectItem>
                                  <SelectItem value="East">East</SelectItem>
                                  <SelectItem value="West">West</SelectItem>
@@ -336,22 +338,22 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                      </div>
                      <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                           <Label className="text-[11px] font-bold text-slate-400">Age</Label>
+                           <Label className="text-[10px] font-black uppercase text-slate-400">Age</Label>
                            <Select defaultValue="any">
-                              <SelectTrigger className="h-9 bg-white text-xs font-bold"><SelectValue /></SelectTrigger>
-                              <SelectContent>
-                                 <SelectItem value="any">Any</SelectItem>
-                                 <SelectItem value="new">New</SelectItem>
+                              <SelectTrigger className="h-10 bg-white text-xs font-bold border-slate-100"><SelectValue /></SelectTrigger>
+                              <SelectContent className="rounded-xl border-none shadow-2xl">
+                                 <SelectItem value="any">Any Age</SelectItem>
+                                 <SelectItem value="new">New / Resale</SelectItem>
                                  <SelectItem value="1-5">1-5 Years</SelectItem>
                                  <SelectItem value="5-10">5-10 Years</SelectItem>
                               </SelectContent>
                            </Select>
                         </div>
                         <div className="space-y-2">
-                           <Label className="text-[11px] font-bold text-slate-400">Furnishing</Label>
+                           <Label className="text-[10px] font-black uppercase text-slate-400">Furnishing</Label>
                            <Select defaultValue="any">
-                              <SelectTrigger className="h-9 bg-white text-xs font-bold"><SelectValue /></SelectTrigger>
-                              <SelectContent>
+                              <SelectTrigger className="h-10 bg-white text-xs font-bold border-slate-100"><SelectValue /></SelectTrigger>
+                              <SelectContent className="rounded-xl border-none shadow-2xl">
                                  <SelectItem value="any">Any</SelectItem>
                                  <SelectItem value="un">Unfurnished</SelectItem>
                                  <SelectItem value="semi">Semi</SelectItem>
@@ -363,28 +365,28 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                   </AccordionContent>
                </AccordionItem>
 
-               <AccordionItem value="amenities" className="border rounded-2xl bg-slate-50/30 overflow-hidden">
-                  <AccordionTrigger className="px-6 py-4 hover:no-underline hover:bg-slate-50 transition-all">
+               <AccordionItem value="lifestyle" className="border rounded-3xl bg-slate-50/50 overflow-hidden shadow-sm">
+                  <AccordionTrigger className="px-8 py-5 hover:no-underline hover:bg-slate-100/50 transition-all">
                      <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-primary shadow-sm">
                            <Zap className="w-4 h-4" />
                         </div>
-                        <span className="text-[13px] font-bold uppercase tracking-tight">Lifestyle</span>
+                        <span className="text-[13px] font-black uppercase tracking-widest text-slate-900">Lifestyle Grid</span>
                      </div>
                   </AccordionTrigger>
-                  <AccordionContent className="p-6 pt-0">
+                  <AccordionContent className="px-8 pb-8">
                      <div className="grid grid-cols-2 gap-2">
-                        {AMENITIES.slice(0, 8).map(a => (
+                        {AMENITIES.map(a => (
                           <button
                             key={a.id}
                             onClick={() => setSelectedAmenities(prev => prev.includes(a.id) ? prev.filter(i => i !== a.id) : [...prev, a.id])}
                             className={cn(
-                              "flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all",
-                              selectedAmenities.includes(a.id) ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-500"
+                              "flex items-center gap-3 p-3 rounded-xl border text-left transition-all",
+                              selectedAmenities.includes(a.id) ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-500 hover:border-slate-200"
                             )}
                           >
-                             <a.icon className="w-3.5 h-3.5" />
-                             <span className="text-[10px] font-bold">{a.label}</span>
+                             <a.icon className="w-4 h-4" />
+                             <span className="text-[10px] font-bold uppercase">{a.label}</span>
                           </button>
                         ))}
                      </div>
@@ -393,15 +395,15 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
             </Accordion>
 
             {/* LOCATION INTEL */}
-            <div className="space-y-6">
+            <div className="space-y-6 pt-4">
                <div className="flex items-center justify-between">
                   <h4 className="text-[13px] font-black uppercase tracking-tight flex items-center gap-3">
-                    <MapPin className="w-4 h-4 text-primary" /> Location Intelligence
+                    <MapPin className="w-5 h-5 text-primary" /> Neighborhood Intelligence
                   </h4>
-                  <Badge className="bg-slate-100 text-slate-600 border-none font-bold text-[10px]">Radius: {radius[0]} KM</Badge>
+                  <Badge className="bg-slate-100 text-slate-600 border-none font-bold text-[10px] px-3">Sync Radius: {radius[0]} KM</Badge>
                </div>
-               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                  <div className="space-y-4">
+               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div className="space-y-6">
                      <Slider value={radius} onValueChange={setRadius} min={1} max={25} step={1} />
                      <div className="flex flex-wrap gap-2">
                         {NEARBY.map(n => (
@@ -409,49 +411,51 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                              key={n.id}
                              onClick={() => setSelectedNearby(prev => prev.includes(n.id) ? prev.filter(i => i !== n.id) : [...prev, n.id])}
                              className={cn(
-                               "px-3 h-8 rounded-lg border flex items-center gap-2 transition-all",
-                               selectedNearby.includes(n.id) ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-400"
+                               "px-4 h-9 rounded-xl border flex items-center gap-3 transition-all",
+                               selectedNearby.includes(n.id) ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-50"
                              )}
                            >
-                              <n.icon className="w-3 h-3" />
-                              <span className="text-[9px] font-bold uppercase">{n.label}</span>
+                              <n.icon className="w-3.5 h-3.5" />
+                              <span className="text-[9px] font-black uppercase">{n.label}</span>
                            </button>
                         ))}
                      </div>
                   </div>
-                  <div className="p-4 bg-primary/5 rounded-2xl border-2 border-dashed border-primary/20 flex gap-4 items-center">
-                     <Brain className="w-8 h-8 text-primary opacity-30" />
-                     <p className="text-[11px] text-slate-600 font-medium leading-tight italic">
-                        "Location matching considers peak-hour commute times to major tech hubs."
+                  <div className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/20 flex gap-6 items-center">
+                     <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-primary shadow-sm shrink-0">
+                        <Brain className="w-6 h-6" />
+                     </div>
+                     <p className="text-xs text-slate-600 font-medium leading-relaxed italic">
+                        "Location matching considers real-time traffic data and peak-hour commute cycles to major employment centers."
                      </p>
                   </div>
                </div>
             </div>
           </div>
-        </ScrollArea>
+        </div>
 
-        {/* 🔻 COMPACT STICKY FOOTER */}
-        <div className="px-6 py-5 sm:px-10 bg-slate-50 border-t sticky bottom-0 z-30 shrink-0 flex items-center justify-between gap-6">
+        {/* 🔻 STICKY FOOTER */}
+        <div className="px-6 py-5 sm:px-10 bg-slate-50 border-t sticky bottom-0 z-50 shrink-0 flex items-center justify-between gap-6 shadow-[0_-10px_40px_rgba(0,0,0,0.03)]">
            <div className="flex flex-col">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Matrix Match</span>
-              <p className="text-3xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-sm font-bold text-primary ml-1 uppercase">Results</span></p>
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Data Points Synced</span>
+              <p className="text-3xl font-black text-slate-900 tracking-tighter leading-none">2,482 <span className="text-xs font-bold text-primary ml-1 uppercase">RESULTS</span></p>
            </div>
            
-           <div className="flex items-center gap-6">
+           <div className="flex items-center gap-8">
               <button 
                 onClick={handleReset}
                 className="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all flex items-center gap-2 group"
               >
-                <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-all" /> Clear
+                <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-all duration-500" /> Clear Filters
               </button>
               
               <Button 
-                className="h-12 px-10 rounded-2xl font-black uppercase text-xs tracking-widest shadow-xl shadow-primary/20 active:scale-95 transition-all bg-primary hover:bg-primary/95 text-white gap-3 group"
+                className="h-14 px-12 rounded-2xl font-black uppercase text-sm tracking-[0.1em] shadow-2xl shadow-primary/30 active:scale-95 transition-all bg-primary hover:bg-primary/95 text-white gap-4 group"
                 onClick={() => setOpen(false)}
                 disabled={isSearching}
               >
-                {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : "Apply Intelligence"}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                {isSearching ? <Loader2 className="w-5 h-5 animate-spin" /> : "APPLY INTELLIGENCE"}
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
            </div>
         </div>
