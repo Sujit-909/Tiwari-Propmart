@@ -255,27 +255,35 @@ export default function LandingPage() {
               {/* MAIN SEARCH CARD - Apple-style minimalist aesthetics */}
               <Card className="bg-white rounded-[3rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 ring-1 ring-slate-200/50 overflow-hidden p-8 sm:p-10">
                 
-                {/* ROW 1: SEARCH INTENT TABS */}
-                <div className="flex items-center gap-6 w-full mb-10 pb-2 overflow-x-auto no-scrollbar">
-                  <span className="text-[11px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
-                  <Tabs value={activeIntent} onValueChange={setActiveIntent} className="w-auto">
-                    <TabsList className="bg-transparent p-0 h-auto gap-4 justify-start">
-                      {SEARCH_TABS.map((tab) => (
-                        <TabsTrigger 
-                          key={tab.id}
-                          value={tab.id} 
-                          className={cn(
-                            "flex items-center gap-3 h-10 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.15em] transition-all border border-transparent shrink-0",
-                            "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-2xl",
-                            "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:text-slate-900"
-                          )}
-                        >
-                          <tab.icon className="w-3.5 h-3.5" />
-                          {tab.label}
-                        </TabsTrigger>
-                      ))}
-                    </TabsList>
-                  </Tabs>
+                {/* ROW 1: SEARCH INTENT TABS & MAP VIEW */}
+                <div className="flex items-center justify-between gap-6 w-full mb-10 pb-2 overflow-x-auto no-scrollbar">
+                  <div className="flex items-center gap-6">
+                    <span className="text-[11px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
+                    <Tabs value={activeIntent} onValueChange={setActiveIntent} className="w-auto">
+                      <TabsList className="bg-transparent p-0 h-auto gap-4 justify-start">
+                        {SEARCH_TABS.map((tab) => (
+                          <TabsTrigger 
+                            key={tab.id}
+                            value={tab.id} 
+                            className={cn(
+                              "flex items-center gap-3 h-10 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.15em] transition-all border border-transparent shrink-0",
+                              "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-2xl",
+                              "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:text-slate-900"
+                            )}
+                          >
+                            <tab.icon className="w-3.5 h-3.5" />
+                            {tab.label}
+                          </TabsTrigger>
+                        ))}
+                      </TabsList>
+                    </Tabs>
+                  </div>
+                  
+                  <Link href="/search?view=map">
+                    <Button variant="outline" className="h-10 px-6 rounded-2xl border-2 font-black uppercase text-[10px] tracking-widest gap-2 shrink-0 border-primary/20 text-primary bg-primary/5 hover:bg-primary/10 transition-all">
+                      <MapIcon className="w-4 h-4" /> MAP VIEW
+                    </Button>
+                  </Link>
                 </div>
 
                 {/* ROW 2: MAIN FILTER GRID */}
