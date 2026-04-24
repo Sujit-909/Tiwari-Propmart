@@ -145,7 +145,7 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
           <div className="flex justify-between items-center">
             <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-900">Select Budget</h4>
             <button onClick={handleReset} className="text-[9px] font-black uppercase text-primary hover:underline flex items-center gap-1">
-              <RotateCcw className="w-3 h-3" /> Reset
+              <RotateCcw className="w-3" /> Reset
             </button>
           </div>
 
@@ -287,7 +287,7 @@ export default function LandingPage() {
                   </div>
                   <Link href="/search?view=map" className="shrink-0">
                     <Button variant="ghost" className="h-8 px-3 rounded-full font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5">
-                      <MapIcon className="w-3.5 h-3.5" />
+                      <MapIcon className="w-3.5" />
                       Map view
                     </Button>
                   </Link>
@@ -355,32 +355,32 @@ export default function LandingPage() {
                     <button 
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
                       className={cn(
-                        "flex items-center gap-3 h-10 px-5 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
+                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
                         isVerifiedOnly ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
                       )}
                     >
                       <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0", isVerifiedOnly ? "border-primary" : "border-slate-200")}>
                         {isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
                       </div>
-                      <ShieldCheck className="w-3.5 h-3.5" /> VERIFIED
+                      <ShieldCheck className="w-4 h-4" /> VERIFIED
                     </button>
 
                     {/* Skip Seen Chip */}
                     <button 
                       onClick={() => setIsSkipSeen(!isSkipSeen)} 
                       className={cn(
-                        "flex items-center gap-3 h-10 px-5 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
+                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
                         isSkipSeen ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
                       )}
                     >
                       <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0", isSkipSeen ? "border-primary" : "border-slate-200")}>
                         {isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
                       </div>
-                      <EyeOff className="w-3.5 h-3.5" /> SKIP ALREADY SEEN
+                      <EyeOff className="w-4 h-4" /> SKIP ALREADY SEEN
                     </button>
 
                     <Select value={postedBy} onValueChange={setPostedBy}>
-                      <SelectTrigger className="h-10 w-44 rounded-full border-slate-100 bg-white font-black text-[10px] uppercase tracking-[0.15em] text-slate-500 focus:ring-0 hover:bg-slate-50 transition-all shadow-sm shrink-0">
+                      <SelectTrigger className="h-11 w-44 rounded-full border-slate-100 bg-white font-black text-[10px] uppercase tracking-[0.15em] text-slate-500 focus:ring-0 hover:bg-slate-50 transition-all shadow-sm shrink-0">
                         <div className="flex items-center gap-3">
                           <Users className="w-4 h-4 text-primary" />
                           <SelectValue placeholder="ALL SELLERS" />
@@ -396,7 +396,7 @@ export default function LandingPage() {
 
                     <Popover>
                       <PopoverTrigger asChild>
-                        <button className="flex items-center gap-3 h-10 px-5 rounded-full border border-slate-100 bg-white font-black text-[10px] uppercase tracking-[0.15em] hover:border-primary transition-all text-slate-500 shadow-sm shrink-0">
+                        <button className="flex items-center gap-3 h-11 px-6 rounded-full border border-slate-100 bg-white font-black text-[10px] uppercase tracking-[0.15em] hover:border-primary transition-all text-slate-500 shadow-sm shrink-0">
                           <MapPin className="w-4 h-4 text-primary" />
                           {selectedNearby.length > 0 ? `NEARBY (${selectedNearby.length})` : 'NEARBY'}
                           <ChevronDown className="w-3.5 h-3.5 opacity-40 ml-1" />
@@ -429,7 +429,7 @@ export default function LandingPage() {
                       <Filter className="w-4 h-4" /> ADVANCED
                     </Button>
 
-                    <Button className="h-12 px-14 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.2em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.03] active:scale-95">
+                    <Button className="h-11 px-12 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.2em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.03] active:scale-95">
                       <Search className="w-4.5 h-4.5" /> SEARCH
                     </Button>
                   </div>
@@ -705,10 +705,10 @@ export default function LandingPage() {
                           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1 shrink-0">Available Now:</p>
                           <div className="flex flex-wrap gap-4">
                              <Link href="/post" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-white transition-colors">
-                                <Plus className="w-3.5 h-3.5" /> Free Property Post
+                                <Plus className="w-3.5" /> Free Property Post
                              </Link>
                              <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors">
-                                <Sparkles className="w-3.5 h-3.5" /> Service Plan
+                                <Sparkles className="w-3.5" /> Service Plan
                              </Link>
                           </div>
                        </div>
