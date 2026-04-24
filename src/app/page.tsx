@@ -352,7 +352,7 @@ export default function LandingPage() {
 
                 {/* FILTER CHIPS ROW */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-3 border-slate-50">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 w-full">
                     <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-8 px-3 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400 hover:bg-slate-100")}>
                       <div className={cn("w-3 h-3 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
                       <ShieldCheck className="w-3 h-3" /> Verified
@@ -401,18 +401,20 @@ export default function LandingPage() {
                       </PopoverContent>
                     </Popover>
 
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="h-8 px-4 rounded-full font-black text-[9px] uppercase tracking-widest text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-2"
-                      onClick={() => setIsSearchOpen(true)}
-                    >
-                      <Filter className="w-3.5 h-3.5" /> Advanced
-                    </Button>
+                    <div className="flex-1 flex items-center justify-end gap-10">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="h-8 px-5 rounded-full font-black text-[9px] uppercase tracking-widest text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-2"
+                        onClick={() => setIsSearchOpen(true)}
+                      >
+                        <Filter className="w-3.5 h-3.5" /> Advanced
+                      </Button>
 
-                    <Button className="h-8 px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02] ml-4">
-                      <Search className="w-3.5 h-3.5" /> Search
-                    </Button>
+                      <Button className="h-8 px-10 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02]">
+                        <Search className="w-3.5 h-3.5" /> Search
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </Card>
@@ -852,3 +854,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
