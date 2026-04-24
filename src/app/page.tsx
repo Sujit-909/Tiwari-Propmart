@@ -127,9 +127,9 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <div className="w-full space-y-0.5 group">
-          <Label className="text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">BUDGET RANGE</Label>
-          <div className="h-11 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
+        <div className="w-full space-y-1.5 group">
+          <Label className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">BUDGET RANGE</Label>
+          <div className="h-11 flex items-center justify-between px-4 bg-slate-50/50 rounded-2xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
               <Banknote className="w-3.5 h-3.5 text-primary" />
               <span className="text-sm font-bold text-slate-900 truncate">
@@ -206,14 +206,7 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
              </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-50">
-             <div className="flex items-start gap-2 text-[9px] text-slate-500 font-medium leading-relaxed italic">
-                <Info className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                <span>Most users in this area search for ₹60L – ₹90L</span>
-             </div>
-          </div>
-
-          <Button className="w-full h-11 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/30">
+          <Button className="w-full h-11 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-primary/30" onClick={() => {}}>
              Apply Filter
           </Button>
         </div>
@@ -255,85 +248,84 @@ export default function LandingPage() {
             <HeroCarousel />
           </div>
 
-          {/* SEARCH CONSOLE - Width constrained to 85% for premium desktop view */}
-          <div className="container relative z-40 mt-4 px-4 pb-8 mx-auto">
-            <div className="lg:w-[85%] mx-auto space-y-3">
+          {/* SEARCH CONSOLE - Width constrained to match mockup */}
+          <div className="container relative z-40 mt-[-100px] px-4 pb-8 mx-auto">
+            <div className="lg:w-[92%] mx-auto">
               
               {/* MAIN SEARCH CARD */}
-              <Card className="bg-white rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-6 sm:p-8">
+              <Card className="bg-white rounded-[3rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 ring-1 ring-slate-200 overflow-hidden p-8 sm:p-10">
                 
                 {/* ROW 1: SEARCH INTENT TABS */}
-                <div className="flex items-center justify-between gap-4 w-full mb-6 pb-4 border-b border-slate-50">
-                  <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
-                    <span className="text-[10px] font-black uppercase text-slate-400 tracking-widest pl-1 shrink-0">SEARCH BY:</span>
-                    <Tabs defaultValue="buy" className="w-auto" onValueChange={setActiveIntent}>
-                      <TabsList className="bg-transparent p-0 h-auto gap-2 justify-start">
-                        {SEARCH_TABS.map((tab) => (
-                          <TabsTrigger 
-                            key={tab.id}
-                            value={tab.id} 
-                            className={cn(
-                              "flex items-center gap-2 h-8 px-5 rounded-full font-black text-[9px] uppercase tracking-widest transition-all border border-transparent shrink-0",
-                              "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
-                              "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
-                            )}
-                          >
-                            <tab.icon className="w-3 h-3" />
-                            {tab.label}
-                          </TabsTrigger>
-                        ))}
-                      </TabsList>
-                    </Tabs>
-                  </div>
-                  <Link href="/search?view=map" className="shrink-0">
-                    <Button variant="ghost" className="h-8 px-3 rounded-full font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5">
-                      <MapIcon className="w-3.5" />
-                      Map view
-                    </Button>
-                  </Link>
+                <div className="flex items-center gap-6 w-full mb-10 pb-2 overflow-x-auto no-scrollbar">
+                  <span className="text-[11px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
+                  <Tabs value={activeIntent} onValueChange={setActiveIntent} className="w-auto">
+                    <TabsList className="bg-transparent p-0 h-auto gap-4 justify-start">
+                      {SEARCH_TABS.map((tab) => (
+                        <TabsTrigger 
+                          key={tab.id}
+                          value={tab.id} 
+                          className={cn(
+                            "flex items-center gap-3 h-10 px-6 rounded-2xl font-black text-[10px] uppercase tracking-[0.15em] transition-all border border-transparent shrink-0",
+                            "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-2xl",
+                            "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:text-slate-900"
+                          )}
+                        >
+                          <tab.icon className="w-3.5 h-3.5" />
+                          {tab.label}
+                        </TabsTrigger>
+                      ))}
+                    </TabsList>
+                  </Tabs>
                 </div>
 
-                {/* ROW 2: MAIN FILTER ROW */}
-                <div className="flex flex-col lg:flex-row items-start gap-4 mb-8">
-                  <div className="w-full lg:w-[32%] space-y-1">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1">
-                      <MapPin className="w-2.5 h-2.5" /> PROPERTY LOCATION
+                {/* ROW 2: MAIN FILTER GRID */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-end mb-12">
+                  {/* Location Input */}
+                  <div className="lg:col-span-4 space-y-2">
+                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-primary bg-primary/5 w-fit px-3 py-1 rounded-lg ml-1">
+                      <MapPin className="w-3 h-3" /> PROPERTY LOCATION
                     </Label>
                     <div className="relative group">
-                      <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-4 h-4 transition-transform group-focus-within:scale-110" />
+                      <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary w-5 h-5" />
                       <Input 
                         placeholder="Search City, Locality, Project..." 
-                        className="h-11 rounded-2xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary/10 transition-all shadow-inner pr-20 pl-10" 
+                        className="h-12 rounded-2xl border-none bg-slate-50/50 text-sm font-bold text-slate-900 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all shadow-inner pr-24 pl-12" 
                       />
-                      <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                        <button className="w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:bg-white hover:text-primary transition-all"><Mic className="w-4 h-4" /></button>
-                        <button className="w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:bg-white hover:text-primary transition-all"><Target className="w-4 h-4" /></button>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
+                        <button className="text-slate-300 hover:text-primary transition-colors"><Mic className="w-5 h-5" /></button>
+                        <button className="text-slate-300 hover:text-primary transition-colors"><Target className="w-5 h-5" /></button>
                       </div>
                     </div>
                   </div>
 
-                  <div className="w-full lg:flex-1 space-y-1 group">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">TYPE</Label>
-                    <Select defaultValue="apartments">
-                      <SelectTrigger className="h-11 rounded-2xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
-                        <SelectValue placeholder="Select Type" />
+                  {/* Type Selector */}
+                  <div className="lg:col-span-3 space-y-2">
+                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1">
+                      <Building2 className="w-3 h-3" /> TYPE
+                    </Label>
+                    <Select defaultValue="apartment">
+                      <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner hover:bg-slate-100/50 transition-all">
+                        <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-none shadow-2xl ring-1 ring-slate-100">
-                        <SelectItem value="apartments">Apartment</SelectItem>
-                        <SelectItem value="villas">Villa</SelectItem>
-                        <SelectItem value="plots">Plot</SelectItem>
+                      <SelectContent className="rounded-2xl border-none shadow-3xl ring-1 ring-slate-100">
+                        <SelectItem value="apartment">Apartment</SelectItem>
+                        <SelectItem value="villa">Villa</SelectItem>
+                        <SelectItem value="plot">Plot</SelectItem>
                         <SelectItem value="commercial">Commercial</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
-                  <div className="w-full lg:flex-1 space-y-1 group">
-                    <Label className="flex items-center gap-2 text-[9px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">ROOMS</Label>
+                  {/* Rooms Selector */}
+                  <div className="lg:col-span-2 space-y-2">
+                    <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 ml-1">
+                      <Bed className="w-3 h-3" /> ROOMS
+                    </Label>
                     <Select defaultValue="any">
-                      <SelectTrigger className="h-11 rounded-2xl bg-slate-50/50 border-none font-bold text-xs shadow-inner hover:bg-slate-100/50 transition-all">
-                        <SelectValue placeholder="Any BHK" />
+                      <SelectTrigger className="h-12 rounded-2xl bg-slate-50/50 border-none font-bold text-sm shadow-inner hover:bg-slate-100/50 transition-all">
+                        <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-none shadow-2xl ring-1 ring-slate-100">
+                      <SelectContent className="rounded-2xl border-none shadow-3xl ring-1 ring-slate-100">
                         <SelectItem value="any">Any BHK</SelectItem>
                         <SelectItem value="1">1 BHK</SelectItem>
                         <SelectItem value="2">2 BHK</SelectItem>
@@ -343,19 +335,20 @@ export default function LandingPage() {
                     </Select>
                   </div>
 
-                  <div className="w-full lg:flex-1 space-y-1 group">
+                  {/* Budget Selector */}
+                  <div className="lg:col-span-3">
                     <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
                   </div>
                 </div>
 
-                {/* ROW 3: REFINED SINGLE-LINE FILTER & ACTION ROW */}
-                <div className="flex items-center justify-between gap-4 border-t pt-6 border-slate-50">
-                  <div className="flex items-center gap-4 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                {/* ROW 3: REFINED ACTION ROW */}
+                <div className="flex items-center justify-between gap-4 border-t pt-8 border-slate-100 overflow-x-auto no-scrollbar">
+                  <div className="flex items-center gap-4 shrink-0">
                     {/* Verified Chip */}
                     <button 
                       onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
                       className={cn(
-                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
+                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-widest bg-white shadow-sm shrink-0", 
                         isVerifiedOnly ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
                       )}
                     >
@@ -369,7 +362,7 @@ export default function LandingPage() {
                     <button 
                       onClick={() => setIsSkipSeen(!isSkipSeen)} 
                       className={cn(
-                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-[0.15em] bg-white shadow-sm shrink-0", 
+                        "flex items-center gap-3 h-11 px-6 rounded-full border transition-all font-black text-[10px] uppercase tracking-widest bg-white shadow-sm shrink-0", 
                         isSkipSeen ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200"
                       )}
                     >
@@ -379,14 +372,15 @@ export default function LandingPage() {
                       <EyeOff className="w-4 h-4" /> SKIP ALREADY SEEN
                     </button>
 
+                    {/* All Sellers Dropdown */}
                     <Select value={postedBy} onValueChange={setPostedBy}>
-                      <SelectTrigger className="h-11 w-44 rounded-full border-slate-100 bg-white font-black text-[10px] uppercase tracking-[0.15em] text-slate-500 focus:ring-0 hover:bg-slate-50 transition-all shadow-sm shrink-0">
-                        <div className="flex items-center gap-3">
+                      <SelectTrigger className="h-11 px-6 rounded-full border-slate-100 bg-slate-50/50 font-black text-[10px] uppercase tracking-widest text-slate-500 focus:ring-0 hover:bg-slate-100 transition-all shadow-inner shrink-0 gap-3 border-none">
+                        <div className="flex items-center gap-2">
                           <Users className="w-4 h-4 text-primary" />
                           <SelectValue placeholder="ALL SELLERS" />
                         </div>
                       </SelectTrigger>
-                      <SelectContent className="rounded-2xl border-none shadow-2xl">
+                      <SelectContent className="rounded-2xl border-none shadow-3xl">
                         <SelectItem value="all">ALL SELLERS</SelectItem>
                         <SelectItem value="owner">BY OWNER</SelectItem>
                         <SelectItem value="agent">BY AGENT</SelectItem>
@@ -394,17 +388,18 @@ export default function LandingPage() {
                       </SelectContent>
                     </Select>
 
+                    {/* Nearby Dropdown */}
                     <Popover>
                       <PopoverTrigger asChild>
-                        <button className="flex items-center gap-3 h-11 px-6 rounded-full border border-slate-100 bg-white font-black text-[10px] uppercase tracking-[0.15em] hover:border-primary transition-all text-slate-500 shadow-sm shrink-0">
+                        <button className="flex items-center gap-3 h-11 px-6 rounded-full border-none bg-slate-50/50 font-black text-[10px] uppercase tracking-widest hover:bg-slate-100 transition-all text-slate-500 shadow-inner shrink-0">
                           <MapPin className="w-4 h-4 text-primary" />
-                          {selectedNearby.length > 0 ? `NEARBY (${selectedNearby.length})` : 'NEARBY'}
+                          NEARBY
                           <ChevronDown className="w-3.5 h-3.5 opacity-40 ml-1" />
                         </button>
                       </PopoverTrigger>
                       <PopoverContent className="w-64 p-3 rounded-[1.5rem] bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
                         <div className="space-y-2">
-                          <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity</p>
+                          <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mb-1 px-1">Proximity Features</p>
                           <div className="grid grid-cols-1 gap-0.5">
                             {NEARBY_OPTIONS.map((opt) => (
                               <div key={opt.id} className="flex items-center space-x-3 p-2 hover:bg-slate-50 rounded-lg transition-all cursor-pointer group" onClick={() => toggleNearby(opt.id)}>
@@ -420,6 +415,7 @@ export default function LandingPage() {
 
                   <div className="flex-1" />
 
+                  {/* Primary Actions Cluster */}
                   <div className="flex items-center gap-4 shrink-0">
                     <Button 
                       variant="outline" 
@@ -429,7 +425,7 @@ export default function LandingPage() {
                       <Filter className="w-4 h-4" /> ADVANCED
                     </Button>
 
-                    <Button className="h-11 px-12 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.2em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.03] active:scale-95">
+                    <Button className="h-11 px-10 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[11px] uppercase tracking-[0.2em] gap-3 shadow-[0_15px_40px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.03] active:scale-95">
                       <Search className="w-4.5 h-4.5" /> SEARCH PROPERTY
                     </Button>
                   </div>
@@ -437,7 +433,7 @@ export default function LandingPage() {
               </Card>
 
               {/* ACTION LINKS */}
-              <div className="flex flex-wrap items-center justify-center gap-12 py-4">
+              <div className="flex flex-wrap items-center justify-center gap-12 py-8">
                 <Link href="/services" className="flex items-center gap-2.5 text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-primary transition-all group">
                   <Globe className="w-4 h-4 text-primary opacity-40 group-hover:opacity-100 transition-opacity" /> Explore Ecosystem
                 </Link>
@@ -593,180 +589,13 @@ export default function LandingPage() {
                       "Deliver a secure, technology-first experience"
                     ].map((m, i) => (
                       <div key={i} className="flex gap-4 items-center group">
-                         <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                         <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-100 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                             <Check className="w-4 h-4" />
                          </div>
                          <p className="text-slate-600 font-bold text-lg">{m}</p>
                       </div>
                     ))}
                  </div>
-              </div>
-           </div>
-        </section>
-
-        {/* WHY CHOOSE PROPNAVX - KEY DIFFERENTIATORS */}
-        <section className="bg-slate-50 py-24 px-4 border-y">
-           <div className="container mx-auto max-w-7xl">
-              <div className="text-center space-y-4 mb-16">
-                 <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest">Why Choose PropNavX</Badge>
-                 <h2 className="text-4xl md:text-5xl font-black font-headline text-slate-900 uppercase tracking-tight">Our Key Differentiators</h2>
-                 <p className="text-slate-500 text-xl max-w-2xl mx-auto font-light leading-relaxed">
-                    We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.
-                 </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                 {[
-                   { 
-                     t: "Intelligence First", 
-                     d: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
-                     i: Brain, 
-                     list: ["Smart behavior-based picks", "Predictive price trends"],
-                     c: "bg-blue-50 text-blue-600"
-                   },
-                   { 
-                     t: "Trust & Transparency", 
-                     d: "Verified listings and sellers with advanced document validation and risk scoring.", 
-                     i: ShieldCheck, 
-                     list: ["Fraud identification", "Document validation"],
-                     c: "bg-emerald-50 text-emerald-600"
-                   },
-                   { 
-                     t: "Data Decisions", 
-                     d: "Locality insights, price trends, and rental yield analytics for smart investments.", 
-                     i: BarChart3, 
-                     list: ["Historical property data", "Investment analytics"],
-                     c: "bg-orange-50 text-orange-600"
-                   },
-                   { 
-                     t: "Complete Ecosystem", 
-                     d: "Agents, builders, and service providers all integrated into one secure platform.", 
-                     i: Layers, 
-                     list: ["Immersive virtual tours", "End-to-end journey"],
-                     c: "bg-purple-50 text-purple-600"
-                   }
-                 ].map((item, i) => (
-                   <Card key={i} className="border-none shadow-sm rounded-[2.5rem] bg-white p-8 group hover:shadow-xl transition-all duration-500">
-                      <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:rotate-6 group-hover:scale-110", item.c)}>
-                         <item.i className="w-8 h-8" />
-                      </div>
-                      <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-4">{item.t}</h4>
-                      <p className="text-slate-500 text-sm leading-relaxed mb-6 font-medium">{item.d}</p>
-                      <div className="space-y-3 pt-6 border-t border-slate-50">
-                         {item.list.map((li, idx) => (
-                           <div key={idx} className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400">
-                              <div className="w-1.5 h-1.5 rounded-full bg-primary" /> {li}
-                           </div>
-                         ))}
-                      </div>
-                   </Card>
-                 ))}
-              </div>
-           </div>
-        </section>
-
-        {/* CONTACT & OFFICE INFORMATION */}
-        <section className="container py-24 px-4 mx-auto max-w-7xl">
-           <div className="bg-slate-900 rounded-[4rem] p-10 md:p-16 shadow-3xl relative overflow-hidden border border-white/5">
-              <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px] pointer-events-none" />
-              
-              <div className="relative z-10 flex flex-col lg:flex-row gap-16">
-                 <div className="lg:w-full space-y-10">
-                    <div className="space-y-4">
-                       <Badge className="bg-primary/20 text-primary border-none px-4 py-1.5 rounded-lg font-black text-[10px] uppercase tracking-[0.2em]">Direct Connect Hub</Badge>
-                       <h3 className="text-4xl font-black text-white uppercase tracking-tight leading-tight">Get in <span className="text-primary">Touch</span></h3>
-                       <p className="text-slate-400 font-medium">Serving clients 24×7 with verified property assistance.</p>
-                    </div>
-
-                    <div className="space-y-6">
-                       <div className="flex items-center gap-6 group">
-                          <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-all">
-                             <Phone className="w-6 h-6 text-primary" />
-                          </div>
-                          <div className="space-y-0.5">
-                             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Customer Support</p>
-                             <p className="text-2xl font-black text-white">0120 4456 969</p>
-                          </div>
-                       </div>
-
-                       <div className="flex items-center gap-6 group">
-                          <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-primary/20 transition-all">
-                             <Mail className="w-6 h-6 text-accent" />
-                          </div>
-                          <div className="space-y-0.5">
-                             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Inquiry</p>
-                             <p className="text-lg font-bold text-white lowercase">tiwaripropmart@gmail.com</p>
-                          </div>
-                    </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-center gap-10 py-6 border-t border-white/5">
-                       <div className="flex items-center gap-4">
-                          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1 shrink-0">Available Now:</p>
-                          <div className="flex flex-wrap gap-4">
-                             <Link href="/post" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:text-white transition-colors">
-                                <Plus className="w-3.5" /> Free Property Post
-                             </Link>
-                             <Link href="/plans" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors">
-                                <Sparkles className="w-3.5" /> Service Plan
-                             </Link>
-                          </div>
-                       </div>
-
-                       <Link href={WHATSAPP_URL} target="_blank">
-                         <Button className="h-14 px-8 rounded-2xl bg-primary hover:bg-primary/90 font-black uppercase text-[10px] tracking-[0.2em] gap-2 shadow-2xl shadow-primary/30 w-fit">
-                            <MessageCircle className="w-4 h-4" /> WhatsApp Chat
-                         </Button>
-                       </Link>
-
-                       <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl border border-emerald-500/20 backdrop-blur-md w-fit shrink-0">
-                          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                          <span className="text-[10px] font-black uppercase tracking-[0.2em]">24×7 Support Active</span>
-                       </div>
-                    </div>
-                 </div>
-              </div>
-
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
-                 <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
-                    <div className="space-y-4">
-                       <div className="flex items-center justify-between">
-                          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                             <MapPin className="w-5 h-5 text-primary" />
-                          </div>
-                          <Badge variant="outline" className="text-primary border-primary/20 text-[9px] font-black uppercase">Head Office</Badge>
-                       </div>
-                       <div className="space-y-2">
-                          <h4 className="text-lg font-black text-white uppercase tracking-tight">Greater Noida Alpha</h4>
-                          <p className="text-slate-400 text-sm font-medium leading-relaxed">
-                             F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida
-                          </p>
-                       </div>
-                       <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
-                          View on Map <Navigation className="w-3.5 h-3.5" />
-                       </Button>
-                    </div>
-                 </Card>
-
-                 <Card className="bg-white/5 border-white/10 rounded-[2rem] p-6 hover:bg-white/10 transition-all group h-fit">
-                    <div className="space-y-4">
-                       <div className="flex items-center justify-between">
-                          <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                             <Building2 className="w-5 h-5 text-accent" />
-                          </div>
-                          <Badge variant="outline" className="text-accent border-accent/20 text-[9px] font-black uppercase">Branch Office</Badge>
-                       </div>
-                       <div className="space-y-2">
-                          <h4 className="text-lg font-black text-white uppercase tracking-tight">Techzone Hub</h4>
-                          <p className="text-slate-400 text-sm font-medium leading-relaxed">
-                             C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West
-                          </p>
-                       </div>
-                       <Button className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white border-none font-black uppercase text-[9px] tracking-widest gap-2">
-                          View on Map <Navigation className="w-3.5 h-3.5" />
-                       </Button>
-                    </div>
-                 </Card>
               </div>
            </div>
         </section>
