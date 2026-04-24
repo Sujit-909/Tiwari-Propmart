@@ -351,23 +351,29 @@ export default function LandingPage() {
                 </div>
 
                 {/* FILTER CHIPS ROW */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-3 border-slate-50">
-                  <div className="flex flex-wrap items-center gap-2 w-full">
-                    <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-8 px-3 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isVerifiedOnly ? "bg-primary/10 border-primary text-slate-900 shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400 hover:bg-slate-100")}>
-                      <div className={cn("w-3 h-3 rounded-full border flex items-center justify-center", isVerifiedOnly ? "border-primary bg-primary" : "border-slate-300")}>{isVerifiedOnly && <Check className="w-2 h-2 text-white" />}</div>
-                      <ShieldCheck className="w-3 h-3" /> Verified
+                <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t pt-4 border-slate-50">
+                  <div className="flex flex-wrap items-center gap-4 w-full">
+                    {/* Verified Chip */}
+                    <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shadow-sm", isVerifiedOnly ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200")}>
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0", isVerifiedOnly ? "border-primary" : "border-slate-200")}>
+                        {isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                      </div>
+                      <ShieldCheck className="w-3.5 h-3.5" /> Verified
                     </button>
 
-                    <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2 h-8 px-3 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest", isSkipSeen ? "bg-slate-900 border-slate-900 text-white shadow-sm" : "bg-slate-50 border-slate-100 text-slate-400 hover:bg-slate-100")}>
-                      <div className={cn("w-3 h-3 rounded-full border flex items-center justify-center", isSkipSeen ? "border-white bg-white" : "border-slate-300")}>{isSkipSeen && <Check className="w-2 h-2 text-slate-900" />}</div>
-                      <EyeOff className="w-3 h-3" /> Skip already seen
+                    {/* Skip Seen Chip */}
+                    <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shadow-sm", isSkipSeen ? "border-primary text-primary" : "border-slate-100 text-slate-400 hover:border-slate-200")}>
+                      <div className={cn("w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0", isSkipSeen ? "border-primary" : "border-slate-200")}>
+                        {isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                      </div>
+                      <EyeOff className="w-3.5 h-3.5" /> Skip Already Seen
                     </button>
 
                     <Select value={postedBy} onValueChange={setPostedBy}>
-                      <SelectTrigger className="h-8 w-32 rounded-full border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest text-slate-600 focus:ring-0 hover:bg-slate-100 transition-all">
+                      <SelectTrigger className="h-9 w-36 rounded-full border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-600 focus:ring-0 hover:bg-slate-50 transition-all shadow-sm">
                         <div className="flex items-center gap-2">
-                          <Users className="w-3 h-3 text-primary" />
-                          <SelectValue placeholder="Posted By" />
+                          <Users className="w-3.5 h-3.5 text-primary" />
+                          <SelectValue placeholder="All Sellers" />
                         </div>
                       </SelectTrigger>
                       <SelectContent className="rounded-xl border-none shadow-2xl">
@@ -380,10 +386,10 @@ export default function LandingPage() {
 
                     <Popover>
                       <PopoverTrigger asChild>
-                        <button className="flex items-center gap-2 h-8 px-4 rounded-full border border-slate-100 bg-slate-50 font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600 hover:bg-slate-100">
-                          <MapPin className="w-3 h-3 text-primary" />
+                        <button className="flex items-center gap-2 h-9 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest hover:border-primary transition-all text-slate-600 shadow-sm">
+                          <MapPin className="w-3.5 h-3.5 text-primary" />
                           {selectedNearby.length > 0 ? `Nearby (${selectedNearby.length})` : 'Nearby'}
-                          <ChevronDown className="w-2.5 h-2.5 opacity-50" />
+                          <ChevronDown className="w-3 h-3 opacity-50" />
                         </button>
                       </PopoverTrigger>
                       <PopoverContent className="w-64 p-3 rounded-[1.5rem] bg-white border border-slate-100 shadow-3xl z-50 ring-1 ring-slate-100">
@@ -401,18 +407,20 @@ export default function LandingPage() {
                       </PopoverContent>
                     </Popover>
 
-                    <div className="flex-1 flex items-center justify-end gap-10">
+                    <div className="flex-1 hidden md:block" />
+
+                    <div className="flex items-center gap-4">
                       <Button 
                         variant="outline" 
                         size="sm" 
-                        className="h-8 px-5 rounded-full font-black text-[9px] uppercase tracking-widest text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-2"
+                        className="h-9 px-6 rounded-full font-black text-[9px] uppercase tracking-widest text-primary border-primary/20 bg-primary/5 hover:bg-primary/10 gap-2"
                         onClick={() => setIsSearchOpen(true)}
                       >
                         <Filter className="w-3.5 h-3.5" /> Advanced
                       </Button>
 
-                      <Button className="h-8 px-10 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[9px] uppercase tracking-[0.2em] gap-2 shadow-lg shadow-primary/30 transition-all hover:scale-[1.02]">
-                        <Search className="w-3.5 h-3.5" /> Search
+                      <Button className="h-10 px-12 rounded-full bg-primary hover:bg-primary/90 text-white font-black text-[10px] uppercase tracking-[0.2em] gap-2 shadow-xl shadow-primary/30 transition-all hover:scale-[1.02] active:scale-95">
+                        <Search className="w-4 h-4" /> Search
                       </Button>
                     </div>
                   </div>
@@ -854,4 +862,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
