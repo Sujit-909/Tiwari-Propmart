@@ -39,7 +39,10 @@ import {
   Bed,
   Zap,
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  Globe,
+  Headphones,
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -144,8 +147,8 @@ export default function LandingPage() {
         </section>
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
-        <section className="relative z-10 px-4 -mt-10 pb-20">
-          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[65vw]">
+        <section className="relative z-10 px-4 -mt-10 pb-20 bg-[#F8F9FB]">
+          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[70vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
@@ -302,6 +305,29 @@ export default function LandingPage() {
                 </Button>
               </div>
             </Card>
+
+            {/* QUICK ACTION LINKS */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-8 pt-2">
+               <Link href="/services">
+                  <button className="flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white/50 hover:bg-white text-slate-600 hover:text-primary transition-all border border-transparent hover:border-primary/20 shadow-sm group">
+                     <Globe className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+                     <span className="text-[11px] font-black uppercase tracking-widest">Explore Ecosystem</span>
+                  </button>
+               </Link>
+               <button 
+                onClick={() => { setLeadActionType('call'); setIsLeadCaptureOpen(true); }}
+                className="flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white/50 hover:bg-white text-slate-600 hover:text-primary transition-all border border-transparent hover:border-primary/20 shadow-sm group"
+               >
+                  <Headphones className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+                  <span className="text-[11px] font-black uppercase tracking-widest">Talk to Advisor</span>
+               </button>
+               <Link href="/plans">
+                  <button className="flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white/50 hover:bg-white text-slate-600 hover:text-primary transition-all border border-transparent hover:border-primary/20 shadow-sm group">
+                     <FileText className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+                     <span className="text-[11px] font-black uppercase tracking-widest">Service Plan</span>
+                  </button>
+               </Link>
+            </div>
           </div>
         </section>
 
