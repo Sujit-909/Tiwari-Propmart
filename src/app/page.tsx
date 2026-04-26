@@ -37,9 +37,6 @@ import {
   Filter,
   Bed,
   Zap,
-  Facebook,
-  Instagram,
-  Youtube,
   ShieldCheck,
   CheckCircle2
 } from 'lucide-react';
@@ -77,7 +74,7 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
       <PopoverTrigger asChild>
         <div className="w-full space-y-1 group">
           <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer leading-none">BUDGET RANGE</Label>
-          <div className="h-10 flex items-center justify-between px-3 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
+          <div className="h-9 flex items-center justify-between px-3 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
               <Banknote className="w-3.5 h-3.5 text-primary" />
               <span className="text-[11px] font-bold text-slate-900 truncate">
@@ -145,13 +142,13 @@ export default function LandingPage() {
           <HeroCarousel />
         </section>
 
-        {/* SEARCH CONSOLE - POSITIONED 2 LINES (APPROX 32PX) INTO HERO AREA */}
-        <section className="relative z-10 px-4 -mt-8 pb-16">
-          <div className="container mx-auto max-w-[95vw] md:max-w-[90vw] lg:max-w-[80vw]">
-            <Card className="bg-white rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.08)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700 ring-1 ring-slate-200">
+        {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
+        <section className="relative z-10 px-4 -mt-10 pb-20">
+          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[80vw]">
+            <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
                   <span className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
                   <Tabs value={activeIntent} onValueChange={setActiveIntent} className="w-auto">
@@ -181,7 +178,7 @@ export default function LandingPage() {
               </div>
 
               {/* Row 2: Compact Search Fields (High Density) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end mb-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end mb-4">
                 <div className="space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1 leading-none">PROPERTY LOCATION</Label>
                   <div className="relative">
@@ -235,7 +232,7 @@ export default function LandingPage() {
               </div>
 
               {/* Row 3: Unified Filters Row (Single Horizontal Line) */}
-              <div className="flex flex-nowrap items-center gap-2 border-t pt-3 border-slate-100 overflow-x-auto no-scrollbar">
+              <div className="flex flex-nowrap items-center gap-2 border-t pt-4 border-slate-100 overflow-x-auto no-scrollbar">
                 <button 
                   onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
                   className={cn(
@@ -332,9 +329,9 @@ export default function LandingPage() {
                     </Link>
                     <p className="text-slate-500 text-sm leading-relaxed max-w-xs">India's smartest property ecosystem. AI-powered matching and professional end-to-end support.</p>
                     <div className="flex gap-4">
-                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#1877F2]"><Facebook className="w-5 h-5 fill-current" /></Button>
-                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#E4405F]"><Instagram className="w-5 h-5" /></Button>
-                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#FF0000]"><Youtube className="w-5 h-5 fill-current" /></Button>
+                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#1877F2]"><span className="sr-only">Facebook</span></Button>
+                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#E4405F]"><span className="sr-only">Instagram</span></Button>
+                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#FF0000]"><span className="sr-only">Youtube</span></Button>
                     </div>
                  </div>
                  <div className="space-y-6">

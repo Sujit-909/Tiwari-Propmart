@@ -108,7 +108,7 @@ export default function HeroCarousel() {
         <CarouselContent className="h-full ml-0">
           {SLIDES.map((slide, index) => (
             <CarouselItem key={slide.id} className="relative h-full w-full pl-0">
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 h-full w-full">
                 <Image
                   src={slide.image}
                   fill
