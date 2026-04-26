@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -140,14 +141,14 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <TooltipProvider>
-        {/* HERO SECTION - Height optimized to show content above search */}
+        {/* HERO SECTION */}
         <section className="relative w-full bg-background h-[70vh] border-b overflow-hidden">
           <HeroCarousel />
         </section>
 
-        {/* COMPACT SEARCH CONSOLE - Positioned strictly below hero with 32px spacing */}
+        {/* SEARCH CONSOLE - POSITIONED BELOW HERO */}
         <section className="bg-[#F9FAFB] pt-8 pb-16 px-4">
-          <div className="container mx-auto max-w-[70vw]">
+          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[65vw]">
             <Card className="bg-white rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.04)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
               
               {/* Row 1: Intent & Map Search */}
@@ -372,3 +373,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
