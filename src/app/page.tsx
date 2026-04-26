@@ -223,7 +223,7 @@ export default function LandingPage() {
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
         <section className="relative z-10 px-4 -mt-10 pb-20 bg-[#F8F9FB]">
-          <div className="container mx-auto max-w-[80vw] space-y-6">
+          <div className="container mx-auto lg:max-w-[80vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
@@ -585,12 +585,12 @@ export default function LandingPage() {
 
         {/* 📞 DIRECT CONNECT HUB / GET IN TOUCH */}
         <section className="container px-4 mx-auto max-w-7xl mb-24">
-          <Card className="bg-slate-900 text-white rounded-[3rem] p-10 md:p-16 border-none shadow-3xl relative overflow-hidden">
+          <Card className="bg-slate-900 text-white rounded-[3rem] p-8 md:p-10 border-none shadow-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px]" />
             
-            <div className="relative z-10 space-y-12">
+            <div className="relative z-10 space-y-8">
               {/* Header */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <Badge variant="outline" className="bg-primary/20 text-primary border-primary/30 px-4 py-1 font-black text-[10px] uppercase tracking-widest rounded-lg">
                   Direct Connect Hub
                 </Badge>
@@ -599,19 +599,19 @@ export default function LandingPage() {
               </div>
 
               {/* Contact Grid */}
-              <div className="flex flex-col md:flex-row gap-12">
-                <div className="flex items-center gap-6">
-                  <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
-                    <Phone className="w-6 h-6" />
+              <div className="flex flex-col md:flex-row gap-8">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
+                    <Phone className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
                     <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Customer Support</p>
                     <p className="text-2xl font-black tracking-tight">0120 4456 969</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-6">
-                  <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
-                    <Mail className="w-6 h-6" />
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
+                    <Mail className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
                     <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Inquiry</p>
@@ -662,14 +662,14 @@ export default function LandingPage() {
                     icon: Building2
                   }
                 ].map((office, i) => (
-                  <div key={i} className="p-8 bg-white/5 border border-white/10 rounded-[2rem] space-y-6 group hover:bg-white/10 transition-all">
+                  <div key={i} className="p-6 bg-white/5 border border-white/10 rounded-[2rem] space-y-4 group hover:bg-white/10 transition-all">
                     <div className="flex justify-between items-start">
                       <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
                         <office.icon className="w-5 h-5" />
                       </div>
                       <Badge variant="outline" className="text-[8px] font-black uppercase border-white/20 text-slate-500">{office.tag}</Badge>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-1">
                       <h4 className="font-black text-lg uppercase tracking-tight">{office.title}</h4>
                       <p className="text-xs text-slate-400 font-medium leading-relaxed">{office.addr}</p>
                     </div>
