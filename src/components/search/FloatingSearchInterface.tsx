@@ -186,7 +186,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                   <Search className="w-4 h-4" />
                </div>
-               <DialogTitle className="text-lg font-black tracking-tight text-slate-900">Advanced Search</DialogTitle>
+               <DialogTitle className="text-lg font-black tracking-tight text-slate-900 uppercase">Advanced Intelligence</DialogTitle>
             </div>
             
             <div className="bg-slate-100 p-0.5 rounded-xl border flex items-center gap-1 shrink-0">
@@ -230,7 +230,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                     { id: 'verified', label: 'Verified', icon: ShieldCheck, active: isVerified, action: () => setIsVerified(!isVerified) },
                     { id: 'rera', label: 'RERA', active: isRera, action: () => setIsRera(!isRera) },
                     { id: 'rtm', label: 'RTM', active: isRtm, action: () => setIsRtm(!isRtm) },
-                    { id: 'skip', label: 'Skip Seen', active: isSkipSeen, action: () => setIsSkipSeen(!isSkipSeen) }
+                    { id: 'skip', label: 'Skip Already Seen', active: isSkipSeen, action: () => setIsSkipSeen(!isSkipSeen) }
                   ].map(chip => (
                     <button 
                       key={chip.id}
@@ -240,7 +240,9 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         chip.active ? "bg-primary text-white border-primary" : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50"
                       )}
                     >
-                      {chip.icon && <chip.icon className="w-2.5 h-2.5" />}
+                      <div className={cn("w-2.5 h-2.5 rounded-full border flex items-center justify-center shrink-0", chip.active ? "border-white" : "border-slate-300")}>
+                        {chip.active && <div className="w-1 h-1 rounded-full bg-white" />}
+                      </div>
                       {chip.label}
                     </button>
                   ))}
@@ -331,7 +333,7 @@ export default function FloatingSearchInterface({ trigger, isOpen: controlledOpe
                         <div className="w-7 h-7 rounded-lg bg-white flex items-center justify-center text-primary shadow-sm">
                            <Building2 className="w-3.5 h-3.5" />
                         </div>
-                        <span className="text-[11px] font-black uppercase tracking-widest text-slate-900">Property Details</span>
+                        <span className="text-[11px] font-black uppercase tracking-widest text-slate-900">Property details</span>
                      </div>
                   </AccordionTrigger>
                   <AccordionContent className="px-6 pb-6 space-y-4 pt-2">
