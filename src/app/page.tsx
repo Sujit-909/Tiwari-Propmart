@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -144,7 +145,7 @@ export default function LandingPage() {
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
         <section className="relative z-10 px-4 -mt-10 pb-20">
-          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[80vw]">
+          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[65vw]">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
@@ -177,9 +178,10 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              {/* Row 2: Compact Search Fields (High Density) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end mb-4">
-                <div className="space-y-1">
+              {/* Row 2: Compact Search Fields (High Density + Custom Spans) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(20,minmax(0,1fr))] gap-3 items-end mb-4">
+                {/* Property Location: 45% priority */}
+                <div className="md:col-span-1 lg:col-span-9 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1 leading-none">PROPERTY LOCATION</Label>
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
@@ -191,7 +193,8 @@ export default function LandingPage() {
                   </div>
                 </div>
                 
-                <div className="space-y-1">
+                {/* Type: 20% */}
+                <div className="md:col-span-1 lg:col-span-4 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">TYPE</Label>
                   <Select defaultValue="apartment">
                     <SelectTrigger className="h-9 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
@@ -209,7 +212,8 @@ export default function LandingPage() {
                   </Select>
                 </div>
 
-                <div className="space-y-1">
+                {/* Rooms: 15% */}
+                <div className="md:col-span-1 lg:col-span-3 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">ROOMS</Label>
                   <Select defaultValue="any">
                     <SelectTrigger className="h-9 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
@@ -228,7 +232,10 @@ export default function LandingPage() {
                   </Select>
                 </div>
 
-                <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
+                {/* Budget Range: 20% */}
+                <div className="md:col-span-1 lg:col-span-4">
+                  <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
+                </div>
               </div>
 
               {/* Row 3: Unified Filters Row (Single Horizontal Line) */}
