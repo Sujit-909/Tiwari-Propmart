@@ -409,8 +409,8 @@ export default function LandingPage() {
 
         {/* LIFESTYLE QUIZ & MILESTONES SECTION */}
         <section className="container px-4 mx-auto max-w-7xl pb-24 space-y-16">
-          {/* 60% Width Banner */}
-          <div className="lg:max-w-[60%] mx-auto">
+          {/* 75% Width Banner */}
+          <div className="lg:max-w-[75%] mx-auto">
             <Card className="bg-slate-950 text-white rounded-[3rem] p-8 md:p-12 relative overflow-hidden group border-none">
                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[100px]" />
                <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
