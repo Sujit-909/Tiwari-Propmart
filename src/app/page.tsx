@@ -407,53 +407,52 @@ export default function LandingPage() {
            </div>
         </section>
 
-        {/* LIFESTYLE QUIZ CTA SECTION */}
-        <section className="container px-4 mx-auto max-w-[1400px] mb-12">
-          <Card className="bg-slate-950 text-white rounded-[3rem] p-8 md:p-12 relative overflow-hidden group border-none">
-             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[100px]" />
-             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                   <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center border border-white/10 shrink-0">
-                      <Brain className="w-8 h-8 text-primary" />
-                   </div>
-                   <div className="space-y-2">
-                      <h3 className="text-3xl font-black tracking-tight">Not sure where to start?</h3>
-                      <p className="text-slate-400 max-w-xl text-sm md:text-base font-light leading-relaxed">
-                        Take our AI-powered lifestyle quiz. We'll analyze your commute, schools, and vibe preferences to find your perfect sub-locality in under 2 minutes.
-                      </p>
-                   </div>
-                </div>
-                <Link href="/lifestyle-quiz">
-                   <Button className="h-14 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-sm uppercase tracking-widest shrink-0 shadow-2xl">
-                      Start Quiz
-                   </Button>
-                </Link>
-             </div>
-          </Card>
-        </section>
+        {/* LIFESTYLE QUIZ & MILESTONES SECTION */}
+        <section className="container px-4 mx-auto max-w-7xl pb-24 space-y-16">
+          {/* 60% Width Banner */}
+          <div className="lg:max-w-[60%] mx-auto">
+            <Card className="bg-slate-950 text-white rounded-[3rem] p-8 md:p-12 relative overflow-hidden group border-none">
+               <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[100px]" />
+               <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                  <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+                     <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center border border-white/10 shrink-0">
+                        <Brain className="w-8 h-8 text-primary" />
+                     </div>
+                     <div className="space-y-2">
+                        <h3 className="text-3xl font-black tracking-tight">Not sure where to start?</h3>
+                        <p className="text-slate-400 max-w-xl text-sm md:text-base font-light leading-relaxed">
+                          Take our AI-powered lifestyle quiz. We'll analyze your commute, schools, and vibe preferences to find your perfect sub-locality in under 2 minutes.
+                        </p>
+                     </div>
+                  </div>
+                  <Link href="/lifestyle-quiz">
+                     <Button className="h-14 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-sm uppercase tracking-widest shrink-0 shadow-2xl">
+                        Start Quiz
+                     </Button>
+                  </Link>
+               </div>
+            </Card>
+          </div>
 
-        {/* PLATFORM MILESTONES SECTION */}
-        <section className="py-24 border-t border-slate-100">
-           <div className="container px-4 mx-auto max-w-[1200px]">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
-                 {[
-                   { label: "VERIFIED LISTINGS", val: "35L+", icon: Building2 },
-                   { label: "CITIES COVERED", val: "850+", icon: Globe },
-                   { label: "TRUSTED USERS", val: "2.1Cr+", icon: Users },
-                   { label: "TRANSPARENCY", val: "100%", icon: ShieldCheck },
-                 ].map((m, i) => (
-                   <div key={i} className="flex flex-col items-center text-center space-y-5 group">
-                      <div className="w-12 h-12 rounded-xl bg-slate-50 text-slate-400 flex items-center justify-center border border-slate-100 shadow-sm transition-all group-hover:bg-white group-hover:shadow-md">
-                         <m.icon className="w-5 h-5 text-primary" />
-                      </div>
-                      <div className="space-y-1">
-                         <p className="text-4xl font-black text-slate-900 tracking-tighter leading-none">{m.val}</p>
-                         <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] pt-1">{m.label}</p>
-                      </div>
-                   </div>
-                 ))}
-              </div>
-           </div>
+          {/* Platform Milestones directly below */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
+             {[
+               { label: "VERIFIED LISTINGS", val: "35L+", icon: Building2 },
+               { label: "CITIES COVERED", val: "850+", icon: Globe },
+               { label: "TRUSTED USERS", val: "2.1Cr+", icon: Users },
+               { label: "TRANSPARENCY", val: "100%", icon: ShieldCheck },
+             ].map((m, i) => (
+               <div key={i} className="flex flex-col items-center text-center space-y-5 group">
+                  <div className="w-12 h-12 rounded-xl bg-slate-50 text-slate-400 flex items-center justify-center border border-slate-100 shadow-sm transition-all group-hover:bg-white group-hover:shadow-md">
+                     <m.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div className="space-y-1">
+                     <p className="text-4xl font-black text-slate-900 tracking-tighter leading-none">{m.val}</p>
+                     <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.2em] pt-1">{m.label}</p>
+                  </div>
+               </div>
+             ))}
+          </div>
         </section>
 
         <footer className="bg-white border-t pt-24 pb-12">
