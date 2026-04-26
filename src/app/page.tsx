@@ -76,12 +76,12 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <div className="w-full space-y-1.5 group">
-          <Label className="text-[10px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer">BUDGET RANGE</Label>
-          <div className="h-10 flex items-center justify-between px-4 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
+        <div className="w-full space-y-1 group">
+          <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 group-hover:text-primary transition-colors cursor-pointer leading-none">BUDGET RANGE</Label>
+          <div className="h-9 flex items-center justify-between px-3 bg-slate-50/50 rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer shadow-inner group-hover:bg-slate-100/50">
             <div className="flex items-center gap-2">
               <Banknote className="w-3.5 h-3.5 text-primary" />
-              <span className="text-xs font-bold text-slate-900 truncate">
+              <span className="text-[11px] font-bold text-slate-900 truncate">
                 {formatValue(value[0])} – {formatValue(value[1])}
               </span>
             </div>
@@ -147,22 +147,22 @@ export default function LandingPage() {
         </section>
 
         {/* COMPACT SEARCH CONSOLE */}
-        <section className="bg-[#F9FAFB] py-12 px-4">
+        <section className="bg-[#F9FAFB] py-10 px-4">
           <div className="container mx-auto max-w-6xl">
-            <Card className="bg-white rounded-[3rem] shadow-[0_25px_80px_rgba(0,0,0,0.06)] border border-slate-100 p-6 sm:p-8 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <Card className="bg-white rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.06)] border border-slate-100 p-5 sm:p-6 animate-in fade-in slide-in-from-bottom-6 duration-700">
               
               {/* Row 1: Intent & Map Search (TOP NAVIGATION) */}
-              <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
-                  <span className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
+                  <span className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
                   <Tabs value={activeIntent} onValueChange={setActiveIntent} className="w-auto">
-                    <TabsList className="bg-transparent p-0 h-auto gap-2">
+                    <TabsList className="bg-transparent p-0 h-auto gap-1.5">
                       {SEARCH_TABS.map((tab) => (
                         <TabsTrigger 
                           key={tab.id}
                           value={tab.id} 
                           className={cn(
-                            "flex items-center h-9 px-5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all",
+                            "flex items-center h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest transition-all",
                             "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
                             "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
                           )}
@@ -175,30 +175,30 @@ export default function LandingPage() {
                 </div>
                 
                 <Link href="/search?view=map">
-                  <Button variant="ghost" className="h-9 px-5 rounded-xl font-black text-[10px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5 hover:text-primary transition-all">
-                    <MapIcon className="w-4 h-4" /> Search on Map
+                  <Button variant="ghost" className="h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5 hover:text-primary transition-all">
+                    <MapIcon className="w-3.5 h-3.5" /> Search on Map
                   </Button>
                 </Link>
               </div>
 
               {/* Row 2: Compact Search Fields */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end mb-8">
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-3 py-0.5 rounded ml-1">Property Location</Label>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end mb-4">
+                <div className="space-y-1">
+                  <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1 leading-none">Property Location</Label>
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-4 h-4" />
-                    <Input placeholder="Search City, Locality..." className="h-10 rounded-xl border-none bg-slate-50/50 text-xs font-bold pl-10 pr-16 focus:bg-white transition-all shadow-inner" />
-                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                      <button className="text-slate-300 hover:text-primary transition-colors"><Mic className="w-4 h-4" /></button>
-                      <button className="text-slate-300 hover:text-primary transition-colors" title="Use GPS"><Target className="w-4 h-4" /></button>
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
+                    <Input placeholder="Search City, Locality..." className="h-9 rounded-xl border-none bg-slate-50/50 text-[11px] font-bold pl-9 pr-14 focus:bg-white transition-all shadow-inner" />
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                      <button className="text-slate-300 hover:text-primary transition-colors"><Mic className="w-3.5 h-3.5" /></button>
+                      <button className="text-slate-300 hover:text-primary transition-colors" title="Use GPS"><Target className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
                 </div>
                 
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1">Type</Label>
+                <div className="space-y-1">
+                  <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">Type</Label>
                   <Select defaultValue="apartment">
-                    <SelectTrigger className="h-10 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
+                    <SelectTrigger className="h-9 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
                       <div className="flex items-center gap-2"><Building2 className="w-3.5 h-3.5 text-primary" /><SelectValue /></div>
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -209,10 +209,10 @@ export default function LandingPage() {
                   </Select>
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1">Rooms</Label>
+                <div className="space-y-1">
+                  <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">Rooms</Label>
                   <Select defaultValue="any">
-                    <SelectTrigger className="h-10 rounded-xl bg-slate-50/50 border-none font-bold text-xs shadow-inner">
+                    <SelectTrigger className="h-9 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
                       <div className="flex items-center gap-2"><Bed className="w-3.5 h-3.5 text-primary" /><SelectValue /></div>
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -231,13 +231,13 @@ export default function LandingPage() {
               </div>
 
               {/* Row 3: Compact Filters & CTA */}
-              <div className="flex flex-col lg:flex-row items-center gap-4 border-t pt-8 border-slate-100">
+              <div className="flex flex-col lg:flex-row items-center gap-4 border-t pt-4 border-slate-100">
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full lg:w-auto flex-nowrap">
-                  <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0", isVerifiedOnly ? "border-primary text-primary" : "text-slate-400 border-slate-100")}>
+                  <button onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} className={cn("flex items-center gap-2 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0", isVerifiedOnly ? "border-primary text-primary shadow-sm" : "text-slate-400 border-slate-100")}>
                     <div className={cn("w-3 h-3 rounded-full border-2 flex items-center justify-center", isVerifiedOnly ? "border-primary" : "border-slate-200")}>{isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}</div>
                     Verified
                   </button>
-                  <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0", isSkipSeen ? "border-primary text-primary" : "text-slate-400 border-slate-100")}>
+                  <button onClick={() => setIsSkipSeen(!isSkipSeen)} className={cn("flex items-center gap-2 h-9 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0", isSkipSeen ? "border-primary text-primary shadow-sm" : "text-slate-400 border-slate-100")}>
                     <div className={cn("w-3 h-3 rounded-full border-2 flex items-center justify-center", isSkipSeen ? "border-primary" : "border-slate-200")}>{isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}</div>
                     Skip Seen
                   </button>
@@ -258,10 +258,10 @@ export default function LandingPage() {
                 <div className="flex-1" />
 
                 <div className="flex items-center gap-3 w-full lg:w-auto shrink-0">
-                  <Button variant="outline" className="h-10 px-5 rounded-xl font-black text-[10px] uppercase tracking-widest border-2 gap-2" onClick={() => setIsSearchOpen(true)}>
+                  <Button variant="outline" className="h-10 px-5 rounded-xl font-black text-[9px] uppercase tracking-widest border-2 gap-2" onClick={() => setIsSearchOpen(true)}>
                     <Filter className="w-4 h-4" /> Advanced
                   </Button>
-                  <Button className="h-11 px-10 rounded-xl bg-primary hover:bg-primary/95 text-white font-black text-[10px] uppercase tracking-widest gap-2 shadow-xl shadow-primary/30 active:scale-95 transition-all">
+                  <Button className="h-10 px-8 rounded-xl bg-primary hover:bg-primary/95 text-white font-black text-[9px] uppercase tracking-[0.1em] gap-2 shadow-xl shadow-primary/20 active:scale-95 transition-all">
                     <Search className="w-4 h-4" /> Search Property
                   </Button>
                 </div>
