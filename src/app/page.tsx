@@ -146,9 +146,9 @@ export default function LandingPage() {
           <HeroCarousel />
         </section>
 
-        {/* SEARCH CONSOLE - POSITIONED 4 LINES (APPROX 64PX) INTO HERO AREA */}
-        <section className="relative z-10 px-4 -mt-16 pb-16">
-          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[65vw]">
+        {/* SEARCH CONSOLE - POSITIONED 2 LINES (APPROX 32PX) INTO HERO AREA */}
+        <section className="relative z-10 px-4 -mt-8 pb-16">
+          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[70vw]">
             <Card className="bg-white rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.08)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
