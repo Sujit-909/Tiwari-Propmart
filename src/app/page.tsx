@@ -54,12 +54,18 @@ import {
   Users,
   Check,
   BarChart3,
-  Layers
+  Layers,
+  Plus,
+  Navigation,
+  Mail,
+  Phone,
+  MessageCircle
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
+import { Separator } from '@/components/ui/separator';
 
 const SEARCH_TABS = [
   { id: 'buy', label: 'Buy' },
@@ -201,7 +207,7 @@ export default function LandingPage() {
         </section>
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
-        <section className="relative z-10 px-4 -mt-8 pb-20 bg-[#F8F9FB]">
+        <section className="relative z-10 px-4 -mt-10 pb-20 bg-[#F8F9FB]">
           <div className="container mx-auto max-w-[80vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
@@ -565,6 +571,106 @@ export default function LandingPage() {
                </div>
              ))}
           </div>
+        </section>
+
+        {/* 📞 DIRECT CONNECT HUB / GET IN TOUCH */}
+        <section className="container px-4 mx-auto max-w-7xl mb-12">
+          <Card className="bg-slate-900 text-white rounded-[3rem] p-10 md:p-16 border-none shadow-3xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px]" />
+            
+            <div className="relative z-10 space-y-12">
+              {/* Header */}
+              <div className="space-y-4">
+                <Badge variant="outline" className="bg-primary/20 text-primary border-primary/30 px-4 py-1 font-black text-[10px] uppercase tracking-widest rounded-lg">
+                  Direct Connect Hub
+                </Badge>
+                <h2 className="text-4xl md:text-6xl font-black font-headline tracking-tighter">GET IN <span className="text-primary">TOUCH</span></h2>
+                <p className="text-slate-400 text-lg font-light">Serving clients 24×7 with verified property assistance.</p>
+              </div>
+
+              {/* Contact Grid */}
+              <div className="flex flex-col md:flex-row gap-12">
+                <div className="flex items-center gap-6">
+                  <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Customer Support</p>
+                    <p className="text-2xl font-black tracking-tight">0120 4456 969</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
+                    <Mail className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Inquiry</p>
+                    <p className="text-2xl font-black tracking-tight">tiwaripropmart@gmail.com</p>
+                  </div>
+                </div>
+              </div>
+
+              <Separator className="bg-white/5" />
+
+              {/* Actions Strip */}
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div className="flex items-center gap-8 text-[10px] font-black uppercase text-slate-500 tracking-widest">
+                  <span className="opacity-50">Available Now:</span>
+                  <Link href="/post" className="flex items-center gap-2 hover:text-primary transition-colors">
+                    <Plus className="w-3.5 h-3.5" /> Free Property Post
+                  </Link>
+                  <Link href="/plans" className="flex items-center gap-2 hover:text-primary transition-colors">
+                    <Sparkles className="w-3.5 h-3.5" /> Service Plan
+                  </Link>
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link href="https://wa.me/9101204456969" target="_blank">
+                    <Button className="h-14 px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-xs tracking-widest gap-3 shadow-2xl shadow-primary/20">
+                      <MessageCircle className="w-5 h-5 fill-current" /> Whatsapp Chat
+                    </Button>
+                  </Link>
+                  <div className="flex items-center gap-3 px-6 py-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] font-black uppercase tracking-widest">24x7 Support Active</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Office Locations */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[
+                  { 
+                    title: "Greater Noida Alpha", 
+                    tag: "Head Office", 
+                    addr: "F-05, Tradex Tower-1, Alpha-1, Commercial Belt, Greater Noida",
+                    icon: MapPin
+                  },
+                  { 
+                    title: "Techzone Hub", 
+                    tag: "Branch Office", 
+                    addr: "C-204, Techzone - 4, Opp. Cherry Country, Greater Noida West",
+                    icon: Building2
+                  }
+                ].map((office, i) => (
+                  <div key={i} className="p-8 bg-white/5 border border-white/10 rounded-[2rem] space-y-6 group hover:bg-white/10 transition-all">
+                    <div className="flex justify-between items-start">
+                      <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+                        <office.icon className="w-5 h-5" />
+                      </div>
+                      <Badge variant="outline" className="text-[8px] font-black uppercase border-white/20 text-slate-500">{office.tag}</Badge>
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="font-black text-lg uppercase tracking-tight">{office.title}</h4>
+                      <p className="text-xs text-slate-400 font-medium leading-relaxed">{office.addr}</p>
+                    </div>
+                    <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 text-white font-black uppercase text-[10px] tracking-widest gap-2 group-hover:bg-primary group-hover:border-primary transition-all">
+                      View on Map <Navigation className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Card>
         </section>
 
         <footer className="bg-white border-t pt-24 pb-12">
