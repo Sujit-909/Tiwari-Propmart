@@ -42,7 +42,14 @@ import {
   CheckCircle2,
   Globe,
   Headphones,
-  FileText
+  FileText,
+  Scale,
+  Calculator,
+  Landmark,
+  PenTool,
+  Palette,
+  Truck,
+  Hammer
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -63,6 +70,17 @@ const BUDGET_PRESETS = [
   { label: "₹1Cr - ₹2Cr", min: 100, max: 200 },
   { label: "₹2Cr - ₹5Cr", min: 200, max: 500 },
   { label: "₹5Cr+", min: 500, max: 1000 },
+];
+
+const BEYOND_LISTINGS = [
+  { id: 'legal', title: 'LEGAL DUE DILIGENCE', sub: 'SCAN RERA AND LITIGATION HISTORY', icon: Scale, color: 'bg-orange-50 text-orange-600', link: '/legal-check' },
+  { id: 'valuation', title: 'INSTANT VALUATION', sub: 'AI MARKET VALUE IN 30 SECONDS', icon: Calculator, color: 'bg-blue-50 text-blue-600', link: '/ai-valuation' },
+  { id: 'loan', title: 'HOME LOAN ASSIST', sub: '15+ BANKS, SINGLE APPLICATION', icon: Landmark, color: 'bg-indigo-50 text-indigo-600', link: '/loan-assistance' },
+  { id: 'agreement', title: 'RENTAL AGREEMENT', sub: 'DIGITAL SIGNATURE & E-STAMPING', icon: PenTool, color: 'bg-emerald-50 text-emerald-600', link: '/rental-agreement' },
+  { id: 'interior', title: 'INTERIOR DESIGN', sub: 'AI-LED CONCEPTS AND EXECUTION', icon: Palette, color: 'bg-pink-50 text-pink-600', link: '/interior-ai' },
+  { id: 'movers', title: 'PACKERS & MOVERS', sub: 'VETTED LOGISTICS FOR SAFE MOVES', icon: Truck, color: 'bg-blue-50 text-blue-600', link: '/packers-movers' },
+  { id: 'construction', title: 'HOME CONSTRUCTION', sub: 'END-TO-END BUILDING EXPERTS', icon: Hammer, color: 'bg-slate-50 text-slate-600', link: '/home-construction' },
+  { id: 'manage', title: 'MANAGE PROPERTY', sub: 'HANDS-FREE ASSET MANAGEMENT', icon: Building2, color: 'bg-violet-50 text-violet-600', link: '/property-management' },
 ];
 
 function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: number[]) => void }) {
@@ -327,6 +345,41 @@ export default function LandingPage() {
                      <span className="text-[11px] font-black uppercase tracking-widest">Service Plan</span>
                   </button>
                </Link>
+            </div>
+
+            {/* BEYOND LISTINGS SECTION */}
+            <div className="pt-24 space-y-12">
+               <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+                  <div className="space-y-4">
+                     <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight uppercase leading-none">
+                        Everything Beyond <span className="text-primary">Listings</span>
+                     </h2>
+                     <p className="text-slate-500 text-lg font-medium">End-to-end procedural support for your real estate journey.</p>
+                  </div>
+                  <Link href="/services">
+                    <Button variant="outline" className="h-12 px-8 rounded-xl font-black text-[10px] uppercase tracking-widest border-2 gap-3 hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm">
+                       Explore All Services <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </Link>
+               </div>
+
+               <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                  {BEYOND_LISTINGS.map((item) => (
+                    <Link href={item.link} key={item.id}>
+                      <Card className="p-8 rounded-[2.5rem] border border-slate-100 bg-white flex flex-col items-center text-center space-y-4 hover:shadow-2xl hover:-translate-y-1 transition-all group">
+                         <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:rotate-12", item.color)}>
+                            <item.icon className="w-7 h-7" />
+                         </div>
+                         <div className="space-y-1">
+                            <h4 className="font-black text-sm text-slate-900 uppercase tracking-tight group-hover:text-primary transition-colors">{item.title}</h4>
+                            <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-relaxed">
+                               {item.sub}
+                            </p>
+                         </div>
+                      </Card>
+                    </Link>
+                  ))}
+               </div>
             </div>
           </div>
         </section>
