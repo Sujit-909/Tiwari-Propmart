@@ -7,40 +7,18 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
-import { 
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { 
   Search, 
   MapPin, 
-  Plus, 
-  Minus, 
-  Bed, 
-  Bath, 
-  Maximize2, 
-  ChevronDown, 
   X,
-  Home,
-  Building2,
-  Sparkles,
   Map as MapIcon,
-  Grid,
-  Filter,
-  Check,
-  Brain,
-  Loader2,
   ChevronLeft,
   MousePointer2,
-  RotateCw
+  RotateCw,
+  Loader2,
+  Filter
 } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { GoogleMap, useJsApiLoader, OverlayView } from '@react-google-maps/api';
@@ -122,43 +100,49 @@ function SearchContent() {
   
   const [viewMode, setViewMode] = useState<'list' | 'map'>(initialView);
   const [selectedPropId, setSelectedPropId] = useState<string | null>("P1");
-  const [isSearching, setIsSearching] = useState(false);
   const [comparedProps, setComparedProps] = useState<string[]>([]);
 
   const { isLoaded } = useJsApiLoader({ id: 'google-map-script', googleMapsApiKey: '' });
-
-  const handleSearch = () => {
-    setIsSearching(true);
-    setTimeout(() => setIsSearching(false), 800);
-  };
 
   if (viewMode === 'map') {
     return (
       <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-white animate-in fade-in duration-500">
         {/* Left: Listings Pane */}
-        <aside className="w-[450px] border-r flex flex-col bg-white shadow-xl z-10 shrink-0">
-          <div className="p-8 border-b bg-slate-50/50 flex flex-col gap-4">
+        <aside className="w-full md:w-[450px] border-r flex flex-col bg-white shadow-xl z-10 shrink-0">
+          <div className="p-6 border-b bg-slate-50/50 flex flex-col gap-4">
             <button onClick={() => setViewMode('list')} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:opacity-70 transition-opacity">
-              <ChevronLeft className="w-4 h-4" /> Close Map Search
+              <ChevronLeft className="w-4 h-4" /> Return to Results
             </button>
-            <h2 className="text-2xl font-black tracking-tight text-slate-900">Map Results</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-black tracking-tight text-slate-900 uppercase">Map Intel</h2>
+              <Badge className="bg-primary/10 text-primary border-none font-bold text-[9px] uppercase px-3 py-1">
+                {MAP_PROPERTIES.length} Listings Pinpointed
+              </Badge>
+            </div>
             <div className="relative">
                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-               <Input placeholder="Indiranagar, Bangalore" className="h-10 pl-9 rounded-xl border-slate-200 bg-white" />
+               <Input placeholder="Search in this view..." className="h-10 pl-9 rounded-xl border-slate-200 bg-white shadow-inner" />
             </div>
           </div>
           <ScrollArea className="flex-1">
             <div className="p-6 space-y-6">
               {LIST_PROPERTIES.map(prop => (
-                <Card key={prop.id} className="overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer" onClick={() => setSelectedPropId(prop.id)}>
+                <Card 
+                  key={prop.id} 
+                  className={cn(
+                    "overflow-hidden border transition-all cursor-pointer",
+                    selectedPropId === prop.id ? "border-primary ring-2 ring-primary/10 shadow-lg" : "border-slate-100 shadow-sm hover:shadow-md"
+                  )} 
+                  onClick={() => setSelectedPropId(prop.id)}
+                >
                    <div className="flex gap-4 p-4">
                       <div className="w-24 h-24 relative rounded-xl overflow-hidden shrink-0">
                          <Image src={prop.image} fill alt="Prop" className="object-cover" />
                       </div>
                       <div className="flex-1 space-y-1">
-                         <h4 className="font-black text-sm text-slate-900">{prop.name}</h4>
+                         <h4 className="font-black text-sm text-slate-900 leading-tight">{prop.name}</h4>
                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{prop.locality}</p>
-                         <p className="text-lg font-black text-primary tracking-tight">₹ {prop.priceRange.split('–')[0]}</p>
+                         <p className="text-lg font-black text-primary tracking-tight">₹ {prop.priceRange.split(' – ')[0]}</p>
                          <Badge className="bg-emerald-50 text-emerald-700 border-none text-[8px] font-black uppercase px-2">Verified</Badge>
                       </div>
                    </div>
@@ -170,27 +154,55 @@ function SearchContent() {
 
         {/* Right: Map with Tools */}
         <main className="flex-1 relative bg-slate-100">
-          <div className="absolute top-6 left-6 z-40 flex items-center gap-3">
-             <div className="bg-white/90 backdrop-blur-md px-6 h-12 rounded-2xl shadow-2xl flex items-center border border-white/20 ring-1 ring-slate-100">
-                <span className="text-[11px] font-black uppercase tracking-widest text-slate-900">GeoResults: {MAP_PROPERTIES.length} Listings</span>
-             </div>
+          {/* Floating UI Overlays */}
+          <div className="absolute top-6 left-6 z-40 flex flex-col sm:flex-row items-center gap-3">
              <div className="flex gap-2">
-                <Button variant="secondary" className="h-12 px-6 rounded-2xl shadow-2xl font-black text-[10px] uppercase tracking-widest gap-2 bg-white/90 backdrop-blur-md border border-white/20">
+                <Button variant="secondary" className="h-10 px-5 rounded-2xl shadow-2xl font-black text-[9px] uppercase tracking-widest gap-2 bg-white/95 backdrop-blur-md border border-white/20">
                    <MousePointer2 className="w-4 h-4 text-primary" /> Draw Area
                 </Button>
-                <Button variant="secondary" className="h-12 px-6 rounded-2xl shadow-2xl font-black text-[10px] uppercase tracking-widest gap-2 bg-white/90 backdrop-blur-md border border-white/20">
-                   <RotateCw className="w-4 h-4 text-primary" /> Redo Search in Area
+                <Button variant="secondary" className="h-10 px-5 rounded-2xl shadow-2xl font-black text-[9px] uppercase tracking-widest gap-2 bg-white/95 backdrop-blur-md border border-white/20">
+                   <RotateCw className="w-4 h-4 text-primary" /> Redo Search
                 </Button>
              </div>
           </div>
 
+          {/* Close Map Button */}
+          <button 
+            onClick={() => setViewMode('list')}
+            className="absolute top-6 right-6 z-40 w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
           <div className="w-full h-full bg-slate-200 flex items-center justify-center">
             {isLoaded ? (
-              <GoogleMap mapContainerStyle={mapContainerStyle} center={defaultCenter} zoom={13} options={{ disableDefaultUI: true }}>
+              <GoogleMap 
+                mapContainerStyle={mapContainerStyle} 
+                center={defaultCenter} 
+                zoom={13} 
+                options={{ 
+                  disableDefaultUI: true,
+                  styles: [
+                    {
+                      "featureType": "poi",
+                      "stylers": [{ "visibility": "off" }]
+                    }
+                  ]
+                }}
+              >
                 {MAP_PROPERTIES.map(p => (
                   <OverlayView key={p.id} position={{ lat: p.lat, lng: p.lng }} mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}>
-                    <button onClick={() => setSelectedPropId(p.id)} className={cn("group transform -translate-x-1/2 -translate-y-1/2 transition-all", selectedPropId === p.id ? "scale-110 z-50" : "z-40")}>
-                      <div className={cn("h-10 px-4 rounded-full shadow-2xl border-2 flex items-center justify-center font-black text-xs", selectedPropId === p.id ? "bg-primary text-white border-white" : "bg-white text-primary border-slate-200")}>
+                    <button 
+                      onClick={() => setSelectedPropId(p.id)} 
+                      className={cn(
+                        "group transform -translate-x-1/2 -translate-y-1/2 transition-all", 
+                        selectedPropId === p.id ? "scale-110 z-50" : "z-40 hover:scale-105"
+                      )}
+                    >
+                      <div className={cn(
+                        "h-10 px-4 rounded-full shadow-2xl border-2 flex items-center justify-center font-black text-xs transition-colors", 
+                        selectedPropId === p.id ? "bg-primary text-white border-white" : "bg-white text-primary border-slate-200"
+                      )}>
                         ₹ {p.price}
                       </div>
                     </button>
@@ -198,7 +210,10 @@ function SearchContent() {
                 ))}
               </GoogleMap>
             ) : (
-              <div className="flex flex-col items-center gap-3"><Loader2 className="w-10 h-10 animate-spin text-primary/20" /><p className="text-xs font-black uppercase text-slate-400">Loading Map Intelligence...</p></div>
+              <div className="flex flex-col items-center gap-3">
+                <Loader2 className="w-10 h-10 animate-spin text-primary/20" />
+                <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em]">Syncing Map Intel...</p>
+              </div>
             )}
           </div>
         </main>
@@ -211,12 +226,12 @@ function SearchContent() {
       <div className="container px-4 mx-auto py-12 max-w-7xl">
          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
             <div className="space-y-2">
-              <Badge variant="outline" className="text-primary font-black uppercase text-[10px] tracking-widest border-primary/20 bg-primary/5 px-4 py-1.5 rounded-full mb-4">Verified Marketplace</Badge>
+              <Badge variant="outline" className="text-primary font-black uppercase text-[10px] tracking-widest border-primary/20 bg-primary/5 px-4 py-1.5 rounded-full mb-4">Marketplace Intelligence</Badge>
               <h1 className="text-4xl font-black text-slate-900 font-headline uppercase tracking-tight">Search Results</h1>
-              <p className="text-slate-500 font-medium">842 verified properties found in Bangalore.</p>
+              <p className="text-slate-500 font-medium">842 verified properties found matching your criteria.</p>
             </div>
             <div className="flex gap-4">
-               <Button variant="outline" className="rounded-xl border-2 h-12 px-6 font-black uppercase text-[10px] tracking-widest gap-2" onClick={() => setViewMode('map')}><MapIcon className="w-4 h-4" /> Open Map View</Button>
+               <Button variant="outline" className="rounded-xl border-2 h-12 px-6 font-black uppercase text-[10px] tracking-widest gap-2" onClick={() => setViewMode('map')}><MapIcon className="w-4 h-4" /> Explore Map View</Button>
             </div>
          </div>
          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
