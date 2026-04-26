@@ -59,7 +59,15 @@ import {
   Navigation,
   Mail,
   Phone,
-  MessageCircle
+  MessageCircle,
+  Facebook,
+  Instagram,
+  Youtube,
+  Milestone,
+  Trophy,
+  Newspaper,
+  Quote,
+  BookOpen
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -123,6 +131,13 @@ const DIFFERENTIATORS = [
     color: "bg-purple-50 text-purple-600",
     bullets: ["Immersive Virtual Tours", "End-to-End Journey"]
   }
+];
+
+const MILESTONES = [
+  { label: "Verified Listings", val: "35L+", icon: Building2 },
+  { label: "Cities Covered", val: "850+", icon: Globe },
+  { label: "Trusted Users", val: "2.1Cr+", icon: Users },
+  { label: "Transparency", val: "100%", icon: ShieldCheck },
 ];
 
 function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: number[]) => void }) {
@@ -554,12 +569,7 @@ export default function LandingPage() {
 
           {/* Platform Milestones directly below */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
-             {[
-               { label: "VERIFIED LISTINGS", val: "35L+", icon: Building2 },
-               { label: "CITIES COVERED", val: "850+", icon: Globe },
-               { label: "TRUSTED USERS", val: "2.1Cr+", icon: Users },
-               { label: "TRANSPARENCY", val: "100%", icon: ShieldCheck },
-             ].map((m, i) => (
+             {MILESTONES.map((m, i) => (
                <div key={i} className="flex flex-col items-center text-center space-y-5 group">
                   <div className="w-12 h-12 rounded-xl bg-slate-50 text-slate-400 flex items-center justify-center border border-slate-100 shadow-sm transition-all group-hover:bg-white group-hover:shadow-md">
                      <m.icon className="w-5 h-5 text-primary" />
@@ -574,7 +584,7 @@ export default function LandingPage() {
         </section>
 
         {/* 📞 DIRECT CONNECT HUB / GET IN TOUCH */}
-        <section className="container px-4 mx-auto max-w-7xl mb-12">
+        <section className="container px-4 mx-auto max-w-7xl mb-24">
           <Card className="bg-slate-900 text-white rounded-[3rem] p-10 md:p-16 border-none shadow-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px]" />
             
@@ -673,46 +683,69 @@ export default function LandingPage() {
           </Card>
         </section>
 
-        <footer className="bg-white border-t pt-24 pb-12">
+        {/* 🆕 HIGH-FIDELITY FOOTER SECTION */}
+        <footer className="bg-white pt-24 pb-12">
            <div className="container px-4 mx-auto max-w-7xl">
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-12 mb-20">
-                 <div className="col-span-2 space-y-6">
-                    <Link href="/" className="flex items-center gap-2">
-                       <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg"><Sparkles className="text-white w-6 h-6" /></div>
-                       <span className="text-2xl font-black font-headline tracking-tighter text-slate-900">PropNavX</span>
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-16 mb-24">
+                 {/* Brand Column */}
+                 <div className="md:col-span-2 space-y-8">
+                    <Link href="/" className="flex items-center gap-3">
+                       <div className="w-11 h-11 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20"><Sparkles className="text-white w-6 h-6" /></div>
+                       <span className="text-3xl font-black font-headline tracking-tighter text-slate-900">PropNavX</span>
                     </Link>
-                    <p className="text-slate-500 text-sm leading-relaxed max-w-xs">India's smartest property ecosystem. AI-powered matching and professional end-to-end support.</p>
-                    <div className="flex gap-4">
-                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#1877F2]"><span className="sr-only">Facebook</span></Button>
-                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#E4405F]"><span className="sr-only">Instagram</span></Button>
-                      <Button variant="ghost" size="icon" className="rounded-xl bg-slate-50 text-[#FF0000]"><span className="sr-only">Youtube</span></Button>
+                    <p className="text-slate-500 text-base leading-relaxed max-w-sm font-medium">
+                       India's smartest property ecosystem. Zero fake listings, AI-powered matching, and professional end-to-end procedural support.
+                    </p>
+                    <div className="flex gap-3">
+                      {[
+                        { icon: Facebook, color: "text-[#1877F2]", label: "Facebook" },
+                        { icon: Instagram, color: "text-[#E4405F]", label: "Instagram" },
+                        { icon: Youtube, color: "text-[#FF0000]", label: "Youtube" },
+                        { icon: MessageCircle, color: "text-[#25D366]", label: "WhatsApp" }
+                      ].map((social, i) => (
+                        <Button key={i} variant="ghost" size="icon" className="w-12 h-12 rounded-2xl bg-slate-50 hover:bg-white border hover:border-primary/20 transition-all shadow-sm group">
+                          <social.icon className={cn("w-5 h-5", social.color, "group-hover:scale-110 transition-transform")} />
+                          <span className="sr-only">{social.label}</span>
+                        </Button>
+                      ))}
                     </div>
                  </div>
-                 <div className="space-y-6">
-                    <h5 className="font-black text-[10px] uppercase tracking-[0.2em] text-slate-400">Search Hub</h5>
-                    <ul className="space-y-3 text-sm font-bold text-slate-600">
+
+                 {/* Columns */}
+                 <div className="space-y-8">
+                    <h5 className="font-black text-[10px] uppercase tracking-[0.25em] text-slate-400">Search Hub</h5>
+                    <ul className="space-y-4 text-sm font-black text-slate-600 uppercase tracking-tight">
                        <li><Link href="/search?type=buy" className="hover:text-primary transition-colors">Buy Property</Link></li>
                        <li><Link href="/search?type=rent" className="hover:text-primary transition-colors">Rent Property</Link></li>
+                       <li><Link href="/new-projects" className="hover:text-primary transition-colors">New Projects</Link></li>
+                       <li><Link href="/commercial" className="hover:text-primary transition-colors">Commercial</Link></li>
                     </ul>
                  </div>
-                 <div className="space-y-6">
-                    <h5 className="font-black text-[10px] uppercase tracking-[0.2em] text-slate-400">Services</h5>
-                    <ul className="space-y-3 text-sm font-bold text-slate-600">
+                 <div className="space-y-8">
+                    <h5 className="font-black text-[10px] uppercase tracking-[0.25em] text-slate-400">Services</h5>
+                    <ul className="space-y-4 text-sm font-black text-slate-600 uppercase tracking-tight">
                        <li><Link href="/legal-check" className="hover:text-primary transition-colors">Legal Health</Link></li>
                        <li><Link href="/ai-valuation" className="hover:text-primary transition-colors">AI Valuation</Link></li>
+                       <li><Link href="/rental-agreement" className="hover:text-primary transition-colors">Rental Contract</Link></li>
+                       <li><Link href="/services" className="hover:text-primary transition-colors">All Services</Link></li>
                     </ul>
                  </div>
-                 <div className="space-y-6">
-                    <h5 className="font-black text-[10px] uppercase tracking-[0.2em] text-slate-400">Platform</h5>
-                    <ul className="space-y-3 text-sm font-bold text-slate-600">
+                 <div className="space-y-8">
+                    <h5 className="font-black text-[10px] uppercase tracking-[0.25em] text-slate-400">Platform</h5>
+                    <ul className="space-y-4 text-sm font-black text-slate-600 uppercase tracking-tight">
                        <li><Link href="/agents" className="hover:text-primary transition-colors">Verified Experts</Link></li>
                        <li><Link href="/insights" className="hover:text-primary transition-colors">Market Trends</Link></li>
+                       <li><Link href="/plans" className="hover:text-primary transition-colors">Pricing Plans</Link></li>
+                       <li><Link href="/grievance" className="hover:text-primary transition-colors">Support Center</Link></li>
                     </ul>
                  </div>
               </div>
               <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-slate-100">
-                 <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">© 2024 PropNavX AI • Privacy • Terms</p>
-                 <Badge variant="outline" className="border-slate-200 text-slate-400 text-[8px] font-black uppercase py-1 px-4 rounded-lg">RERA Compliant Ecosystem</Badge>
+                 <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">© 2024 PropNavX AI • Integrated Indian Real Estate Ecosystem</p>
+                 <div className="flex gap-4">
+                    <Badge variant="outline" className="border-slate-200 text-slate-400 text-[8px] font-black uppercase py-1 px-4 rounded-lg">RERA Compliant</Badge>
+                    <Badge variant="outline" className="border-slate-200 text-slate-400 text-[8px] font-black uppercase py-1 px-4 rounded-lg">ISO 9001:2015</Badge>
+                 </div>
               </div>
            </div>
         </footer>
