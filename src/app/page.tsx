@@ -149,7 +149,7 @@ export default function LandingPage() {
         {/* COMPACT SEARCH CONSOLE */}
         <section className="bg-[#F9FAFB] py-12 px-4">
           <div className="container mx-auto max-w-6xl">
-            <Card className="bg-white rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.06)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <Card className="bg-white rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
               
               {/* Row 1: Intent & Map Search */}
               <div className="flex items-center justify-between mb-4">
@@ -176,7 +176,7 @@ export default function LandingPage() {
                 
                 <Link href="/search?view=map">
                   <Button variant="ghost" className="h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5 transition-all">
-                    <MapIcon className="w-3.5 h-3.5" /> MAP VIEW
+                    <MapIcon className="w-3.5 h-3.5" /> SEARCH ON MAP
                   </Button>
                 </Link>
               </div>
@@ -233,56 +233,51 @@ export default function LandingPage() {
               </div>
 
               {/* Row 3: Compact Filters + Primary CTA */}
-              <div className="flex flex-col lg:flex-row items-center gap-4 border-t pt-4 border-slate-100">
-                <div className="flex items-center gap-3 overflow-x-auto no-scrollbar w-full lg:w-auto flex-nowrap">
-                  <button 
-                    onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
-                    className={cn(
-                      "flex items-center gap-2 h-10 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0 shadow-sm", 
-                      isVerifiedOnly ? "border-primary text-primary" : "text-slate-400 border-slate-100"
-                    )}
-                  >
-                    <div className={cn("w-3 h-3 rounded-full border-2 flex items-center justify-center", isVerifiedOnly ? "border-primary" : "border-slate-200")}>
-                      {isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                    </div>
-                    VERIFIED
-                  </button>
-                  <button 
-                    onClick={() => setIsSkipSeen(!isSkipSeen)} 
-                    className={cn(
-                      "flex items-center gap-2 h-10 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0 shadow-sm", 
-                      isSkipSeen ? "border-primary text-primary" : "text-slate-400 border-slate-100"
-                    )}
-                  >
-                    <div className={cn("w-3 h-3 rounded-full border-2 flex items-center justify-center", isSkipSeen ? "border-primary" : "border-slate-200")}>
-                      {isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                    </div>
-                    SKIP ALREADY SEEN
-                  </button>
-                  <Select defaultValue="all">
-                    <SelectTrigger className="h-10 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-500 shadow-sm shrink-0 gap-2">
-                      <Zap className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="ALL SELLERS" />
-                    </SelectTrigger>
-                    <SelectContent className="rounded-xl"><SelectItem value="all">ALL SELLERS</SelectItem><SelectItem value="owner">BY OWNER</SelectItem></SelectContent>
-                  </Select>
-                  <Select defaultValue="nearby">
-                    <SelectTrigger className="h-10 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-500 shadow-sm shrink-0 gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="NEARBY" />
-                    </SelectTrigger>
-                    <SelectContent className="rounded-xl"><SelectItem value="nearby">NEARBY</SelectItem><SelectItem value="metro">NEAR METRO</SelectItem></SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex-1" />
-
-                <div className="flex items-center gap-3 w-full lg:w-auto shrink-0">
-                  <Button variant="outline" className="h-10 px-5 rounded-xl font-black text-[9px] uppercase tracking-widest border-2 gap-2" onClick={() => setIsSearchOpen(true)}>
-                    <Filter className="w-4 h-4" /> ADVANCED
-                  </Button>
-                  <Button className="h-10 px-8 rounded-xl bg-primary hover:bg-primary/95 text-white font-black text-[9px] uppercase tracking-[0.1em] gap-2 shadow-xl shadow-primary/20 active:scale-95 transition-all">
-                    <Search className="w-4 h-4" /> SEARCH
-                  </Button>
-                </div>
+              <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 border-t pt-4 border-slate-100 overflow-x-auto no-scrollbar">
+                <button 
+                  onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
+                  className={cn(
+                    "flex-1 flex items-center justify-center gap-2 h-10 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0 shadow-sm min-w-max", 
+                    isVerifiedOnly ? "border-primary text-primary" : "text-slate-400 border-slate-100"
+                  )}
+                >
+                  <div className={cn("w-3 h-3 rounded-full border-2 flex items-center justify-center", isVerifiedOnly ? "border-primary" : "border-slate-200")}>
+                    {isVerifiedOnly && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                  </div>
+                  VERIFIED
+                </button>
+                <button 
+                  onClick={() => setIsSkipSeen(!isSkipSeen)} 
+                  className={cn(
+                    "flex-1 flex items-center justify-center gap-2 h-10 px-4 rounded-full border transition-all font-black text-[9px] uppercase tracking-widest bg-white shrink-0 shadow-sm min-w-max", 
+                    isSkipSeen ? "border-primary text-primary" : "text-slate-400 border-slate-100"
+                  )}
+                >
+                  <div className={cn("w-3 h-3 rounded-full border-2 flex items-center justify-center", isSkipSeen ? "border-primary" : "border-slate-200")}>
+                    {isSkipSeen && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                  </div>
+                  SKIP ALREADY SEEN
+                </button>
+                <Select defaultValue="all">
+                  <SelectTrigger className="flex-1 h-10 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-500 shadow-sm shrink-0 gap-2 min-w-max">
+                    <Zap className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="ALL SELLERS" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl"><SelectItem value="all">ALL SELLERS</SelectItem><SelectItem value="owner">BY OWNER</SelectItem></SelectContent>
+                </Select>
+                <Select defaultValue="nearby">
+                  <SelectTrigger className="flex-1 h-10 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-500 shadow-sm shrink-0 gap-2 min-w-max">
+                    <MapPin className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="NEARBY" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl"><SelectItem value="nearby">NEARBY</SelectItem><SelectItem value="metro">NEAR METRO</SelectItem></SelectContent>
+                </Select>
+                
+                <Button variant="outline" className="flex-1 h-10 px-5 rounded-full font-black text-[9px] uppercase tracking-widest border-2 gap-2 shrink-0 min-w-max" onClick={() => setIsSearchOpen(true)}>
+                  <Filter className="w-4 h-4" /> ADVANCED
+                </Button>
+                
+                <Button className="flex-[1.5] h-10 px-8 rounded-full bg-primary hover:bg-primary/95 text-white font-black text-[9px] uppercase tracking-[0.1em] gap-2 shadow-xl shadow-primary/20 active:scale-95 transition-all shrink-0 min-w-max">
+                  <Search className="w-4 h-4" /> SEARCH PROPERTY
+                </Button>
               </div>
             </Card>
           </div>
