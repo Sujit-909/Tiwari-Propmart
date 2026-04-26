@@ -52,7 +52,9 @@ import {
   Hammer,
   Brain,
   Users,
-  Check
+  Check,
+  BarChart3,
+  Layers
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -84,6 +86,37 @@ const BEYOND_LISTINGS = [
   { id: 'movers', title: 'PACKERS & MOVERS', sub: 'VETTED LOGISTICS FOR SAFE MOVES', icon: Truck, color: 'bg-blue-50 text-blue-600', link: '/packers-movers' },
   { id: 'construction', title: 'HOME CONSTRUCTION', sub: 'END-TO-END BUILDING EXPERTS', icon: Hammer, color: 'bg-slate-50 text-slate-600', link: '/home-construction' },
   { id: 'manage', title: 'MANAGE PROPERTY', sub: 'HANDS-FREE ASSET MANAGEMENT', icon: Building2, color: 'bg-violet-50 text-violet-600', link: '/property-management' },
+];
+
+const DIFFERENTIATORS = [
+  { 
+    title: "Intelligence First", 
+    desc: "AI property scoring, price trends, and demand insights based on real-time behavior.", 
+    icon: Brain, 
+    color: "bg-blue-50 text-blue-600",
+    bullets: ["Smart Behavior-Based Picks", "Predictive Price Trends"]
+  },
+  { 
+    title: "Trust & Transparency", 
+    desc: "Verified listings and sellers with advanced document validation and risk scoring.", 
+    icon: ShieldCheck, 
+    color: "bg-emerald-50 text-emerald-600",
+    bullets: ["Fraud Identification", "Document Validation"]
+  },
+  { 
+    title: "Data Decisions", 
+    desc: "Locality insights, price trends, and rental yield analytics for smart investments.", 
+    icon: BarChart3, 
+    color: "bg-orange-50 text-orange-600",
+    bullets: ["Historical Property Data", "Investment Analytics"]
+  },
+  { 
+    title: "Complete Ecosystem", 
+    desc: "Agents, builders, and service providers all integrated into one secure platform.", 
+    icon: Layers, 
+    color: "bg-purple-50 text-purple-600",
+    bullets: ["Immersive Virtual Tours", "End-to-End Journey"]
+  }
 ];
 
 function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: number[]) => void }) {
@@ -168,7 +201,7 @@ export default function LandingPage() {
         </section>
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
-        <section className="relative z-10 px-4 -mt-10 pb-20 bg-[#F8F9FB]">
+        <section className="relative z-10 px-4 -mt-8 pb-20 bg-[#F8F9FB]">
           <div className="container mx-auto max-w-[80vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
@@ -382,6 +415,39 @@ export default function LandingPage() {
                          </div>
                       </Card>
                     </Link>
+                  ))}
+               </div>
+            </div>
+
+            {/* OUR KEY DIFFERENTIATORS SECTION */}
+            <div className="pt-24 space-y-16">
+               <div className="text-center space-y-4">
+                  <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest rounded-full">Why Choose PropNavX</Badge>
+                  <h2 className="text-4xl md:text-5xl font-black text-slate-900 uppercase tracking-tight">Our Key Differentiators</h2>
+                  <p className="text-slate-500 text-lg max-w-2xl mx-auto">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
+               </div>
+
+               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                  {DIFFERENTIATORS.map((item, i) => (
+                    <Card key={i} className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white p-10 flex flex-col h-full ring-1 ring-slate-100 border-t-4 border-transparent hover:border-primary/20">
+                       <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-8", item.color)}>
+                          <item.icon className="w-6 h-6" />
+                       </div>
+                       <div className="space-y-4 flex-1">
+                          <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-tight">{item.title}</h4>
+                          <p className="text-sm text-slate-500 leading-relaxed font-medium">
+                             {item.desc}
+                          </p>
+                       </div>
+                       <div className="mt-10 pt-8 border-t border-slate-50 space-y-3">
+                          {item.bullets.map((bullet, idx) => (
+                            <div key={idx} className="flex items-center gap-2.5">
+                               <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                               <span className="text-[10px] font-black uppercase text-primary tracking-widest">{bullet}</span>
+                            </div>
+                          ))}
+                       </div>
+                    </Card>
                   ))}
                </div>
             </div>
