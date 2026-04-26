@@ -88,7 +88,7 @@ function BudgetDropdown({ value, onChange }: { value: number[], onChange: (v: nu
           </div>
         </div>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-6 rounded-[2.5rem] shadow-3xl border-slate-100 ring-1 ring-slate-200 z-50">
+      <PopoverContent className="w-80 p-6 rounded-[1.5rem] shadow-3xl border-slate-100 ring-1 ring-slate-200 z-50">
         <div className="space-y-8">
           <div className="flex justify-between items-center">
             <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-900">Select Budget</h4>
@@ -140,15 +140,15 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <TooltipProvider>
-        {/* HERO SECTION */}
+        {/* HERO SECTION - Height optimized to show content above search */}
         <section className="relative w-full bg-background h-[70vh] border-b overflow-hidden">
           <HeroCarousel />
         </section>
 
-        {/* COMPACT SEARCH CONSOLE */}
-        <section className="bg-[#F9FAFB] py-12 px-4">
+        {/* COMPACT SEARCH CONSOLE - Positioned strictly below hero with 32px spacing */}
+        <section className="bg-[#F9FAFB] pt-8 pb-16 px-4">
           <div className="container mx-auto max-w-[70vw]">
-            <Card className="bg-white rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <Card className="bg-white rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.04)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
               
               {/* Row 1: Intent & Map Search */}
               <div className="flex items-center justify-between mb-4">
