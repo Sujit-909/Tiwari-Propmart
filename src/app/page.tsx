@@ -148,7 +148,7 @@ export default function LandingPage() {
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
         <section className="relative z-10 px-4 -mt-10 pb-20 bg-[#F8F9FB]">
-          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[70vw] space-y-6">
+          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[80vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
