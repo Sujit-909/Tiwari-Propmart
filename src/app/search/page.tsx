@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -16,7 +16,8 @@ import {
   MousePointer2,
   RotateCw,
   Loader2,
-  Filter
+  Filter,
+  ArrowLeft
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -96,6 +97,7 @@ const defaultCenter = { lat: 12.9716, lng: 77.5946 };
 
 function SearchContent() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const initialView = searchParams.get('view') === 'map' ? 'map' : 'list';
   
   const [viewMode, setViewMode] = useState<'list' | 'map'>(initialView);
@@ -104,14 +106,18 @@ function SearchContent() {
 
   const { isLoaded } = useJsApiLoader({ id: 'google-map-script', googleMapsApiKey: '' });
 
+  const handleBackToSearch = () => {
+    router.push('/');
+  };
+
   if (viewMode === 'map') {
     return (
       <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-white animate-in fade-in duration-500">
         {/* Left: Listings Pane */}
         <aside className="w-full md:w-[450px] border-r flex flex-col bg-white shadow-xl z-10 shrink-0">
           <div className="p-6 border-b bg-slate-50/50 flex flex-col gap-4">
-            <button onClick={() => setViewMode('list')} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:opacity-70 transition-opacity">
-              <ChevronLeft className="w-4 h-4" /> Return to Results
+            <button onClick={handleBackToSearch} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary hover:opacity-70 transition-opacity">
+              <ArrowLeft className="w-4 h-4" /> Back to Search
             </button>
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-black tracking-tight text-slate-900 uppercase">Map Intel</h2>
@@ -168,7 +174,7 @@ function SearchContent() {
 
           {/* Close Map Button */}
           <button 
-            onClick={() => setViewMode('list')}
+            onClick={handleBackToSearch}
             className="absolute top-6 right-6 z-40 w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all"
           >
             <X className="w-5 h-5" />
