@@ -51,7 +51,8 @@ import {
   Truck,
   Hammer,
   Brain,
-  Users
+  Users,
+  Check
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -168,7 +169,7 @@ export default function LandingPage() {
 
         {/* SEARCH CONSOLE - FLOATING LAYER OVER HERO */}
         <section className="relative z-10 px-4 -mt-10 pb-20 bg-[#F8F9FB]">
-          <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[80vw] space-y-6">
+          <div className="container mx-auto max-w-[80vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
@@ -231,6 +232,7 @@ export default function LandingPage() {
                       <SelectItem value="independent">Independent</SelectItem>
                       <SelectItem value="commercial">Commercial</SelectItem>
                       <SelectItem value="industrial">Industrial</SelectItem>
+                      <SelectItem value="agri">Agricultural</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -403,6 +405,50 @@ export default function LandingPage() {
                  <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto text-slate-900 shadow-sm border border-slate-100"><CheckCircle2 className="w-7 h-7" /></div>
                  <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">Direct Connections</h3>
                  <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Zero spam policy. We facilitate direct, vetted communication between serious buyers and verified sellers.</p>
+              </div>
+           </div>
+        </section>
+
+        {/* 🛡️ VISION & PROTOCOL SECTION */}
+        <section className="container py-24 px-4 mx-auto max-w-7xl">
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              {/* Vision Card */}
+              <Card className="border-none shadow-3xl rounded-[3.5rem] p-12 md:p-16 bg-white ring-1 ring-slate-100 animate-in fade-in slide-in-from-left-4 duration-1000">
+                 <div className="space-y-10">
+                    <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 px-5 py-1.5 font-black uppercase text-[10px] tracking-[0.2em] rounded-lg">Our Vision ☀️</Badge>
+                    <blockquote className="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 italic leading-tight tracking-tight">
+                       "To redefine real estate by creating a transparent, intelligent, and trust-driven ecosystem where every property decision is informed, secure, and seamless."
+                    </blockquote>
+                    <div className="flex items-center gap-4 pt-6">
+                       <div className="w-12 h-1 bg-primary rounded-full" />
+                       <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">PropNavX Strategy Board</span>
+                    </div>
+                 </div>
+              </Card>
+
+              {/* Mission / Protocol Content */}
+              <div className="space-y-10 animate-in fade-in slide-in-from-right-4 duration-1000">
+                 <div className="space-y-4">
+                    <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 px-5 py-1.5 font-black uppercase text-[10px] tracking-[0.2em] rounded-lg">Our Mission 🎯</Badge>
+                    <h3 className="text-4xl md:text-5xl font-black text-slate-900 uppercase tracking-tighter leading-none">The Verification Protocol</h3>
+                 </div>
+                 
+                 <div className="space-y-6">
+                    {[
+                      "Eliminate fake listings with a fully verified marketplace",
+                      "Empower users with AI-driven, data-backed decisions",
+                      "Simplify the property journey from search to closure",
+                      "Integrate professionals on a single unified platform",
+                      "Deliver a secure, technology-first experience"
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-5 group">
+                         <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform shadow-sm">
+                            <Check className="w-5 h-5 stroke-[3]" />
+                         </div>
+                         <p className="text-lg font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{item}</p>
+                      </div>
+                    ))}
+                 </div>
               </div>
            </div>
         </section>
