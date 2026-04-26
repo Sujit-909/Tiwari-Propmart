@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -148,7 +147,7 @@ export default function LandingPage() {
 
         {/* COMPACT SEARCH CONSOLE */}
         <section className="bg-[#F9FAFB] py-12 px-4">
-          <div className="container mx-auto max-w-6xl">
+          <div className="container mx-auto max-w-[70vw]">
             <Card className="bg-white rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.08)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
               
               {/* Row 1: Intent & Map Search */}
@@ -204,8 +203,11 @@ export default function LandingPage() {
                     <SelectContent className="rounded-xl">
                       <SelectItem value="apartment">Apartment</SelectItem>
                       <SelectItem value="villa">Villa</SelectItem>
+                      <SelectItem value="office">Office</SelectItem>
                       <SelectItem value="plot">Plot</SelectItem>
-                      <SelectItem value="independent">Independent House</SelectItem>
+                      <SelectItem value="independent">Independent</SelectItem>
+                      <SelectItem value="commercial">Commercial</SelectItem>
+                      <SelectItem value="industrial">Industrial</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -233,7 +235,7 @@ export default function LandingPage() {
               </div>
 
               {/* Row 3: Compact Filters + Primary CTA */}
-              <div className="flex flex-wrap lg:flex-nowrap items-center gap-3 border-t pt-4 border-slate-100 overflow-x-auto no-scrollbar">
+              <div className="flex flex-nowrap items-center gap-3 border-t pt-4 border-slate-100 overflow-x-auto no-scrollbar">
                 <button 
                   onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
                   className={cn(
@@ -262,13 +264,29 @@ export default function LandingPage() {
                   <SelectTrigger className="flex-1 h-10 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-500 shadow-sm shrink-0 gap-2 min-w-max">
                     <Zap className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="ALL SELLERS" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-xl"><SelectItem value="all">ALL SELLERS</SelectItem><SelectItem value="owner">BY OWNER</SelectItem></SelectContent>
+                  <SelectContent className="rounded-xl">
+                    <SelectItem value="all">ALL SELLERS</SelectItem>
+                    <SelectItem value="owner">OWNER</SelectItem>
+                    <SelectItem value="agent">AGENT</SelectItem>
+                    <SelectItem value="builder">BUILDER</SelectItem>
+                  </SelectContent>
                 </Select>
                 <Select defaultValue="nearby">
                   <SelectTrigger className="flex-1 h-10 px-4 rounded-full border border-slate-100 bg-white font-black text-[9px] uppercase tracking-widest text-slate-500 shadow-sm shrink-0 gap-2 min-w-max">
                     <MapPin className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="NEARBY" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-xl"><SelectItem value="nearby">NEARBY</SelectItem><SelectItem value="metro">NEAR METRO</SelectItem></SelectContent>
+                  <SelectContent className="rounded-xl">
+                    <SelectItem value="nearby">NEARBY</SelectItem>
+                    <SelectItem value="metro">NEAR METRO</SelectItem>
+                    <SelectItem value="bus">NEAR BUS STOP</SelectItem>
+                    <SelectItem value="school">NEAR SCHOOL</SelectItem>
+                    <SelectItem value="hospital">NEAR HOSPITAL</SelectItem>
+                    <SelectItem value="office">NEAR OFFICE HUB</SelectItem>
+                    <SelectItem value="mall">SHOPPING MALLS</SelectItem>
+                    <SelectItem value="park">PARKS/GREENERY</SelectItem>
+                    <SelectItem value="bank">BANKS/ATMS</SelectItem>
+                    <SelectItem value="airport">AIRPORT</SelectItem>
+                  </SelectContent>
                 </Select>
                 
                 <Button variant="outline" className="flex-1 h-10 px-5 rounded-full font-black text-[9px] uppercase tracking-widest border-2 gap-2 shrink-0 min-w-max" onClick={() => setIsSearchOpen(true)}>
