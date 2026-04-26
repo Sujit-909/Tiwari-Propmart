@@ -388,19 +388,19 @@ export default function LandingPage() {
         <section className="container py-24 px-4 mx-auto max-w-7xl">
            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
               <div className="space-y-4">
-                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto text-primary shadow-xl"><ShieldCheck className="w-8 h-8" /></div>
-                 <h3 className="text-xl font-black uppercase tracking-tight">Verified by PropNavX</h3>
-                 <p className="text-slate-500 text-sm font-medium">Thorough expert vetting and legal audit for every listing.</p>
+                 <div className="w-14 h-14 bg-blue-50/50 rounded-2xl flex items-center justify-center mx-auto text-primary shadow-sm border border-blue-100/50"><ShieldCheck className="w-7 h-7" /></div>
+                 <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">Verified by PropNavX</h3>
+                 <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Every property is thoroughly verified by experts and undergoes a comprehensive legal audit before being presented to you.</p>
               </div>
               <div className="space-y-4">
-                 <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto text-primary shadow-xl"><Sparkles className="w-8 h-8" /></div>
-                 <h3 className="text-xl font-black uppercase tracking-tight">AI Matching Layer</h3>
-                 <p className="text-slate-500 text-sm font-medium">Matches lifestyle and financial goals with 98% precision.</p>
+                 <div className="w-14 h-14 bg-emerald-50/50 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 shadow-sm border border-emerald-100/50"><Sparkles className="w-7 h-7" /></div>
+                 <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">AI Matching Layer</h3>
+                 <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Our matching engine aligns property data with your lifestyle and financial matrix for 98% accuracy.</p>
               </div>
               <div className="space-y-4">
-                 <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto text-slate-900 shadow-xl"><CheckCircle2 className="w-8 h-8" /></div>
-                 <h3 className="text-xl font-black uppercase tracking-tight">Direct Connections</h3>
-                 <p className="text-slate-500 text-sm font-medium">Vetted communication between serious buyers and verified sellers.</p>
+                 <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto text-slate-900 shadow-sm border border-slate-100"><CheckCircle2 className="w-7 h-7" /></div>
+                 <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">Direct Connections</h3>
+                 <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Zero spam policy. We facilitate direct, vetted communication between serious buyers and verified sellers.</p>
               </div>
            </div>
         </section>
