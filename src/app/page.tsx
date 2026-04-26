@@ -141,15 +141,15 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <TooltipProvider>
-        {/* HERO SECTION - 100% UNTOUCHED */}
+        {/* HERO SECTION - FIXED 70VH */}
         <section className="relative w-full bg-background h-[70vh] border-b overflow-hidden">
           <HeroCarousel />
         </section>
 
-        {/* SEARCH CONSOLE - POSITIONED 32PX BELOW HERO */}
-        <section className="bg-[#F9FAFB] pt-8 pb-16 px-4">
+        {/* SEARCH CONSOLE - POSITIONED 4 LINES (APPROX 64PX) INTO HERO AREA */}
+        <section className="relative z-10 px-4 -mt-16 pb-16">
           <div className="container mx-auto max-w-[95vw] md:max-w-[85vw] lg:max-w-[65vw]">
-            <Card className="bg-white rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.04)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <Card className="bg-white rounded-2xl shadow-[0_30px_100px_rgba(0,0,0,0.08)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-6 duration-700 ring-1 ring-slate-200">
               
               {/* Row 1: Intent & Map Search (Compact Height) */}
               <div className="flex items-center justify-between mb-3">
@@ -162,7 +162,7 @@ export default function LandingPage() {
                           key={tab.id}
                           value={tab.id} 
                           className={cn(
-                            "flex items-center h-9 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest transition-all",
+                            "flex items-center h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest transition-all",
                             "data-[state=active]:bg-slate-900 data-[state=active]:text-white data-[state=active]:shadow-lg",
                             "data-[state=inactive]:text-slate-500 data-[state=inactive]:hover:bg-slate-50"
                           )}
@@ -175,19 +175,19 @@ export default function LandingPage() {
                 </div>
                 
                 <Link href="/search?view=map">
-                  <Button variant="ghost" className="h-9 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5 transition-all">
+                  <Button variant="ghost" className="h-8 px-4 rounded-xl font-black text-[9px] uppercase tracking-widest gap-2 text-primary hover:bg-primary/5 transition-all">
                     <MapIcon className="w-3.5 h-3.5" /> SEARCH ON MAP
                   </Button>
                 </Link>
               </div>
 
-              {/* Row 2: Compact Search Fields (Single Row Desktop) */}
+              {/* Row 2: Compact Search Fields (High Density) */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end mb-3">
                 <div className="space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1 leading-none">PROPERTY LOCATION</Label>
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-primary w-3.5 h-3.5" />
-                    <Input placeholder="Search City, Locality, Project..." className="h-10 rounded-xl border-none bg-slate-50/50 text-[11px] font-bold pl-9 pr-14 focus:bg-white transition-all shadow-inner" />
+                    <Input placeholder="Search City, Locality, Project..." className="h-9 rounded-xl border-none bg-slate-50/50 text-[11px] font-bold pl-9 pr-14 focus:bg-white transition-all shadow-inner" />
                     <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                       <button className="text-slate-300 hover:text-primary transition-colors"><Mic className="w-3.5 h-3.5" /></button>
                       <button className="text-slate-300 hover:text-primary transition-colors" title="Use GPS"><Target className="w-3.5 h-3.5" /></button>
@@ -198,7 +198,7 @@ export default function LandingPage() {
                 <div className="space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">TYPE</Label>
                   <Select defaultValue="apartment">
-                    <SelectTrigger className="h-10 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
+                    <SelectTrigger className="h-9 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
                       <div className="flex items-center gap-2"><Building2 className="w-3.5 h-3.5 text-primary" /><SelectValue /></div>
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -216,7 +216,7 @@ export default function LandingPage() {
                 <div className="space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">ROOMS</Label>
                   <Select defaultValue="any">
-                    <SelectTrigger className="h-10 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
+                    <SelectTrigger className="h-9 rounded-xl bg-slate-50/50 border-none font-bold text-[11px] shadow-inner">
                       <div className="flex items-center gap-2"><Bed className="w-3.5 h-3.5 text-primary" /><SelectValue /></div>
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -235,7 +235,7 @@ export default function LandingPage() {
                 <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
               </div>
 
-              {/* Row 3: Filters + Primary CTA (Unified Line) */}
+              {/* Row 3: Unified Filters Row (Single Horizontal Line) */}
               <div className="flex flex-nowrap items-center gap-2 border-t pt-3 border-slate-100 overflow-x-auto no-scrollbar">
                 <button 
                   onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
