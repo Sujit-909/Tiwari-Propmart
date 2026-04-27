@@ -67,7 +67,8 @@ import {
   Trophy,
   Newspaper,
   Quote,
-  BookOpen
+  BookOpen,
+  X
 } from 'lucide-react';
 import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
@@ -258,7 +259,6 @@ export default function LandingPage() {
 
               {/* Row 2: Compact Search Fields (High Density + Custom Spans) */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(20,minmax(0,1fr))] gap-3 items-end mb-4">
-                {/* Property Location: 45% priority */}
                 <div className="md:col-span-1 lg:col-span-9 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1 leading-none">PROPERTY LOCATION</Label>
                   <div className="relative">
@@ -270,8 +270,6 @@ export default function LandingPage() {
                     </div>
                   </div>
                 </div>
-                
-                {/* Type: 20% */}
                 <div className="md:col-span-1 lg:col-span-4 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">TYPE</Label>
                   <Select defaultValue="apartment">
@@ -290,8 +288,6 @@ export default function LandingPage() {
                     </SelectContent>
                   </Select>
                 </div>
-
-                {/* Rooms: 15% */}
                 <div className="md:col-span-1 lg:col-span-3 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-slate-400 px-1 ml-1 leading-none">ROOMS</Label>
                   <Select defaultValue="any">
@@ -310,14 +306,12 @@ export default function LandingPage() {
                     </SelectContent>
                   </Select>
                 </div>
-
-                {/* Budget Range: 20% */}
                 <div className="md:col-span-1 lg:col-span-4">
                   <BudgetDropdown value={budgetRange} onChange={setBudgetRange} />
                 </div>
               </div>
 
-              {/* Row 3: Unified Filters Row (Single Horizontal Line) */}
+              {/* Row 3: Unified Filters Row */}
               <div className="flex flex-nowrap items-center gap-2 border-t pt-4 border-slate-100 overflow-x-auto no-scrollbar">
                 <button 
                   onClick={() => setIsVerifiedOnly(!isVerifiedOnly)} 
@@ -500,7 +494,7 @@ export default function LandingPage() {
         <section className="container py-24 px-4 mx-auto max-w-7xl">
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               {/* Vision Card */}
-              <Card className="border-none shadow-3xl rounded-[3.5rem] p-12 md:p-16 bg-white ring-1 ring-slate-100 animate-in fade-in slide-in-from-left-4 duration-1000">
+              <Card className="border-none shadow-3xl rounded-[3.5rem] p-12 md:p-16 bg-white ring-1 ring-slate-100 animate-in fade-in duration-1000">
                  <div className="space-y-10">
                     <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 px-5 py-1.5 font-black uppercase text-[10px] tracking-[0.2em] rounded-lg">Our Vision ☀️</Badge>
                     <blockquote className="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 italic leading-tight tracking-tight">
@@ -514,7 +508,7 @@ export default function LandingPage() {
               </Card>
 
               {/* Mission / Protocol Content */}
-              <div className="space-y-10 animate-in fade-in slide-in-from-right-4 duration-1000">
+              <div className="space-y-10 animate-in fade-in duration-1000">
                  <div className="space-y-4">
                     <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 px-5 py-1.5 font-black uppercase text-[10px] tracking-[0.2em] rounded-lg">Our Mission 🎯</Badge>
                     <h3 className="text-4xl md:text-5xl font-black text-slate-900 uppercase tracking-tighter leading-none">The Verification Protocol</h3>
@@ -542,7 +536,6 @@ export default function LandingPage() {
 
         {/* LIFESTYLE QUIZ & MILESTONES SECTION */}
         <section className="container px-4 mx-auto max-w-7xl pb-24 space-y-16">
-          {/* 75% Width Banner */}
           <div className="lg:max-w-[75%] mx-auto">
             <Card className="bg-slate-950 text-white rounded-[3rem] p-8 md:p-12 relative overflow-hidden group border-none">
                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[100px]" />
@@ -567,7 +560,6 @@ export default function LandingPage() {
             </Card>
           </div>
 
-          {/* Platform Milestones directly below */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
              {MILESTONES.map((m, i) => (
                <div key={i} className="flex flex-col items-center text-center space-y-5 group">
@@ -583,14 +575,13 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 📞 DIRECT CONNECT HUB / GET IN TOUCH */}
+        {/* 📞 DIRECT CONNECT HUB */}
         <section className="container px-4 mx-auto max-w-7xl mb-24">
           <Card className="bg-slate-900 text-white rounded-[3rem] p-8 md:p-10 border-none shadow-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[120px]" />
             
-            <div className="relative z-10 space-y-8">
-              {/* Header */}
-              <div className="space-y-2">
+            <div className="relative z-10 space-y-6">
+              <div className="space-y-0.5">
                 <Badge variant="outline" className="bg-primary/20 text-primary border-primary/30 px-4 py-1 font-black text-[10px] uppercase tracking-widest rounded-lg">
                   Direct Connect Hub
                 </Badge>
@@ -598,34 +589,30 @@ export default function LandingPage() {
                 <p className="text-slate-400 text-lg font-light">Serving clients 24×7 with verified property assistance.</p>
               </div>
 
-              {/* Contact Grid */}
-              <div className="flex flex-col md:flex-row gap-8">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Customer Support</p>
-                    <p className="text-2xl font-black tracking-tight">0120 4456 969</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary shadow-inner">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Email Inquiry</p>
-                    <p className="text-2xl font-black tracking-tight">tiwaripropmart@gmail.com</p>
-                  </div>
-                </div>
+              <div className="space-y-3">
+                 <div className="flex gap-12">
+                    <div className="flex items-center gap-2 opacity-50">
+                       <Phone className="w-3.5 h-3.5 text-primary" />
+                       <span className="text-[9px] font-black uppercase tracking-widest">Customer Support</span>
+                    </div>
+                    <div className="flex items-center gap-2 opacity-50">
+                       <Mail className="w-3.5 h-3.5 text-primary" />
+                       <span className="text-[9px] font-black uppercase tracking-widest">Email Inquiry</span>
+                    </div>
+                 </div>
+                 <div className="flex flex-col md:flex-row items-baseline gap-x-12 gap-y-2">
+                    <p className="text-4xl font-black tracking-tighter">0120 4456 969</p>
+                    <p className="text-xl font-bold text-white opacity-90">tiwaripropmart@gmail.com</p>
+                 </div>
               </div>
 
-              <Separator className="bg-white/5" />
+              <div className="pt-2">
+                <Separator className="bg-white/5" />
+              </div>
 
-              {/* Actions Strip */}
-              <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                 <div className="flex items-center gap-8 text-[10px] font-black uppercase text-slate-500 tracking-widest">
-                  <span className="opacity-50">Available Now:</span>
+                  <span className="opacity-40">Available Now:</span>
                   <Link href="/post" className="flex items-center gap-2 hover:text-primary transition-colors">
                     <Plus className="w-3.5 h-3.5" /> Free Property Post
                   </Link>
@@ -635,19 +622,18 @@ export default function LandingPage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link href="https://wa.me/9101204456969" target="_blank">
-                    <Button className="h-14 px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-xs tracking-widest gap-3 shadow-2xl shadow-primary/20">
+                    <Button className="h-12 px-8 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-[10px] tracking-widest gap-3 shadow-2xl shadow-primary/20">
                       <MessageCircle className="w-5 h-5 fill-current" /> Whatsapp Chat
                     </Button>
                   </Link>
-                  <div className="flex items-center gap-3 px-6 py-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
+                  <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500">
                     <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">24x7 Support Active</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest">24x7 Support Active</span>
                   </div>
                 </div>
               </div>
 
-              {/* Office Locations */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                 {[
                   { 
                     title: "Greater Noida Alpha", 
@@ -662,19 +648,21 @@ export default function LandingPage() {
                     icon: Building2
                   }
                 ].map((office, i) => (
-                  <div key={i} className="p-6 bg-white/5 border border-white/10 rounded-[2rem] space-y-4 group hover:bg-white/10 transition-all">
-                    <div className="flex justify-between items-start">
-                      <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
-                        <office.icon className="w-5 h-5" />
+                  <div key={i} className="p-5 bg-white/5 border border-white/10 rounded-[2.5rem] flex flex-col justify-between group hover:bg-white/10 transition-all ring-1 ring-white/5">
+                    <div>
+                      <div className="flex justify-between items-center mb-3">
+                        <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                          <office.icon className="w-4 h-4" />
+                        </div>
+                        <Badge variant="outline" className="text-[7px] font-black uppercase border-white/10 text-slate-500">{office.tag}</Badge>
                       </div>
-                      <Badge variant="outline" className="text-[8px] font-black uppercase border-white/20 text-slate-500">{office.tag}</Badge>
+                      <div className="space-y-1">
+                        <h4 className="font-black text-sm uppercase tracking-tight">{office.title}</h4>
+                        <p className="text-[11px] text-slate-400 font-medium leading-relaxed">{office.addr}</p>
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <h4 className="font-black text-lg uppercase tracking-tight">{office.title}</h4>
-                      <p className="text-xs text-slate-400 font-medium leading-relaxed">{office.addr}</p>
-                    </div>
-                    <Button variant="outline" className="w-full h-12 rounded-xl border-white/10 text-white font-black uppercase text-[10px] tracking-widest gap-2 group-hover:bg-primary group-hover:border-primary transition-all">
-                      View on Map <Navigation className="w-3.5 h-3.5" />
+                    <Button variant="ghost" className="w-fit h-8 px-0 mt-2 text-white hover:text-primary font-black uppercase text-[9px] tracking-widest gap-2 hover:bg-transparent">
+                      View Map <Navigation className="w-3 h-3" />
                     </Button>
                   </div>
                 ))}
@@ -683,11 +671,10 @@ export default function LandingPage() {
           </Card>
         </section>
 
-        {/* 🆕 HIGH-FIDELITY FOOTER SECTION */}
+        {/* HIGH-FIDELITY FOOTER */}
         <footer className="bg-white pt-24 pb-12">
            <div className="container px-4 mx-auto max-w-7xl">
               <div className="grid grid-cols-1 md:grid-cols-5 gap-16 mb-24">
-                 {/* Brand Column */}
                  <div className="md:col-span-2 space-y-8">
                     <Link href="/" className="flex items-center gap-3">
                        <div className="w-11 h-11 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20"><Sparkles className="text-white w-6 h-6" /></div>
@@ -711,7 +698,6 @@ export default function LandingPage() {
                     </div>
                  </div>
 
-                 {/* Columns */}
                  <div className="space-y-8">
                     <h5 className="font-black text-[10px] uppercase tracking-[0.25em] text-slate-400">Search Hub</h5>
                     <ul className="space-y-4 text-sm font-black text-slate-600 uppercase tracking-tight">
