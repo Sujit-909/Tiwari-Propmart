@@ -227,7 +227,7 @@ export default function LandingPage() {
           <div className="container mx-auto lg:max-w-[80vw] space-y-6">
             <Card className="bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 p-5 animate-in fade-in slide-in-from-bottom-4 duration-700 ring-1 ring-slate-200">
               
-              {/* Row 1: Intent & Map Search (Compact Height) */}
+              {/* Row 1: Intent & Map Search */}
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
                   <span className="text-[9px] font-black uppercase text-slate-400 tracking-[0.2em] shrink-0">SEARCH BY:</span>
@@ -257,7 +257,7 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              {/* Row 2: Compact Search Fields (High Density + Custom Spans) */}
+              {/* Row 2: Compact Search Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(20,minmax(0,1fr))] gap-3 items-end mb-4">
                 <div className="md:col-span-1 lg:col-span-9 space-y-1">
                   <Label className="text-[9px] font-black uppercase tracking-[0.1em] text-primary bg-primary/5 w-fit px-2 py-0.5 rounded ml-1 leading-none">PROPERTY LOCATION</Label>
@@ -469,27 +469,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Integrity Sections */}
-        <section className="container py-24 px-4 mx-auto max-w-7xl">
-           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-              <div className="space-y-4">
-                 <div className="w-14 h-14 bg-blue-50/50 rounded-2xl flex items-center justify-center mx-auto text-primary shadow-sm border border-blue-100/50"><ShieldCheck className="w-7 h-7" /></div>
-                 <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">Verified by PropNavX</h3>
-                 <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Every property is thoroughly verified by experts and undergoes a comprehensive legal audit before being presented to you.</p>
-              </div>
-              <div className="space-y-4">
-                 <div className="w-14 h-14 bg-emerald-50/50 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 shadow-sm border border-emerald-100/50"><Sparkles className="w-7 h-7" /></div>
-                 <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">AI Matching Layer</h3>
-                 <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Our matching engine aligns property data with your lifestyle and financial matrix for 98% accuracy.</p>
-              </div>
-              <div className="space-y-4">
-                 <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto text-slate-900 shadow-sm border border-slate-100"><CheckCircle2 className="w-7 h-7" /></div>
-                 <h3 className="text-lg font-black uppercase tracking-tight text-slate-900">Direct Connections</h3>
-                 <p className="text-slate-500 text-xs font-medium leading-relaxed max-w-[280px] mx-auto">Zero spam policy. We facilitate direct, vetted communication between serious buyers and verified sellers.</p>
-              </div>
-           </div>
-        </section>
-
         {/* 🛡️ VISION & PROTOCOL SECTION */}
         <section className="container py-24 px-4 mx-auto max-w-7xl">
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -524,7 +503,7 @@ export default function LandingPage() {
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-5 group">
                          <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform shadow-sm">
-                            <Check className="w-5 h-5 stroke-[3]" />
+                            <CheckCircle2 className="w-5 h-5 stroke-[3]" />
                          </div>
                          <p className="text-lg font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{item}</p>
                       </div>
@@ -611,12 +590,12 @@ export default function LandingPage() {
               </div>
 
               <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-                <div className="flex items-center gap-8 text-[10px] font-black uppercase text-slate-500 tracking-widest">
-                  <span className="opacity-40">Available Now:</span>
-                  <Link href="/post" className="flex items-center gap-2 hover:text-primary transition-colors">
+                <div className="flex items-center gap-8 text-[10px] font-black uppercase tracking-widest">
+                  <span className="text-slate-500 opacity-40">Available Now:</span>
+                  <Link href="/post" className="flex items-center gap-2 text-primary hover:opacity-70 transition-colors">
                     <Plus className="w-3.5 h-3.5" /> Free Property Post
                   </Link>
-                  <Link href="/plans" className="flex items-center gap-2 hover:text-primary transition-colors">
+                  <Link href="/plans" className="flex items-center gap-2 text-primary hover:opacity-70 transition-colors">
                     <Sparkles className="w-3.5 h-3.5" /> Service Plan
                   </Link>
                 </div>
