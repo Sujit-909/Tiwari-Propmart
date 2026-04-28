@@ -102,6 +102,11 @@ const MOCK_DEALS = [
   { id: 'D-771', title: 'Lodha World View', value: '₹ 12.5 Cr', stage: 'Agreement', progress: 85, agent: 'Siddharth M.' }
 ];
 
+const MOCK_TOURS = [
+  { id: 'T-102', property: 'Piramal Aranya', date: 'OCT 28, 2024', time: '11:00 AM', status: 'CONFIRMED' },
+  { id: 'T-101', property: 'Godrej Urban Park', date: 'NOV 02, 2024', time: '04:30 PM', status: 'PENDING' }
+];
+
 const ACTIVITY_LOG = [
   { date: 'Today', action: 'Contacted Agent', property: 'Lodha Park' },
   { date: 'Today', action: 'Viewed Property', property: 'Oberoi Sky City' },
@@ -115,7 +120,7 @@ const TENANT_VISITS = [
 ];
 
 export default function DashboardPage() {
-  const [role, setRole] = useState<DashboardRole>('tenant');
+  const [role, setRole] = useState<DashboardRole>('buyer');
   const [activeTab, setActiveTab] = useState('deals');
   const [tenantSubTab, setTenantSubTab] = useState('rental-search');
   
@@ -546,6 +551,45 @@ export default function DashboardPage() {
                           </Card>
                         ))}
                      </div>
+                  </TabsContent>
+
+                  <TabsContent value="tours" className="space-y-6">
+                    <div className="flex flex-col gap-6">
+                      {MOCK_TOURS.map((tour) => (
+                        <Card key={tour.id} className="border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 overflow-hidden group hover:shadow-2xl transition-all">
+                          <div className="p-8 flex items-center justify-between">
+                            <div className="flex items-center gap-6">
+                              <div className="w-14 h-14 bg-slate-50 rounded-2xl border flex items-center justify-center text-primary group-hover:bg-primary/5 transition-colors">
+                                <Calendar className="w-6 h-6" />
+                              </div>
+                              <div className="space-y-1">
+                                <div className="flex items-center gap-2">
+                                  <Badge className={cn(
+                                    "border-none font-black text-[9px] uppercase px-3 py-1",
+                                    tour.status === 'CONFIRMED' ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-orange-600"
+                                  )}>
+                                    {tour.status}
+                                  </Badge>
+                                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{tour.id}</span>
+                                </div>
+                                <h4 className="text-2xl font-black text-slate-900">{tour.property}</h4>
+                                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">
+                                  {tour.date} • {tour.time}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex gap-3">
+                              <Button variant="outline" className="rounded-xl h-11 px-6 font-bold border-2">
+                                Reschedule
+                              </Button>
+                              <Button className="rounded-xl h-11 px-8 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20">
+                                Start Interaction
+                              </Button>
+                            </div>
+                          </div>
+                        </Card>
+                      ))}
+                    </div>
                   </TabsContent>
 
                   <TabsContent value="discovery" className="space-y-8">
