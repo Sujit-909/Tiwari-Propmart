@@ -109,15 +109,15 @@ const ACTIVITY_LOG = [
   { date: 'Oct 25', action: 'Shortlisted', property: 'Piramal Aranya' }
 ];
 
-const ADMIN_RISK_ZONES = [
-  { sector: 'Sector 62, Noida', level: 'High', reason: 'Abnormal spam traffic detected from 3 IPs.', trend: 'Increasing' },
-  { sector: 'Bandra West, Mumbai', level: 'Low', reason: '98% verified transaction rate.', trend: 'Stable' },
-  { sector: 'Indiranagar, Bangalore', level: 'Medium', reason: 'High duplicate listing signal in plots.', trend: 'Decreasing' }
+const TENANT_VISITS = [
+  { id: 'v1', property: 'HSR Layout Studio', time: 'TOMORROW, 10:30 AM', status: 'CONFIRMED' },
+  { id: 'v2', property: 'Koramangala Flat', time: 'FRIDAY, 02:00 PM', status: 'REQUESTED' }
 ];
 
 export default function DashboardPage() {
-  const [role, setRole] = useState<DashboardRole>('buyer');
+  const [role, setRole] = useState<DashboardRole>('tenant');
   const [activeTab, setActiveTab] = useState('deals');
+  const [tenantSubTab, setTenantSubTab] = useState('rental-search');
   
   // Activity Sheet State
   const [isActivityOpen, setIsActivityOpen] = useState(false);
@@ -161,10 +161,10 @@ export default function DashboardPage() {
     tenant: {
       label: "Tenant Hub",
       kpis: [
-        { id: 'saved', label: "Saved", val: "05", icon: Star, color: "text-blue-600" },
-        { id: 'requests', label: "Requests", val: "02", icon: Wrench, color: "text-amber-600" },
-        { id: 'visits', label: "Visits", val: "03", icon: MapPin, color: "text-emerald-600" },
-        { id: 'agreements', label: "Agreements", val: "01", icon: FileText, color: "text-primary" }
+        { id: 'saved', label: "SAVED", val: "05", icon: Star, color: "text-blue-600", growth: "+12%" },
+        { id: 'requests', label: "REQUESTS", val: "02", icon: Wrench, color: "text-amber-600", growth: "+12%" },
+        { id: 'visits', label: "VISITS", val: "03", icon: MapPin, color: "text-emerald-600", growth: "+12%" },
+        { id: 'agreements', label: "AGREEMENTS", val: "01", icon: FileText, color: "text-primary", growth: "+12%" }
       ]
     },
     admin: {
@@ -267,7 +267,9 @@ export default function DashboardPage() {
                 <div className="space-y-1">
                    <h3 className="text-xl font-black text-slate-900">{role === 'admin' ? 'Master Admin' : 'Rahul Sharma'}</h3>
                    <div className="flex flex-col items-center gap-1">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Verified Buyer</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+                         {role === 'tenant' ? 'Verified Tenant' : role === 'agent' ? 'Expert Agent' : 'Verified Buyer'}
+                      </p>
                       <Badge className="bg-primary text-white border-none font-black text-[7px] uppercase px-2 py-0.5">Premium Plan</Badge>
                    </div>
                 </div>
@@ -282,7 +284,7 @@ export default function DashboardPage() {
           </Card>
 
           {/* Role Specific Sidebar Content */}
-          {role === 'buyer' && (
+          {(role === 'buyer' || role === 'tenant') && (
             <>
               {/* Plan Card */}
               <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 p-8 space-y-6">
@@ -333,7 +335,7 @@ export default function DashboardPage() {
                  </div>
               </Card>
 
-              {/* 🧠 AI Intelligence Card (New from User Screenshot) */}
+              {/* 🧠 AI Intelligence Card */}
               <Card className="border-none shadow-2xl rounded-[2.5rem] bg-primary text-white p-8 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
                   <Bot className="w-32 h-32" />
@@ -347,7 +349,9 @@ export default function DashboardPage() {
                   </div>
                   
                   <p className="text-lg font-medium leading-relaxed italic">
-                    "High-floor units in Borivali are seeing 8% monthly demand growth. Best time to finalize your bid on 'Sky City' is this week."
+                    {role === 'tenant' 
+                      ? "\"Your agreement for 'Lodha Belmondo' expires in 45 days. Renew now to lock in current rental rates before the annual hike.\""
+                      : "\"High-floor units in Borivali are seeing 8% monthly demand growth. Best time to finalize your bid on 'Sky City' is this week.\""}
                   </p>
 
                   <Button variant="outline" className="w-full h-12 rounded-xl border-white/20 bg-white/10 text-white hover:bg-white/20 font-black uppercase text-[9px] tracking-widest shadow-xl">
@@ -432,41 +436,69 @@ export default function DashboardPage() {
               </div>
            </div>
 
-           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <ScrollArea className="w-full whitespace-nowrap mb-8 pb-3">
-                <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 w-max inline-flex">
-                  {role === 'buyer' && (
-                    <>
-                      <TabsTrigger value="discovery" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <LayoutGrid className="w-3.5 h-3.5" /> Discovery
-                      </TabsTrigger>
-                      <TabsTrigger value="tours" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Calendar className="w-3.5 h-3.5" /> Tour Lifecycle
-                      </TabsTrigger>
-                      <TabsTrigger value="deals" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Target className="w-3.5 h-3.5" /> My Deals
-                      </TabsTrigger>
-                    </>
-                  )}
-                  {role === 'admin' && (
-                    <>
-                      <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Fingerprint className="w-3.5 h-3.5" /> Lead Oversight
-                      </TabsTrigger>
-                      <TabsTrigger value="risks" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <AlertTriangle className="w-3.5 h-3.5" /> Risk Assessment
-                      </TabsTrigger>
-                      <TabsTrigger value="services" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                        <Zap className="w-3.5 h-3.5" /> Service Audit
-                      </TabsTrigger>
-                    </>
-                  )}
-                </TabsList>
-                <ScrollBar orientation="horizontal" />
-              </ScrollArea>
+           {/* TENANT CONTENT */}
+           {role === 'tenant' && (
+             <div className="space-y-8 animate-in fade-in duration-500">
+                <Tabs value={tenantSubTab} onValueChange={setTenantSubTab} className="w-full">
+                  <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 inline-flex">
+                    <TabsTrigger value="rental-search" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Home className="w-3.5 h-3.5" /> Rental Search
+                    </TabsTrigger>
+                    <TabsTrigger value="agreements" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <FileText className="w-3.5 h-3.5" /> Agreements
+                    </TabsTrigger>
+                    <TabsTrigger value="service-requests" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Wrench className="w-3.5 h-3.5" /> Service Requests
+                    </TabsTrigger>
+                  </TabsList>
 
-              {/* BUYER CONTENT - MY DEALS */}
-              {role === 'buyer' && (
+                  <TabsContent value="rental-search" className="pt-8">
+                     <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-white">
+                        <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight mb-8">Recent Visits Scheduled</h3>
+                        <div className="space-y-4">
+                           {TENANT_VISITS.map((visit) => (
+                             <div key={visit.id} className="p-6 bg-slate-50/50 border rounded-3xl flex items-center justify-between group hover:border-primary/20 transition-all">
+                                <div className="flex items-center gap-6">
+                                   <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary shadow-sm border">
+                                      <Clock className="w-6 h-6" />
+                                   </div>
+                                   <div>
+                                      <p className="text-xl font-black text-slate-900">{visit.property}</p>
+                                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mt-0.5">{visit.time}</p>
+                                   </div>
+                                </div>
+                                <Badge className={cn(
+                                  "border-none font-black text-[9px] uppercase px-4 py-1 rounded-full",
+                                  visit.status === 'CONFIRMED' ? "bg-emerald-50 text-emerald-600" : "bg-slate-200 text-slate-500"
+                                )}>
+                                   {visit.status}
+                                </Badge>
+                             </div>
+                           ))}
+                        </div>
+                     </Card>
+                  </TabsContent>
+                </Tabs>
+             </div>
+           )}
+
+           {role === 'buyer' && (
+             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                <ScrollArea className="w-full whitespace-nowrap mb-8 pb-3">
+                  <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 w-max inline-flex">
+                    <TabsTrigger value="discovery" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <LayoutGrid className="w-3.5 h-3.5" /> Discovery
+                    </TabsTrigger>
+                    <TabsTrigger value="tours" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Calendar className="w-3.5 h-3.5" /> Tour Lifecycle
+                    </TabsTrigger>
+                    <TabsTrigger value="deals" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Target className="w-3.5 h-3.5" /> My Deals
+                    </TabsTrigger>
+                  </TabsList>
+                  <ScrollBar orientation="horizontal" />
+                </ScrollArea>
+
                 <div className="animate-in fade-in duration-500">
                   <TabsContent value="deals" className="space-y-8">
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -561,8 +593,28 @@ export default function DashboardPage() {
                      </div>
                   </TabsContent>
                 </div>
-              )}
-           </Tabs>
+             </Tabs>
+           )}
+
+           {role === 'admin' && (
+             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                <ScrollArea className="w-full whitespace-nowrap mb-8 pb-3">
+                  <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 w-max inline-flex">
+                    <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Fingerprint className="w-3.5 h-3.5" /> Lead Oversight
+                    </TabsTrigger>
+                    <TabsTrigger value="risks" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <AlertTriangle className="w-3.5 h-3.5" /> Risk Assessment
+                    </TabsTrigger>
+                    <TabsTrigger value="services" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Zap className="w-3.5 h-3.5" /> Service Audit
+                    </TabsTrigger>
+                  </TabsList>
+                  <ScrollBar orientation="horizontal" />
+                </ScrollArea>
+                {/* Admin specific content here */}
+             </Tabs>
+           )}
         </main>
       </div>
 
