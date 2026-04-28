@@ -53,7 +53,8 @@ import {
   Fingerprint,
   Ban,
   TrendingDown,
-  Download
+  Download,
+  MessageSquare
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -140,6 +141,10 @@ export default function DashboardPage() {
 
   // Expert State
   const [isExpertPhoneVisible, setIsExpertPhoneVisible] = useState(false);
+
+  // Communication Log State
+  const [isCommLogOpen, setIsCommLogOpen] = useState(false);
+  const [activeCommProperty, setActiveCommProperty] = useState('');
 
   const openActivity = (type: any) => {
     setActivityType(type);
@@ -565,7 +570,7 @@ export default function DashboardPage() {
                                 <div className="flex items-center gap-6">
                                    <Badge className={cn(
                                      "border-none font-black text-[9px] uppercase px-4 py-1.5 rounded-full",
-                                     request.status === 'Resolved' ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-orange-600"
+                                     request.status === 'Resolved' ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-600"
                                    )}>
                                       {request.status}
                                    </Badge>
@@ -691,7 +696,10 @@ export default function DashboardPage() {
                               <Button variant="outline" className="rounded-xl h-11 px-6 font-bold border-2">
                                 Reschedule
                               </Button>
-                              <Button className="rounded-xl h-11 px-8 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20">
+                              <Button 
+                                onClick={() => { setActiveCommProperty(tour.property); setIsCommLogOpen(true); }}
+                                className="rounded-xl h-11 px-8 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20"
+                              >
                                 Start Interaction
                               </Button>
                             </div>
@@ -930,6 +938,77 @@ export default function DashboardPage() {
              </div>
            </div>
         </DialogContent>
+      </Dialog>
+
+      {/* COMMUNICATION LOG DIALOG */}
+      <Dialog open={isCommLogOpen} onOpenChange={setIsCommLogOpen}>
+         <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl h-[85vh] flex flex-col bg-white">
+            {/* Header */}
+            <div className="bg-slate-900 p-10 text-white shrink-0">
+               <DialogClose className="absolute right-6 top-6 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
+                  <X className="w-5 h-5" />
+               </DialogClose>
+               <DialogHeader>
+                  <div className="flex items-center gap-3 mb-2">
+                     <MessageSquare className="w-6 h-6 text-primary" />
+                     <DialogTitle className="text-2xl font-black tracking-tight uppercase">Communication Log</DialogTitle>
+                  </div>
+                  <DialogDescription className="text-slate-400 text-base font-light">
+                     Live interaction ledger for your ongoing tour lifecycle.
+                  </DialogDescription>
+               </DialogHeader>
+            </div>
+
+            {/* Message Area */}
+            <ScrollArea className="flex-1 p-10 bg-slate-50/50">
+               <div className="space-y-8">
+                  {/* Agent Message */}
+                  <div className="flex items-start gap-4">
+                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-black text-xs shrink-0 border border-primary/20">A</div>
+                     <div className="space-y-2 max-w-[85%]">
+                        <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest ml-1">Agent: Amit Singh • 2 Days Ago</p>
+                        <Card className="p-5 rounded-2xl rounded-tl-none border-slate-100 shadow-sm bg-white">
+                           <p className="text-sm text-slate-700 leading-relaxed font-medium">
+                              "Shared floor plan and price breakdown via WhatsApp. Awaiting review."
+                           </p>
+                        </Card>
+                     </div>
+                  </div>
+
+                  {/* User Message */}
+                  <div className="flex items-start flex-row-reverse gap-4">
+                     <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-white font-black text-xs shrink-0">R</div>
+                     <div className="space-y-2 max-w-[85%] text-right">
+                        <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mr-1">You • Today</p>
+                        <Card className="p-5 rounded-2xl rounded-tr-none border-none shadow-sm bg-primary text-white">
+                           <p className="text-sm leading-relaxed font-medium">
+                              "Please share the OC/CC certificates for tower B."
+                           </p>
+                        </Card>
+                     </div>
+                  </div>
+               </div>
+            </ScrollArea>
+
+            {/* Input Footer */}
+            <div className="p-8 bg-white border-t space-y-4 shrink-0 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+               <div className="space-y-2">
+                  <Textarea 
+                    placeholder="Add a new remark to the audit trail..." 
+                    className="rounded-2xl min-h-[100px] p-5 border-slate-100 bg-slate-50/50 text-sm font-medium resize-none focus-visible:ring-primary/20"
+                  />
+               </div>
+               <Button 
+                 className="w-full h-14 rounded-2xl font-black uppercase text-[11px] tracking-[0.2em] shadow-xl shadow-primary/20 gap-2"
+                 onClick={() => {
+                   toast({ title: "Remark Posted", description: "Communication successfully logged in the audit trail." });
+                   setIsCommLogOpen(false);
+                 }}
+               >
+                  Post Remark <ArrowRight className="w-4 h-4" />
+               </Button>
+            </div>
+         </DialogContent>
       </Dialog>
     </div>
   );
