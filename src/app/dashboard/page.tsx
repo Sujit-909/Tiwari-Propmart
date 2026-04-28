@@ -146,6 +146,10 @@ export default function DashboardPage() {
   const [isCommLogOpen, setIsCommLogOpen] = useState(false);
   const [activeCommProperty, setActiveCommProperty] = useState('');
 
+  // Reschedule Visit State
+  const [isRescheduleOpen, setIsRescheduleOpen] = useState(false);
+  const [activeRescheduleProperty, setActiveRescheduleProperty] = useState('');
+
   const openActivity = (type: any) => {
     setActivityType(type);
     setIsActivityOpen(true);
@@ -159,10 +163,10 @@ export default function DashboardPage() {
     buyer: {
       label: "Buyer Dashboard",
       kpis: [
-        { id: 'searched', label: "Searched", val: "15", icon: Search, color: "text-blue-600", sub: "LAST: TODAY", growth: "+12%" },
-        { id: 'viewed', label: "Viewed", val: "24", icon: Eye, color: "text-purple-600", sub: "LAST: 2H AGO", growth: "+12%" },
-        { id: 'shortlisted', label: "Shortlisted", val: "12", icon: Star, color: "text-amber-500", sub: "LAST: YESTERDAY", growth: "+12%" },
-        { id: 'contacted', label: "Contacted", val: "08", icon: Phone, color: "text-emerald-600", sub: "LAST: 3 DAYS AGO", growth: "+12%" }
+        { id: 'searched', label: "Searched", v: "15", icon: Search, color: "text-blue-600", sub: "LAST: TODAY", growth: "+12%" },
+        { id: 'viewed', label: "Viewed", v: "24", icon: Eye, color: "text-purple-600", sub: "LAST: 2H AGO", growth: "+12%" },
+        { id: 'shortlisted', label: "Shortlisted", v: "12", icon: Star, color: "text-amber-500", sub: "LAST: YESTERDAY", growth: "+12%" },
+        { id: 'contacted', label: "Contacted", v: "08", icon: Phone, color: "text-emerald-600", sub: "LAST: 3 DAYS AGO", growth: "+12%" }
       ]
     },
     agent: {
@@ -439,7 +443,7 @@ export default function DashboardPage() {
                     </div>
                     <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">{kpi.label}</p>
                     <div className="flex items-baseline gap-2">
-                       <p className="text-3xl font-black text-slate-900">{kpi.val}</p>
+                       <p className="text-3xl font-black text-slate-900">{(kpi as any).val || (kpi as any).v}</p>
                        {(kpi as any).growth && (
                           <span className="text-[9px] font-black text-emerald-600">{(kpi as any).growth}</span>
                        )}
@@ -680,7 +684,7 @@ export default function DashboardPage() {
                                 <div className="flex items-center gap-2">
                                   <Badge className={cn(
                                     "border-none font-black text-[9px] uppercase px-3 py-1",
-                                    tour.status === 'CONFIRMED' ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-orange-600"
+                                    tour.status === 'CONFIRMED' ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-600"
                                   )}>
                                     {tour.status}
                                   </Badge>
@@ -693,7 +697,11 @@ export default function DashboardPage() {
                               </div>
                             </div>
                             <div className="flex gap-3">
-                              <Button variant="outline" className="rounded-xl h-11 px-6 font-bold border-2">
+                              <Button 
+                                variant="outline" 
+                                className="rounded-xl h-11 px-6 font-bold border-2"
+                                onClick={() => { setActiveRescheduleProperty(tour.property); setIsRescheduleOpen(true); }}
+                              >
                                 Reschedule
                               </Button>
                               <Button 
@@ -1010,6 +1018,82 @@ export default function DashboardPage() {
             </div>
          </DialogContent>
       </Dialog>
+
+      {/* RESCHEDULE VISIT DIALOG */}
+      <Dialog open={isRescheduleOpen} onOpenChange={setIsRescheduleOpen}>
+         <DialogContent className="max-w-md sm:max-w-lg rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-white">
+            <div className="bg-slate-900 p-8 text-white relative shrink-0">
+               <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
+                  <X className="w-4 h-4" />
+               </DialogClose>
+               <DialogHeader>
+                  <div className="mx-auto w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
+                    <Calendar className="w-7 h-7 text-primary" />
+                  </div>
+                  <DialogTitle className="text-2xl font-black tracking-tight text-center uppercase">Reschedule Visit</DialogTitle>
+                  <DialogDescription className="text-slate-400 text-center font-light mt-1">
+                     Proposed new timing for {activeRescheduleProperty}
+                  </DialogDescription>
+               </DialogHeader>
+            </div>
+            
+            <div className="p-8 space-y-6">
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">New Date</Label>
+                     <Input type="date" className="h-12 rounded-xl border-slate-100 bg-slate-50/50 font-bold" />
+                  </div>
+                  <div className="space-y-2">
+                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">New Slot</Label>
+                     <Select defaultValue="morning">
+                        <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50 font-bold">
+                           <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-xl border-none shadow-2xl">
+                           <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
+                           <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
+                           <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
+                        </SelectContent>
+                     </Select>
+                  </div>
+               </div>
+
+               <div className="space-y-2">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Reason for Rescheduling</Label>
+                  <Textarea 
+                    placeholder="Add remarks..." 
+                    className="rounded-2xl min-h-[100px] p-4 border-slate-100 bg-slate-50/50 text-sm font-medium resize-none"
+                  />
+               </div>
+
+               <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                  <p className="text-[9px] text-center text-slate-500 font-medium leading-relaxed italic">
+                     * Rescheduling is subject to agent availability and property access hours. A formal confirmation will be sent shortly.
+                  </p>
+               </div>
+            </div>
+
+            <div className="p-8 bg-slate-50 border-t shrink-0">
+               <div className="flex gap-4">
+                 <DialogClose asChild>
+                   <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400 hover:text-slate-600">
+                      Cancel
+                   </Button>
+                 </DialogClose>
+                 <Button 
+                   className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.1em] shadow-xl shadow-primary/30"
+                   onClick={() => {
+                     toast({ title: "Reschedule Proposed", description: "A new timing proposal has been sent to the agent." });
+                     setIsRescheduleOpen(false);
+                   }}
+                 >
+                    Propose New Timing <ArrowRight className="w-4 h-4 ml-2" />
+                 </Button>
+               </div>
+            </div>
+         </DialogContent>
+      </Dialog>
     </div>
   );
 }
+
