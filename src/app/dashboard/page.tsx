@@ -51,7 +51,8 @@ import {
   ShieldX,
   AlertTriangle,
   Fingerprint,
-  Ban
+  Ban,
+  TrendingDown
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -146,8 +147,7 @@ export default function DashboardPage() {
         { id: 'viewed', label: "Viewed", val: "24", icon: Eye, color: "text-purple-600", sub: "LAST: 2H AGO", growth: "+12%" },
         { id: 'shortlisted', label: "Shortlisted", val: "12", icon: Star, color: "text-amber-500", sub: "LAST: YESTERDAY", growth: "+12%" },
         { id: 'contacted', label: "Contacted", val: "08", icon: Phone, color: "text-emerald-600", sub: "LAST: 3 DAYS AGO", growth: "+12%" }
-      ],
-      aiInsight: "High-floor units in Borivali are seeing 8% monthly demand growth. Best time to finalize your bid on 'Sky City' is this week."
+      ]
     },
     agent: {
       label: "Agent Command",
@@ -156,8 +156,7 @@ export default function DashboardPage() {
         { id: 'active', label: "Active", val: "15", icon: TrendingUp, color: "text-emerald-600" },
         { id: 'closed', label: "Closed", val: "08", icon: Award, color: "text-primary" },
         { id: 'listings', label: "Listings", val: "05", icon: Building2, color: "text-purple-600" }
-      ],
-      aiInsight: "You have 3 'Hot Leads' interested in luxury villas. Follow up within 2 hours to maintain a 92% conversion probability."
+      ]
     },
     tenant: {
       label: "Tenant Hub",
@@ -166,8 +165,7 @@ export default function DashboardPage() {
         { id: 'requests', label: "Requests", val: "02", icon: Wrench, color: "text-amber-600" },
         { id: 'visits', label: "Visits", val: "03", icon: MapPin, color: "text-emerald-600" },
         { id: 'agreements', label: "Agreements", val: "01", icon: FileText, color: "text-primary" }
-      ],
-      aiInsight: "Your agreement for 'Lodha Belmondo' expires in 45 days. Renew now to lock in current rental rates before the annual hike."
+      ]
     },
     admin: {
       label: "Admin Command",
@@ -176,8 +174,7 @@ export default function DashboardPage() {
         { id: 'fake-identified', label: "Fake Flagged", val: "84", icon: ShieldX, color: "text-red-600", sub: "Resolved: 72" },
         { id: 'blocked', label: "Blocked Users", val: "12", icon: Ban, color: "text-slate-900", sub: "Last: 2h ago" },
         { id: 'risk-zones', label: "High Risk Zones", val: "05", icon: AlertTriangle, color: "text-amber-600", sub: "Audit Active" }
-      ],
-      aiInsight: "Heuristic analysis indicates a 14% increase in suspicious listings in Noida Extension. Triggering automated KYC re-verification for all posts in this sector."
+      ]
     }
   };
 
@@ -324,16 +321,39 @@ export default function DashboardPage() {
                     </div>
                  </div>
                  <div className="space-y-2">
-                    <Button 
+                    <button 
                       onClick={() => setIsExpertPhoneVisible(!isExpertPhoneVisible)}
-                      className="w-full h-10 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 font-black uppercase text-[9px] tracking-widest border border-slate-100 gap-2"
+                      className="w-full h-10 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 font-black uppercase text-[9px] tracking-widest border border-slate-100 gap-2 flex items-center justify-center transition-all"
                     >
                        <Phone className="w-3.5 h-3.5" /> {isExpertPhoneVisible ? "+91 98214 77XXX" : "Reveal Contact"}
-                    </Button>
+                    </button>
                     <Button variant="outline" className="w-full h-10 rounded-xl border-2 border-emerald-100 text-emerald-600 hover:bg-emerald-50 font-black uppercase text-[9px] tracking-widest gap-2">
                        <MessageCircle className="w-3.5 h-3.5" /> Connect on WhatsApp
                     </Button>
                  </div>
+              </Card>
+
+              {/* 🧠 AI Intelligence Card (New from User Screenshot) */}
+              <Card className="border-none shadow-2xl rounded-[2.5rem] bg-primary text-white p-8 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                  <Bot className="w-32 h-32" />
+                </div>
+                <div className="relative z-10 space-y-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-white" />
+                    </div>
+                    <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-white">AI Intelligence</h4>
+                  </div>
+                  
+                  <p className="text-lg font-medium leading-relaxed italic">
+                    "High-floor units in Borivali are seeing 8% monthly demand growth. Best time to finalize your bid on 'Sky City' is this week."
+                  </p>
+
+                  <Button variant="outline" className="w-full h-12 rounded-xl border-white/20 bg-white/10 text-white hover:bg-white/20 font-black uppercase text-[9px] tracking-widest shadow-xl">
+                    Get Detailed Analysis
+                  </Button>
+                </div>
               </Card>
 
               {/* Service Connect */}
