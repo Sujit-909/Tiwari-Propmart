@@ -52,7 +52,8 @@ import {
   AlertTriangle,
   Fingerprint,
   Ban,
-  TrendingDown
+  TrendingDown,
+  Download
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -117,6 +118,11 @@ const ACTIVITY_LOG = [
 const TENANT_VISITS = [
   { id: 'v1', property: 'HSR Layout Studio', time: 'TOMORROW, 10:30 AM', status: 'CONFIRMED' },
   { id: 'v2', property: 'Koramangala Flat', time: 'FRIDAY, 02:00 PM', status: 'REQUESTED' }
+];
+
+const TENANT_SERVICE_REQUESTS = [
+  { id: 'SR-8812', service: 'AC Maintenance', vendor: 'Rapid AC Care', date: 'Oct 26, 2024', status: 'In Progress' },
+  { id: 'SR-7421', service: 'Leaky Faucet', vendor: 'PlumbFast Experts', date: 'Oct 15, 2024', status: 'Resolved' }
 ];
 
 export default function DashboardPage() {
@@ -480,6 +486,109 @@ export default function DashboardPage() {
                                 </Badge>
                              </div>
                            ))}
+                        </div>
+                     </Card>
+                  </TabsContent>
+
+                  {/* HIGH FIDELITY AGREEMENTS TAB */}
+                  <TabsContent value="agreements" className="pt-8 space-y-8">
+                     <Card className="border-none shadow-3xl rounded-[3rem] bg-slate-900 text-white p-10 md:p-12 relative overflow-hidden group">
+                        {/* Shield Watermark */}
+                        <div className="absolute top-1/2 right-12 -translate-y-1/2 opacity-[0.03] group-hover:opacity-[0.05] transition-opacity duration-700 pointer-events-none">
+                           <ShieldCheck className="w-80 h-80" />
+                        </div>
+
+                        <div className="relative z-10 space-y-10">
+                           <div className="space-y-4">
+                              <Badge className="bg-emerald-500 text-white border-none px-4 py-1 font-black text-[9px] uppercase tracking-widest rounded-lg">Active Lease</Badge>
+                              <div className="space-y-1">
+                                 <h3 className="text-4xl font-black tracking-tight">Lodha Belmondo - Unit 4B</h3>
+                                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Lease ID: PNX-AG-99214</p>
+                              </div>
+                           </div>
+
+                           <div className="pt-8 border-t border-white/5 flex flex-wrap items-end gap-x-16 gap-y-8">
+                              <div className="space-y-1">
+                                 <p className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Monthly Rent</p>
+                                 <p className="text-3xl font-black text-emerald-400">₹ 45,000</p>
+                              </div>
+                              <div className="space-y-1">
+                                 <p className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Due Date</p>
+                                 <p className="text-3xl font-black text-white">5th Oct</p>
+                              </div>
+                              <div className="space-y-1">
+                                 <p className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Expiry</p>
+                                 <p className="text-3xl font-black text-amber-400">45 Days</p>
+                              </div>
+                              <div className="space-y-1">
+                                 <p className="text-[9px] font-black uppercase text-slate-500 tracking-widest">Status</p>
+                                 <p className="text-3xl font-black text-emerald-400">Paid</p>
+                              </div>
+                           </div>
+
+                           <div className="flex flex-wrap gap-4 pt-4">
+                              <Button className="h-14 px-10 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-xs uppercase tracking-widest shadow-2xl">
+                                 Pay Rent Online
+                              </Button>
+                              <Button variant="outline" className="h-14 px-10 rounded-2xl border-white/10 text-white bg-white/5 hover:bg-white/10 font-black text-xs uppercase tracking-widest">
+                                 <Download className="w-4 h-4 mr-2" /> Download Agreement
+                              </Button>
+                           </div>
+                        </div>
+                     </Card>
+                  </TabsContent>
+
+                  <TabsContent value="service-requests" className="pt-8 space-y-8">
+                     <Card className="border-none shadow-xl rounded-[2.5rem] p-10 bg-white ring-1 ring-slate-100">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10">
+                           <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Active Maintenance Ledger</h3>
+                           <Badge className="bg-primary/5 text-primary border-primary/20 px-4 py-1 font-black text-[9px] uppercase tracking-widest">2 Open Tickets</Badge>
+                        </div>
+
+                        <div className="space-y-4">
+                           {TENANT_SERVICE_REQUESTS.map((request) => (
+                             <div key={request.id} className="p-6 bg-slate-50/50 border rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-6 group hover:border-primary/20 transition-all">
+                                <div className="flex items-center gap-6">
+                                   <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary shadow-sm border group-hover:bg-primary group-hover:text-white transition-all">
+                                      <Wrench className="w-6 h-6" />
+                                   </div>
+                                   <div className="space-y-0.5">
+                                      <div className="flex items-center gap-2">
+                                         <p className="text-lg font-black text-slate-900">{request.service}</p>
+                                         <span className="text-[9px] font-black text-slate-400 uppercase">#{request.id}</span>
+                                      </div>
+                                      <p className="text-[10px] font-bold text-slate-500 uppercase flex items-center gap-1.5">
+                                         <UserCheck className="w-3 h-3" /> {request.vendor} • {request.date}
+                                      </p>
+                                   </div>
+                                </div>
+                                <div className="flex items-center gap-6">
+                                   <Badge className={cn(
+                                     "border-none font-black text-[9px] uppercase px-4 py-1.5 rounded-full",
+                                     request.status === 'Resolved' ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-orange-600"
+                                   )}>
+                                      {request.status}
+                                   </Badge>
+                                   <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-white shadow-sm border border-transparent hover:border-slate-200">
+                                      <ChevronRight className="w-5 h-5 text-slate-400" />
+                                   </Button>
+                                </div>
+                             </div>
+                           ))}
+                        </div>
+
+                        <div className="mt-10 pt-10 border-t flex flex-col md:flex-row justify-between items-center gap-6">
+                           <div className="flex items-center gap-4">
+                              <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center text-primary">
+                                 <Bot className="w-6 h-6" />
+                              </div>
+                              <p className="text-[11px] font-medium text-slate-500 italic max-w-xs">
+                                 "Our vendor SLA ensures a technician visit within 4 hours for emergency plumbing or electrical issues."
+                              </p>
+                           </div>
+                           <Button className="h-12 px-8 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20">
+                              Raise New Ticket <Plus className="w-4 h-4 ml-2" />
+                           </Button>
                         </div>
                      </Card>
                   </TabsContent>
