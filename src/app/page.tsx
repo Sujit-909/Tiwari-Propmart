@@ -434,7 +434,7 @@ export default function LandingPage() {
                </div>
             </div>
 
-            {/* OUR KEY DIFFERENTIATORS SECTION */}
+            {/* 💎 OUR KEY DIFFERENTIATORS SECTION - OPTIMIZED GRID */}
             <div className="pt-24 space-y-16">
                <div className="text-center space-y-4">
                   <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest rounded-full">Why Choose PropNavX</Badge>
@@ -442,19 +442,19 @@ export default function LandingPage() {
                   <p className="text-slate-500 text-lg max-w-2xl mx-auto">We leverage cutting-edge technology to bring unparalleled value to the Indian real estate market.</p>
                </div>
 
-               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1200px] mx-auto">
                   {DIFFERENTIATORS.map((item, i) => (
-                    <Card key={i} className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white p-10 flex flex-col h-full ring-1 ring-slate-100 border-t-4 border-transparent hover:border-primary/20">
-                       <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-8", item.color)}>
+                    <Card key={i} className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[3rem] bg-white p-10 flex flex-col h-full ring-1 ring-slate-100">
+                       <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-5", item.color)}>
                           <item.icon className="w-6 h-6" />
                        </div>
-                       <div className="space-y-4 flex-1">
-                          <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-tight">{item.title}</h4>
+                       <div className="space-y-4 flex-1 mb-5">
+                          <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight leading-tight mb-5">{item.title}</h4>
                           <p className="text-sm text-slate-500 leading-relaxed font-medium">
                              {item.desc}
                           </p>
                        </div>
-                       <div className="mt-10 pt-8 border-t border-slate-50 space-y-3">
+                       <div className="mt-auto pt-8 border-t border-slate-50 space-y-3">
                           {item.bullets.map((bullet, idx) => (
                             <div key={idx} className="flex items-center gap-2.5">
                                <div className="w-1.5 h-1.5 rounded-full bg-primary" />
