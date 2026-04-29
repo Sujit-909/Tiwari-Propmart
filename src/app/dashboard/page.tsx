@@ -171,28 +171,28 @@ export default function DashboardPage() {
     agent: {
       label: "Agent Command",
       kpis: [
-        { id: 'leads', label: "New Leads", val: "42", icon: Users, color: "text-blue-600" },
-        { id: 'active', label: "Active", val: "15", icon: TrendingUp, color: "text-emerald-600" },
-        { id: 'closed', label: "Closed", val: "08", icon: Award, color: "text-primary" },
-        { id: 'listings', label: "Listings", val: "05", icon: Building2, color: "text-purple-600" }
+        { id: 'leads', label: "New Leads", v: "42", icon: Users, color: "text-blue-600" },
+        { id: 'active', label: "Active", v: "15", icon: TrendingUp, color: "text-emerald-600" },
+        { id: 'closed', label: "Closed", v: "08", icon: Award, color: "text-primary" },
+        { id: 'listings', label: "Listings", v: "05", icon: Building2, color: "text-purple-600" }
       ]
     },
     tenant: {
       label: "Tenant Hub",
       kpis: [
-        { id: 'saved', label: "SAVED", val: "05", icon: Star, color: "text-blue-600", growth: "+12%" },
-        { id: 'requests', label: "REQUESTS", val: "02", icon: Wrench, color: "text-amber-600", growth: "+12%" },
-        { id: 'visits', label: "VISITS", val: "03", icon: MapPin, color: "text-emerald-600", growth: "+12%" },
-        { id: 'agreements', label: "AGREEMENTS", val: "01", icon: FileText, color: "text-primary", growth: "+12%" }
+        { id: 'saved', label: "SAVED", v: "05", icon: Star, color: "text-blue-600", growth: "+12%" },
+        { id: 'requests', label: "REQUESTS", v: "02", icon: Wrench, color: "text-amber-600", growth: "+12%" },
+        { id: 'visits', label: "VISITS", v: "03", icon: MapPin, color: "text-emerald-600", growth: "+12%" },
+        { id: 'agreements', label: "AGREEMENTS", v: "01", icon: FileText, color: "text-primary", growth: "+12%" }
       ]
     },
     admin: {
       label: "Admin Command",
       kpis: [
-        { id: 'total-leads', label: "System Leads", val: "1,240", icon: Users, color: "text-blue-600", sub: "Free: 840 | Plan: 400" },
-        { id: 'fake-identified', label: "Fake Flagged", val: "84", icon: ShieldX, color: "text-red-600", sub: "Resolved: 72" },
-        { id: 'blocked', label: "Blocked Users", val: "12", icon: Ban, color: "text-slate-900", sub: "Last: 2h ago" },
-        { id: 'risk-zones', label: "High Risk Zones", val: "05", icon: AlertTriangle, color: "text-amber-600", sub: "Audit Active" }
+        { id: 'total-leads', label: "System Leads", v: "1,240", icon: Users, color: "text-blue-600", sub: "Free: 840 | Plan: 400" },
+        { id: 'fake-identified', label: "Fake Flagged", v: "84", icon: ShieldX, color: "text-red-600", sub: "Resolved: 72" },
+        { id: 'blocked', label: "Blocked Users", v: "12", icon: Ban, color: "text-slate-900", sub: "Last: 2h ago" },
+        { id: 'risk-zones', label: "High Risk Zones", v: "05", icon: AlertTriangle, color: "text-amber-600", sub: "Audit Active" }
       ]
     }
   };
@@ -303,7 +303,7 @@ export default function DashboardPage() {
           </Card>
 
           {/* Role Specific Sidebar Content */}
-          {(role === 'buyer' || role === 'tenant') && (
+          {(role === 'buyer' || role === 'tenant' || role === 'agent') && (
             <>
               {/* Plan Card */}
               <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 p-8 space-y-6">
@@ -370,6 +370,8 @@ export default function DashboardPage() {
                   <p className="text-lg font-medium leading-relaxed italic">
                     {role === 'tenant' 
                       ? "\"Your agreement for 'Lodha Belmondo' expires in 45 days. Renew now to lock in current rental rates before the annual hike.\""
+                      : role === 'agent'
+                      ? "\"Current market analysis shows a 14% increase in interest for projects in your area. Consider boosting your 'Skyline' listing to capture this surge.\""
                       : "\"High-floor units in Borivali are seeing 8% monthly demand growth. Best time to finalize your bid on 'Sky City' is this week.\""}
                   </p>
 
@@ -1050,7 +1052,7 @@ export default function DashboardPage() {
                         </SelectTrigger>
                         <SelectContent className="rounded-xl border-none shadow-2xl">
                            <SelectItem value="morning">Morning (10-12 PM)</SelectItem>
-                           <SelectItem value="afternoon">Afternoon (2-4 PM)</SelectItem>
+                           <SelectItem value="afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
                            <SelectItem value="evening">Evening (5-7 PM)</SelectItem>
                         </SelectContent>
                      </Select>
