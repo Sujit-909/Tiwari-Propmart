@@ -689,7 +689,7 @@ export default function DashboardPage() {
                                   )}>
                                     {tour.status}
                                   </Badge>
-                                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{tour.id}</span>
+                                  <span className="text-[10px] font-black uppercase tracking-widest">{tour.id}</span>
                                 </div>
                                 <h4 className="text-2xl font-black text-slate-900">{tour.property}</h4>
                                 <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">
@@ -1020,34 +1020,34 @@ export default function DashboardPage() {
          </DialogContent>
       </Dialog>
 
-      {/* RESCHEDULE VISIT DIALOG */}
+      {/* RESCHEDULE VISIT DIALOG - OPTIMIZED FOR COMPACT VIEW */}
       <Dialog open={isRescheduleOpen} onOpenChange={setIsRescheduleOpen}>
-         <DialogContent className="max-w-md sm:max-w-lg rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl bg-white">
-            <div className="bg-slate-900 p-8 text-white relative shrink-0">
-               <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
-                  <X className="w-4 h-4" />
+         <DialogContent className="max-w-md sm:max-w-lg rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl bg-white">
+            <div className="bg-slate-900 p-5 text-white relative shrink-0">
+               <DialogClose className="absolute right-4 top-4 w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
+                  <X className="w-3.5 h-3.5" />
                </DialogClose>
                <DialogHeader>
-                  <div className="mx-auto w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
-                    <Calendar className="w-7 h-7 text-primary" />
+                  <div className="mx-auto w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mb-3">
+                    <Calendar className="w-6 h-6 text-primary" />
                   </div>
-                  <DialogTitle className="text-2xl font-black tracking-tight text-center uppercase">Reschedule Visit</DialogTitle>
-                  <DialogDescription className="text-slate-400 text-center font-light mt-1">
+                  <DialogTitle className="text-xl font-black tracking-tight text-center uppercase">Reschedule Visit</DialogTitle>
+                  <DialogDescription className="text-slate-400 text-center text-xs font-light mt-0.5">
                      Proposed new timing for {activeRescheduleProperty}
                   </DialogDescription>
                </DialogHeader>
             </div>
             
-            <div className="p-8 space-y-6">
-               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">New Date</Label>
-                     <Input type="date" className="h-12 rounded-xl border-slate-100 bg-slate-50/50 font-bold" />
+            <div className="p-6 space-y-3">
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                     <Label className="text-[9px] font-black uppercase tracking-widest text-slate-400">New Date</Label>
+                     <Input type="date" className="h-10 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-xs" />
                   </div>
-                  <div className="space-y-2">
-                     <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">New Slot</Label>
+                  <div className="space-y-1">
+                     <Label className="text-[9px] font-black uppercase tracking-widest text-slate-400">New Slot</Label>
                      <Select defaultValue="morning">
-                        <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50 font-bold">
+                        <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50 font-bold text-xs">
                            <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="rounded-xl border-none shadow-2xl">
@@ -1059,30 +1059,30 @@ export default function DashboardPage() {
                   </div>
                </div>
 
-               <div className="space-y-2">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Reason for Rescheduling</Label>
+               <div className="space-y-1">
+                  <Label className="text-[9px] font-black uppercase tracking-widest text-slate-400">Reason for Rescheduling</Label>
                   <Textarea 
                     placeholder="Add remarks..." 
-                    className="rounded-2xl min-h-[100px] p-4 border-slate-100 bg-slate-50/50 text-sm font-medium resize-none"
+                    className="rounded-xl min-h-[70px] p-3 border-slate-100 bg-slate-50/50 text-xs font-medium resize-none"
                   />
                </div>
 
-               <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                  <p className="text-[9px] text-center text-slate-500 font-medium leading-relaxed italic">
-                     * Rescheduling is subject to agent availability and property access hours. A formal confirmation will be sent shortly.
+               <div className="p-3 bg-primary/5 rounded-xl border border-primary/10">
+                  <p className="text-[8px] text-center text-slate-500 font-medium leading-relaxed italic uppercase">
+                     * Subject to availability. Confirmation will be sent shortly.
                   </p>
                </div>
             </div>
 
-            <div className="p-8 bg-slate-50 border-t shrink-0">
-               <div className="flex gap-4">
+            <div className="px-6 py-4 bg-slate-50 border-t shrink-0">
+               <div className="flex gap-3">
                  <DialogClose asChild>
-                   <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest text-slate-400 hover:text-slate-600">
+                   <Button variant="ghost" className="flex-1 h-12 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-400 hover:text-slate-600">
                       Cancel
                    </Button>
                  </DialogClose>
                  <Button 
-                   className="flex-[2] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.1em] shadow-xl shadow-primary/30"
+                   className="flex-[2] h-12 rounded-xl font-black uppercase text-[10px] tracking-[0.1em] shadow-xl shadow-primary/30"
                    onClick={() => {
                      toast({ title: "Reschedule Proposed", description: "A new timing proposal has been sent to the agent." });
                      setIsRescheduleOpen(false);
