@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -54,7 +55,8 @@ import {
   TrendingDown,
   Download,
   MessageSquare,
-  Repeat
+  Repeat,
+  Circle
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -68,6 +70,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from '@/hooks/use-toast';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type DashboardRole = 'buyer' | 'agent' | 'tenant' | 'admin';
 
@@ -118,6 +121,12 @@ const MOCK_TOURS = [
   { id: 'T-101', property: 'Godrej Urban Park', date: 'NOV 02, 2024', time: '04:30 PM', status: 'PENDING' }
 ];
 
+const MOCK_LEADS = [
+  { id: 'l1', prospect: 'Anil K.', initial: 'A', time: '10M AGO', interest: 'SKYLINE TOWER A', status: 'NEW' },
+  { id: 'l2', prospect: 'Megha S.', initial: 'M', time: '2H AGO', interest: 'CYBER CITY PHASE 2', status: 'CONTACTED' },
+  { id: 'l3', prospect: 'Vikram J.', initial: 'V', time: 'YESTERDAY', interest: 'VILLA ROYALE', status: 'CONVERTED' },
+];
+
 const ACTIVITY_LOG = [
   { date: 'Today', action: 'Contacted Agent', property: 'Lodha Park' },
   { date: 'Today', action: 'Viewed Property', property: 'Oberoi Sky City' },
@@ -138,6 +147,7 @@ const TENANT_SERVICE_REQUESTS = [
 export default function DashboardPage() {
   const [role, setRole] = useState<DashboardRole>('buyer');
   const [activeTab, setActiveTab] = useState('deals');
+  const [agentSubTab, setAgentSubTab] = useState('pipeline');
   const [tenantSubTab, setTenantSubTab] = useState('rental-search');
   
   // Activity Sheet State
@@ -181,10 +191,10 @@ export default function DashboardPage() {
     agent: {
       label: "Agent Command",
       kpis: [
-        { id: 'leads', label: "New Leads", v: "42", icon: Users, color: "text-blue-600" },
-        { id: 'active', label: "Active", v: "15", icon: TrendingUp, color: "text-emerald-600" },
-        { id: 'closed', label: "Closed", v: "08", icon: Award, color: "text-primary" },
-        { id: 'listings', label: "Listings", v: "05", icon: Building2, color: "text-purple-600" }
+        { id: 'leads', label: "New Leads", v: "42", icon: Users, color: "text-blue-600", sub: "LAST: 10M AGO", growth: "+12%" },
+        { id: 'active', label: "Active", v: "15", icon: TrendingUp, color: "text-emerald-600", sub: "LAST: TODAY", growth: "+8%" },
+        { id: 'closed', label: "Closed", v: "08", icon: Award, color: "text-primary", sub: "LAST: YESTERDAY", growth: "+5%" },
+        { id: 'listings', label: "Listings", v: "05", icon: Building2, color: "text-purple-600", sub: "ACTIVE NOW", growth: "0%" }
       ]
     },
     tenant: {
@@ -467,6 +477,84 @@ export default function DashboardPage() {
                 ))}
               </div>
            </div>
+
+           {/* AGENT / BUILDER CONTENT */}
+           {role === 'agent' && (
+             <div className="space-y-8 animate-in fade-in duration-500">
+                <Tabs value={agentSubTab} onValueChange={setAgentSubTab} className="w-full">
+                  <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 inline-flex">
+                    <TabsTrigger value="pipeline" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Users className="w-3.5 h-3.5" /> Lead Pipeline
+                    </TabsTrigger>
+                    <TabsTrigger value="listings" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Building2 className="w-3.5 h-3.5" /> Listings
+                    </TabsTrigger>
+                    <TabsTrigger value="calendar" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                      <Calendar className="w-3.5 h-3.5" /> Calendar
+                    </TabsTrigger>
+                  </TabsList>
+
+                  <TabsContent value="pipeline" className="pt-8">
+                     <Card className="border-none shadow-xl rounded-[3rem] p-0 bg-white ring-1 ring-slate-100 overflow-hidden">
+                        <div className="px-10 py-10 flex justify-between items-center">
+                           <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Lead Pipeline</h3>
+                           <Badge className="bg-primary text-white border-none px-4 py-1 font-black text-[9px] uppercase tracking-widest rounded-lg animate-pulse">Live</Badge>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                           <Table>
+                              <TableHeader className="bg-slate-50/50">
+                                 <TableRow className="border-slate-100">
+                                    <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400 tracking-widest">Prospect</TableHead>
+                                    <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Property Interest</TableHead>
+                                    <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Status</TableHead>
+                                    <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400 tracking-widest">Actions</TableHead>
+                                 </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                 {MOCK_LEADS.map((lead) => (
+                                    <TableRow key={lead.id} className="hover:bg-slate-50/50 transition-colors border-slate-100 group">
+                                       <TableCell className="py-8 pl-10">
+                                          <div className="flex items-center gap-4">
+                                             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-black text-xs border border-primary/20">
+                                                {lead.initial}
+                                             </div>
+                                             <div>
+                                                <p className="font-black text-slate-900 text-sm">{lead.prospect}</p>
+                                                <p className="text-[10px] font-bold text-slate-400 uppercase">{lead.time}</p>
+                                             </div>
+                                          </div>
+                                       </TableCell>
+                                       <TableCell className="py-8 text-center">
+                                          <Badge variant="outline" className="rounded-full border-slate-200 text-slate-500 font-black text-[9px] uppercase px-4 py-1 group-hover:border-primary/20 transition-all">
+                                             {lead.interest}
+                                          </Badge>
+                                       </TableCell>
+                                       <TableCell className="py-8 text-center">
+                                          <Badge className={cn(
+                                             "border-none font-black text-[9px] uppercase px-4 py-1 rounded-full",
+                                             lead.status === 'NEW' ? "bg-blue-50 text-blue-600" : 
+                                             lead.status === 'CONTACTED' ? "bg-amber-50 text-amber-600" : 
+                                             "bg-emerald-50 text-emerald-600"
+                                          )}>
+                                             {lead.status}
+                                          </Badge>
+                                       </TableCell>
+                                       <TableCell className="py-8 pr-10 text-right">
+                                          <Button variant="ghost" size="icon" className="rounded-xl hover:bg-white shadow-sm border border-transparent hover:border-slate-200">
+                                             <MoreVertical className="w-5 h-5 text-slate-400" />
+                                          </Button>
+                                       </TableCell>
+                                    </TableRow>
+                                 ))}
+                              </TableBody>
+                           </Table>
+                        </div>
+                     </Card>
+                  </TabsContent>
+                </Tabs>
+             </div>
+           )}
 
            {/* TENANT CONTENT */}
            {role === 'tenant' && (
