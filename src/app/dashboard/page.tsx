@@ -53,7 +53,8 @@ import {
   Ban,
   TrendingDown,
   Download,
-  MessageSquare
+  MessageSquare,
+  Repeat
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -79,21 +80,30 @@ interface ActivityItem {
   date: string;
   image: string;
   type: string;
+  status?: string;
+  notes?: string;
+  filters?: string[];
+  lastMsg?: string;
 }
 
 const MOCK_ACTIVITIES: Record<string, ActivityItem[]> = {
   viewed: [
-    { id: '1', title: 'Oberoi Sky City', location: 'Borivali East', city: 'Mumbai', price: '3.2 Cr', date: 'Today', image: 'https://picsum.photos/seed/view1/100/100', type: 'Apartment' },
-    { id: '2', title: 'Lodha Park', location: 'Worli', city: 'Mumbai', price: '12.5 Cr', date: 'Today', image: 'https://picsum.photos/seed/view2/100/100', type: 'Apartment' },
-    { id: '3', title: 'Godrej Urban Park', location: 'Chandivali', city: 'Mumbai', price: '1.8 Cr', date: 'Yesterday', image: 'https://picsum.photos/seed/view3/100/100', type: 'Apartment' },
-    { id: '4', title: 'Prestige Ferns', location: 'HSR Layout', city: 'Bangalore', price: '2.5 Cr', date: 'Last Week', image: 'https://picsum.photos/seed/view4/100/100', type: 'Apartment' },
+    { id: '1', title: 'Oberoi Sky City', location: 'Borivali East', city: 'Mumbai', price: '3.2 Cr', date: 'Today', image: 'https://picsum.photos/seed/view1/200/200', type: 'Apartment' },
+    { id: '2', title: 'Lodha Park', location: 'Worli', city: 'Mumbai', price: '12.5 Cr', date: 'Today', image: 'https://picsum.photos/seed/view2/200/200', type: 'Apartment' },
+    { id: '3', title: 'Godrej Urban Park', location: 'Chandivali', city: 'Mumbai', price: '1.8 Cr', date: 'Yesterday', image: 'https://picsum.photos/seed/view3/200/200', type: 'Apartment' },
+    { id: '4', title: 'Prestige Ferns', location: 'HSR Layout', city: 'Bangalore', price: '2.5 Cr', date: 'Last Week', image: 'https://picsum.photos/seed/view4/200/200', type: 'Apartment' },
   ],
   shortlisted: [
-    { id: 's1', title: 'Piramal Aranya', location: 'Byculla', city: 'Mumbai', price: '5.8 Cr', date: 'Oct 25', image: 'https://picsum.photos/seed/s1/100/100', type: 'Apartment' },
-    { id: 's2', title: 'Sobha Dream Acres', location: 'Panathur', city: 'Bangalore', price: '1.2 Cr', date: 'Oct 24', image: 'https://picsum.photos/seed/s2/100/100', type: 'Apartment' },
+    { id: 's1', title: 'Piramal Aranya', location: 'Byculla', city: 'Mumbai', price: '5.8 Cr', date: 'Today', image: 'https://picsum.photos/seed/s1/200/200', type: 'Apartment', notes: 'Top floor has exceptional view of Mazgaon.' },
+    { id: 's2', title: 'Sobha Dream Acres', location: 'Panathur', city: 'Bangalore', price: '1.2 Cr', date: 'Yesterday', image: 'https://picsum.photos/seed/s2/200/200', type: 'Apartment', notes: 'Check for OC certificate status.' },
   ],
   contacted: [
-    { id: 'c1', title: 'Skyline Cyber City', location: 'Noida 62', city: 'Noida', price: '85 L', date: 'Oct 22', image: 'https://picsum.photos/seed/c1/100/100', type: 'Apartment' },
+    { id: 'c1', title: 'Skyline Cyber City', location: 'Noida 62', city: 'Noida', price: '85 L', date: 'Today', image: 'https://picsum.photos/seed/c1/200/200', type: 'Apartment', status: 'Responded', lastMsg: 'Shared floor plan via WhatsApp.' },
+    { id: 'c2', title: 'Lodha Park', location: 'Worli', city: 'Mumbai', price: '12.5 Cr', date: 'Oct 25', image: 'https://picsum.photos/seed/c2/200/200', type: 'Apartment', status: 'Pending', lastMsg: 'Awaiting call back from agent.' },
+  ],
+  searched: [
+    { id: 'sr1', title: '3BHK Apartments in Bandra', location: 'Bandra West', city: 'Mumbai', price: '₹ 5Cr - 10Cr', date: 'Today', image: '', type: 'Search Query', filters: ['3 BHK', 'Verified', 'Parking'] },
+    { id: 'sr2', title: 'Villas in Whitefield', location: 'Whitefield', city: 'Bangalore', price: '₹ 3Cr+', date: 'Yesterday', image: '', type: 'Search Query', filters: ['Villa', 'Ready to Move'] },
   ]
 };
 
@@ -434,7 +444,8 @@ export default function DashboardPage() {
                 {currentConfig.kpis.map((kpi, i) => (
                   <Card 
                     key={i} 
-                    className="p-6 border-none shadow-sm rounded-2xl bg-white ring-1 ring-slate-100 group hover:shadow-md hover:ring-primary/20 transition-all cursor-pointer"
+                    onClick={() => openActivity(kpi.id)}
+                    className="p-6 border-none shadow-sm rounded-2xl bg-white ring-1 ring-slate-100 group hover:shadow-md hover:ring-primary/20 transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <div className="flex justify-between items-start mb-2">
                         <div className={cn("p-2 rounded-lg bg-slate-50 group-hover:bg-primary/5 transition-colors", kpi.color)}>
@@ -500,10 +511,9 @@ export default function DashboardPage() {
                      </Card>
                   </TabsContent>
 
-                  {/* HIGH FIDELITY AGREEMENTS TAB */}
+                  {/* AGREEMENTS TAB */}
                   <TabsContent value="agreements" className="pt-8 space-y-8">
                      <Card className="border-none shadow-3xl rounded-[3rem] bg-slate-900 text-white p-10 md:p-12 relative overflow-hidden group">
-                        {/* Shield Watermark */}
                         <div className="absolute top-1/2 right-12 -translate-y-1/2 opacity-[0.03] group-hover:opacity-[0.05] transition-opacity duration-700 pointer-events-none">
                            <ShieldCheck className="w-80 h-80" />
                         </div>
@@ -782,7 +792,6 @@ export default function DashboardPage() {
                   </TabsList>
                   <ScrollBar orientation="horizontal" />
                 </ScrollArea>
-                {/* Admin specific content here */}
              </Tabs>
            )}
         </main>
@@ -805,12 +814,15 @@ export default function DashboardPage() {
 
       {/* ACTIVITY DETAIL DRAWER */}
       <Sheet open={isActivityOpen} onOpenChange={setIsActivityOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-xl p-0 overflow-hidden border-none shadow-3xl bg-slate-50 flex flex-col">
+        <SheetContent side="right" className="w-full sm:max-w-2xl p-0 overflow-hidden border-none shadow-3xl bg-slate-50 flex flex-col">
           <div className="bg-slate-900 p-8 text-white relative shrink-0">
              <div className="absolute top-0 right-0 p-6 opacity-10"><History className="w-24 h-24 text-primary" /></div>
              <SheetHeader className="text-left">
-                <Badge className="bg-primary/20 text-primary border-none w-fit mb-2 uppercase font-black text-[9px] tracking-widest">Audit Ledger</Badge>
-                <SheetTitle className="text-3xl font-black tracking-tight capitalize text-white">{activityType} Properties</SheetTitle>
+                <div className="flex items-center gap-3 mb-2">
+                   <Badge className="bg-primary/20 text-primary border-none uppercase font-black text-[9px] tracking-widest">Audit Ledger</Badge>
+                   <Badge variant="outline" className="text-slate-400 border-white/10 text-[9px] font-bold">2024 Cycle</Badge>
+                </div>
+                <SheetTitle className="text-3xl font-black tracking-tight capitalize text-white">{activityType} Analysis</SheetTitle>
                 <SheetDescription className="text-slate-400 font-medium">Historical timeline of your property lifecycle interactions.</SheetDescription>
              </SheetHeader>
           </div>
@@ -825,36 +837,130 @@ export default function DashboardPage() {
                      if (items.length === 0) return null;
                      return (
                        <div key={time} className="space-y-4">
-                          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 border-b pb-2">{time}</h4>
+                          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 border-b pb-2 flex items-center justify-between">
+                             <span>{time}</span>
+                             {activityType === 'shortlisted' && <button className="text-primary hover:underline">Compare All</button>}
+                          </h4>
                           <div className="grid grid-cols-1 gap-4">
                              {items.map(item => (
-                               <Card key={item.id} className="p-4 border-none shadow-sm hover:shadow-md transition-all group cursor-pointer bg-white">
-                                  <Link href={`/property/${item.id}`} onClick={() => setIsActivityOpen(false)} className="flex gap-4">
-                                     <div className="w-16 h-16 rounded-2xl bg-slate-100 relative overflow-hidden shrink-0 border">
-                                        <Image src={item.image} fill alt="P" className="object-cover group-hover:scale-110 transition-transform" />
-                                     </div>
-                                     <div className="flex-1 min-w-0">
-                                        <div className="flex justify-between items-start">
-                                           <h5 className="font-black text-sm text-slate-900 truncate group-hover:text-primary transition-colors">{item.title}</h5>
-                                           <Badge variant="outline" className="text-[8px] font-black uppercase border-slate-100 text-slate-400">{item.type}</Badge>
-                                        </div>
-                                        <p className="text-[10px] text-muted-foreground font-bold flex items-center gap-1 mt-0.5">
-                                           <MapPin className="w-3 h-3" /> {item.location}, {item.city}
-                                        </p>
-                                        <div className="flex items-center justify-between mt-2">
-                                           <span className="text-xs font-black text-primary">₹ {item.price}</span>
-                                           <div className="flex items-center text-[9px] font-black uppercase tracking-widest text-primary hover:bg-primary/5">
-                                               Revisit <ArrowRight className="w-3 h-3 ml-1" />
+                               <Card key={item.id} className="overflow-hidden border-none shadow-sm hover:shadow-lg transition-all group bg-white rounded-3xl ring-1 ring-slate-100">
+                                  <div className="flex flex-col sm:flex-row">
+                                     {item.image && (
+                                       <div className="w-full sm:w-32 h-32 relative overflow-hidden shrink-0">
+                                          <Image src={item.image} fill alt="P" className="object-cover group-hover:scale-110 transition-transform" />
+                                       </div>
+                                     )}
+                                     <div className="flex-1 p-6 space-y-4">
+                                        <div className="flex justify-between items-start gap-4">
+                                           <div className="space-y-1">
+                                              <h5 className="font-black text-lg text-slate-900 group-hover:text-primary transition-colors leading-tight">{item.title}</h5>
+                                              <p className="text-[10px] text-muted-foreground font-bold flex items-center gap-1.5 uppercase">
+                                                 <MapPin className="w-3 h-3 text-primary" /> {item.location}, {item.city}
+                                              </p>
+                                           </div>
+                                           <div className="text-right shrink-0">
+                                              <p className="text-lg font-black text-slate-900 tracking-tighter">{item.price}</p>
+                                              <Badge variant="outline" className="text-[8px] font-black uppercase border-slate-100 text-slate-400 mt-1">{item.type}</Badge>
                                            </div>
                                         </div>
+
+                                        {/* Activity Specific Metadata */}
+                                        {activityType === 'searched' && item.filters && (
+                                           <div className="flex flex-wrap gap-1.5">
+                                              {item.filters.map(f => (
+                                                <Badge key={f} variant="secondary" className="bg-slate-50 text-slate-500 border-none font-bold text-[8px] px-2">{f}</Badge>
+                                              ))}
+                                           </div>
+                                        )}
+
+                                        {activityType === 'shortlisted' && item.notes && (
+                                           <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-100/50">
+                                              <p className="text-[10px] font-medium text-amber-700 italic">"Note: {item.notes}"</p>
+                                           </div>
+                                        )}
+
+                                        {activityType === 'contacted' && (
+                                           <div className="space-y-2">
+                                              <div className="flex items-center gap-2">
+                                                 <Badge className={cn(
+                                                   "border-none font-black text-[8px] uppercase px-2 py-0.5",
+                                                   item.status === 'Responded' ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700"
+                                                 )}>{item.status}</Badge>
+                                                 <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">• Last Interaction</span>
+                                              </div>
+                                              <p className="text-xs text-slate-600 font-medium line-clamp-1 italic">"{item.lastMsg}"</p>
+                                           </div>
+                                        )}
+
+                                        {/* Action Bar */}
+                                        <div className="pt-4 border-t border-slate-50 flex items-center justify-between">
+                                           <div className="flex gap-2">
+                                              {activityType === 'viewed' && (
+                                                <>
+                                                  <Button variant="outline" size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                     <Star className="w-3.5 h-3.5" /> Shortlist
+                                                  </Button>
+                                                  <Button size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                     <Phone className="w-3.5 h-3.5" /> Contact
+                                                  </Button>
+                                                </>
+                                              )}
+                                              {activityType === 'shortlisted' && (
+                                                <>
+                                                  <Button variant="outline" size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                     <Calendar className="w-3.5 h-3.5" /> Tour
+                                                  </Button>
+                                                  <Button size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                     <Smartphone className="w-3.5 h-3.5" /> Call Owner
+                                                  </Button>
+                                                </>
+                                              )}
+                                              {activityType === 'contacted' && (
+                                                <Button className="h-9 rounded-xl font-bold gap-2 text-xs bg-slate-900">
+                                                   <Repeat className="w-3.5 h-3.5" /> Follow Up
+                                                </Button>
+                                              )}
+                                              {activityType === 'searched' && (
+                                                <Link href="/search">
+                                                   <Button size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                      <Search className="w-3.5 h-3.5" /> Redo Search
+                                                   </Button>
+                                                </Link>
+                                              )}
+                                           </div>
+                                           <Button variant="ghost" size="sm" className="text-primary font-black uppercase text-[10px] tracking-widest gap-1 p-0 hover:bg-transparent">
+                                               Details <ArrowRight className="w-3 h-3" />
+                                           </Button>
+                                        </div>
                                      </div>
-                                  </Link>
+                                  </div>
                                </Card>
                              ))}
                           </div>
                        </div>
                      );
                    })}
+                   
+                   {/* Recommended at Bottom */}
+                   <div className="pt-10 space-y-6">
+                      <div className="flex items-center gap-3">
+                         <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                            <Sparkles className="w-4 h-4" />
+                         </div>
+                         <h5 className="font-black text-sm uppercase tracking-widest text-slate-900">Recommended for You</h5>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                         {[1, 2].map(i => (
+                           <div key={i} className="group relative aspect-square rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer">
+                              <Image src={`https://picsum.photos/seed/rec${i}/400/400`} fill alt="Rec" className="object-cover" />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-4 flex flex-col justify-end">
+                                 <p className="text-white font-black text-xs leading-tight">Piramal Aranya Unit {i}B</p>
+                                 <p className="text-primary font-bold text-[10px]">₹ 6.2 Cr</p>
+                              </div>
+                           </div>
+                         ))}
+                      </div>
+                   </div>
                  </>
                ) : (
                  <div className="py-20 text-center space-y-4">
@@ -952,7 +1058,6 @@ export default function DashboardPage() {
       {/* COMMUNICATION LOG DIALOG */}
       <Dialog open={isCommLogOpen} onOpenChange={setIsCommLogOpen}>
          <DialogContent className="max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl h-[85vh] flex flex-col bg-white">
-            {/* Header */}
             <div className="bg-slate-900 p-10 text-white shrink-0">
                <DialogClose className="absolute right-6 top-6 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
                   <X className="w-5 h-5" />
@@ -968,7 +1073,6 @@ export default function DashboardPage() {
                </DialogHeader>
             </div>
 
-            {/* Message Area */}
             <ScrollArea className="flex-1 p-10 bg-slate-50/50">
                <div className="space-y-8">
                   {/* Agent Message */}
@@ -999,7 +1103,6 @@ export default function DashboardPage() {
                </div>
             </ScrollArea>
 
-            {/* Input Footer */}
             <div className="p-8 bg-white border-t space-y-4 shrink-0 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
                <div className="space-y-2">
                   <Textarea 
@@ -1020,7 +1123,7 @@ export default function DashboardPage() {
          </DialogContent>
       </Dialog>
 
-      {/* RESCHEDULE VISIT DIALOG - OPTIMIZED FOR COMPACT VIEW */}
+      {/* RESCHEDULE VISIT DIALOG */}
       <Dialog open={isRescheduleOpen} onOpenChange={setIsRescheduleOpen}>
          <DialogContent className="max-w-md sm:max-w-lg rounded-[2.5rem] p-0 overflow-hidden border-none shadow-3xl bg-white">
             <div className="bg-slate-900 p-5 text-white relative shrink-0">
