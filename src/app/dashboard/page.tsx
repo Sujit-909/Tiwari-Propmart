@@ -56,7 +56,10 @@ import {
   Download,
   MessageSquare,
   Repeat,
-  Circle
+  Circle,
+  Pencil,
+  Trash2,
+  CalendarCheck
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -127,6 +130,18 @@ const MOCK_LEADS = [
   { id: 'l3', prospect: 'Vikram J.', initial: 'V', time: 'YESTERDAY', interest: 'VILLA ROYALE', status: 'CONVERTED' },
 ];
 
+const MOCK_LISTINGS = [
+  { id: 'P-101', title: 'Skyline Residency', location: 'Borivali', price: '1.25 Cr', status: 'Active', views: 1240, shortlisted: 85, enquiries: 12, image: 'https://picsum.photos/seed/lst1/200/200' },
+  { id: 'P-102', title: 'Lakeside Penthouse', location: 'Worli', price: '8.5 Cr', status: 'Under Review', views: 850, shortlisted: 42, enquiries: 5, image: 'https://picsum.photos/seed/lst2/200/200' },
+  { id: 'P-103', title: 'Cyber City Hub', location: 'Noida', price: '45 L', status: 'Sold', views: 3200, shortlisted: 156, enquiries: 48, image: 'https://picsum.photos/seed/lst3/200/200' },
+];
+
+const MOCK_SCHEDULE = [
+  { id: 'EV-101', type: 'Site Visit', buyer: 'Anil K.', property: 'Skyline Residency', time: 'Today, 02:30 PM', status: 'Scheduled', notes: 'First-time visitor, very interested in top floor.' },
+  { id: 'EV-102', type: 'Call', buyer: 'Megha S.', property: 'Lakeside Penthouse', time: 'Tomorrow, 11:00 AM', status: 'Scheduled', notes: 'Discuss pricing and stamp duty breakdown.' },
+  { id: 'EV-103', type: 'Follow-up', buyer: 'Vikram J.', property: 'Cyber City Hub', time: 'Yesterday', status: 'Completed', notes: 'Finalized token amount.' },
+];
+
 const ACTIVITY_LOG = [
   { date: 'Today', action: 'Contacted Agent', property: 'Lodha Park' },
   { date: 'Today', action: 'Viewed Property', property: 'Oberoi Sky City' },
@@ -191,10 +206,10 @@ export default function DashboardPage() {
     agent: {
       label: "Agent Command",
       kpis: [
-        { id: 'leads', label: "New Leads", v: "42", icon: Users, color: "text-blue-600", sub: "LAST: 10M AGO", growth: "+12%" },
-        { id: 'active', label: "Active", v: "15", icon: TrendingUp, color: "text-emerald-600", sub: "LAST: TODAY", growth: "+8%" },
-        { id: 'closed', label: "Closed", v: "08", icon: Award, color: "text-primary", sub: "LAST: YESTERDAY", growth: "+5%" },
-        { id: 'listings', label: "Listings", v: "05", icon: Building2, color: "text-purple-600", sub: "ACTIVE NOW", growth: "0%" }
+        { id: 'total-listed', label: "Total Listed", v: "24", icon: Building2, color: "text-blue-600", sub: "LAST 30D", growth: "+5%" },
+        { id: 'active-listings', label: "Active Listings", v: "18", icon: Zap, color: "text-emerald-600", sub: "LIVE NOW", growth: "0%" },
+        { id: 'enquiries', label: "Buyer Enquiries", v: "142", icon: Users, color: "text-primary", sub: "LAST 24H", growth: "+12%" },
+        { id: 'scheduled', label: "Scheduled Visits", v: "08", icon: Clock, color: "text-amber-600", sub: "THIS WEEK", growth: "+8%" }
       ]
     },
     tenant: {
@@ -279,7 +294,7 @@ export default function DashboardPage() {
                  </div>
               </SheetContent>
            </Sheet>
-           <Link href="/search">
+           <Link href="/post">
               <Button className="rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest shadow-xl shadow-primary/20 gap-2">
                 <Plus className="w-4 h-4" /> {role === 'admin' ? 'Generate Report' : role === 'agent' ? 'Post Property' : role === 'tenant' ? 'New Request' : 'Find Property'}
               </Button>
@@ -401,6 +416,32 @@ export default function DashboardPage() {
                 </div>
               </Card>
 
+              {/* Priority Tasks for Agent */}
+              {role === 'agent' && (
+                <Card className="border-none shadow-lg rounded-[2rem] bg-white ring-1 ring-slate-100 p-8 space-y-6">
+                   <h4 className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-primary" /> Priority Tasks
+                   </h4>
+                   <div className="space-y-4">
+                      {[
+                        { t: "Call Anil K.", d: "Today, 2PM", i: Phone },
+                        { t: "Vetting: Lakeside", d: "Pending Doc", i: ShieldAlert },
+                        { t: "Visit: Skyline", d: "Tomorrow", i: MapPin }
+                      ].map((task, i) => (
+                        <div key={i} className="flex gap-3 items-center">
+                           <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400">
+                              <task.i className="w-4 h-4" />
+                           </div>
+                           <div className="space-y-0.5">
+                              <p className="text-xs font-black text-slate-900">{task.t}</p>
+                              <p className="text-[9px] font-bold text-slate-400 uppercase">{task.d}</p>
+                           </div>
+                        </div>
+                      ))}
+                   </div>
+                </Card>
+              )}
+
               {/* Service Connect */}
               <Card className="border-none shadow-xl rounded-[2.5rem] bg-slate-900 text-white p-8 relative overflow-hidden group">
                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform duration-500">
@@ -487,7 +528,7 @@ export default function DashboardPage() {
                       <Users className="w-3.5 h-3.5" /> Lead Pipeline
                     </TabsTrigger>
                     <TabsTrigger value="listings" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
-                      <Building2 className="w-3.5 h-3.5" /> Listings
+                      <Building2 className="w-3.5 h-3.5" /> My Listings
                     </TabsTrigger>
                     <TabsTrigger value="calendar" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
                       <Calendar className="w-3.5 h-3.5" /> Calendar
@@ -549,6 +590,149 @@ export default function DashboardPage() {
                                  ))}
                               </TableBody>
                            </Table>
+                        </div>
+                     </Card>
+                  </TabsContent>
+
+                  <TabsContent value="listings" className="pt-8">
+                     <Card className="border-none shadow-xl rounded-[3rem] p-0 bg-white ring-1 ring-slate-100 overflow-hidden">
+                        <div className="px-10 py-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                           <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Active Inventory</h3>
+                           <div className="flex gap-3 w-full sm:w-auto">
+                              <div className="relative flex-1 sm:w-64">
+                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                                 <Input placeholder="Search listings..." className="h-10 pl-9 rounded-xl border-slate-200 bg-slate-50 shadow-inner" />
+                              </div>
+                              <Button className="h-10 px-6 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-lg">
+                                 <Plus className="w-4 h-4" /> Add New
+                              </Button>
+                           </div>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                           <Table>
+                              <TableHeader className="bg-slate-50/50">
+                                 <TableRow className="border-slate-100">
+                                    <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400 tracking-widest">Property Asset</TableHead>
+                                    <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Pricing</TableHead>
+                                    <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Engagement</TableHead>
+                                    <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Status</TableHead>
+                                    <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400 tracking-widest">Actions</TableHead>
+                                 </TableRow>
+                              </TableHeader>
+                              <TableBody>
+                                 {MOCK_LISTINGS.map((listing) => (
+                                    <TableRow key={listing.id} className="hover:bg-slate-50/50 transition-colors border-slate-100 group">
+                                       <TableCell className="py-8 pl-10">
+                                          <div className="flex items-center gap-4">
+                                             <div className="w-16 h-16 rounded-xl relative overflow-hidden shrink-0 border">
+                                                <Image src={listing.image} fill alt="P" className="object-cover" />
+                                             </div>
+                                             <div>
+                                                <p className="font-black text-slate-900 text-sm">{listing.title}</p>
+                                                <p className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
+                                                   <MapPin className="w-3 h-3 text-primary" /> {listing.location}
+                                                </p>
+                                             </div>
+                                          </div>
+                                       </TableCell>
+                                       <TableCell className="py-8 text-center">
+                                          <p className="font-black text-primary text-sm">₹ {listing.price}</p>
+                                          <p className="text-[9px] font-bold text-slate-400 uppercase">PV ID: {listing.id}</p>
+                                       </TableCell>
+                                       <TableCell className="py-8 text-center">
+                                          <div className="flex justify-center gap-6">
+                                             <div className="text-center">
+                                                <p className="text-[10px] font-black text-slate-900">{listing.views}</p>
+                                                <p className="text-[8px] font-bold text-slate-400 uppercase">Views</p>
+                                             </div>
+                                             <div className="text-center">
+                                                <p className="text-[10px] font-black text-slate-900">{listing.shortlisted}</p>
+                                                <p className="text-[8px] font-bold text-slate-400 uppercase">Saved</p>
+                                             </div>
+                                             <div className="text-center">
+                                                <p className="text-[10px] font-black text-slate-900">{listing.enquiries}</p>
+                                                <p className="text-[8px] font-bold text-slate-400 uppercase">Lead</p>
+                                             </div>
+                                          </div>
+                                       </TableCell>
+                                       <TableCell className="py-8 text-center">
+                                          <Badge className={cn(
+                                             "border-none font-black text-[9px] uppercase px-4 py-1 rounded-full",
+                                             listing.status === 'Active' ? "bg-emerald-50 text-emerald-600" : 
+                                             listing.status === 'Under Review' ? "bg-blue-50 text-blue-600" : 
+                                             "bg-slate-900 text-white"
+                                          )}>
+                                             {listing.status}
+                                          </Badge>
+                                       </TableCell>
+                                       <TableCell className="py-8 pr-10 text-right">
+                                          <div className="flex justify-end gap-2">
+                                             <Button variant="outline" size="icon" className="h-9 w-9 rounded-xl hover:bg-primary/5 hover:border-primary/20">
+                                                <Pencil className="w-4 h-4 text-slate-400 group-hover:text-primary" />
+                                             </Button>
+                                             <Button variant="outline" size="icon" className="h-9 w-9 rounded-xl hover:bg-rose-50 hover:border-rose-100">
+                                                <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-rose-500" />
+                                             </Button>
+                                          </div>
+                                       </TableCell>
+                                    </TableRow>
+                                 ))}
+                              </TableBody>
+                           </Table>
+                        </div>
+                     </Card>
+                  </TabsContent>
+
+                  <TabsContent value="calendar" className="pt-8">
+                     <Card className="border-none shadow-xl rounded-[3rem] p-10 bg-white ring-1 ring-slate-100 overflow-hidden">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10">
+                           <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Visit & Call Schedule</h3>
+                           <Badge className="bg-emerald-50 text-emerald-700 border-none px-4 py-1.5 font-black text-[10px] uppercase tracking-widest">3 Events Today</Badge>
+                        </div>
+
+                        <div className="space-y-4">
+                           {MOCK_SCHEDULE.map((event) => (
+                             <div key={event.id} className="p-6 bg-slate-50/50 border rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-6 group hover:border-primary/20 transition-all">
+                                <div className="flex items-center gap-6">
+                                   <div className={cn(
+                                     "w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm border group-hover:scale-105 transition-transform",
+                                     event.type === 'Site Visit' ? "bg-primary text-white" : "bg-white text-primary"
+                                   )}>
+                                      {event.type === 'Site Visit' ? <MapPin className="w-7 h-7" /> : <Phone className="w-7 h-7" />}
+                                   </div>
+                                   <div className="space-y-1">
+                                      <div className="flex items-center gap-2">
+                                         <Badge variant="outline" className="border-slate-200 text-[8px] font-black uppercase text-slate-400">{event.type}</Badge>
+                                         <span className="text-[9px] font-black text-primary uppercase">#{event.id}</span>
+                                      </div>
+                                      <p className="text-lg font-black text-slate-900">{event.buyer} • <span className="font-bold text-slate-500">{event.property}</span></p>
+                                      <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest flex items-center gap-1.5">
+                                         <Clock className="w-3.5 h-3.5" /> {event.time}
+                                      </p>
+                                   </div>
+                                </div>
+                                <div className="flex items-center gap-6">
+                                   <div className="hidden lg:block max-w-[200px] text-right">
+                                      <p className="text-[10px] font-medium text-slate-400 italic line-clamp-1">"{event.notes}"</p>
+                                   </div>
+                                   <Badge className={cn(
+                                     "border-none font-black text-[9px] uppercase px-4 py-1.5 rounded-full",
+                                     event.status === 'Scheduled' ? "bg-amber-50 text-amber-600" : "bg-emerald-50 text-emerald-600"
+                                   )}>
+                                      {event.status}
+                                   </Badge>
+                                   <div className="flex gap-2">
+                                      <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-white shadow-sm">
+                                         <CalendarCheck className="w-5 h-5 text-slate-400" />
+                                      </Button>
+                                      <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-white shadow-sm">
+                                         <MoreVertical className="w-5 h-5 text-slate-400" />
+                                      </Button>
+                                   </div>
+                                </div>
+                             </div>
+                           ))}
                         </div>
                      </Card>
                   </TabsContent>
@@ -887,9 +1071,9 @@ export default function DashboardPage() {
 
       {/* MOBILE STICKY ACTION BAR */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t p-4 flex gap-3 shadow-2xl">
-         <Link href="/search" className="flex-1">
+         <Link href="/post" className="flex-1">
             <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl">
-               {role === 'admin' ? 'Reports' : role === 'agent' ? 'Manage Leads' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
+               {role === 'admin' ? 'Reports' : role === 'agent' ? 'Post Property' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
             </Button>
          </Link>
          <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl border-2">
