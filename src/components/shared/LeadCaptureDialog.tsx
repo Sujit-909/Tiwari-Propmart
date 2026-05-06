@@ -79,7 +79,7 @@ export default function LeadCaptureDialog({
   const [formData, setFormData] = useState({
     name: 'Rahul Sharma', // Pre-filled from profile
     mobile: '98214 77214', // Pre-filled from profile
-    email: 'rahul.s@example.com',
+    email: 'rahul.s@example.com', // Pre-filled from profile
     tourType: 'In-Person Visit',
     date: new Date(),
     timeSlot: 'Morning (9AM-12PM)',
@@ -131,7 +131,7 @@ export default function LeadCaptureDialog({
 
   const isVisitStepValid = useMemo(() => {
     if (step === 1) return !!(formData.tourType && formData.date && formData.timeSlot);
-    if (step === 2) return !!(formData.name && formData.mobile && formData.mandatoryConsent);
+    if (step === 2) return !!(formData.name && formData.mobile && formData.email && formData.mandatoryConsent);
     return true;
   }, [step, formData]);
 
@@ -315,6 +315,18 @@ export default function LeadCaptureDialog({
                        </div>
                     </div>
                     <div className="space-y-2">
+                       <Label className="text-[10px] font-black uppercase text-slate-400">Email ID</Label>
+                       <div className="relative">
+                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300" />
+                          <Input 
+                            type="email"
+                            value={formData.email} 
+                            onChange={(e) => setFormData({...formData, email: e.target.value})}
+                            className="h-12 rounded-xl pl-12 border-slate-100 bg-slate-50/50 font-bold" 
+                          />
+                       </div>
+                    </div>
+                    <div className="space-y-2">
                        <Label className="text-[10px] font-black uppercase text-slate-400">Message / Notes (Optional)</Label>
                        <Textarea 
                          placeholder="e.g. Will visit with family, Need parking details..." 
@@ -409,9 +421,9 @@ export default function LeadCaptureDialog({
                           </div>
                           <div className="space-y-1.5">
                              <p className="text-[10px] font-black uppercase text-slate-500 tracking-tighter flex items-center gap-1.5">
-                                <Smartphone className="w-3 h-3" /> Contact Link
+                                <Mail className="w-3 h-3" /> Contact ID
                              </p>
-                             <p className="text-lg font-black text-white">+91 {formData.mobile}</p>
+                             <p className="text-xs font-black text-white truncate">{formData.email}</p>
                           </div>
                        </div>
 
