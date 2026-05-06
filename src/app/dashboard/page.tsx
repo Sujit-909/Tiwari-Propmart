@@ -74,6 +74,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from '@/hooks/use-toast';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
 type DashboardRole = 'buyer' | 'agent' | 'tenant' | 'admin';
 
@@ -165,6 +166,11 @@ export default function DashboardPage() {
   const [agentSubTab, setAgentSubTab] = useState('pipeline');
   const [tenantSubTab, setTenantSubTab] = useState('rental-search');
   
+  // Lead Capture State
+  const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
+  const [leadAction, setLeadAction] = useState<LeadActionType>('visit');
+  const [activeLeadProperty, setActiveLeadProperty] = useState({ id: '', name: '' });
+
   // Activity Sheet State
   const [isActivityOpen, setIsActivityOpen] = useState(false);
   const [activityType, setActivityType] = useState<'searched' | 'viewed' | 'shortlisted' | 'contacted'>('viewed');
@@ -187,6 +193,12 @@ export default function DashboardPage() {
   const openActivity = (type: any) => {
     setActivityType(type);
     setIsActivityOpen(true);
+  };
+
+  const openLeadAction = (type: LeadActionType, name: string, id: string) => {
+    setLeadAction(type);
+    setActiveLeadProperty({ id, name });
+    setIsLeadCaptureOpen(true);
   };
 
   const currentActivityList = useMemo(() => {
@@ -773,7 +785,7 @@ export default function DashboardPage() {
                                 </div>
                                 <Badge className={cn(
                                   "border-none font-black text-[9px] uppercase px-4 py-1 rounded-full",
-                                  visit.status === 'CONFIRMED' ? "bg-emerald-50 text-emerald-600" : "bg-slate-200 text-slate-500"
+                                  visit.status === 'CONFIRMED' ? "bg-emerald-50 text-emerald-700" : "bg-slate-200 text-slate-500"
                                 )}>
                                    {visit.status}
                                 </Badge>
@@ -1004,18 +1016,44 @@ export default function DashboardPage() {
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <Card className="p-8 border-none shadow-xl rounded-[2.5rem] bg-white">
                            <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-6">Recently Viewed</h4>
-                           <div className="space-y-4">
+                           <div className="space-y-6">
                               {MOCK_ACTIVITIES.viewed.slice(0, 2).map((p, i) => (
-                                <Link href={`/property/${p.id}`} key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border group cursor-pointer hover:border-primary/20 transition-all">
-                                   <div className="w-14 h-14 bg-slate-200 rounded-xl relative overflow-hidden shrink-0">
-                                      <Image src={p.image} fill alt="P" className="object-cover" />
+                                <div key={i} className="p-6 bg-slate-50 rounded-3xl border border-slate-100 space-y-4 group hover:border-primary/20 transition-all">
+                                   <div className="flex items-center gap-4">
+                                      <div className="w-16 h-16 bg-slate-200 rounded-2xl relative overflow-hidden shrink-0 shadow-sm">
+                                         <Image src={p.image} fill alt="P" className="object-cover" />
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                         <p className="font-black text-base text-slate-900 group-hover:text-primary transition-colors truncate">{p.title}</p>
+                                         <p className="text-[10px] text-muted-foreground uppercase font-bold">{p.location} • {p.price}</p>
+                                      </div>
                                    </div>
-                                   <div className="flex-1">
-                                      <p className="font-black text-sm text-slate-900 group-hover:text-primary transition-colors">{p.title}</p>
-                                      <p className="text-[10px] text-muted-foreground uppercase font-bold">{p.location} • {p.price}</p>
+                                   <div className="pt-4 border-t flex flex-wrap gap-2 items-center justify-between">
+                                      <div className="flex gap-2">
+                                         <Button 
+                                           variant="outline" 
+                                           size="sm" 
+                                           className="h-9 rounded-xl font-black uppercase text-[9px] tracking-widest border-2 gap-2 text-primary border-primary/10 bg-primary/5"
+                                           onClick={() => openLeadAction('visit', p.title, p.id)}
+                                         >
+                                            <Calendar className="w-3.5 h-3.5" /> Tour
+                                         </Button>
+                                         <Button 
+                                           variant="outline" 
+                                           size="sm" 
+                                           className="h-9 rounded-xl font-black uppercase text-[9px] tracking-widest border-2 gap-2"
+                                           onClick={() => openLeadAction('call', p.title, p.id)}
+                                         >
+                                            <Phone className="w-3.5 h-3.5" /> Call
+                                         </Button>
+                                      </div>
+                                      <Link href={`/property/${p.id}`}>
+                                         <Button variant="ghost" size="sm" className="h-9 px-4 rounded-xl font-black uppercase text-[9px] tracking-widest gap-2 text-slate-400 hover:text-primary">
+                                            Details <ArrowRight className="w-3.5 h-3.5" />
+                                         </Button>
+                                      </Link>
                                    </div>
-                                   <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-all" />
-                                </Link>
+                                </div>
                               ))}
                            </div>
                            <button 
@@ -1166,43 +1204,40 @@ export default function DashboardPage() {
 
                                         {/* Action Bar */}
                                         <div className="pt-4 border-t border-slate-50 flex items-center justify-between">
-                                           <div className="flex gap-2">
-                                              {activityType === 'viewed' && (
+                                           <div className="flex flex-wrap gap-2">
+                                              {(activityType === 'viewed' || activityType === 'shortlisted' || activityType === 'contacted') && (
                                                 <>
-                                                  <Button variant="outline" size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
-                                                     <Star className="w-3.5 h-3.5" /> Shortlist
-                                                  </Button>
-                                                  <Button size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
-                                                     <Phone className="w-3.5 h-3.5" /> Contact
-                                                  </Button>
-                                                </>
-                                              )}
-                                              {activityType === 'shortlisted' && (
-                                                <>
-                                                  <Button variant="outline" size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                  <Button 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    className="h-9 rounded-xl font-black uppercase text-[9px] tracking-widest border-2 gap-2 text-primary border-primary/10 bg-primary/5"
+                                                    onClick={() => openLeadAction('visit', item.title, item.id)}
+                                                  >
                                                      <Calendar className="w-3.5 h-3.5" /> Tour
                                                   </Button>
-                                                  <Button size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
-                                                     <Smartphone className="w-3.5 h-3.5" /> Call Owner
+                                                  <Button 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    className="h-9 rounded-xl font-black uppercase text-[9px] tracking-widest border-2 gap-2"
+                                                    onClick={() => openLeadAction('call', item.title, item.id)}
+                                                  >
+                                                     <Phone className="w-3.5 h-3.5" /> Call
                                                   </Button>
                                                 </>
-                                              )}
-                                              {activityType === 'contacted' && (
-                                                <Button className="h-9 rounded-xl font-bold gap-2 text-xs bg-slate-900">
-                                                   <Repeat className="w-3.5 h-3.5" /> Follow Up
-                                                </Button>
                                               )}
                                               {activityType === 'searched' && (
                                                 <Link href="/search">
-                                                   <Button size="sm" className="h-9 rounded-xl font-bold gap-2 text-xs">
+                                                   <Button size="sm" className="h-9 rounded-xl font-black uppercase text-[9px] tracking-widest gap-2">
                                                       <Search className="w-3.5 h-3.5" /> Redo Search
                                                    </Button>
                                                 </Link>
                                               )}
                                            </div>
-                                           <Button variant="ghost" size="sm" className="text-primary font-black uppercase text-[10px] tracking-widest gap-1 p-0 hover:bg-transparent">
-                                               Details <ArrowRight className="w-3 h-3" />
-                                           </Button>
+                                           <Link href={`/property/${item.id}`}>
+                                              <Button variant="ghost" size="sm" className="text-primary font-black uppercase text-[10px] tracking-widest gap-1 p-0 hover:bg-transparent">
+                                                  Details <ArrowRight className="w-3 h-3" />
+                                              </Button>
+                                           </Link>
                                         </div>
                                      </div>
                                   </div>
@@ -1469,6 +1504,15 @@ export default function DashboardPage() {
             </div>
          </DialogContent>
       </Dialog>
+
+      {/* LEAD CAPTURE SYSTEM */}
+      <LeadCaptureDialog 
+        isOpen={isLeadCaptureOpen} 
+        onOpenChange={setIsLeadCaptureOpen} 
+        actionType={leadAction}
+        propertyId={activeLeadProperty.id}
+        propertyName={activeLeadProperty.name}
+      />
     </div>
   );
 }
