@@ -59,7 +59,16 @@ import {
   Circle,
   Pencil,
   Trash2,
-  CalendarCheck
+  CalendarCheck,
+  BarChart3,
+  Layers,
+  PieChart as PieIcon,
+  Flag,
+  UserX,
+  ShieldQuestion,
+  Activity,
+  UserMinus,
+  ExternalLink
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -75,6 +84,7 @@ import { toast } from '@/hooks/use-toast';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Cell, Pie } from 'recharts';
 
 type DashboardRole = 'buyer' | 'agent' | 'tenant' | 'admin';
 
@@ -160,6 +170,42 @@ const TENANT_SERVICE_REQUESTS = [
   { id: 'SR-7421', service: 'Leaky Faucet', vendor: 'PlumbFast Experts', date: 'Oct 15, 2024', status: 'Resolved' }
 ];
 
+// --- ADMIN SPECIFIC MOCK DATA ---
+const ADMIN_LEAD_TRENDS = [
+  { day: 'Mon', leads: 45 },
+  { day: 'Tue', leads: 52 },
+  { day: 'Wed', leads: 48 },
+  { day: 'Thu', leads: 70 },
+  { day: 'Fri', leads: 65 },
+  { day: 'Sat', leads: 90 },
+  { day: 'Sun', leads: 110 },
+];
+
+const ADMIN_SOURCE_DATA = [
+  { name: 'Website', value: 450, color: '#2563eb' },
+  { name: 'WhatsApp', value: 380, color: '#10b981' },
+  { name: 'Direct Call', value: 210, color: '#f59e0b' },
+  { name: 'Campaign', value: 200, color: '#8b5cf6' },
+];
+
+const ADMIN_FAKE_LOGS = [
+  { id: 'F-102', user: 'Rajesh K.', mobile: '+91 98XXX 221XX', reason: 'High Frequency Requests', score: 92, status: 'Flagged' },
+  { id: 'F-105', user: 'Unknown User', mobile: '+91 77XXX 881XX', reason: 'Duplicate ID detected', score: 85, status: 'Review' },
+  { id: 'F-110', user: 'Prop Agent X', mobile: '+91 91XXX 001XX', reason: 'Fake Listing Pattern', score: 98, status: 'High Risk' },
+];
+
+const ADMIN_BLOCKED_LIST = [
+  { name: 'Amit V.', mobile: '+91 98214 77211', reason: 'Policy Violation - Multiple Fakes', date: '24 Oct 2024', type: 'Permanent' },
+  { name: 'Suresh M.', mobile: '+91 98311 00212', reason: 'Spamming Agent Network', date: '20 Oct 2024', type: 'Temporary' },
+  { name: 'John Doe', mobile: '+1 202 XXX XXXX', reason: 'Invalid Payment Data', date: '15 Oct 2024', type: 'Permanent' },
+];
+
+const ADMIN_RISK_ZONES = [
+  { area: 'Dharavi Slum Cluster', city: 'Mumbai', incidents: 14, status: 'High', audit: 'Active' },
+  { area: 'Illegal Colony B', city: 'Noida', incidents: 8, status: 'Medium', audit: 'Scheduled' },
+  { area: 'Disputed Zone C', city: 'Gurgaon', incidents: 12, status: 'High', audit: 'Active' },
+];
+
 export default function DashboardPage() {
   const [role, setRole] = useState<DashboardRole>('buyer');
   const [activeTab, setActiveTab] = useState('deals');
@@ -175,6 +221,10 @@ export default function DashboardPage() {
   const [isActivityOpen, setIsActivityOpen] = useState(false);
   const [activityType, setActivityType] = useState<'searched' | 'viewed' | 'shortlisted' | 'contacted'>('viewed');
   
+  // Admin Insight Modal State
+  const [activeAdminMetric, setActiveAdminMetric] = useState<string | null>(null);
+  const [isAdminInsightOpen, setIsAdminInsightOpen] = useState(false);
+
   // Advisor Connect State
   const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
   const [advisorNeed, setAdvisorType] = useState('Investment Advice');
@@ -191,6 +241,11 @@ export default function DashboardPage() {
   const [activeRescheduleProperty, setActiveRescheduleProperty] = useState('');
 
   const openActivity = (type: any) => {
+    if (role === 'admin') {
+      setActiveAdminMetric(type);
+      setIsAdminInsightOpen(true);
+      return;
+    }
     setActivityType(type);
     setIsActivityOpen(true);
   };
@@ -1087,10 +1142,10 @@ export default function DashboardPage() {
            )}
 
            {role === 'admin' && (
-             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+             <Tabs defaultValue="leads" value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <ScrollArea className="w-full whitespace-nowrap mb-8 pb-3">
                   <TabsList className="bg-white border-2 p-1.5 h-14 rounded-2xl shadow-sm gap-2 w-max inline-flex">
-                    <TabsTrigger value="overview" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
+                    <TabsTrigger value="leads" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
                       <Fingerprint className="w-3.5 h-3.5" /> Lead Oversight
                     </TabsTrigger>
                     <TabsTrigger value="risks" className="rounded-xl px-6 font-black uppercase text-[10px] tracking-widest gap-2 data-[state=active]:bg-slate-900 data-[state=active]:text-white">
@@ -1102,25 +1157,454 @@ export default function DashboardPage() {
                   </TabsList>
                   <ScrollBar orientation="horizontal" />
                 </ScrollArea>
+
+                <TabsContent value="leads" className="space-y-8 animate-in fade-in duration-500">
+                   <Card className="border-none shadow-xl rounded-[3rem] p-10 bg-white ring-1 ring-slate-100 overflow-hidden">
+                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10">
+                         <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Active Lead Ledger</h3>
+                         <div className="flex gap-3 w-full sm:w-auto">
+                            <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2 border-2">
+                               <Download className="w-4 h-4" /> Export CSV
+                            </Button>
+                            <Button className="h-10 px-6 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2 shadow-lg">
+                               <Activity className="w-4 h-4" /> Run Integrity Scan
+                            </Button>
+                         </div>
+                      </div>
+                      <div className="overflow-x-auto">
+                         <Table>
+                            <TableHeader className="bg-slate-50/50">
+                               <TableRow className="border-slate-100">
+                                  <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400 tracking-widest">Lead Origin</TableHead>
+                                  <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Trust Score</TableHead>
+                                  <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Action Required</TableHead>
+                                  <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400 tracking-widest">Actions</TableHead>
+                               </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                               {[
+                                 { id: 'LD-921', user: 'Anil Gupta', city: 'Mumbai', source: 'Direct Search', score: 85, action: 'Assign RM', status: 'Priority' },
+                                 { id: 'LD-882', user: 'Megha Singh', city: 'Noida', source: 'Instagram Ads', score: 92, action: 'None', status: 'Vetted' },
+                                 { id: 'LD-741', user: 'Vikram Joshi', city: 'Pune', source: 'Referral', score: 98, action: 'Finalize KYC', status: 'High Intent' }
+                               ].map((lead) => (
+                                 <TableRow key={lead.id} className="hover:bg-slate-50/50 transition-colors border-slate-100 group">
+                                    <TableCell className="py-8 pl-10">
+                                       <div className="flex items-center gap-4">
+                                          <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-black text-xs">
+                                             {lead.user.charAt(0)}
+                                          </div>
+                                          <div>
+                                             <p className="font-black text-slate-900 text-sm">{lead.user} • <span className="font-bold text-primary">{lead.id}</span></p>
+                                             <p className="text-[10px] font-bold text-slate-400 uppercase">{lead.city} • {lead.source}</p>
+                                          </div>
+                                       </div>
+                                    </TableCell>
+                                    <TableCell className="py-8 text-center">
+                                       <div className="flex flex-col items-center gap-1.5">
+                                          <span className="text-sm font-black text-slate-900">{lead.score}%</span>
+                                          <div className="w-20 h-1 bg-slate-100 rounded-full overflow-hidden">
+                                             <div className="h-full bg-emerald-500" style={{ width: `${lead.score}%` }} />
+                                          </div>
+                                       </div>
+                                    </TableCell>
+                                    <TableCell className="py-8 text-center">
+                                       <Badge className="bg-primary/5 text-primary border-primary/20 font-black text-[8px] uppercase px-3 py-1 rounded-lg">
+                                          {lead.action}
+                                       </Badge>
+                                    </TableCell>
+                                    <TableCell className="py-8 pr-10 text-right">
+                                       <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-slate-50">
+                                          <ChevronRight className="w-5 h-5 text-slate-400" />
+                                       </Button>
+                                    </TableCell>
+                                 </TableRow>
+                               ))}
+                            </TableBody>
+                         </Table>
+                      </div>
+                   </Card>
+                </TabsContent>
              </Tabs>
            )}
         </main>
       </div>
 
-      {/* MOBILE STICKY ACTION BAR */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t p-4 flex gap-3 shadow-2xl">
-         <Link href="/post" className="flex-1">
-            <Button className="w-full h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl">
-               {role === 'admin' ? 'Reports' : role === 'agent' ? 'Post Property' : role === 'tenant' ? 'Pay Rent' : 'Search Hub'}
-            </Button>
-         </Link>
-         <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl border-2">
-            <Plus className="w-6 h-6" />
-         </Button>
-         <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl border-2">
-            <Bot className="w-6 h-6" />
-         </Button>
-      </div>
+      {/* ADMIN INSIGHT DIALOG (PREMIUM MODAL) */}
+      <Dialog open={isAdminInsightOpen} onOpenChange={setIsAdminInsightOpen}>
+        <DialogContent className="max-w-[1100px] w-full rounded-[3rem] p-0 overflow-hidden border-none shadow-3xl max-h-[90vh] flex flex-col bg-white">
+          {activeAdminMetric && (
+            <>
+              {/* STICKY HEADER */}
+              <div className="bg-slate-900 p-10 text-white shrink-0 relative overflow-hidden">
+                 <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/20 rounded-full -mr-48 -mt-48 blur-[100px]" />
+                 <DialogClose className="absolute right-8 top-10 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10 z-50">
+                    <X className="w-5 h-5" />
+                 </DialogClose>
+                 
+                 <div className="relative z-10 flex items-center gap-8">
+                    <div className="w-20 h-20 bg-primary/10 rounded-[2rem] flex items-center justify-center border border-white/10 shadow-inner">
+                       {activeAdminMetric === 'total-leads' && <Users className="w-10 h-10 text-primary" />}
+                       {activeAdminMetric === 'fake-identified' && <ShieldX className="w-10 h-10 text-red-500" />}
+                       {activeAdminMetric === 'blocked' && <Ban className="w-10 h-10 text-slate-400" />}
+                       {activeAdminMetric === 'risk-zones' && <AlertTriangle className="w-10 h-10 text-amber-500" />}
+                    </div>
+                    <div className="space-y-1">
+                       <DialogHeader>
+                          <Badge variant="outline" className="bg-primary/20 text-primary border-primary/30 font-black uppercase text-[10px] tracking-widest px-4 mb-2 rounded-lg">Real-time Intelligence</Badge>
+                          <DialogTitle className="text-4xl font-black tracking-tight text-white uppercase leading-none">
+                             {activeAdminMetric === 'total-leads' && "System Lead Intelligence"}
+                             {activeAdminMetric === 'fake-identified' && "Fake Account Detection Console"}
+                             {activeAdminMetric === 'blocked' && "User Access Restrictions"}
+                             {activeAdminMetric === 'risk-zones' && "High Risk Territory Audit"}
+                          </DialogTitle>
+                       </DialogHeader>
+                    </div>
+                 </div>
+              </div>
+
+              {/* SCROLLABLE BODY */}
+              <div className="flex-1 overflow-y-auto custom-modal-scrollbar p-10 bg-slate-50/50">
+                 {activeAdminMetric === 'total-leads' && (
+                    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                          {[
+                            { l: "Total Active Leads", v: "1,240", i: Users, c: "text-blue-600" },
+                            { l: "Paid/Plan Leads", v: "400", i: Star, c: "text-amber-500" },
+                            { l: "Direct Enquiries", v: "840", i: Phone, c: "text-emerald-600" },
+                            { l: "Weekly Growth", v: "+12.4%", i: TrendingUp, c: "text-primary" }
+                          ].map((s, i) => (
+                            <Card key={i} className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100">
+                               <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">{s.l}</p>
+                               <div className="flex items-center justify-between">
+                                  <span className={cn("text-2xl font-black", s.c)}>{s.v}</span>
+                                  <s.i className="w-4 h-4 opacity-20" />
+                               </div>
+                            </Card>
+                          ))}
+                       </div>
+
+                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                          <Card className="lg:col-span-8 p-8 border-none shadow-sm rounded-[2.5rem] bg-white ring-1 ring-slate-100">
+                             <div className="flex justify-between items-center mb-8">
+                                <h4 className="font-black text-xl uppercase tracking-tight flex items-center gap-2">
+                                   <TrendingUp className="w-5 h-5 text-primary" /> Weekly Inflow Trend
+                                </h4>
+                                <Badge className="bg-slate-50 text-slate-400 border-none font-bold text-[9px] uppercase tracking-widest px-4">Last 7 Days</Badge>
+                             </div>
+                             <div className="h-64 w-full">
+                                <ResponsiveContainer width="100%" height="100%">
+                                   <AreaChart data={ADMIN_LEAD_TRENDS}>
+                                      <defs>
+                                         <linearGradient id="colorLeads" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="5%" stopColor="#2563eb" stopOpacity={0.1}/>
+                                            <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
+                                         </linearGradient>
+                                      </defs>
+                                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                                      <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fontSize: 10, fontWeight: 900, fill: '#94a3b8'}} />
+                                      <YAxis hide />
+                                      <RechartsTooltip />
+                                      <Area type="monotone" dataKey="leads" stroke="#2563eb" strokeWidth={3} fillOpacity={1} fill="url(#colorLeads)" />
+                                   </AreaChart>
+                                </ResponsiveContainer>
+                             </div>
+                          </Card>
+                          
+                          <Card className="lg:col-span-4 p-8 border-none shadow-sm rounded-[2.5rem] bg-white ring-1 ring-slate-100">
+                             <h4 className="font-black text-xl uppercase tracking-tight mb-8 flex items-center gap-2">
+                                <PieIcon className="w-5 h-5 text-primary" /> Source Distribution
+                             </h4>
+                             <div className="h-48 w-full">
+                                <ResponsiveContainer width="100%" height="100%">
+                                   <PieChart>
+                                      <Pie
+                                         data={ADMIN_SOURCE_DATA}
+                                         cx="50%"
+                                         cy="50%"
+                                         innerRadius={40}
+                                         outerRadius={60}
+                                         paddingAngle={5}
+                                         dataKey="value"
+                                      >
+                                         {ADMIN_SOURCE_DATA.map((entry, index) => (
+                                            <Cell key={`cell-${index}`} fill={entry.color} />
+                                         ))}
+                                      </Pie>
+                                   </PieChart>
+                                </ResponsiveContainer>
+                             </div>
+                             <div className="mt-6 space-y-3">
+                                {ADMIN_SOURCE_DATA.map((s, i) => (
+                                   <div key={i} className="flex justify-between items-center text-[10px] font-black uppercase">
+                                      <div className="flex items-center gap-2">
+                                         <div className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} />
+                                         <span className="text-slate-500">{s.name}</span>
+                                      </div>
+                                      <span className="text-slate-900">{s.value}</span>
+                                   </div>
+                                ))}
+                             </div>
+                          </Card>
+                       </div>
+
+                       <Card className="border-none shadow-sm rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden">
+                          <div className="p-8 border-b bg-slate-50/50">
+                             <h4 className="font-black text-xl uppercase tracking-tight">Recent Lead Activity</h4>
+                          </div>
+                          <Table>
+                             <TableBody>
+                                {[
+                                  { user: "Sunil M.", action: "Booked Site Visit", target: "Lodha Park", time: "10m ago" },
+                                  { user: "Priya R.", action: "Viewed Legal Report", target: "Sky City", time: "25m ago" },
+                                  { user: "Amit K.", action: "Applied Home Loan", target: "N/A", time: "1h ago" }
+                                ].map((act, i) => (
+                                  <TableRow key={i} className="hover:bg-slate-50/50 border-slate-50">
+                                     <TableCell className="py-6 pl-10">
+                                        <div className="flex items-center gap-3">
+                                           <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-black">{act.user.charAt(0)}</div>
+                                           <p className="font-black text-sm">{act.user}</p>
+                                        </div>
+                                     </TableCell>
+                                     <TableCell className="py-6 font-bold text-slate-500 uppercase text-[10px] tracking-widest">{act.action}</TableCell>
+                                     <TableCell className="py-6 font-black text-primary text-xs">{act.target}</TableCell>
+                                     <TableCell className="py-6 pr-10 text-right text-[10px] font-bold text-slate-400 uppercase">{act.time}</TableCell>
+                                  </TableRow>
+                                ))}
+                             </TableBody>
+                          </Table>
+                       </Card>
+                    </div>
+                 )}
+
+                 {activeAdminMetric === 'fake-identified' && (
+                    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                          {[
+                            { l: "Total Flagged", v: "84", i: ShieldX, c: "text-red-600" },
+                            { l: "Resolved Cases", v: "72", i: CheckCircle2, c: "text-emerald-600" },
+                            { l: "Pending Review", v: "12", i: Clock, c: "text-amber-500" },
+                            { l: "Auto Detected", v: "85%", i: Bot, c: "text-primary" }
+                          ].map((s, i) => (
+                            <Card key={i} className="p-6 border-none shadow-sm rounded-3xl bg-white ring-1 ring-slate-100">
+                               <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">{s.l}</p>
+                               <div className="flex items-center justify-between">
+                                  <span className={cn("text-2xl font-black", s.c)}>{s.v}</span>
+                                  <s.i className="w-4 h-4 opacity-20" />
+                               </div>
+                            </Card>
+                          ))}
+                       </div>
+
+                       <Card className="border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 overflow-hidden">
+                          <div className="p-10 border-b bg-red-50/30 flex justify-between items-center">
+                             <div>
+                                <h4 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Detection Queue</h4>
+                                <p className="text-xs font-bold text-red-600 uppercase tracking-widest">High Integrity Risk Profiles</p>
+                             </div>
+                             <Badge className="bg-red-500 text-white border-none font-black text-[10px] uppercase px-4 py-1.5 rounded-lg animate-pulse">Audit Required</Badge>
+                          </div>
+                          <Table>
+                             <TableHeader className="bg-slate-50/50">
+                                <TableRow className="border-slate-100">
+                                   <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400 tracking-widest">Profile Identity</TableHead>
+                                   <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Anomaly Reason</TableHead>
+                                   <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Risk Score</TableHead>
+                                   <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400 tracking-widest">Mod Actions</TableHead>
+                                </TableRow>
+                             </TableHeader>
+                             <TableBody>
+                                {ADMIN_FAKE_LOGS.map((log) => (
+                                   <TableRow key={log.id} className="hover:bg-slate-50/50 transition-colors border-slate-50">
+                                      <TableCell className="py-8 pl-10">
+                                         <div className="space-y-1">
+                                            <p className="font-black text-slate-900 text-sm">{log.user}</p>
+                                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{log.mobile}</p>
+                                         </div>
+                                      </TableCell>
+                                      <TableCell className="py-8 text-center font-bold text-slate-500 uppercase text-[10px] tracking-tight">{log.reason}</TableCell>
+                                      <TableCell className="py-8 text-center">
+                                         <Badge className={cn(
+                                            "border-none font-black text-[10px] uppercase px-3 py-1 rounded-lg",
+                                            log.score > 90 ? "bg-red-50 text-red-600" : "bg-orange-50 text-orange-600"
+                                         )}>
+                                            {log.score}% CONFIDENCE
+                                         </Badge>
+                                      </TableCell>
+                                      <TableCell className="py-8 pr-10 text-right">
+                                         <div className="flex justify-end gap-2">
+                                            <Button variant="outline" size="sm" className="h-8 rounded-xl font-black uppercase text-[8px] tracking-widest border-2">Review</Button>
+                                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl text-red-500 hover:bg-red-50"><ShieldAlert className="w-4 h-4" /></Button>
+                                         </div>
+                                      </TableCell>
+                                   </TableRow>
+                                ))}
+                             </TableBody>
+                          </Table>
+                       </Card>
+                    </div>
+                 )}
+
+                 {activeAdminMetric === 'blocked' && (
+                    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <Card className="p-8 border-none shadow-sm rounded-[2.5rem] bg-white ring-1 ring-slate-100 flex flex-col items-center text-center space-y-3">
+                             <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-lg"><Ban className="w-6 h-6" /></div>
+                             <div>
+                                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Total Blacklisted</p>
+                                <p className="text-4xl font-black text-slate-900">12</p>
+                             </div>
+                             <Badge variant="outline" className="text-[8px] font-black uppercase border-slate-200">System Wide</Badge>
+                          </Card>
+                          <Card className="p-8 border-none shadow-sm rounded-[2.5rem] bg-white ring-1 ring-slate-100 flex flex-col items-center text-center space-y-3">
+                             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center"><Clock className="w-6 h-6" /></div>
+                             <div>
+                                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Temporary Holds</p>
+                                <p className="text-4xl font-black text-blue-600">08</p>
+                             </div>
+                             <Badge variant="outline" className="text-[8px] font-black uppercase border-blue-100 text-blue-600">Auto-Expire Enabled</Badge>
+                          </Card>
+                          <Card className="p-8 border-none shadow-sm rounded-[2.5rem] bg-white ring-1 ring-slate-100 flex flex-col items-center text-center space-y-3">
+                             <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center"><ShieldX className="w-6 h-6" /></div>
+                             <div>
+                                <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">Permanent Bans</p>
+                                <p className="text-4xl font-black text-red-600">04</p>
+                             </div>
+                             <Badge variant="outline" className="text-[8px] font-black uppercase border-red-100 text-red-600">Manual Override Req.</Badge>
+                          </Card>
+                       </div>
+
+                       <Card className="border-none shadow-xl rounded-[3rem] bg-white ring-1 ring-slate-100 overflow-hidden">
+                          <div className="p-10 border-b bg-slate-50/50 flex justify-between items-center">
+                             <h4 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Restriction Ledger</h4>
+                             <div className="relative w-64">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                                <Input placeholder="Search blocked users..." className="h-10 pl-9 rounded-xl border-slate-200 bg-white" />
+                             </div>
+                          </div>
+                          <Table>
+                             <TableHeader className="bg-slate-50/50">
+                                <TableRow className="border-slate-100">
+                                   <TableHead className="py-6 pl-10 font-black text-[10px] uppercase text-slate-400 tracking-widest">User Profile</TableHead>
+                                   <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Reason for Block</TableHead>
+                                   <TableHead className="py-6 text-center font-black text-[10px] uppercase text-slate-400 tracking-widest">Type</TableHead>
+                                   <TableHead className="py-6 pr-10 text-right font-black text-[10px] uppercase text-slate-400 tracking-widest">Actions</TableHead>
+                                </TableRow>
+                             </TableHeader>
+                             <TableBody>
+                                {ADMIN_BLOCKED_LIST.map((user, i) => (
+                                   <TableRow key={i} className="hover:bg-slate-50/50 transition-colors border-slate-50">
+                                      <TableCell className="py-8 pl-10">
+                                         <div className="space-y-1">
+                                            <p className="font-black text-slate-900 text-sm">{user.name}</p>
+                                            <p className="text-[10px] font-bold text-slate-400 uppercase">{user.mobile}</p>
+                                         </div>
+                                      </TableCell>
+                                      <TableCell className="py-8 text-center text-xs font-bold text-slate-500 uppercase leading-relaxed max-w-[200px]">{user.reason}</TableCell>
+                                      <TableCell className="py-8 text-center">
+                                         <Badge className={cn(
+                                            "border-none font-black text-[9px] uppercase px-3 py-1 rounded-full",
+                                            user.type === 'Permanent' ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600"
+                                         )}>{user.type}</Badge>
+                                      </TableCell>
+                                      <TableCell className="py-8 pr-10 text-right">
+                                         <Button variant="outline" size="sm" className="rounded-xl h-8 font-black uppercase text-[8px] tracking-widest border-2">Lift Restriction</Button>
+                                      </TableCell>
+                                   </TableRow>
+                                ))}
+                             </TableBody>
+                          </Table>
+                       </Card>
+                    </div>
+                 )}
+
+                 {activeAdminMetric === 'risk-zones' && (
+                    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                       <div className="p-8 bg-amber-50 border-2 border-dashed border-amber-200 rounded-[3rem] flex items-center gap-10">
+                          <div className="w-20 h-20 bg-amber-500 rounded-3xl flex items-center justify-center text-white shadow-xl shadow-amber-500/20 shrink-0"><AlertTriangle className="w-10 h-10" /></div>
+                          <div className="space-y-2">
+                             <h4 className="text-3xl font-black text-amber-900 uppercase tracking-tight leading-none">Security Escalation Protocol</h4>
+                             <p className="text-amber-800 text-sm font-medium leading-relaxed">
+                                AI has flagged 5 zones as "High Risk" based on legal disputes, illegal colony patterns, and high fraud density. 
+                                <span className="font-black underline ml-2">Audit cycle active for NCR and MMR.</span>
+                             </p>
+                          </div>
+                       </div>
+
+                       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                          {ADMIN_RISK_ZONES.map((zone, i) => (
+                             <Card key={i} className="p-8 border-none shadow-lg rounded-[2.5rem] bg-white ring-1 ring-slate-100 space-y-6 flex flex-col group hover:-translate-y-1 transition-all duration-300">
+                                <div className="flex justify-between items-start">
+                                   <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-primary/5 group-hover:text-primary transition-colors"><MapPin className="w-6 h-6" /></div>
+                                   <Badge className={cn(
+                                      "border-none font-black text-[9px] uppercase px-3 py-1 rounded-full",
+                                      zone.status === 'High' ? "bg-red-50 text-red-600" : "bg-orange-50 text-orange-600"
+                                   )}>{zone.status} Risk</Badge>
+                                </div>
+                                <div className="space-y-1">
+                                   <h5 className="text-xl font-black text-slate-900 uppercase tracking-tight">{zone.area}</h5>
+                                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{zone.city}</p>
+                                </div>
+                                <div className="pt-6 border-t flex items-center justify-between">
+                                   <div className="text-center">
+                                      <p className="text-[10px] font-black text-slate-900">{zone.incidents}</p>
+                                      <p className="text-[8px] font-bold text-slate-400 uppercase">Incidents</p>
+                                   </div>
+                                   <div className="text-center">
+                                      <p className="text-[10px] font-black text-emerald-600">{zone.audit}</p>
+                                      <p className="text-[8px] font-bold text-slate-400 uppercase">Audit Status</p>
+                                   </div>
+                                </div>
+                                <Button className="w-full h-10 rounded-xl font-black uppercase text-[9px] tracking-widest shadow-xl shadow-primary/10 mt-auto">Details</Button>
+                             </Card>
+                          ))}
+                       </div>
+                    </div>
+                 )}
+              </div>
+
+              {/* STICKY FOOTER ACTIONS */}
+              <div className="bg-white border-t p-8 shrink-0 shadow-[0_-20px_40px_rgba(0,0,0,0.02)]">
+                 <div className="flex flex-col sm:flex-row justify-between items-center gap-6 max-w-5xl mx-auto">
+                    <div className="flex items-center gap-6">
+                       <div className="flex -space-x-3">
+                          {[1,2,3].map(i => <div key={i} className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-black">Admin</div>)}
+                       </div>
+                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic">
+                          "Internal Audit Trail Logged as SID: PNX-ADMIN-942"
+                       </p>
+                    </div>
+                    <div className="flex gap-4 w-full sm:w-auto">
+                       <DialogClose asChild>
+                          <Button variant="ghost" className="flex-1 sm:flex-initial h-14 px-8 rounded-2xl font-black uppercase text-[10px] tracking-widest text-slate-400">Close Panel</Button>
+                       </DialogClose>
+                       
+                       {activeAdminMetric === 'total-leads' && (
+                          <Button className="flex-1 sm:flex-[2] h-14 px-10 rounded-2xl font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-primary/30 gap-3">
+                             <Users className="w-4 h-4" /> Global Lead View
+                          </Button>
+                       )}
+                       {activeAdminMetric === 'fake-identified' && (
+                          <Button className="flex-1 sm:flex-[2] h-14 px-10 rounded-2xl bg-red-600 hover:bg-red-700 font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-red-200 gap-3 text-white">
+                             <ShieldX className="w-4 h-4" /> Mass Verification
+                          </Button>
+                       )}
+                       {activeAdminMetric === 'blocked' && (
+                          <Button className="flex-1 sm:flex-[2] h-14 px-10 rounded-2xl bg-slate-900 hover:bg-slate-800 font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-slate-200 gap-3 text-white">
+                             <UserMinus className="w-4 h-4" /> Export Blacklist
+                          </Button>
+                       )}
+                       {activeAdminMetric === 'risk-zones' && (
+                          <Button className="flex-1 sm:flex-[2] h-14 px-10 rounded-2xl bg-amber-500 hover:bg-amber-600 font-black uppercase text-[11px] tracking-[0.2em] shadow-2xl shadow-amber-100 gap-3 text-white">
+                             <ShieldAlert className="w-4 h-4" /> Deploy Auditors
+                          </Button>
+                       )}
+                    </div>
+                 </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* ACTIVITY DETAIL DRAWER */}
       <Sheet open={isActivityOpen} onOpenChange={setIsActivityOpen}>
