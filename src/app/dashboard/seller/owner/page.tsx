@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -23,7 +24,8 @@ import {
   Search,
   ArrowRight,
   Zap,
-  MoreVertical
+  MoreVertical,
+  MapPin
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
