@@ -7,6 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { 
+  Carousel, 
+  CarouselContent, 
+  CarouselItem, 
+  CarouselNext, 
+  CarouselPrevious 
+} from '@/components/ui/carousel';
+import { 
   Building2, 
   MapPin, 
   Train, 
@@ -110,137 +117,91 @@ const STATS = [
 
 export default function GovProjects() {
   return (
-    <section className="space-y-12 py-24 bg-white rounded-[4rem] shadow-sm border ring-1 ring-slate-100 overflow-hidden relative">
+    <section className="space-y-8 py-12 bg-white rounded-[3rem] shadow-sm border ring-1 ring-slate-100 overflow-hidden relative">
       <div className="absolute inset-0 bg-gradient-to-b from-slate-50/50 to-transparent pointer-events-none" />
       
-      <div className="container px-4 md:px-12 relative z-10 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
-          <div className="space-y-4">
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 px-5 py-1.5 font-black uppercase text-[10px] tracking-[0.2em] rounded-lg">Infrastructure Intelligence</Badge>
-            <h2 className="text-4xl md:text-5xl font-black text-slate-900 uppercase tracking-tight leading-none">Government Projects <span className="text-primary">Ongoing</span></h2>
-            <p className="text-slate-500 text-lg max-w-2xl font-medium">Major infrastructure and urban development projects shaping future growth and property appreciation.</p>
+      <div className="container px-4 md:px-10 relative z-10 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-10">
+          <div className="space-y-2">
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 px-4 py-1 font-black uppercase text-[9px] tracking-widest rounded-lg">Infrastructure Intelligence</Badge>
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight leading-none">Government Projects <span className="text-primary">Ongoing</span></h2>
+            <p className="text-slate-500 text-sm font-medium max-w-2xl">Infrastructure developments shaping future property appreciation.</p>
           </div>
-          <div className="hidden lg:flex gap-4">
-             <Button variant="outline" className="rounded-xl h-12 px-8 font-black uppercase text-[10px] tracking-widest border-2">Full Infra Report</Button>
-          </div>
+          <Button variant="outline" className="rounded-xl h-10 px-6 font-black uppercase text-[9px] tracking-widest border-2">Full Report</Button>
         </div>
 
-        {/* Top Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           {STATS.map((s, i) => (
-            <div key={i} className="flex flex-col items-center text-center space-y-4 group">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-slate-100 flex items-center justify-center text-slate-400 group-hover:text-primary group-hover:border-primary/20 group-hover:shadow-xl transition-all duration-500">
-                <s.icon className="w-6 h-6" />
+            <div key={i} className="flex items-center gap-3 bg-white p-3 rounded-2xl border border-slate-50 group hover:shadow-md transition-all">
+              <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-primary transition-colors">
+                <s.icon className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-3xl font-black text-slate-900 tracking-tighter">{s.val}</p>
-                <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] mt-1">{s.label}</p>
+                <p className="text-lg font-black text-slate-900 tracking-tighter leading-none">{s.val}</p>
+                <p className="text-[8px] font-black uppercase text-slate-400 tracking-widest mt-1">{s.label}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Projects Grid - 3 COLUMNS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PROJECTS.map((project) => (
-            <Card key={project.id} className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white overflow-hidden ring-1 ring-slate-100 flex flex-col h-full">
-              {/* Image Section */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden shrink-0">
-                <Image src={project.image} fill alt={project.name} className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none px-3 py-1 font-black text-[8px] uppercase tracking-widest shadow-xl">
-                    {project.type}
-                  </Badge>
-                </div>
-                
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex justify-between items-end">
-                    <div className="space-y-1">
-                      <p className="text-white font-black text-sm uppercase leading-none truncate pr-10">{project.name}</p>
-                      <p className="text-white/60 text-[9px] font-bold uppercase tracking-widest">{project.authority}</p>
-                    </div>
-                    <div className={cn("w-2 h-2 rounded-full", project.progress > 80 ? "bg-emerald-500" : "bg-primary")} />
-                  </div>
-                </div>
+        <div className="relative px-2">
+           <Carousel className="w-full" opts={{ align: 'start', loop: true }}>
+              <CarouselContent className="-ml-4">
+                 {PROJECTS.map((project) => (
+                   <CarouselItem key={project.id} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                      <Card className="group border-none shadow-md hover:shadow-xl transition-all duration-500 rounded-[2rem] bg-white overflow-hidden ring-1 ring-slate-100 flex flex-col h-full">
+                         <div className="relative aspect-[4/3] w-full overflow-hidden shrink-0">
+                            <Image src={project.image} fill alt={project.name} className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                            <div className="absolute top-3 left-3">
+                               <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none px-2 py-0.5 font-black text-[7px] uppercase tracking-widest">
+                                  {project.type}
+                               </Badge>
+                            </div>
+                            <div className="absolute bottom-3 left-3 right-3">
+                               <div className="flex justify-between items-end">
+                                  <div className="space-y-0.5">
+                                     <p className="text-white font-black text-xs uppercase leading-none truncate pr-4">{project.name}</p>
+                                     <p className="text-white/60 text-[8px] font-bold uppercase">{project.authority}</p>
+                                  </div>
+                               </div>
+                            </div>
+                         </div>
+                         <CardContent className="p-4 flex-1 flex flex-col space-y-4">
+                            <div className="space-y-1.5">
+                               <div className="flex justify-between items-center text-[9px] font-black uppercase">
+                                  <span className="text-slate-400">Progress</span>
+                                  <span className="text-primary">{project.progress}%</span>
+                               </div>
+                               <Progress value={project.progress} className="h-1" />
+                            </div>
+                            <div className="grid grid-cols-2 gap-3 py-2 border-y border-slate-50">
+                               <div className="space-y-0.5">
+                                  <p className="text-[7px] font-black text-slate-400 uppercase">Completion</p>
+                                  <p className="font-bold text-[10px] text-slate-700">{project.completion}</p>
+                               </div>
+                               <div className="space-y-0.5 text-right">
+                                  <p className="text-[7px] font-black text-slate-400 uppercase">Investment</p>
+                                  <p className="font-bold text-[10px] text-primary">{project.investment}</p>
+                               </div>
+                            </div>
+                            <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100 flex items-center justify-between">
+                               <span className="text-[8px] font-black text-emerald-700 uppercase tracking-widest">Appreciation Potential</span>
+                               <span className="text-[10px] font-black text-emerald-700">{project.appreciation}</span>
+                            </div>
+                            <Button className="w-full h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[8px] tracking-widest shadow-lg">
+                               Explore Nearby <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                            </Button>
+                         </CardContent>
+                      </Card>
+                   </CarouselItem>
+                 ))}
+              </CarouselContent>
+              <div className="hidden lg:block">
+                 <CarouselPrevious className="-left-6 h-10 w-10 border-2 border-slate-100 bg-white text-slate-900 hover:bg-primary hover:text-white transition-all shadow-xl" />
+                 <CarouselNext className="-right-6 h-10 w-10 border-2 border-slate-100 bg-white text-slate-900 hover:bg-primary hover:text-white transition-all shadow-xl" />
               </div>
-
-              {/* Content Section */}
-              <CardContent className="p-5 flex-1 space-y-6 flex flex-col">
-                {/* Progress */}
-                <div className="space-y-2">
-                   <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
-                      <span className="text-slate-400">Current Progress</span>
-                      <span className="text-primary">{project.progress}%</span>
-                   </div>
-                   <Progress value={project.progress} className="h-1.5" />
-                </div>
-
-                {/* Key Data */}
-                <div className="grid grid-cols-2 gap-4 py-4 border-y border-slate-50">
-                   <div className="space-y-1">
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Completion</p>
-                      <div className="flex items-center gap-1.5 font-bold text-xs text-slate-700">
-                        <Calendar className="w-3 h-3 text-primary" /> {project.completion}
-                      </div>
-                   </div>
-                   <div className="space-y-1 text-right">
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Investment</p>
-                      <div className="flex items-center gap-1.5 font-bold text-xs text-primary justify-end">
-                        <Banknote className="w-3 h-3" /> {project.investment}
-                      </div>
-                   </div>
-                </div>
-
-                {/* Localities & ROI */}
-                <div className="space-y-4 flex-1">
-                   <div className="space-y-2">
-                      <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Impacted Localities</p>
-                      <div className="flex flex-wrap gap-1.5">
-                         {project.localities.map(l => (
-                           <Badge key={l} variant="secondary" className="bg-slate-50 text-slate-600 border-none font-bold text-[8px] uppercase px-2">{l}</Badge>
-                         ))}
-                      </div>
-                   </div>
-                   <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                         <TrendingUp className="w-4 h-4 text-emerald-600" />
-                         <span className="text-[9px] font-black text-emerald-700 uppercase tracking-widest">Appreciation Potential</span>
-                      </div>
-                      <span className="text-xs font-black text-emerald-700">{project.appreciation}</span>
-                   </div>
-                </div>
-
-                {/* Action Row */}
-                <div className="pt-2 flex flex-col gap-2">
-                   <Button className="w-full h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[9px] tracking-[0.2em] shadow-xl">
-                      Explore Nearby <ArrowRight className="w-3.5 h-3.5 ml-2" />
-                   </Button>
-                   <Button variant="ghost" className="w-full h-9 rounded-xl font-bold text-slate-400 hover:text-primary text-[9px] uppercase tracking-widest gap-2">
-                      <Download className="w-3 h-3" /> Project Report
-                   </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Footer Trust Bar */}
-        <div className="mt-20 pt-10 border-t flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
-           <div className="flex items-center gap-6">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
-                 <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                 <h5 className="font-black text-slate-900 uppercase text-sm">Official Data Sync</h5>
-                 <p className="text-xs text-slate-500 font-medium">All infrastructure data is synchronized with RERA and Ministry of Urban Development portals.</p>
-              </div>
-           </div>
-           <Button variant="outline" className="rounded-xl h-12 px-10 border-2 font-black uppercase text-[10px] tracking-widest gap-3">
-              Get Investment Advice <TrendingUp className="w-4 h-4 text-emerald-600" />
-           </Button>
+           </Carousel>
         </div>
       </div>
     </section>

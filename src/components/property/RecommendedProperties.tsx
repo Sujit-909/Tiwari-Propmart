@@ -156,13 +156,11 @@ function PropertyImageSlider({ images, propertyName }: { images: string[], prope
         ))}
       </CarouselContent>
       
-      {/* Custom Inner Nav */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/img-carousel:opacity-100 transition-opacity z-30 pointer-events-none">
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/inner-slider:opacity-100 transition-opacity z-30 pointer-events-none">
          <CarouselPrevious className="relative left-0 h-6 w-6 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
          <CarouselNext className="relative right-0 h-6 w-6 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
       </div>
 
-      {/* Dot Indicators */}
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-30">
         {images.map((_, i) => (
           <div 
@@ -187,34 +185,32 @@ export default function RecommendedProperties() {
   };
 
   return (
-    <section className="space-y-10 py-12">
-      {/* SECTION HEADER */}
-      <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-        <div className="space-y-3">
+    <section className="space-y-6 py-8">
+      <div className="flex flex-col md:flex-row justify-between items-end gap-4">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
               <Sparkles className="w-4 h-4" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">Recommended Properties</h2>
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight uppercase">Recommended Properties</h2>
           </div>
-          <p className="text-slate-500 font-medium max-w-2xl leading-relaxed">
+          <p className="text-slate-500 font-medium text-sm max-w-2xl leading-relaxed">
             Handpicked properties based on trending searches, buyer preferences, and premium locations.
           </p>
         </div>
         <Button variant="ghost" className="rounded-xl font-black uppercase text-[10px] tracking-widest text-primary hover:bg-primary/5 gap-2 group">
-          View All Recommendations <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          View All <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </Button>
       </div>
 
-      {/* FILTER CHIPS */}
       <div className="flex flex-wrap gap-2">
         {FILTER_CHIPS.map(chip => (
           <button
             key={chip}
             onClick={() => setActiveFilter(activeFilter === chip ? null : chip)}
             className={cn(
-              "px-5 h-9 rounded-full text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm",
-              activeFilter === chip ? "bg-slate-900 text-white border-slate-900 shadow-xl" : "bg-white text-slate-400 border-slate-100 hover:border-primary/20 hover:text-slate-900"
+              "px-4 h-8 rounded-full text-[9px] font-black uppercase tracking-widest transition-all border shadow-sm",
+              activeFilter === chip ? "bg-slate-900 text-white border-slate-900 shadow-xl" : "bg-white text-slate-400 border-slate-100 hover:border-primary/20"
             )}
           >
             {chip}
@@ -222,107 +218,77 @@ export default function RecommendedProperties() {
         ))}
       </div>
 
-      {/* 3-COLUMN GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {RECOMMENDATIONS.map((prop) => (
-          <Card key={prop.id} className="group/card border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
-            
-            {/* 🖼️ IMAGE SECTION WITH INNER SLIDER */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden group/img-carousel shrink-0">
-              <PropertyImageSlider images={prop.images} propertyName={prop.name} />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none z-10" />
-              
-              {/* Tags */}
-              <div className="absolute top-4 left-4 flex gap-2 z-20">
-                <Badge className={cn("border-none text-white font-black text-[8px] uppercase px-2 py-0.5 shadow-lg", prop.tagColor)}>
-                  {prop.tag === 'Trending' && <Flame className="w-2.5 h-2.5 mr-1 fill-current" />}
-                  {prop.tag}
-                </Badge>
-                <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none font-black text-[8px] uppercase px-2 py-0.5 shadow-sm">
-                  Sale
-                </Badge>
-              </div>
-
-              {/* Match Score */}
-              <div className="absolute top-4 right-4 z-20">
-                <div className="flex flex-col items-end gap-1.5">
-                  <Badge className="bg-primary text-white border-none font-black text-[10px] px-2.5 py-1 shadow-xl">
-                    {prop.match}% Match
-                  </Badge>
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button className="w-6 h-6 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/40 transition-all">
-                          <Info className="w-3 h-3" />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-[200px] p-3 rounded-2xl bg-slate-900 text-white border-none shadow-3xl">
-                        <p className="text-[10px] font-black uppercase text-primary mb-1">Why Recommended?</p>
-                        <p className="text-[10px] leading-relaxed opacity-80 italic">"{prop.why}"</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </div>
-              </div>
-
-              {/* Save Button */}
-              <button 
-                onClick={() => toggleSave(prop.id)}
-                className={cn(
-                  "absolute bottom-4 right-4 w-10 h-10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 transition-all z-20",
-                  savedIds.includes(prop.id) ? "bg-rose-500 text-white border-rose-500 shadow-xl" : "bg-black/20 text-white hover:bg-black/40"
-                )}
-              >
-                <Heart className={cn("w-5 h-5", savedIds.includes(prop.id) && "fill-current")} />
-              </button>
-            </div>
-
-            {/* CONTENT SECTION */}
-            <CardContent className="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div className="space-y-1">
-                <div className="flex justify-between items-start gap-4">
-                  <h4 className="text-lg font-black text-slate-900 leading-tight group-hover/card:text-primary transition-colors truncate">{prop.name}</h4>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                </div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3 text-primary" /> {prop.location}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 py-3 border-y border-slate-50">
-                <div className="space-y-0.5">
-                  <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Configuration</p>
-                  <p className="text-xs font-black text-slate-700">{prop.bhk} • {prop.area}</p>
-                </div>
-                <div className="space-y-0.5 text-right">
-                  <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Starting Price</p>
-                  <p className="text-sm font-black text-primary tracking-tight">{prop.price}</p>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between">
-                 <p className="text-[9px] font-black text-slate-500 uppercase flex items-center gap-1.5">
-                    <Building2 className="w-3.5 h-3.5 text-primary" /> {prop.builder}
-                 </p>
-                 <div className="flex gap-2">
-                    {prop.amenities.includes('parking') && <Car className="w-3.5 h-3.5 text-slate-300" title="Parking" />}
-                    {prop.amenities.includes('pool') && <Waves className="w-3.5 h-3.5 text-slate-300" title="Pool" />}
-                    {prop.amenities.includes('gym') && <Dumbbell className="w-3.5 h-3.5 text-slate-300" title="Gym" />}
-                    {prop.amenities.includes('metro') && <Train className="w-3.5 h-3.5 text-slate-300" title="Metro Nearby" />}
-                 </div>
-              </div>
-
-              <div className="pt-2">
-                <Link href={`/property/${prop.id}`} className="block">
-                  <Button className="w-full h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[9px] tracking-[0.2em] shadow-xl transition-all">
-                    View Details <ArrowRight className="w-3.5 h-3.5 ml-2" />
-                  </Button>
-                </Link>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+      <div className="relative px-2">
+        <Carousel className="w-full" opts={{ align: 'start', loop: true }}>
+          <CarouselContent className="-ml-4">
+            {RECOMMENDATIONS.map((prop) => (
+              <CarouselItem key={prop.id} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                <Card className="group/card border-none shadow-md hover:shadow-xl transition-all duration-500 rounded-[2rem] bg-white ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden shrink-0">
+                    <PropertyImageSlider images={prop.images} propertyName={prop.name} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none z-10" />
+                    <div className="absolute top-3 left-3 flex gap-1.5 z-20">
+                      <Badge className={cn("border-none text-white font-black text-[7px] uppercase px-2 py-0.5 shadow-lg", prop.tagColor)}>
+                        {prop.tag}
+                      </Badge>
+                      <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none font-black text-[7px] uppercase px-2 py-0.5 shadow-sm">
+                        Sale
+                      </Badge>
+                    </div>
+                    <div className="absolute top-3 right-3 z-20">
+                      <div className="flex flex-col items-end gap-1">
+                        <Badge className="bg-primary text-white border-none font-black text-[9px] px-2 py-0.5 shadow-xl">
+                          {prop.match}% Match
+                        </Badge>
+                      </div>
+                    </div>
+                    <button 
+                      onClick={() => toggleSave(prop.id)}
+                      className={cn(
+                        "absolute bottom-3 right-3 w-9 h-9 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 transition-all z-20",
+                        savedIds.includes(prop.id) ? "bg-rose-500 text-white border-rose-500" : "bg-black/20 text-white hover:bg-black/40"
+                      )}
+                    >
+                      <Heart className={cn("w-4 h-4", savedIds.includes(prop.id) && "fill-current")} />
+                    </button>
+                  </div>
+                  <CardContent className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1">
+                      <div className="flex justify-between items-start gap-2">
+                        <h4 className="text-base font-black text-slate-900 truncate">{prop.name}</h4>
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      </div>
+                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-primary" /> {prop.location}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 py-2 border-y border-slate-50">
+                      <div className="space-y-0.5">
+                        <p className="text-[7px] font-black text-slate-400 uppercase">Config</p>
+                        <p className="text-[10px] font-black text-slate-700">{prop.bhk} • {prop.area}</p>
+                      </div>
+                      <div className="space-y-0.5 text-right">
+                        <p className="text-[7px] font-black text-slate-400 uppercase">Starts From</p>
+                        <p className="text-xs font-black text-primary">{prop.price}</p>
+                      </div>
+                    </div>
+                    <div className="pt-1">
+                      <Link href={`/property/${prop.id}`} className="block">
+                        <Button className="w-full h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[8px] tracking-widest shadow-lg">
+                          View Details <ArrowRight className="w-3 h-3 ml-1.5" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="hidden lg:block">
+            <CarouselPrevious className="-left-6 h-10 w-10 border-2 border-slate-100 bg-white text-slate-900 hover:bg-primary hover:text-white transition-all shadow-xl" />
+            <CarouselNext className="-right-6 h-10 w-10 border-2 border-slate-100 bg-white text-slate-900 hover:bg-primary hover:text-white transition-all shadow-xl" />
+          </div>
+        </Carousel>
       </div>
     </section>
   );
