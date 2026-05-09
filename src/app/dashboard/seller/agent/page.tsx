@@ -31,7 +31,8 @@ import {
   Copy,
   ChevronRight,
   UserPlus,
-  MapPin
+  MapPin,
+  Layers
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
