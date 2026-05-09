@@ -44,9 +44,7 @@ export default function Navbar() {
     )}>
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
-            <Sparkles className="text-white w-6 h-6" />
-          </div>
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20"><Sparkles className="text-white w-6 h-6" /></div>
           <span className={cn(
             "text-2xl font-black font-headline tracking-tighter transition-colors duration-300",
             showSolid ? "text-slate-900" : "text-white"
@@ -90,7 +88,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link href="/post" className="hidden sm:block">
             <Button className="flex items-center gap-2 shadow-lg shadow-primary/20 rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest">
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle className="w-3.5 h-3.5" />
               Post property
             </Button>
           </Link>
