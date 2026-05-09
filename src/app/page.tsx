@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -75,6 +74,7 @@ import HeroCarousel from '@/components/layout/HeroCarousel';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 import RecommendedProperties from '@/components/property/RecommendedProperties';
+import GovProjects from '@/components/infrastructure/GovProjects';
 import { Separator } from '@/components/ui/separator';
 
 const SEARCH_TABS = [
@@ -402,6 +402,9 @@ export default function LandingPage() {
 
             {/* RECOMMENDED PROPERTIES SECTION */}
             <RecommendedProperties />
+
+            {/* GOVERNMENT PROJECTS ONGOING SECTION */}
+            <GovProjects />
 
             {/* BEYOND LISTINGS SECTION */}
             <div className="pt-24 space-y-12">
