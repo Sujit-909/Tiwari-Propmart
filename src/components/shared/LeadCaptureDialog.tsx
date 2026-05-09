@@ -45,7 +45,8 @@ import {
   ChevronLeft,
   Info,
   Layers,
-  MapPin
+  MapPin,
+  Building2
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -78,9 +79,9 @@ export default function LeadCaptureDialog({
 
   // Form State
   const [formData, setFormData] = useState({
-    name: 'Rahul Sharma', // Pre-filled from profile
-    mobile: '98214 77214', // Pre-filled from profile
-    email: 'rahul.s@example.com', // Pre-filled from profile
+    name: 'Rahul Sharma',
+    mobile: '98214 77214',
+    email: 'rahul.s@example.com',
     tourType: 'In-Person Visit',
     date: new Date(),
     timeSlot: 'Morning (9AM-12PM)',
@@ -101,7 +102,7 @@ export default function LeadCaptureDialog({
       }
     }
     if (step === 1) return 'Configure Your Tour';
-    if (step === 2) return 'Contact & Consent';
+    if (step === 2) return 'Identity & Message';
     if (step === 3) return 'Final Confirmation';
     return 'Visit Scheduled';
   };
@@ -117,24 +118,31 @@ export default function LeadCaptureDialog({
     }
     
     setIsSubmitting(true);
-    // Simulate lead capture API
     setTimeout(() => {
       setIsSubmitting(false);
-      setStep(4); // Success state for visit
-      if (actionType !== 'visit') {
+      if (actionType === 'visit') {
+        setStep(4);
+      } else {
         toast({
           title: "Request Received",
-          description: "Your interest has been logged. An expert will reach out shortly.",
+          description: "Your interest has been logged. Our expert will contact you shortly.",
         });
+        onOpenChange(false);
       }
     }, 1500);
   };
 
-  const isVisitStepValid = useMemo(() => {
+  const isEmailValid = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  const isStepValid = useMemo(() => {
+    if (actionType !== 'visit') return !!(formData.name && formData.mobile && formData.mandatoryConsent);
+    
     if (step === 1) return !!(formData.tourType && formData.date && formData.timeSlot);
-    if (step === 2) return !!(formData.name && formData.mobile && formData.email && formData.mandatoryConsent);
+    if (step === 2) return !!(formData.name && formData.mobile && isEmailValid(formData.email) && formData.mandatoryConsent);
     return true;
-  }, [step, formData]);
+  }, [step, formData, actionType]);
+
+  const WHATSAPP_URL = "https://wa.me/9101204456969";
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => { onOpenChange(o); if(!o) { setStep(1); setIsUnlocked(false); } }}>
@@ -145,11 +153,8 @@ export default function LeadCaptureDialog({
            <DialogClose className="absolute right-6 top-6 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10">
               <X className="w-4 h-4" />
            </DialogClose>
-           <div className="absolute top-0 right-0 p-6 opacity-10">
-              <Bot className="w-20 h-20 text-primary" />
-           </div>
            <DialogHeader>
-              <div className="flex justify-center mb-2">
+              <div className="flex justify-center mb-4">
                  {actionType === 'visit' && step < 4 && (
                    <div className="flex gap-1">
                       {[1, 2, 3].map(i => (
@@ -158,10 +163,17 @@ export default function LeadCaptureDialog({
                    </div>
                  )}
               </div>
-              <DialogTitle className="text-2xl font-black tracking-tight uppercase">{getTitle()}</DialogTitle>
-              <DialogDescription className="text-slate-400 text-sm mt-1">
-                {propertyName ? propertyName : 'PropNavX Intelligence Portal'}
-              </DialogDescription>
+              <DialogTitle className="text-2xl font-black tracking-tight uppercase leading-none">{getTitle()}</DialogTitle>
+              <div className="mt-4 p-4 bg-white/5 rounded-2xl border border-white/10 text-left flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary shrink-0">
+                   <Building2 className="w-6 h-6" />
+                </div>
+                <div className="min-w-0">
+                   <p className="text-xs font-black uppercase text-primary tracking-widest">{propertyId || 'PV-GLOBAL'}</p>
+                   <p className="text-sm font-bold text-white truncate">{propertyName || 'Luxury Residential Hub'}</p>
+                   <p className="text-[10px] text-slate-400 font-medium flex items-center gap-1"><MapPin className="w-2.5 h-2.5" /> Borivali East, Mumbai</p>
+                </div>
+              </div>
            </DialogHeader>
         </div>
 
@@ -169,7 +181,7 @@ export default function LeadCaptureDialog({
           <div className="p-8">
             {/* 🟢 STANDARD FLOW (CALL/UNLOCK/INFO) */}
             {actionType !== 'visit' && step === 1 && (
-              <div className="space-y-8">
+              <div className="space-y-8 animate-in fade-in duration-500">
                 {(actionType === 'call' || actionType === 'unlock') && (
                   <div className="p-6 bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200 text-center space-y-4">
                     <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Verified Contact Channel</p>
@@ -182,9 +194,11 @@ export default function LeadCaptureDialog({
                                 <Phone className="w-4 h-4" /> Click to Call
                              </Button>
                            </a>
-                           <Button variant="outline" className="flex-1 h-11 rounded-xl border-2 font-bold gap-2">
-                             <MessageCircle className="w-4 h-4 text-emerald-600" /> WhatsApp
-                           </Button>
+                           <a href={WHATSAPP_URL} target="_blank" className="flex-1">
+                            <Button variant="outline" className="w-full h-11 rounded-xl border-2 font-bold gap-2">
+                              <MessageCircle className="w-4 h-4 text-emerald-600" /> WhatsApp
+                            </Button>
+                           </a>
                         </div>
                       </div>
                     ) : (
@@ -203,26 +217,29 @@ export default function LeadCaptureDialog({
                    <div className="space-y-4">
                       <div className="space-y-2">
                          <Label className="text-[10px] font-black uppercase text-slate-400">Full Name</Label>
-                         <Input defaultValue="Rahul Sharma" className="h-12 rounded-xl bg-slate-50/50" />
+                         <Input value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="h-12 rounded-xl bg-slate-50/50" required />
                       </div>
                       <div className="space-y-2">
                          <Label className="text-[10px] font-black uppercase text-slate-400">Mobile Number</Label>
-                         <Input defaultValue="+91 98214 77214" className="h-12 rounded-xl bg-slate-50/50" />
+                         <div className="relative">
+                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-black text-slate-400">+91</span>
+                            <Input value={formData.mobile} onChange={(e) => setFormData({...formData, mobile: e.target.value})} className="h-12 rounded-xl bg-slate-50/50 pl-12" required />
+                         </div>
                       </div>
-                      <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 flex items-start gap-3">
-                         <Checkbox id="std-consent" required className="mt-1" />
-                         <Label htmlFor="std-consent" className="text-[10px] font-medium leading-relaxed text-slate-600">I agree to be contacted by an advisor regarding this property.</Label>
+                      <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 flex items-start gap-3 cursor-pointer" onClick={() => setFormData({...formData, mandatoryConsent: !formData.mandatoryConsent})}>
+                         <Checkbox id="std-consent" checked={formData.mandatoryConsent} onCheckedChange={(c) => setFormData({...formData, mandatoryConsent: !!c})} className="mt-1" />
+                         <Label htmlFor="std-consent" className="text-[10px] font-bold leading-relaxed text-emerald-800 cursor-pointer">I agree to be contacted by an expert regarding the requested services.</Label>
                       </div>
                    </div>
                 </form>
               </div>
             )}
 
-            {/* 🔵 TOUR FLOW - STEP 1: ESSENTIAL INPUTS */}
+            {/* 🔵 TOUR FLOW - STEP 1: CONFIGURATION */}
             {actionType === 'visit' && step === 1 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div className="space-y-4">
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">A. Select Tour Type (Required)</Label>
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">A. Tour Type (Required)</Label>
                   <div className="grid grid-cols-2 gap-3">
                     {[
                       { id: 'In-Person Visit', icon: MapPin },
@@ -245,7 +262,7 @@ export default function LeadCaptureDialog({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                    <div className="space-y-4">
-                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">B. Select Date</Label>
+                      <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">B. Select Date (Required)</Label>
                       <div className="p-2 border rounded-2xl bg-slate-50">
                         <Calendar
                           mode="single"
@@ -257,7 +274,7 @@ export default function LeadCaptureDialog({
                    </div>
                    <div className="space-y-6">
                       <div className="space-y-4">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">C. Time Slot</Label>
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-slate-400">C. Time Slot (Required)</Label>
                         <Select value={formData.timeSlot} onValueChange={(v) => setFormData({...formData, timeSlot: v})}>
                           <SelectTrigger className="h-12 rounded-xl border-slate-100 bg-slate-50/50 font-bold">
                             <SelectValue />
@@ -278,7 +295,7 @@ export default function LeadCaptureDialog({
                              min="1" 
                              value={formData.visitors} 
                              onChange={(e) => setFormData({...formData, visitors: e.target.value})}
-                             className="h-12 rounded-xl pl-12 bg-slate-50/50" 
+                             className="h-12 rounded-xl pl-12 bg-slate-50/50 font-bold" 
                            />
                         </div>
                       </div>
@@ -287,16 +304,16 @@ export default function LeadCaptureDialog({
               </div>
             )}
 
-            {/* 🔵 TOUR FLOW - STEP 2: CONTACT & CONSENT */}
+            {/* 🔵 TOUR FLOW - STEP 2: IDENTITY & MESSAGE */}
             {actionType === 'visit' && step === 2 && (
               <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                  <div className="space-y-6">
                     <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest border-b pb-2 flex items-center gap-2">
-                       <User className="w-4 h-4" /> Identity & Connect Profile
+                       <User className="w-4 h-4" /> Identity & Contact details
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                        <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase text-slate-400">Full Name</Label>
+                          <Label className="text-[10px] font-black uppercase text-slate-400">Full Name (Mandatory)</Label>
                           <Input 
                             value={formData.name} 
                             onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -304,9 +321,9 @@ export default function LeadCaptureDialog({
                           />
                        </div>
                        <div className="space-y-2">
-                          <Label className="text-[10px] font-black uppercase text-slate-400">Mobile Number</Label>
+                          <Label className="text-[10px] font-black uppercase text-slate-400">Mobile Number (Mandatory)</Label>
                           <div className="relative">
-                             <Smartphone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300" />
+                             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-black text-slate-300">+91</span>
                              <Input 
                                value={formData.mobile} 
                                onChange={(e) => setFormData({...formData, mobile: e.target.value})}
@@ -316,22 +333,25 @@ export default function LeadCaptureDialog({
                        </div>
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase text-slate-400">Email ID</Label>
+                       <Label className="text-[10px] font-black uppercase text-slate-400">Email ID (Mandatory)</Label>
                        <div className="relative">
                           <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300" />
                           <Input 
                             type="email"
                             value={formData.email} 
                             onChange={(e) => setFormData({...formData, email: e.target.value})}
-                            className="h-12 rounded-xl pl-12 border-slate-100 bg-slate-50/50 font-bold" 
+                            className={cn(
+                              "h-12 rounded-xl pl-12 border-slate-100 bg-slate-50/50 font-bold",
+                              !isEmailValid(formData.email) && formData.email !== '' && "border-rose-300 bg-rose-50/30"
+                            )}
                           />
                        </div>
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase text-slate-400">Message / Notes (Optional)</Label>
+                       <Label className="text-[10px] font-black uppercase text-slate-400">Message / Requirement (Optional)</Label>
                        <Textarea 
-                         placeholder="e.g. Will visit with family, Need parking details..." 
-                         className="rounded-xl min-h-[100px] border-slate-100 bg-slate-50/50"
+                         placeholder="e.g. “Will visit with family”, “Need parking details”" 
+                         className="rounded-xl min-h-[100px] border-slate-100 bg-slate-50/50 text-sm font-medium"
                          value={formData.comment}
                          onChange={(e) => setFormData({...formData, comment: e.target.value})}
                        />
@@ -344,12 +364,14 @@ export default function LeadCaptureDialog({
                     </h4>
                     
                     {/* Allow Direct Contact Toggle */}
-                    <div className="p-4 bg-slate-900 text-white rounded-2xl flex items-center justify-between shadow-xl">
-                       <div className="flex items-center gap-3">
-                          <Phone className="w-5 h-5 text-primary" />
+                    <div className="p-5 bg-slate-900 text-white rounded-3xl flex items-center justify-between shadow-xl ring-1 ring-white/10">
+                       <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+                             <Phone className="w-5 h-5" />
+                          </div>
                           <div>
-                             <p className="text-xs font-black uppercase tracking-tight leading-none mb-1">Allow Direct Contact</p>
-                             <p className="text-[9px] text-slate-400 font-medium">Allow owner to call me directly</p>
+                             <p className="text-[11px] font-black uppercase tracking-tight leading-none mb-1">Allow Direct Contact</p>
+                             <p className="text-[9px] text-slate-400 font-medium">Owner can call me directly for coordination</p>
                           </div>
                        </div>
                        <Switch 
@@ -388,19 +410,13 @@ export default function LeadCaptureDialog({
             {actionType === 'visit' && step === 3 && (
               <div className="space-y-8 animate-in zoom-in-95 duration-500">
                  <div className="text-center space-y-2">
-                    <Badge className="bg-primary/10 text-primary border-none font-black text-[9px] uppercase px-4 py-1">Review Booking Details</Badge>
-                    <h4 className="text-3xl font-black text-slate-900 tracking-tight">Final Check</h4>
+                    <Badge className="bg-primary/10 text-primary border-none font-black text-[9px] uppercase px-4 py-1">Review Booking Architecture</Badge>
+                    <h4 className="text-3xl font-black text-slate-900 tracking-tight">One Final Check</h4>
                  </div>
 
                  <Card className="border-none shadow-2xl rounded-[3rem] bg-slate-900 text-white overflow-hidden relative">
                     <div className="absolute top-0 right-0 p-8 opacity-10"><ShieldCheck className="w-32 h-32 text-primary" /></div>
                     <div className="p-10 space-y-8 relative z-10">
-                       <div className="space-y-2">
-                          <p className="text-[10px] font-black uppercase text-primary tracking-widest">Asset Details</p>
-                          <h5 className="text-2xl font-black">{propertyName || 'Luxury Property'}</h5>
-                          <p className="text-xs text-slate-400 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Borivali East, Mumbai</p>
-                       </div>
-
                        <div className="grid grid-cols-2 gap-10 py-8 border-y border-white/5">
                           <div className="space-y-1.5">
                              <p className="text-[10px] font-black uppercase text-slate-500 tracking-tighter flex items-center gap-1.5">
@@ -422,15 +438,26 @@ export default function LeadCaptureDialog({
                           </div>
                           <div className="space-y-1.5">
                              <p className="text-[10px] font-black uppercase text-slate-500 tracking-tighter flex items-center gap-1.5">
-                                <Mail className="w-3 h-3" /> Contact ID
+                                <Users className="w-3 h-3" /> Visitors
                              </p>
-                             <p className="text-xs font-black text-white truncate">{formData.email}</p>
+                             <p className="text-lg font-black text-white">{formData.visitors} Person(s)</p>
                           </div>
                        </div>
 
-                       <div className="flex items-center gap-3 p-4 bg-white/5 rounded-2xl border border-white/10">
-                          <Info className="w-5 h-5 text-primary shrink-0" />
-                          <p className="text-[10px] text-slate-400 font-medium leading-relaxed italic">
+                       <div className="space-y-4">
+                          <div className="flex justify-between items-center bg-white/5 p-4 rounded-2xl border border-white/10">
+                             <span className="text-[9px] font-black text-slate-500 uppercase">Registered Mobile</span>
+                             <span className="font-bold text-white">+91 {formData.mobile}</span>
+                          </div>
+                          <div className="flex justify-between items-center bg-white/5 p-4 rounded-2xl border border-white/10">
+                             <span className="text-[9px] font-black text-slate-500 uppercase">Contact Email</span>
+                             <span className="font-bold text-white truncate max-w-[200px]">{formData.email}</span>
+                          </div>
+                       </div>
+
+                       <div className="flex items-center gap-3 p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20">
+                          <Info className="w-5 h-5 text-emerald-500 shrink-0" />
+                          <p className="text-[10px] text-emerald-100 font-medium leading-relaxed italic">
                              * Verification successful. Our platform protocol ensures only verified owners will receive these credentials.
                           </p>
                        </div>
@@ -448,29 +475,29 @@ export default function LeadCaptureDialog({
                  <div className="space-y-4">
                     <h3 className="text-4xl font-black text-slate-900 leading-tight uppercase tracking-tighter">Visit Scheduled!</h3>
                     <p className="text-slate-500 font-medium text-lg leading-relaxed max-w-sm mx-auto">
-                       Your {formData.tourType.toLowerCase()} has been registered with the owner.
+                       Your tour request has been submitted. Our expert will contact you shortly.
                     </p>
                  </div>
                  
                  <div className="p-8 bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200 text-left space-y-6">
                     <div className="flex items-center justify-between">
-                       <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Next Steps Roadmap</p>
+                       <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Procedural Roadmap</p>
                        <Badge className="bg-emerald-500 text-white border-none text-[8px] font-black uppercase px-2">Active</Badge>
                     </div>
                     <div className="space-y-4">
                        <div className="flex gap-4 items-start">
                           <div className="w-6 h-6 rounded-lg bg-primary text-white flex items-center justify-center font-black text-[10px] shrink-0">1</div>
-                          <p className="text-sm font-bold text-slate-700 leading-tight">Owner/Agent will review and contact you shortly for confirmation.</p>
+                          <p className="text-sm font-bold text-slate-700 leading-tight">Owner will review your profile and contact you for final slot confirmation.</p>
                        </div>
                        <div className="flex gap-4 items-start">
                           <div className="w-6 h-6 rounded-lg bg-slate-200 text-slate-400 flex items-center justify-center font-black text-[10px] shrink-0">2</div>
-                          <p className="text-sm font-bold text-slate-400 leading-tight">Visit details will be added to your <span className="underline decoration-primary/30">Dashboard</span>.</p>
+                          <p className="text-sm font-bold text-slate-400 leading-tight">Meeting confirmed once owner updates status in the CRM ledger.</p>
                        </div>
                     </div>
                  </div>
 
                  <Button className="w-full h-16 rounded-[2rem] font-black text-xl gap-2 shadow-2xl shadow-primary/20" onClick={() => { if(onSuccess) onSuccess(); onOpenChange(false); }}>
-                    Continue to Dashboard <ArrowRight className="w-6 h-6" />
+                    Back to Dashboard <ArrowRight className="w-6 h-6" />
                   </Button>
               </div>
             )}
@@ -479,30 +506,53 @@ export default function LeadCaptureDialog({
 
         {/* 🔻 STICKY FOOTER ACTION BAR */}
         {step < 4 && (
-          <div className="p-8 bg-slate-50 border-t shrink-0 flex gap-4">
-             {step > 1 && actionType === 'visit' && (
-               <Button variant="outline" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest border-2" onClick={handleBack}>
-                  Back
-               </Button>
+          <div className="p-8 bg-slate-50 border-t shrink-0 flex flex-col gap-6">
+             {/* Secondary Instant Connect (Optional but Powerful) */}
+             {step === 1 && (
+               <div className="flex gap-3">
+                  <Button 
+                    variant="outline" 
+                    className="flex-1 h-12 rounded-xl border-2 font-bold text-xs gap-2 text-primary border-primary/10 bg-primary/5 hover:bg-primary/10"
+                    onClick={() => toast({ title: "Connecting Call", description: "Dialing verified expert..." })}
+                  >
+                     <Phone className="w-4 h-4" /> Call Now
+                  </Button>
+                  <a href={WHATSAPP_URL} target="_blank" className="flex-1">
+                    <Button 
+                      variant="outline" 
+                      className="w-full h-12 rounded-xl border-2 font-bold text-xs gap-2 text-emerald-600 border-emerald-100 bg-emerald-50 hover:bg-emerald-100"
+                    >
+                      <MessageCircle className="w-4 h-4" /> Chat Now
+                    </Button>
+                  </a>
+               </div>
              )}
-             <Button 
-               onClick={handleSubmit} 
-               disabled={isSubmitting || (actionType === 'visit' && !isVisitStepValid)} 
-               className={cn(
-                 "h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.01]",
-                 (step > 1 || actionType !== 'visit') ? "flex-[2]" : "w-full"
-               )}
-             >
-                {isSubmitting ? (
-                  <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Vetting Profile...</>
-                ) : actionType === 'visit' && step < 3 ? (
-                  <>Continue <ChevronRight className="w-4 h-4 ml-1" /></>
-                ) : actionType === 'visit' && step === 3 ? (
-                  <>Confirm Visit <Sparkles className="w-4 h-4 ml-2 text-accent" /></>
-                ) : (
-                  <>Log Interaction <Sparkles className="w-4 h-4 ml-2 text-accent" /></>
+
+             <div className="flex gap-4">
+                {step > 1 && actionType === 'visit' && (
+                  <Button variant="outline" className="flex-1 h-14 rounded-2xl font-black uppercase text-xs tracking-widest border-2" onClick={handleBack}>
+                     Back
+                  </Button>
                 )}
-             </Button>
+                <Button 
+                  onClick={handleSubmit} 
+                  disabled={isSubmitting || !isStepValid} 
+                  className={cn(
+                    "h-14 rounded-2xl font-black uppercase text-xs tracking-widest shadow-2xl shadow-primary/30 transition-all hover:scale-[1.01]",
+                    (step > 1 || actionType !== 'visit') ? "flex-[2]" : "w-full"
+                  )}
+                >
+                    {isSubmitting ? (
+                      <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Vetting Profile...</>
+                    ) : actionType === 'visit' && step < 3 ? (
+                      <>Continue to Details <ChevronRight className="w-4 h-4 ml-1" /></>
+                    ) : actionType === 'visit' && step === 3 ? (
+                      <>Confirm Tour Request <Sparkles className="w-4 h-4 ml-2 text-accent" /></>
+                    ) : (
+                      <>Log Interaction <Sparkles className="w-4 h-4 ml-2 text-accent" /></>
+                    )}
+                </Button>
+             </div>
           </div>
         )}
       </DialogContent>
