@@ -124,24 +124,24 @@ export default function LeadCaptureDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => { onOpenChange(o); if(!o) setShowSuccess(false); }}>
-      <DialogContent className="max-w-xl w-full p-0 overflow-hidden border-none shadow-3xl h-full sm:h-auto sm:max-h-[90vh] flex flex-col bg-white rounded-none sm:rounded-[3rem]">
+      <DialogContent className="max-w-xl w-full p-0 overflow-hidden border-none shadow-3xl h-full sm:h-auto sm:max-h-[90vh] flex flex-col bg-white rounded-none sm:rounded-[2rem]">
         
-        {/* 🔝 FIXED HEADER: COMPACT CONTEXT */}
-        <div className="bg-slate-900 px-8 py-5 text-white relative shrink-0 z-50 border-b border-white/5">
-           <DialogClose className="absolute right-6 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10 z-50">
+        {/* 🔝 HEADER: MINIMALIST CONTEXT */}
+        <div className="bg-slate-900 px-6 py-4 text-white relative shrink-0 z-50 border-b border-white/5">
+           <DialogClose className="absolute right-5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all text-white border border-white/5 z-50">
               <X className="w-4 h-4" />
            </DialogClose>
            
-           <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl relative overflow-hidden shrink-0 border border-white/10 shadow-xl">
+           <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-xl relative overflow-hidden shrink-0 border border-white/10 shadow-lg">
                  <Image src={`https://picsum.photos/seed/${propertyId || 'prop'}/200/200`} fill alt="Property" className="object-cover" />
               </div>
-              <div className="min-w-0 pr-12">
+              <div className="min-w-0 pr-10">
                  <div className="flex items-center gap-2 mb-0.5">
-                    <h3 className="text-base font-black tracking-tight text-white truncate uppercase leading-none">{propertyName || 'Luxury Residence'}</h3>
-                    <Badge className="bg-primary/20 text-primary border-none text-[7px] font-black uppercase px-1.5 py-0.5 h-auto leading-none">Verified</Badge>
+                    <h3 className="text-sm font-black tracking-tight text-white truncate uppercase leading-none">{propertyName || 'Luxury Residence'}</h3>
+                    <Badge className="bg-primary/20 text-primary border-none text-[6px] font-black uppercase px-1.5 py-0.5 h-auto leading-none">Verified</Badge>
                  </div>
-                 <p className="text-[9px] text-slate-400 font-bold flex items-center gap-1 uppercase tracking-widest"><MapPin className="w-2.5 h-2.5 text-primary" /> Borivali East • {propertyId || 'PV-102'}</p>
+                 <p className="text-[8px] text-slate-500 font-bold flex items-center gap-1 uppercase tracking-widest"><MapPin className="w-3 h-3 text-primary" /> Borivali East • {propertyId || 'PV-102'}</p>
               </div>
            </div>
         </div>
@@ -151,27 +151,27 @@ export default function LeadCaptureDialog({
           className="flex-1 overflow-y-auto custom-modal-scrollbar bg-white overscroll-contain" 
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          <div className="p-5 sm:p-6 space-y-6 pb-32">
+          <div className="p-4 sm:p-5 space-y-4 pb-24">
             {showSuccess ? (
-              <div className="py-20 text-center space-y-6 animate-in zoom-in-95 duration-700 max-w-sm mx-auto">
-                 <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto shadow-2xl border-4 border-white">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+              <div className="py-16 text-center space-y-5 animate-in zoom-in-95 duration-700 max-w-xs mx-auto">
+                 <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto shadow-sm border border-emerald-100">
+                    <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                  </div>
-                 <div className="space-y-2">
-                    <h3 className="text-2xl font-black text-slate-900 leading-tight uppercase tracking-tight">Visit Scheduled!</h3>
-                    <p className="text-slate-500 font-medium text-sm leading-relaxed italic">
-                       "Your tour has been successfully scheduled. Our expert will contact you shortly."
+                 <div className="space-y-1">
+                    <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">Visit Scheduled</h3>
+                    <p className="text-slate-500 font-medium text-xs leading-relaxed italic">
+                       "Your tour request has been submitted. Our expert will contact you shortly."
                     </p>
                  </div>
-                 <Button className="w-full h-14 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl" onClick={() => onOpenChange(false)}>
-                    Return to Dashboard
+                 <Button className="w-full h-11 rounded-xl font-black text-[10px] uppercase tracking-widest" onClick={() => onOpenChange(false)}>
+                    Close Console
                  </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 pr-4">
-                {/* 1. SELECT TOUR TYPE: COMPACT BUTTONS */}
-                <div className="space-y-3">
-                  <p className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1 leading-none">SELECT TOUR TYPE</p>
+              <form onSubmit={handleSubmit} className="space-y-4 pr-3">
+                {/* 1. TOUR TYPE: COMPACT HORIZONTAL */}
+                <div className="space-y-2">
+                  <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 ml-1 leading-none">Tour Type</p>
                   <div className="flex gap-2">
                     {[
                       { id: 'In-Person Visit', icon: MapPin, label: 'In-Person' },
@@ -183,40 +183,40 @@ export default function LeadCaptureDialog({
                         type="button"
                         onClick={() => setFormData({...formData, tourType: type.id})}
                         className={cn(
-                          "flex-1 flex flex-col items-center justify-center gap-1.5 h-[68px] rounded-2xl border-2 transition-all",
-                          formData.tourType === type.id ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-50"
+                          "flex-1 flex items-center justify-center gap-2 h-10 rounded-xl border-2 transition-all",
+                          formData.tourType === type.id ? "bg-primary/5 border-primary text-primary" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-50"
                         )}
                       >
-                        <type.icon className="w-3 h-3" />
-                        <span className="text-[9px] font-black uppercase tracking-widest leading-none">{type.label}</span>
+                        <type.icon className="w-3.5 h-3.5" />
+                        <span className="text-[10px] font-black uppercase tracking-widest leading-none">{type.label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 {/* 2. PREFERRED SLOT: DENSE GRID */}
-                <div className="space-y-3">
-                   <p className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1 leading-none">PREFERRED SLOT</p>
+                <div className="space-y-2">
+                   <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 ml-1 leading-none">Schedule</p>
                    <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">SELECT DATE</Label>
+                        <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Date</Label>
                         <Popover>
                           <PopoverTrigger asChild>
-                            <Button variant="outline" className="w-full h-[52px] rounded-xl border-slate-100 bg-slate-50/50 justify-start gap-3 px-4 text-[11px] font-bold shadow-sm hover:bg-white hover:border-primary/20 transition-all">
-                               <CalendarDays className="w-3.5 h-3.5 text-primary" />
+                            <Button variant="outline" className="w-full h-10 rounded-xl border-slate-100 bg-slate-50/50 justify-start gap-3 px-3 text-[10px] font-bold shadow-none hover:bg-white hover:border-primary/20 transition-all">
+                               <CalendarDays className="w-4 h-4 text-primary" />
                                {formData.date ? format(formData.date, "PP") : "Select Date"}
                             </Button>
                           </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0 rounded-[2rem] border-none shadow-3xl z-[100]" align="start">
+                          <PopoverContent className="w-auto p-0 rounded-2xl border-none shadow-3xl z-[100]" align="start">
                              <Calendar mode="single" selected={formData.date} onSelect={(d) => d && setFormData({...formData, date: d})} initialFocus />
                           </PopoverContent>
                         </Popover>
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">TIME WINDOW</Label>
+                        <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Time Slot</Label>
                         <Select value={formData.timeSlot} onValueChange={(v) => setFormData({...formData, timeSlot: v})}>
-                           <SelectTrigger className="h-[52px] rounded-xl border-slate-100 bg-slate-50/50 text-[11px] font-bold shadow-sm px-4 hover:bg-white hover:border-primary/20 transition-all focus:ring-primary/20">
-                              <div className="flex items-center gap-3"><Clock className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="Select Slot" /></div>
+                           <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50 text-[10px] font-bold shadow-none px-3 hover:bg-white hover:border-primary/20 transition-all focus:ring-0">
+                              <div className="flex items-center gap-3"><Clock className="w-4 h-4 text-primary" /><SelectValue placeholder="Select" /></div>
                            </SelectTrigger>
                            <SelectContent className="rounded-xl border-none shadow-2xl">
                               <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
@@ -229,32 +229,32 @@ export default function LeadCaptureDialog({
                 </div>
 
                 {/* 3. USER IDENTITY: SMART GRID */}
-                <div className="space-y-3">
-                   <p className="text-[9px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1 leading-none">IDENTITY & LOGISTICS</p>
+                <div className="space-y-2">
+                   <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 ml-1 leading-none">User Identity</p>
                    <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">FULL NAME</Label>
-                        <Input value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="h-[52px] text-[11px] font-bold rounded-xl border-slate-100 bg-slate-50/50 px-4 focus-visible:bg-white focus-visible:border-primary/20 transition-all" />
+                        <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Name</Label>
+                        <Input value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="h-10 text-[10px] font-bold rounded-xl border-slate-100 bg-slate-50/50 px-3 focus-visible:bg-white focus-visible:border-primary/20 transition-all shadow-none" />
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">MOBILE NUMBER</Label>
+                        <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Mobile</Label>
                         <div className="relative">
-                           <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-300" />
-                           <Input value={formData.mobile} onChange={(e) => setFormData({...formData, mobile: e.target.value})} className="h-[52px] text-[11px] font-bold rounded-xl border-slate-100 bg-slate-50/50 pl-11 focus-visible:bg-white focus-visible:border-primary/20 transition-all" />
+                           <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-300" />
+                           <Input value={formData.mobile} onChange={(e) => setFormData({...formData, mobile: e.target.value})} className="h-10 text-[10px] font-bold rounded-xl border-slate-100 bg-slate-50/50 pl-9 focus-visible:bg-white focus-visible:border-primary/20 transition-all shadow-none" />
                         </div>
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">EMAIL ID</Label>
-                        <Input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="h-[52px] text-[11px] font-bold rounded-xl border-slate-100 bg-slate-50/50 px-4 focus-visible:bg-white focus-visible:border-primary/20 transition-all" />
+                        <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Email</Label>
+                        <Input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="h-10 text-[10px] font-bold rounded-xl border-slate-100 bg-slate-50/50 px-3 focus-visible:bg-white focus-visible:border-primary/20 transition-all shadow-none" />
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">VISITORS</Label>
+                        <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Guests</Label>
                         <Select value={formData.visitors} onValueChange={(v) => setFormData({...formData, visitors: v})}>
-                           <SelectTrigger className="h-[52px] rounded-xl border-slate-100 bg-slate-50/50 text-[11px] font-bold shadow-sm px-4 hover:bg-white hover:border-primary/20 transition-all focus:ring-primary/20">
-                              <div className="flex items-center gap-3"><Users className="w-3.5 h-3.5 text-primary" /><SelectValue /></div>
+                           <SelectTrigger className="h-10 rounded-xl border-slate-100 bg-slate-50/50 text-[10px] font-bold shadow-none px-3 hover:bg-white hover:border-primary/20 transition-all focus:ring-0">
+                              <div className="flex items-center gap-3"><Users className="w-4 h-4 text-primary" /><SelectValue /></div>
                            </SelectTrigger>
                            <SelectContent className="rounded-xl border-none shadow-2xl">
-                              {[1,2,3,4,5,6,7,8,9,10].map(n => <SelectItem key={n} value={n.toString()}>{n} Guest{n>1?'s':''}</SelectItem>)}
+                              {[1,2,3,4,5].map(n => <SelectItem key={n} value={n.toString()}>{n} Guest{n>1?'s':''}</SelectItem>)}
                            </SelectContent>
                         </Select>
                       </div>
@@ -263,35 +263,35 @@ export default function LeadCaptureDialog({
 
                 {/* 4. MESSAGE */}
                 <div className="space-y-1.5">
-                  <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">ADDITIONAL REQUIREMENT (OPTIONAL)</Label>
+                  <Label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest ml-1 leading-none">Requirements (Optional)</Label>
                   <Textarea 
-                    placeholder="E.g. Specific questions for the site manager..." 
+                    placeholder="Specific questions for our property expert..." 
                     value={formData.comment} 
                     onChange={(e) => setFormData({...formData, comment: e.target.value})} 
-                    className="h-20 text-[11px] font-medium rounded-xl border-slate-100 bg-slate-50/50 p-4 resize-none shadow-sm focus-visible:ring-primary/20 focus-visible:bg-white transition-all" 
+                    className="h-16 text-[10px] font-medium rounded-xl border-slate-100 bg-slate-50/50 p-3 resize-none shadow-none focus-visible:ring-primary/10 focus-visible:bg-white transition-all" 
                   />
                 </div>
 
                 {/* 5. CONSENT & RESET */}
-                <div className="pt-2 space-y-4">
-                  <div className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100 flex items-start gap-4 shadow-sm group hover:bg-emerald-50 transition-colors">
+                <div className="pt-1 space-y-3">
+                  <div className="p-3 bg-primary/5 rounded-2xl border border-primary/10 flex items-start gap-3 shadow-none hover:bg-primary/[0.08] transition-colors">
                     <Checkbox 
                       id="tour-consent" 
                       checked={formData.mandatoryConsent} 
                       onCheckedChange={(c) => setFormData({...formData, mandatoryConsent: !!c})} 
-                      className="mt-0.5 border-emerald-300 data-[state=checked]:bg-emerald-600 shadow-none" 
+                      className="mt-0.5 border-primary/30 data-[state=checked]:bg-primary shadow-none" 
                     />
-                    <Label htmlFor="tour-consent" className="text-[10px] font-bold leading-relaxed text-emerald-900 cursor-pointer">
-                      I agree to be contacted by an expert regarding the requested property services.
+                    <Label htmlFor="tour-consent" className="text-[10px] font-bold leading-relaxed text-slate-600 cursor-pointer">
+                      I agree to be contacted by an expert regarding the requested services.
                     </Label>
                   </div>
                   
                   <button 
                     type="button" 
                     onClick={handleReset}
-                    className="flex items-center gap-2 text-[9px] font-black uppercase text-slate-400 hover:text-primary mx-auto tracking-widest transition-colors group"
+                    className="flex items-center gap-2 text-[8px] font-black uppercase text-slate-300 hover:text-primary mx-auto tracking-widest transition-colors group"
                   >
-                    <RotateCcw className="w-3 h-3 group-hover:rotate-180 transition-all duration-500" /> Reset Selection
+                    <RotateCcw className="w-3 h-3 group-hover:rotate-180 transition-all duration-500" /> Reset Fields
                   </button>
                 </div>
               </form>
@@ -299,40 +299,37 @@ export default function LeadCaptureDialog({
           </div>
         </div>
 
-        {/* 🔻 STICKY FOOTER: ACTION MATRIX */}
+        {/* 🔻 STICKY FOOTER: FIORI DENSITY ACTION BAR */}
         {!showSuccess && (
-          <div className="px-8 py-5 bg-white border-t sticky bottom-0 z-50 shrink-0 flex flex-col gap-4 shadow-[0_-15px_50px_rgba(0,0,0,0.04)]">
+          <div className="px-6 py-4 bg-slate-50 border-t sticky bottom-0 z-50 shrink-0 flex flex-col gap-3 shadow-inner">
              <div className="flex items-center justify-between px-1">
-                <div className="flex flex-col">
-                   <span className="text-[8px] font-black text-slate-400 uppercase tracking-[0.2em] leading-none mb-1.5">Immediate Help?</span>
-                   <div className="flex gap-4">
-                      <button className="text-[10px] font-black text-primary hover:opacity-70 transition-all uppercase tracking-tighter flex items-center gap-1.5">
-                         <Phone className="w-3.5 h-3.5" /> Call
-                      </button>
-                      <button className="text-[10px] font-black text-emerald-600 hover:opacity-70 transition-all uppercase tracking-tighter flex items-center gap-1.5">
-                         <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-                      </button>
-                      <button className="text-[10px] font-black text-blue-600 hover:opacity-70 transition-all uppercase tracking-tighter flex items-center gap-1.5">
-                         <MessageSquare className="w-3.5 h-3.5" /> Chat
-                      </button>
-                   </div>
+                <div className="flex gap-4">
+                    <button className="text-[10px] font-black text-slate-400 hover:text-primary transition-all uppercase tracking-widest flex items-center gap-1.5 group">
+                       <Phone className="w-3.5 h-3.5 text-primary group-hover:scale-110" /> Call
+                    </button>
+                    <button className="text-[10px] font-black text-slate-400 hover:text-emerald-600 transition-all uppercase tracking-widest flex items-center gap-1.5 group">
+                       <MessageCircle className="w-3.5 h-3.5 text-emerald-600 group-hover:scale-110" /> WhatsApp
+                    </button>
+                    <button className="text-[10px] font-black text-slate-400 hover:text-blue-600 transition-all uppercase tracking-widest flex items-center gap-1.5 group">
+                       <MessageSquare className="w-3.5 h-3.5 text-blue-600 group-hover:scale-110" /> Live Chat
+                    </button>
                 </div>
-                <div className="flex items-center gap-2 text-slate-200">
-                   <ShieldCheck className="w-4 h-4" />
-                   <span className="text-[8px] font-black uppercase tracking-widest">Secure Ledger</span>
+                <div className="hidden sm:flex items-center gap-2 text-slate-200">
+                   <ShieldCheck className="w-3.5 h-3.5" />
+                   <span className="text-[8px] font-black uppercase tracking-widest">End-to-End Secure</span>
                 </div>
              </div>
              
-             <div className="flex gap-3">
+             <div className="flex gap-2">
                 <DialogClose asChild>
-                   <Button variant="ghost" className="flex-1 h-14 rounded-2xl font-black uppercase text-[10px] tracking-widest text-slate-400 hover:text-slate-600 bg-slate-50 border-none">Cancel</Button>
+                   <Button variant="ghost" className="flex-1 h-11 rounded-xl font-black uppercase text-[10px] tracking-widest text-slate-400 bg-white border-none hover:bg-slate-100">Cancel</Button>
                 </DialogClose>
                 <Button 
                   onClick={handleSubmit} 
                   disabled={isSubmitting || !isFormValid} 
-                  className="flex-[3] h-14 rounded-2xl font-black uppercase text-xs tracking-[0.15em] shadow-xl shadow-primary/20 transition-all active:scale-[0.98] bg-primary text-white hover:bg-primary/95"
+                  className="flex-[3] h-11 rounded-xl font-black uppercase text-[11px] tracking-[0.1em] shadow-lg shadow-primary/20 transition-all active:scale-[0.98] bg-primary text-white"
                 >
-                    {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Sparkles className="w-4 h-4 mr-2" />}
+                    {isSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-2" /> : <Sparkles className="w-3.5 h-3.5 mr-2" />}
                     Confirm Booking
                 </Button>
              </div>
