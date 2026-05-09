@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -79,6 +80,8 @@ import NewLaunchProjects from '@/components/property/NewLaunchProjects';
 import ReadyToMoveProperties from '@/components/property/ReadyToMoveProperties';
 import MostViewedToday from '@/components/property/MostViewedToday';
 import BestPlacesToLive from '@/components/locality/BestPlacesToLive';
+import PriceTrend from '@/components/locality/PriceTrend';
+import RecentlyAdded from '@/components/property/RecentlyAdded';
 import { Separator } from '@/components/ui/separator';
 
 const SEARCH_TABS = [
@@ -408,12 +411,15 @@ export default function LandingPage() {
             <RecommendedProperties />
             <GovProjects />
             
-            {/* Added Premium Real-Estate Discovery Segments */}
+            {/* Discovery Segments */}
             <NewLaunchProjects />
             <ReadyToMoveProperties />
             <MostViewedToday />
 
             <BestPlacesToLive />
+
+            <PriceTrend />
+            <RecentlyAdded />
 
             {/* BEYOND LISTINGS SECTION */}
             <div className="pt-24 space-y-12">
@@ -450,7 +456,7 @@ export default function LandingPage() {
                </div>
             </div>
 
-            {/* 💎 OUR KEY DIFFERENTIATORS SECTION - OPTIMIZED GRID */}
+            {/* 💎 OUR KEY DIFFERENTIATORS SECTION */}
             <div className="pt-24 space-y-16">
                <div className="text-center space-y-4">
                   <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[10px] uppercase tracking-widest rounded-full">Why Choose PropNavX</Badge>
