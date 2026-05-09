@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -53,10 +52,10 @@ const RECOMMENDATIONS = [
     tag: 'Recommended',
     tagColor: 'bg-primary',
     images: [
-      'https://picsum.photos/seed/rec1_1/800/600',
-      'https://picsum.photos/seed/rec1_2/800/600',
-      'https://picsum.photos/seed/rec1_3/800/600',
-      'https://picsum.photos/seed/rec1_4/800/600'
+      'https://picsum.photos/seed/rp1_1/800/600',
+      'https://picsum.photos/seed/rp1_2/800/600',
+      'https://picsum.photos/seed/rp1_3/800/600',
+      'https://picsum.photos/seed/rp1_4/800/600'
     ],
     why: 'Matches your interest in sea-view properties with high appreciation potential.',
     amenities: ['parking', 'pool', 'gym', 'metro']
@@ -73,10 +72,10 @@ const RECOMMENDATIONS = [
     tag: 'Trending',
     tagColor: 'bg-orange-500',
     images: [
-      'https://picsum.photos/seed/rec2_1/800/600',
-      'https://picsum.photos/seed/rec2_2/800/600',
-      'https://picsum.photos/seed/rec2_3/800/600',
-      'https://picsum.photos/seed/rec2_4/800/600'
+      'https://picsum.photos/seed/rp2_1/800/600',
+      'https://picsum.photos/seed/rp2_2/800/600',
+      'https://picsum.photos/seed/rp2_3/800/600',
+      'https://picsum.photos/seed/rp2_4/800/600'
     ],
     why: 'Top trending project in South Mumbai with exclusive developer benefits.',
     amenities: ['parking', 'pool', 'gym']
@@ -93,10 +92,10 @@ const RECOMMENDATIONS = [
     tag: 'Hot Deal',
     tagColor: 'bg-rose-500',
     images: [
-      'https://picsum.photos/seed/rec3_1/800/600',
-      'https://picsum.photos/seed/rec3_2/800/600',
-      'https://picsum.photos/seed/rec3_3/800/600',
-      'https://picsum.photos/seed/rec3_4/800/600'
+      'https://picsum.photos/seed/rp3_1/800/600',
+      'https://picsum.photos/seed/rp3_2/800/600',
+      'https://picsum.photos/seed/rp3_3/800/600',
+      'https://picsum.photos/seed/rp3_4/800/600'
     ],
     why: 'Price dropped by 8% recently. Best-in-class green community.',
     amenities: ['parking', 'pool', 'metro']
@@ -113,33 +112,13 @@ const RECOMMENDATIONS = [
     tag: 'Verified',
     tagColor: 'bg-emerald-600',
     images: [
-      'https://picsum.photos/seed/rec4_1/800/600',
-      'https://picsum.photos/seed/rec4_2/800/600',
-      'https://picsum.photos/seed/rec4_3/800/600',
-      'https://picsum.photos/seed/rec4_4/800/600'
+      'https://picsum.photos/seed/rp4_1/800/600',
+      'https://picsum.photos/seed/rp4_2/800/600',
+      'https://picsum.photos/seed/rp4_3/800/600',
+      'https://picsum.photos/seed/rp4_4/800/600'
     ],
     why: 'Located in your preferred tech-hub. High rental yield area.',
     amenities: ['parking', 'gym', 'metro']
-  },
-  {
-    id: 'rec5',
-    name: 'Oberoi Sky City',
-    builder: 'Oberoi Realty',
-    location: 'Borivali East, Mumbai',
-    price: '₹ 3.2 Cr',
-    bhk: '3 BHK',
-    area: '1350 sq.ft',
-    match: 87,
-    tag: 'Recommended',
-    tagColor: 'bg-primary',
-    images: [
-      'https://picsum.photos/seed/rec5_1/800/600',
-      'https://picsum.photos/seed/rec5_2/800/600',
-      'https://picsum.photos/seed/rec5_3/800/600',
-      'https://picsum.photos/seed/rec5_4/800/600'
-    ],
-    why: 'Best construction quality in the region with 270-degree park views.',
-    amenities: ['parking', 'pool', 'gym', 'metro']
   }
 ];
 
@@ -158,17 +137,18 @@ function PropertyImageSlider({ images, propertyName }: { images: string[], prope
   }, [api]);
 
   return (
-    <Carousel setApi={setApi} className="w-full h-full" opts={{ loop: true }}>
+    <Carousel setApi={setApi} className="w-full h-full group/inner-slider" opts={{ loop: true }}>
       <CarouselContent className="h-full ml-0">
         {images.map((img, idx) => (
-          <CarouselItem key={idx} className="relative h-full w-full pl-0">
-            <div className="relative w-full h-full">
+          <CarouselItem key={idx} className="relative h-full w-full pl-0 min-h-full">
+            <div className="relative w-full h-full bg-slate-200">
               <Image 
                 src={img} 
                 fill 
                 alt={`${propertyName} - ${idx + 1}`} 
                 className="object-cover" 
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                priority={idx === 0}
               />
             </div>
           </CarouselItem>
@@ -176,19 +156,19 @@ function PropertyImageSlider({ images, propertyName }: { images: string[], prope
       </CarouselContent>
       
       {/* Custom Inner Nav */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/img-carousel:opacity-100 transition-opacity z-10 pointer-events-none">
-         <CarouselPrevious className="relative left-0 h-7 w-7 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
-         <CarouselNext className="relative right-0 h-7 w-7 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/img-carousel:opacity-100 transition-opacity z-30 pointer-events-none">
+         <CarouselPrevious className="relative left-0 h-6 w-6 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
+         <CarouselNext className="relative right-0 h-6 w-6 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
       </div>
 
       {/* Dot Indicators */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1 z-30">
         {images.map((_, i) => (
           <div 
             key={i} 
             className={cn(
-              "w-1.5 h-1.5 rounded-full transition-all duration-300",
-              current === i ? "bg-white w-4" : "bg-white/40"
+              "w-1 h-1 rounded-full transition-all duration-300",
+              current === i ? "bg-white w-3" : "bg-white/40"
             )}
           />
         ))}
@@ -250,16 +230,16 @@ export default function RecommendedProperties() {
           }}
           className="w-full"
         >
-          <CarouselContent className="-ml-6">
+          <CarouselContent className="-ml-6 h-full">
             {RECOMMENDATIONS.map((prop) => (
-              <CarouselItem key={prop.id} className="pl-6 md:basis-1/2 lg:basis-1/4">
+              <CarouselItem key={prop.id} className="pl-6 md:basis-1/2 lg:basis-1/4 h-full">
                 <Card className="group/card border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
                   
                   {/* 🖼️ IMAGE SECTION WITH INNER SLIDER */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden group/img-carousel">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden group/img-carousel shrink-0">
                     <PropertyImageSlider images={prop.images} propertyName={prop.name} />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none z-[5]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none z-10" />
                     
                     {/* Tags */}
                     <div className="absolute top-4 left-4 flex gap-2 z-20">
