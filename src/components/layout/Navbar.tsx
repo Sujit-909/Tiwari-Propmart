@@ -1,10 +1,9 @@
-
 "use client";
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Menu, PlusCircle, Sparkles, ChevronDown } from 'lucide-react';
+import { User, Menu, PlusCircle, Sparkles, ChevronDown, LayoutGrid, UserCircle, Briefcase, Building2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import {
@@ -63,17 +62,30 @@ export default function Navbar() {
           
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:opacity-70 transition-opacity outline-none text-[13px] font-bold">
-              For Sellers <ChevronDown className="w-3 h-3 opacity-50" />
+              Seller Dashboard <ChevronDown className="w-3 h-3 opacity-50" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-48 p-2 rounded-2xl shadow-2xl border-none">
-              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
-                <Link href="/post?as=developer">Developer</Link>
+            <DropdownMenuContent align="start" className="w-56 p-2 rounded-2xl shadow-2xl border-none">
+              <DropdownMenuLabel className="text-[10px] font-black uppercase text-slate-400 tracking-widest px-3 mb-1">Select Workflow</DropdownMenuLabel>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold gap-3">
+                <Link href="/dashboard/seller/owner">
+                  <UserCircle className="w-4 h-4 text-primary" /> Owner Dashboard
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
-                <Link href="/post?as=agent">Agent</Link>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold gap-3">
+                <Link href="/dashboard/seller/agent">
+                  <Briefcase className="w-4 h-4 text-primary" /> Agent Dashboard
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold">
-                <Link href="/post?as=owner">Owner</Link>
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold gap-3">
+                <Link href="/dashboard/seller/developer">
+                  <Building2 className="w-4 h-4 text-primary" /> Developer Dashboard
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="my-1" />
+              <DropdownMenuItem asChild className="rounded-xl h-11 px-3 cursor-pointer font-bold gap-3 bg-primary/5 text-primary">
+                <Link href="/post">
+                  <PlusCircle className="w-4 h-4" /> Post New Property
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
