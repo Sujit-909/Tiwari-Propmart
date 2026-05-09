@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -37,7 +38,6 @@ import {
   Waves,
   Dumbbell,
   Shield,
-  Search as SearchIcon,
   Maximize2,
   MoreVertical,
   Plus,
@@ -45,7 +45,6 @@ import {
   Calculator,
   Briefcase,
   Users,
-  Pet,
   Home
 } from 'lucide-react';
 import Image from 'next/image';
@@ -168,7 +167,10 @@ function RentalSearchContent() {
   const [leadAction, setLeadAction] = useState<LeadActionType>('visit');
   const [activeProperty, setActiveProperty] = useState({ id: '', name: '' });
 
-  const { isLoaded } = useJsApiLoader({ id: 'google-map-script', googleMapsApiKey: '' });
+  const { isLoaded } = useJsApiLoader({ 
+    id: 'google-map-script', 
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '' 
+  });
 
   const toggleCompare = (id: string) => {
     setCompareList(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id].slice(0, 4));
@@ -547,7 +549,7 @@ function RentalSearchContent() {
                                  {p.rules.map(r => <div key={r} className="flex items-center gap-2 text-[10px] font-bold text-emerald-600"><Check className="w-3 h-3" /> {r}</div>)}
                               </div>
                               <div className="h-20 flex flex-col justify-center space-y-1">
-                                 <p className="text-xs font-black text-slate-900">{p.distanceToMetro || '0.5 km'}</p>
+                                 <p className="text-xs font-black text-slate-900">0.5 km</p>
                                  <p className="text-[9px] font-bold text-slate-400 uppercase">Metro Access</p>
                               </div>
                               <Button className="w-full h-12 rounded-xl font-black uppercase text-[10px] tracking-widest" onClick={() => handleOpenLead('visit', p.id, p.name)}>Schedule Visit</Button>

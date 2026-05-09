@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
@@ -76,7 +77,6 @@ import { Label } from '@/components/ui/label';
 import { toast } from '@/hooks/use-toast';
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
-// --- MOCK DATA ---
 const ALL_PROPERTIES = [
   {
     id: "P1",
@@ -212,7 +212,10 @@ function SearchContent() {
   const [leadAction, setLeadAction] = useState<LeadActionType>('call');
   const [activeProperty, setActiveProperty] = useState({ id: '', name: '' });
 
-  const { isLoaded } = useJsApiLoader({ id: 'google-map-script', googleMapsApiKey: '' });
+  const { isLoaded } = useJsApiLoader({ 
+    id: 'google-map-script', 
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '' 
+  });
 
   // Filtering Logic
   const filteredProperties = useMemo(() => {
