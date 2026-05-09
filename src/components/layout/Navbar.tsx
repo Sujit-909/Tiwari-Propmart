@@ -85,7 +85,7 @@ export default function Navbar() {
           <Link href="/insights" className="hover:opacity-70 transition-opacity">Insights</Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 ml-10">
           <Link href="/post" className="hidden sm:block">
             <Button className="flex items-center gap-2 shadow-lg shadow-primary/20 rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest">
               <PlusCircle className="w-3 h-3" />
