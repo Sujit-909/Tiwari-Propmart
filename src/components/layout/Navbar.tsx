@@ -88,7 +88,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link href="/post" className="hidden sm:block">
             <Button className="flex items-center gap-2 shadow-lg shadow-primary/20 rounded-xl h-11 px-6 font-black uppercase text-[10px] tracking-widest">
-              <PlusCircle className="w-3.5 h-3.5" />
+              <PlusCircle className="w-3 h-3" />
               Post property
             </Button>
           </Link>
