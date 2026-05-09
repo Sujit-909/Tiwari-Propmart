@@ -75,6 +75,9 @@ import FloatingSearchInterface from '@/components/search/FloatingSearchInterface
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 import RecommendedProperties from '@/components/property/RecommendedProperties';
 import GovProjects from '@/components/infrastructure/GovProjects';
+import NewLaunchProjects from '@/components/property/NewLaunchProjects';
+import ReadyToMoveProperties from '@/components/property/ReadyToMoveProperties';
+import MostViewedToday from '@/components/property/MostViewedToday';
 import BestPlacesToLive from '@/components/locality/BestPlacesToLive';
 import { Separator } from '@/components/ui/separator';
 
@@ -401,13 +404,15 @@ export default function LandingPage() {
                </Link>
             </div>
 
-            {/* RECOMMENDED PROPERTIES SECTION */}
+            {/* Discovery Stack */}
             <RecommendedProperties />
-
-            {/* GOVERNMENT PROJECTS ONGOING SECTION */}
             <GovProjects />
+            
+            {/* Added Premium Real-Estate Discovery Segments */}
+            <NewLaunchProjects />
+            <ReadyToMoveProperties />
+            <MostViewedToday />
 
-            {/* BEST PLACES TO LIVE SECTION */}
             <BestPlacesToLive />
 
             {/* BEYOND LISTINGS SECTION */}
@@ -512,7 +517,7 @@ export default function LandingPage() {
                       "Integrate professionals on a single unified platform",
                       "Deliver a secure, technology-first experience"
                     ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-5 group">
+                      <div className="flex items-center gap-5 group" key={i}>
                          <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 group-hover:scale-110 transition-transform shadow-sm">
                             <CheckCircle2 className="w-5 h-5 stroke-[3]" />
                          </div>
@@ -638,7 +643,7 @@ export default function LandingPage() {
                     icon: Building2
                   }
                 ].map((office, i) => (
-                  <div key={i} className="p-5 bg-white/5 border border-white/10 rounded-[2.5rem] flex flex-col justify-between group hover:bg-white/10 transition-all ring-1 ring-white/5">
+                  <div className="p-5 bg-white/5 border border-white/10 rounded-[2.5rem] flex flex-col justify-between group hover:bg-white/10 transition-all ring-1 ring-white/5" key={i}>
                     <div>
                       <div className="flex justify-between items-center mb-3">
                         <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
