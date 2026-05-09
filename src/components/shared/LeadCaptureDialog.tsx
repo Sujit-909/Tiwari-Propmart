@@ -187,7 +187,7 @@ export default function LeadCaptureDialog({
                           formData.tourType === type.id ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-50"
                         )}
                       >
-                        <type.icon className="w-3.5 h-3.5" />
+                        <type.icon className="w-3 h-3" />
                         <span className="text-[9px] font-black uppercase tracking-widest leading-none">{type.label}</span>
                       </button>
                     ))}
@@ -221,7 +221,7 @@ export default function LeadCaptureDialog({
                            <SelectContent className="rounded-xl border-none shadow-2xl">
                               <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
                               <SelectItem value="Afternoon">Afternoon (12 PM - 4 PM)</SelectItem>
-                              <SelectItem value="Evening">Evening (4 PM - 7 PM)</SelectItem>
+                              <SelectItem value="Evening">Evening (4 PM - 8 PM)</SelectItem>
                            </SelectContent>
                         </Select>
                       </div>
