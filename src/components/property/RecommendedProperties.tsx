@@ -10,7 +10,8 @@ import {
   CarouselContent, 
   CarouselItem, 
   CarouselNext, 
-  CarouselPrevious 
+  CarouselPrevious,
+  type CarouselApi
 } from '@/components/ui/carousel';
 import { 
   Tooltip,
@@ -36,6 +37,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const RECOMMENDATIONS = [
@@ -143,6 +145,58 @@ const RECOMMENDATIONS = [
 
 const FILTER_CHIPS = ["Budget", "Ready to Move", "Luxury", "Verified", "Near Metro", "New Launch"];
 
+function PropertyImageSlider({ images, propertyName }: { images: string[], propertyName: string }) {
+  const [api, setApi] = React.useState<CarouselApi>();
+  const [current, setCurrent] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!api) return;
+    setCurrent(api.selectedScrollSnap());
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
+  return (
+    <Carousel setApi={setApi} className="w-full h-full" opts={{ loop: true }}>
+      <CarouselContent className="h-full ml-0">
+        {images.map((img, idx) => (
+          <CarouselItem key={idx} className="relative h-full w-full pl-0">
+            <div className="relative w-full h-full">
+              <Image 
+                src={img} 
+                fill 
+                alt={`${propertyName} - ${idx + 1}`} 
+                className="object-cover" 
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+              />
+            </div>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      
+      {/* Custom Inner Nav */}
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/img-carousel:opacity-100 transition-opacity z-10 pointer-events-none">
+         <CarouselPrevious className="relative left-0 h-7 w-7 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
+         <CarouselNext className="relative right-0 h-7 w-7 rounded-full border-none bg-black/40 text-white hover:bg-black/60 pointer-events-auto" />
+      </div>
+
+      {/* Dot Indicators */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+        {images.map((_, i) => (
+          <div 
+            key={i} 
+            className={cn(
+              "w-1.5 h-1.5 rounded-full transition-all duration-300",
+              current === i ? "bg-white w-4" : "bg-white/40"
+            )}
+          />
+        ))}
+      </div>
+    </Carousel>
+  );
+}
+
 export default function RecommendedProperties() {
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [activeFilter, setActiveFilter] = useState<string | null>(null);
@@ -201,29 +255,11 @@ export default function RecommendedProperties() {
               <CarouselItem key={prop.id} className="pl-6 md:basis-1/2 lg:basis-1/4">
                 <Card className="group/card border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
                   
-                  {/* 🖼️ IMAGE SECTION WITH INNER CAROUSEL */}
-                  <div className="relative aspect-[4/3] overflow-hidden group/img-carousel">
-                    <Carousel className="w-full h-full" opts={{ loop: true }}>
-                      <CarouselContent className="h-full ml-0">
-                        {prop.images.map((img, idx) => (
-                          <CarouselItem key={idx} className="relative h-full w-full pl-0">
-                             <Image 
-                                src={img} 
-                                fill 
-                                alt={`${prop.name} - ${idx + 1}`} 
-                                className="object-cover group-hover/card:scale-110 transition-transform duration-700" 
-                              />
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                      {/* Custom Minimal Inner Nav */}
-                      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/img-carousel:opacity-100 transition-opacity">
-                         <CarouselPrevious className="relative left-0 h-8 w-8 rounded-full border-none bg-black/20 text-white hover:bg-black/40" />
-                         <CarouselNext className="relative right-0 h-8 w-8 rounded-full border-none bg-black/20 text-white hover:bg-black/40" />
-                      </div>
-                    </Carousel>
+                  {/* 🖼️ IMAGE SECTION WITH INNER SLIDER */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden group/img-carousel">
+                    <PropertyImageSlider images={prop.images} propertyName={prop.name} />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none z-[5]" />
                     
                     {/* Tags */}
                     <div className="absolute top-4 left-4 flex gap-2 z-20">
