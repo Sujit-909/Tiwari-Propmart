@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
@@ -60,6 +59,14 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogClose
+} from '@/components/ui/dialog';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -510,7 +517,7 @@ function SearchContent() {
                                    onClick={() => toggleCompare(prop.id)}
                                    className={cn(
                                      "h-9 px-4 rounded-xl border-2 font-black text-[9px] uppercase tracking-widest transition-all",
-                                     compareList.includes(prop.id) ? "bg-primary border-primary text-white shadow-lg" : "bg-white border-slate-100 text-slate-400 hover:border-primary/20"
+                                     compareList.includes(prop.id) ? "bg-primary border-primary text-white" : "bg-white border-slate-100 text-slate-400 hover:border-primary/20"
                                    )}
                                  >
                                     Compare
