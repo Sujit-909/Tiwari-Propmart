@@ -75,6 +75,7 @@ import FloatingSearchInterface from '@/components/search/FloatingSearchInterface
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 import RecommendedProperties from '@/components/property/RecommendedProperties';
 import GovProjects from '@/components/infrastructure/GovProjects';
+import BestPlacesToLive from '@/components/locality/BestPlacesToLive';
 import { Separator } from '@/components/ui/separator';
 
 const SEARCH_TABS = [
@@ -405,6 +406,9 @@ export default function LandingPage() {
 
             {/* GOVERNMENT PROJECTS ONGOING SECTION */}
             <GovProjects />
+
+            {/* BEST PLACES TO LIVE SECTION */}
+            <BestPlacesToLive />
 
             {/* BEYOND LISTINGS SECTION */}
             <div className="pt-24 space-y-12">

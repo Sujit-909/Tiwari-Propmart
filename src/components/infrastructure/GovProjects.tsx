@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -31,7 +30,8 @@ import {
   Factory,
   Milestone,
   CheckCircle2,
-  Globe
+  Globe,
+  Search
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
