@@ -128,9 +128,6 @@ export default function RecommendedProperties() {
 
   const toggleSave = (id: string) => {
     setSavedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
-    if (!savedIds.includes(id)) {
-      // Small visual feedback is enough, toast would be noisy here
-    }
   };
 
   return (
@@ -188,7 +185,7 @@ export default function RecommendedProperties() {
                       src={prop.image} 
                       fill 
                       alt={prop.name} 
-                      className="object-cover group-hover/card:scale-110 transition-transform duration-700" 
+                      className="object-cover group/card:scale-110 transition-transform duration-700" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity" />
                     
@@ -272,16 +269,12 @@ export default function RecommendedProperties() {
                        </div>
                     </div>
 
-                    <div className="pt-2 space-y-2">
+                    <div className="pt-2">
                       <Link href={`/property/${prop.id}`} className="block">
                         <Button className="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[9px] tracking-[0.2em] shadow-xl transition-all">
                           View Details <ArrowRight className="w-3.5 h-3.5 ml-2" />
                         </Button>
                       </Link>
-                      <div className="grid grid-cols-2 gap-2">
-                        <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[8px] tracking-widest border-2">Schedule Tour</Button>
-                        <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[8px] tracking-widest border-2">Call Owner</Button>
-                      </div>
                     </div>
                   </CardContent>
                 </Card>
