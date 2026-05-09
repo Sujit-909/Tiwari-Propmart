@@ -1,0 +1,299 @@
+
+"use client";
+
+import { useState } from 'react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Carousel, 
+  CarouselContent, 
+  CarouselItem, 
+  CarouselNext, 
+  CarouselPrevious 
+} from '@/components/ui/carousel';
+import { 
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { 
+  Heart, 
+  MapPin, 
+  Sparkles, 
+  ArrowRight, 
+  Building2, 
+  Maximize2, 
+  CheckCircle2, 
+  Zap, 
+  Car, 
+  Waves, 
+  Dumbbell, 
+  Train, 
+  Info,
+  Layers,
+  Check,
+  TrendingUp,
+  Flame,
+  UserCheck
+} from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
+
+const RECOMMENDATIONS = [
+  {
+    id: 'rec1',
+    name: 'Piramal Aranya',
+    builder: 'Piramal Realty',
+    location: 'Byculla, Mumbai',
+    price: '₹ 5.8 Cr',
+    bhk: '3 BHK',
+    area: '1650 sq.ft',
+    match: 98,
+    tag: 'Recommended',
+    tagColor: 'bg-primary',
+    image: 'https://picsum.photos/seed/rec1/800/600',
+    why: 'Matches your interest in sea-view properties with high appreciation potential.',
+    amenities: ['parking', 'pool', 'gym', 'metro']
+  },
+  {
+    id: 'rec2',
+    name: 'Lodha Park - World One',
+    builder: 'Lodha Group',
+    location: 'Worli, Mumbai',
+    price: '₹ 12.5 Cr',
+    bhk: '4 BHK',
+    area: '2400 sq.ft',
+    match: 94,
+    tag: 'Trending',
+    tagColor: 'bg-orange-500',
+    image: 'https://picsum.photos/seed/rec2/800/600',
+    why: 'Top trending project in South Mumbai with exclusive developer benefits.',
+    amenities: ['parking', 'pool', 'gym']
+  },
+  {
+    id: 'rec3',
+    name: 'Godrej Woods',
+    builder: 'Godrej Properties',
+    location: 'Sector 43, Noida',
+    price: '₹ 2.1 Cr',
+    bhk: '3 BHK',
+    area: '1450 sq.ft',
+    match: 92,
+    tag: 'Hot Deal',
+    tagColor: 'bg-rose-500',
+    image: 'https://picsum.photos/seed/rec3/800/600',
+    why: 'Price dropped by 8% recently. Best-in-class green community.',
+    amenities: ['parking', 'pool', 'metro']
+  },
+  {
+    id: 'rec4',
+    name: 'Prestige Lakeside Habitat',
+    builder: 'Prestige Group',
+    location: 'Whitefield, Bangalore',
+    price: '₹ 1.8 Cr',
+    bhk: '2 BHK',
+    area: '1200 sq.ft',
+    match: 89,
+    tag: 'Verified',
+    tagColor: 'bg-emerald-600',
+    image: 'https://picsum.photos/seed/rec4/800/600',
+    why: 'Located in your preferred tech-hub. High rental yield area.',
+    amenities: ['parking', 'gym', 'metro']
+  },
+  {
+    id: 'rec5',
+    name: 'Oberoi Sky City',
+    builder: 'Oberoi Realty',
+    location: 'Borivali East, Mumbai',
+    price: '₹ 3.2 Cr',
+    bhk: '3 BHK',
+    area: '1350 sq.ft',
+    match: 87,
+    tag: 'Recommended',
+    tagColor: 'bg-primary',
+    image: 'https://picsum.photos/seed/rec5/800/600',
+    why: 'Best construction quality in the region with 270-degree park views.',
+    amenities: ['parking', 'pool', 'gym', 'metro']
+  }
+];
+
+const FILTER_CHIPS = ["Budget", "Ready to Move", "Luxury", "Verified", "Near Metro", "New Launch"];
+
+export default function RecommendedProperties() {
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+
+  const toggleSave = (id: string) => {
+    setSavedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
+    if (!savedIds.includes(id)) {
+      // Small visual feedback is enough, toast would be noisy here
+    }
+  };
+
+  return (
+    <section className="space-y-10 py-12">
+      {/* SECTION HEADER */}
+      <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">Recommended Properties</h2>
+          </div>
+          <p className="text-slate-500 font-medium max-w-2xl leading-relaxed">
+            Handpicked properties based on trending searches, buyer preferences, and premium locations.
+          </p>
+        </div>
+        <Button variant="ghost" className="rounded-xl font-black uppercase text-[10px] tracking-widest text-primary hover:bg-primary/5 gap-2 group">
+          View All Recommendations <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+        </Button>
+      </div>
+
+      {/* FILTER CHIPS */}
+      <div className="flex flex-wrap gap-2">
+        {FILTER_CHIPS.map(chip => (
+          <button
+            key={chip}
+            onClick={() => setActiveFilter(activeFilter === chip ? null : chip)}
+            className={cn(
+              "px-5 h-9 rounded-full text-[10px] font-black uppercase tracking-widest transition-all border shadow-sm",
+              activeFilter === chip ? "bg-slate-900 text-white border-slate-900 shadow-xl" : "bg-white text-slate-400 border-slate-100 hover:border-primary/20 hover:text-slate-900"
+            )}
+          >
+            {chip}
+          </button>
+        ))}
+      </div>
+
+      {/* CAROUSEL */}
+      <div className="relative group/carousel">
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-6">
+            {RECOMMENDATIONS.map((prop) => (
+              <CarouselItem key={prop.id} className="pl-6 md:basis-1/2 lg:basis-1/4">
+                <Card className="group/card border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
+                  {/* IMAGE SECTION */}
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image 
+                      src={prop.image} 
+                      fill 
+                      alt={prop.name} 
+                      className="object-cover group-hover/card:scale-110 transition-transform duration-700" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity" />
+                    
+                    {/* Tags */}
+                    <div className="absolute top-4 left-4 flex gap-2">
+                      <Badge className={cn("border-none text-white font-black text-[8px] uppercase px-2 py-0.5 shadow-lg", prop.tagColor)}>
+                        {prop.tag === 'Trending' && <Flame className="w-2.5 h-2.5 mr-1 fill-current" />}
+                        {prop.tag}
+                      </Badge>
+                      <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none font-black text-[8px] uppercase px-2 py-0.5 shadow-sm">
+                        Sale
+                      </Badge>
+                    </div>
+
+                    {/* Match Score */}
+                    <div className="absolute top-4 right-4">
+                      <div className="flex flex-col items-end gap-1.5">
+                        <Badge className="bg-primary text-white border-none font-black text-[10px] px-2.5 py-1 shadow-xl">
+                          {prop.match}% Match
+                        </Badge>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <button className="w-6 h-6 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white hover:bg-white/40 transition-all">
+                                <Info className="w-3 h-3" />
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-[200px] p-3 rounded-2xl bg-slate-900 text-white border-none shadow-3xl">
+                              <p className="text-[10px] font-black uppercase text-primary mb-1">Why Recommended?</p>
+                              <p className="text-[10px] leading-relaxed opacity-80 italic">"{prop.why}"</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      </div>
+                    </div>
+
+                    {/* Save Button */}
+                    <button 
+                      onClick={() => toggleSave(prop.id)}
+                      className={cn(
+                        "absolute bottom-4 right-4 w-10 h-10 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/20 transition-all z-20",
+                        savedIds.includes(prop.id) ? "bg-rose-500 text-white border-rose-500 shadow-xl" : "bg-black/20 text-white hover:bg-black/40"
+                      )}
+                    >
+                      <Heart className={cn("w-5 h-5", savedIds.includes(prop.id) && "fill-current")} />
+                    </button>
+                  </div>
+
+                  {/* CONTENT SECTION */}
+                  <CardContent className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-1">
+                      <div className="flex justify-between items-start gap-4">
+                        <h4 className="text-lg font-black text-slate-900 leading-tight group-hover/card:text-primary transition-colors truncate">{prop.name}</h4>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                      </div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                        <MapPin className="w-3 h-3 text-primary" /> {prop.location}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4 py-3 border-y border-slate-50">
+                      <div className="space-y-0.5">
+                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Configuration</p>
+                        <p className="text-xs font-black text-slate-700">{prop.bhk} • {prop.area}</p>
+                      </div>
+                      <div className="space-y-0.5 text-right">
+                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Starting Price</p>
+                        <p className="text-sm font-black text-primary tracking-tight">{prop.price}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                       <p className="text-[9px] font-black text-slate-500 uppercase flex items-center gap-1.5">
+                          <Building2 className="w-3.5 h-3.5 text-primary" /> {prop.builder}
+                       </p>
+                       <div className="flex gap-2">
+                          {prop.amenities.includes('parking') && <Car className="w-3.5 h-3.5 text-slate-300" title="Parking" />}
+                          {prop.amenities.includes('pool') && <Waves className="w-3.5 h-3.5 text-slate-300" title="Pool" />}
+                          {prop.amenities.includes('gym') && <Dumbbell className="w-3.5 h-3.5 text-slate-300" title="Gym" />}
+                          {prop.amenities.includes('metro') && <Train className="w-3.5 h-3.5 text-slate-300" title="Metro Nearby" />}
+                       </div>
+                    </div>
+
+                    <div className="pt-2 space-y-2">
+                      <Link href={`/property/${prop.id}`} className="block">
+                        <Button className="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[9px] tracking-[0.2em] shadow-xl transition-all">
+                          View Details <ArrowRight className="w-3.5 h-3.5 ml-2" />
+                        </Button>
+                      </Link>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[8px] tracking-widest border-2">Schedule Tour</Button>
+                        <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[8px] tracking-widest border-2">Call Owner</Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="hidden lg:block">
+            <CarouselPrevious className="-left-12 h-12 w-12 rounded-2xl border-none bg-white shadow-2xl text-slate-400 hover:text-primary transition-all" />
+            <CarouselNext className="-right-12 h-12 w-12 rounded-2xl border-none bg-white shadow-2xl text-slate-400 hover:text-primary transition-all" />
+          </div>
+        </Carousel>
+      </div>
+    </section>
+  );
+}

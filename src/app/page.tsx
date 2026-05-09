@@ -74,6 +74,7 @@ import Link from 'next/link';
 import HeroCarousel from '@/components/layout/HeroCarousel';
 import FloatingSearchInterface from '@/components/search/FloatingSearchInterface';
 import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
+import RecommendedProperties from '@/components/property/RecommendedProperties';
 import { Separator } from '@/components/ui/separator';
 
 const SEARCH_TABS = [
@@ -398,6 +399,9 @@ export default function LandingPage() {
                   </button>
                </Link>
             </div>
+
+            {/* RECOMMENDED PROPERTIES SECTION */}
+            <RecommendedProperties />
 
             {/* BEYOND LISTINGS SECTION */}
             <div className="pt-24 space-y-12">
