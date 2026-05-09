@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -21,7 +22,8 @@ import {
   Maximize2,
   UserCheck,
   Calendar,
-  Layers
+  Layers,
+  ChevronRight
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -41,6 +43,7 @@ interface PropertyCardProps {
     postedBy: string;
     furnishing: string;
     type: string;
+    area?: string;
     risk: 'Low' | 'Medium' | 'High';
     isNew: boolean;
     isRera: boolean;
@@ -66,7 +69,7 @@ export default function PropertyCardPremium({ property, onCompareToggle, isCompa
   return (
     <Card className="group overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 flex flex-col h-full">
       {/* 🖼️ HEADER: IMAGE & TAGS */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden">
+      <div className="relative aspect-[4/3] w-full overflow-hidden shrink-0">
         <Image 
           src={property.image} 
           fill 
@@ -83,7 +86,7 @@ export default function PropertyCardPremium({ property, onCompareToggle, isCompa
             </Badge>
           )}
           <Badge className="bg-white/90 backdrop-blur-md text-slate-900 border-none font-black text-[8px] uppercase px-2 py-1 shadow-sm">
-             Sale
+             {property.type === 'Penthouse' ? 'Luxury' : 'Sale'}
           </Badge>
           {property.isRera && (
             <Badge className="bg-emerald-600 text-white border-none font-black text-[8px] uppercase px-2 py-1 shadow-lg">
@@ -101,10 +104,10 @@ export default function PropertyCardPremium({ property, onCompareToggle, isCompa
         </div>
 
         {/* Action Layer (Hover) */}
-        <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+        <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-30">
            <div className="flex gap-2">
               <button 
-                onClick={(e) => { e.preventDefault(); setIsLiked(!isLiked); }}
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsLiked(!isLiked); }}
                 className={cn("w-10 h-10 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/20 transition-all", isLiked ? "bg-rose-500 text-white" : "bg-black/20 text-white hover:bg-black/40")}
               >
                  <Heart className={cn("w-5 h-5", isLiked && "fill-current")} />
@@ -129,11 +132,11 @@ export default function PropertyCardPremium({ property, onCompareToggle, isCompa
       <CardContent className="p-6 space-y-5 flex-1 flex flex-col">
         <div className="space-y-1">
           <div className="flex justify-between items-start gap-4">
-             <h4 className="text-xl font-black text-slate-900 leading-tight truncate">{property.name}</h4>
+             <h4 className="text-xl font-black text-slate-900 group-hover:text-primary transition-colors truncate tracking-tight">{property.name}</h4>
              {property.isVerified && <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />}
           </div>
           <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
-             <MapPin className="w-3 h-3" /> {property.locality}, {property.city}
+             <MapPin className="w-3 h-3 text-primary" /> {property.locality}, {property.city}
           </p>
         </div>
 
@@ -143,41 +146,27 @@ export default function PropertyCardPremium({ property, onCompareToggle, isCompa
               <p className="text-xs font-black text-slate-700">{property.config}</p>
            </div>
            <div className="space-y-0.5 text-right">
-              <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Avg. Price</p>
-              <p className="text-xs font-black text-primary">{property.avgPrice}/sq.ft</p>
+              <p className="text-[8px] font-black text-slate-400 uppercase tracking-tighter">Market Price</p>
+              <p className="text-xs font-black text-primary">₹ {property.avgPrice}/sq.ft</p>
            </div>
         </div>
 
-        <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
-           <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Price Range</p>
-           <p className="text-xl font-black text-slate-900 tracking-tighter">₹ {property.priceRange}</p>
+        <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-100 space-y-1">
+           <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Pricing Matrix</p>
+           <p className="text-xl font-black text-slate-900 tracking-tighter">₹ {property.priceRange.split(' – ')[0]}</p>
         </div>
 
-        {/* 📍 ADDITIONAL INFO */}
+        {/* 📍 ADDITIONAL INFO STRIP */}
         <div className="grid grid-cols-2 gap-y-3 gap-x-6 py-4 border-t border-slate-50">
            <div className="flex items-center gap-2">
-              <Calendar className="w-3 h-3 text-primary opacity-40" />
+              <Calendar className="w-3.5 h-3.5 text-primary opacity-40" />
               <div className="min-w-0">
                  <p className="text-[7px] font-black text-slate-400 uppercase">Possession</p>
                  <p className="text-[9px] font-bold text-slate-700 truncate">{property.possession}</p>
               </div>
            </div>
            <div className="flex items-center gap-2">
-              <UserCheck className="w-3 h-3 text-primary opacity-40" />
-              <div className="min-w-0">
-                 <p className="text-[7px] font-black text-slate-400 uppercase">Posted By</p>
-                 <p className="text-[9px] font-bold text-slate-700 truncate">{property.postedBy}</p>
-              </div>
-           </div>
-           <div className="flex items-center gap-2">
-              <Layers className="w-3 h-3 text-primary opacity-40" />
-              <div className="min-w-0">
-                 <p className="text-[7px] font-black text-slate-400 uppercase">Furnishing</p>
-                 <p className="text-[9px] font-bold text-slate-700 truncate">{property.furnishing}</p>
-              </div>
-           </div>
-           <div className="flex items-center gap-2">
-              <Clock className="w-3 h-3 text-primary opacity-40" />
+              <Clock className="w-3.5 h-3.5 text-primary opacity-40" />
               <div className="min-w-0">
                  <p className="text-[7px] font-black text-slate-400 uppercase">Updated</p>
                  <p className="text-[9px] font-bold text-slate-700 truncate">{property.updated}</p>
@@ -188,13 +177,13 @@ export default function PropertyCardPremium({ property, onCompareToggle, isCompa
         {/* 🎯 CTA BUTTONS */}
         <div className="pt-2 mt-auto space-y-2">
            <Link href={`/property/${property.id}`} className="block">
-              <Button className="w-full h-12 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[10px] tracking-[0.2em] shadow-xl">
-                 View Details <ArrowRight className="w-3.5 h-3.5 ml-2" />
+              <Button className="w-full h-12 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[10px] tracking-[0.2em] shadow-xl transition-all">
+                 Review Full Specs <ArrowRight className="w-3.5 h-3.5 ml-2" />
               </Button>
            </Link>
            <div className="grid grid-cols-2 gap-2">
-              <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[9px] tracking-widest border-2">Contact RM</Button>
-              <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[9px] tracking-widest border-2">Arrange Tour</Button>
+              <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[9px] tracking-widest border-2 hover:bg-primary/5 hover:border-primary/20 transition-all">Assign RM</Button>
+              <Button variant="outline" className="h-10 rounded-xl font-black uppercase text-[9px] tracking-widest border-2 hover:bg-primary/5 hover:border-primary/20 transition-all">Book Visit</Button>
            </div>
         </div>
       </CardContent>
