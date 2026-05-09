@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -33,7 +34,6 @@ export default function Navbar() {
   if (!mounted) return null;
 
   // Logic to determine if navbar should be transparent or solid
-  // Only the home page ("/") supports transparency at the top
   const isHome = pathname === '/';
   const showSolid = isScrolled || !isHome;
 
@@ -59,10 +59,10 @@ export default function Navbar() {
           showSolid ? "text-slate-900" : "text-white"
         )}>
           <Link href="/search?type=buy" className="hover:opacity-70 transition-opacity">For Buyers</Link>
-          <Link href="/search?type=rent" className="hover:opacity-70 transition-opacity">For Tenants</Link>
+          <Link href="/rental-search" className="hover:opacity-70 transition-opacity">For Tenants</Link>
           
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 hover:opacity-70 transition-opacity outline-none">
+            <DropdownMenuTrigger className="flex items-center gap-1 hover:opacity-70 transition-opacity outline-none text-[13px] font-bold">
               For Sellers <ChevronDown className="w-3 h-3 opacity-50" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48 p-2 rounded-2xl shadow-2xl border-none">
