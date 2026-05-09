@@ -24,19 +24,15 @@ import {
   Sparkles, 
   ArrowRight, 
   Building2, 
-  Maximize2, 
   CheckCircle2, 
-  Zap, 
-  Car, 
-  Waves, 
-  Dumbbell, 
-  Train, 
+  Flame, 
   Info,
-  Layers,
-  Check,
-  TrendingUp,
-  Flame,
-  UserCheck
+  Car,
+  Waves,
+  Dumbbell,
+  Train,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -54,7 +50,12 @@ const RECOMMENDATIONS = [
     match: 98,
     tag: 'Recommended',
     tagColor: 'bg-primary',
-    image: 'https://picsum.photos/seed/rec1/800/600',
+    images: [
+      'https://picsum.photos/seed/rec1_1/800/600',
+      'https://picsum.photos/seed/rec1_2/800/600',
+      'https://picsum.photos/seed/rec1_3/800/600',
+      'https://picsum.photos/seed/rec1_4/800/600'
+    ],
     why: 'Matches your interest in sea-view properties with high appreciation potential.',
     amenities: ['parking', 'pool', 'gym', 'metro']
   },
@@ -69,7 +70,12 @@ const RECOMMENDATIONS = [
     match: 94,
     tag: 'Trending',
     tagColor: 'bg-orange-500',
-    image: 'https://picsum.photos/seed/rec2/800/600',
+    images: [
+      'https://picsum.photos/seed/rec2_1/800/600',
+      'https://picsum.photos/seed/rec2_2/800/600',
+      'https://picsum.photos/seed/rec2_3/800/600',
+      'https://picsum.photos/seed/rec2_4/800/600'
+    ],
     why: 'Top trending project in South Mumbai with exclusive developer benefits.',
     amenities: ['parking', 'pool', 'gym']
   },
@@ -84,7 +90,12 @@ const RECOMMENDATIONS = [
     match: 92,
     tag: 'Hot Deal',
     tagColor: 'bg-rose-500',
-    image: 'https://picsum.photos/seed/rec3/800/600',
+    images: [
+      'https://picsum.photos/seed/rec3_1/800/600',
+      'https://picsum.photos/seed/rec3_2/800/600',
+      'https://picsum.photos/seed/rec3_3/800/600',
+      'https://picsum.photos/seed/rec3_4/800/600'
+    ],
     why: 'Price dropped by 8% recently. Best-in-class green community.',
     amenities: ['parking', 'pool', 'metro']
   },
@@ -99,7 +110,12 @@ const RECOMMENDATIONS = [
     match: 89,
     tag: 'Verified',
     tagColor: 'bg-emerald-600',
-    image: 'https://picsum.photos/seed/rec4/800/600',
+    images: [
+      'https://picsum.photos/seed/rec4_1/800/600',
+      'https://picsum.photos/seed/rec4_2/800/600',
+      'https://picsum.photos/seed/rec4_3/800/600',
+      'https://picsum.photos/seed/rec4_4/800/600'
+    ],
     why: 'Located in your preferred tech-hub. High rental yield area.',
     amenities: ['parking', 'gym', 'metro']
   },
@@ -114,7 +130,12 @@ const RECOMMENDATIONS = [
     match: 87,
     tag: 'Recommended',
     tagColor: 'bg-primary',
-    image: 'https://picsum.photos/seed/rec5/800/600',
+    images: [
+      'https://picsum.photos/seed/rec5_1/800/600',
+      'https://picsum.photos/seed/rec5_2/800/600',
+      'https://picsum.photos/seed/rec5_3/800/600',
+      'https://picsum.photos/seed/rec5_4/800/600'
+    ],
     why: 'Best construction quality in the region with 270-degree park views.',
     amenities: ['parking', 'pool', 'gym', 'metro']
   }
@@ -166,7 +187,7 @@ export default function RecommendedProperties() {
         ))}
       </div>
 
-      {/* CAROUSEL */}
+      {/* MAIN CAROUSEL */}
       <div className="relative group/carousel">
         <Carousel
           opts={{
@@ -179,18 +200,33 @@ export default function RecommendedProperties() {
             {RECOMMENDATIONS.map((prop) => (
               <CarouselItem key={prop.id} className="pl-6 md:basis-1/2 lg:basis-1/4">
                 <Card className="group/card border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 overflow-hidden flex flex-col h-full">
-                  {/* IMAGE SECTION */}
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image 
-                      src={prop.image} 
-                      fill 
-                      alt={prop.name} 
-                      className="object-cover group/card:scale-110 transition-transform duration-700" 
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity" />
+                  
+                  {/* 🖼️ IMAGE SECTION WITH INNER CAROUSEL */}
+                  <div className="relative aspect-[4/3] overflow-hidden group/img-carousel">
+                    <Carousel className="w-full h-full" opts={{ loop: true }}>
+                      <CarouselContent className="h-full ml-0">
+                        {prop.images.map((img, idx) => (
+                          <CarouselItem key={idx} className="relative h-full w-full pl-0">
+                             <Image 
+                                src={img} 
+                                fill 
+                                alt={`${prop.name} - ${idx + 1}`} 
+                                className="object-cover group-hover/card:scale-110 transition-transform duration-700" 
+                              />
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                      {/* Custom Minimal Inner Nav */}
+                      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 opacity-0 group-hover/img-carousel:opacity-100 transition-opacity">
+                         <CarouselPrevious className="relative left-0 h-8 w-8 rounded-full border-none bg-black/20 text-white hover:bg-black/40" />
+                         <CarouselNext className="relative right-0 h-8 w-8 rounded-full border-none bg-black/20 text-white hover:bg-black/40" />
+                      </div>
+                    </Carousel>
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none" />
                     
                     {/* Tags */}
-                    <div className="absolute top-4 left-4 flex gap-2">
+                    <div className="absolute top-4 left-4 flex gap-2 z-20">
                       <Badge className={cn("border-none text-white font-black text-[8px] uppercase px-2 py-0.5 shadow-lg", prop.tagColor)}>
                         {prop.tag === 'Trending' && <Flame className="w-2.5 h-2.5 mr-1 fill-current" />}
                         {prop.tag}
@@ -201,7 +237,7 @@ export default function RecommendedProperties() {
                     </div>
 
                     {/* Match Score */}
-                    <div className="absolute top-4 right-4">
+                    <div className="absolute top-4 right-4 z-20">
                       <div className="flex flex-col items-end gap-1.5">
                         <Badge className="bg-primary text-white border-none font-black text-[10px] px-2.5 py-1 shadow-xl">
                           {prop.match}% Match
