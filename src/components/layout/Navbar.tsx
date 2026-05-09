@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -90,7 +91,10 @@ export default function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Link href="/new-projects" className="hover:opacity-70 transition-opacity">New Projects</Link>
+          <Link href="/new-projects" className={cn(
+            "hover:opacity-70 transition-opacity px-4 py-1.5 rounded-lg",
+            pathname.startsWith('/new-projects') ? (showSolid ? "bg-primary text-white shadow-lg" : "bg-white/20 text-white") : ""
+          )}>New Projects</Link>
           <Link href="/agents" className="hover:opacity-70 transition-opacity">Experts</Link>
           <Link href="/dashboard" className="hover:opacity-70 transition-opacity">Dashboard</Link>
           <Link href="/services" className="hover:opacity-70 transition-opacity">Services</Link>
