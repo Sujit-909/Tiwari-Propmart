@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -140,8 +141,8 @@ export default function GovProjects() {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Projects Grid - 3 COLUMNS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {PROJECTS.map((project) => (
             <Card key={project.id} className="group border-none shadow-lg hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white overflow-hidden ring-1 ring-slate-100 flex flex-col h-full">
               {/* Image Section */}
@@ -167,7 +168,7 @@ export default function GovProjects() {
               </div>
 
               {/* Content Section */}
-              <CardContent className="p-6 flex-1 space-y-6 flex flex-col">
+              <CardContent className="p-5 flex-1 space-y-6 flex flex-col">
                 {/* Progress */}
                 <div className="space-y-2">
                    <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
@@ -214,10 +215,10 @@ export default function GovProjects() {
 
                 {/* Action Row */}
                 <div className="pt-2 flex flex-col gap-2">
-                   <Button className="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[9px] tracking-[0.2em] shadow-xl">
+                   <Button className="w-full h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black uppercase text-[9px] tracking-[0.2em] shadow-xl">
                       Explore Nearby <ArrowRight className="w-3.5 h-3.5 ml-2" />
                    </Button>
-                   <Button variant="ghost" className="w-full h-10 rounded-xl font-bold text-slate-400 hover:text-primary text-[9px] uppercase tracking-widest gap-2">
+                   <Button variant="ghost" className="w-full h-9 rounded-xl font-bold text-slate-400 hover:text-primary text-[9px] uppercase tracking-widest gap-2">
                       <Download className="w-3 h-3" /> Project Report
                    </Button>
                 </div>
