@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -47,7 +46,8 @@ import {
   Check,
   CalendarDays,
   Users,
-  UserCircle
+  UserCircle,
+  MessageSquare
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -118,9 +118,9 @@ export default function LeadCaptureDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => { onOpenChange(o); if(!o) setShowSuccess(false); }}>
-      <DialogContent className="max-w-md w-full p-0 overflow-hidden border-none shadow-3xl h-full sm:h-auto sm:max-h-[85vh] flex flex-col bg-white rounded-none sm:rounded-[2rem]">
+      <DialogContent className="max-w-md w-full p-0 overflow-hidden border-none shadow-3xl h-full sm:h-auto sm:max-h-[90vh] flex flex-col bg-white rounded-none sm:rounded-[2.5rem]">
         
-        {/* 🔝 FIXED HEADER - Standardized to 12px Padding (px-3 py-3) */}
+        {/* 🔝 FIXED HEADER */}
         <div className="bg-slate-900 px-3 py-3 text-white relative shrink-0 z-10 border-b border-white/5">
            <DialogClose className="absolute right-3 top-3 w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-white border border-white/10 z-50">
               <X className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export default function LeadCaptureDialog({
            </div>
         </div>
 
-        {/* 📊 SCROLLABLE CONTENT - Standardized to 12px Padding (p-3) */}
+        {/* 📊 SCROLLABLE CONTENT AREA */}
         <ScrollArea className="flex-1 bg-slate-50/50">
           <div className="p-3 space-y-4">
             {showSuccess ? (
@@ -171,27 +171,27 @@ export default function LeadCaptureDialog({
                         type="button"
                         onClick={() => setFormData({...formData, tourType: type.id})}
                         className={cn(
-                          "flex-1 flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl border-2 transition-all",
+                          "flex-1 flex flex-col items-center justify-center gap-1 py-2 rounded-xl border-2 transition-all",
                           formData.tourType === type.id ? "bg-primary/5 border-primary text-primary shadow-sm" : "bg-white border-slate-100 text-slate-400 hover:bg-slate-50"
                         )}
                       >
-                        <type.icon className="w-3.5 h-3.5" />
+                        <type.icon className="w-4 h-4" />
                         <span className="text-[8px] font-black uppercase">{type.label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* 2. SCHEDULE & VISITORS */}
+                {/* 2. SCHEDULE & VISITORS GRID */}
                 <div className="space-y-4">
-                   <p className="text-[7px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1">PREFERRED SLOT & PARTY SIZE</p>
+                   <p className="text-[7px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1">PREFERRED SLOT</p>
                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1">DATE</Label>
+                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1 leading-none">DATE</Label>
                         <Popover>
                           <PopoverTrigger asChild>
                             <Button variant="outline" className="w-full h-9 rounded-xl border-slate-200 bg-white justify-start gap-2 px-3 text-[10px] font-bold shadow-sm">
-                               <CalendarDays className="w-3.5 h-3.5 text-primary" />
+                               <CalendarDays className="w-4 h-4 text-primary" />
                                {formData.date ? format(formData.date, "PPP") : "Select Date"}
                             </Button>
                           </PopoverTrigger>
@@ -201,10 +201,10 @@ export default function LeadCaptureDialog({
                         </Popover>
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1">TIME SLOT</Label>
+                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1 leading-none">TIME SLOT</Label>
                         <Select value={formData.timeSlot} onValueChange={(v) => setFormData({...formData, timeSlot: v})}>
-                           <SelectTrigger className="h-9 rounded-xl border-slate-200 bg-white text-[10px] font-bold shadow-sm">
-                              <div className="flex items-center gap-2"><Clock className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="Window" /></div>
+                           <SelectTrigger className="h-9 rounded-xl border-slate-200 bg-white text-[10px] font-bold shadow-sm px-3">
+                              <div className="flex items-center gap-2"><Clock className="w-4 h-4 text-primary" /><SelectValue placeholder="Window" /></div>
                            </SelectTrigger>
                            <SelectContent className="rounded-xl border-none shadow-2xl">
                               <SelectItem value="Morning">Morning (9 AM - 12 PM)</SelectItem>
@@ -214,62 +214,55 @@ export default function LeadCaptureDialog({
                         </Select>
                       </div>
                    </div>
-
-                   <div className="space-y-1.5">
-                      <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1">NUMBER OF VISITORS</Label>
-                      <Select value={formData.visitors} onValueChange={(v) => setFormData({...formData, visitors: v})}>
-                         <SelectTrigger className="h-9 rounded-xl border-slate-200 bg-white text-[10px] font-bold shadow-sm">
-                            <div className="flex items-center gap-2"><Users className="w-3.5 h-3.5 text-primary" /><SelectValue placeholder="No. of Visitors" /></div>
-                         </SelectTrigger>
-                         <SelectContent className="rounded-xl border-none shadow-2xl">
-                            {[1,2,3,4,5,6,7,8,9,10].map(n => (
-                               <SelectItem key={n} value={n.toString()}>{n} Visitor{n > 1 ? 's' : ''}</SelectItem>
-                            ))}
-                         </SelectContent>
-                      </Select>
-                   </div>
                 </div>
 
                 {/* 3. USER IDENTITY GRID */}
                 <div className="space-y-4 pt-2">
-                   <p className="text-[7px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1">IDENTITY VERIFICATION</p>
+                   <p className="text-[7px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1">USER DETAILS</p>
                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1">FULL NAME</Label>
+                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1 leading-none">FULL NAME</Label>
                         <div className="relative">
-                           <UserCircle className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-primary opacity-30" />
+                           <UserCircle className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-primary opacity-30" />
                            <Input value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="h-9 text-[10px] font-bold rounded-xl border-slate-100 pl-8" />
                         </div>
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1">MOBILE NUMBER</Label>
+                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1 leading-none">MOBILE NUMBER</Label>
                         <div className="relative">
-                           <Phone className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-primary opacity-30" />
+                           <Phone className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-primary opacity-30" />
                            <Input value={formData.mobile} onChange={(e) => setFormData({...formData, mobile: e.target.value})} className="h-9 text-[10px] font-bold rounded-xl border-slate-100 pl-8" />
                         </div>
                       </div>
-                      <div className="sm:col-span-2 space-y-1.5">
-                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1">EMAIL ADDRESS</Label>
+                      <div className="space-y-1.5">
+                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1 leading-none">EMAIL ADDRESS</Label>
                         <div className="relative">
-                           <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-primary opacity-30" />
+                           <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-primary opacity-30" />
                            <Input value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="h-9 text-[10px] font-bold rounded-xl border-slate-100 pl-8" />
                         </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-[7px] font-black text-slate-400 uppercase tracking-widest ml-1 leading-none">VISITORS</Label>
+                        <Select value={formData.visitors} onValueChange={(v) => setFormData({...formData, visitors: v})}>
+                           <SelectTrigger className="h-9 rounded-xl border-slate-200 bg-white text-[10px] font-bold shadow-sm px-3">
+                              <div className="flex items-center gap-2"><Users className="w-4 h-4 text-primary" /><SelectValue /></div>
+                           </SelectTrigger>
+                           <SelectContent className="rounded-xl border-none shadow-2xl">
+                              {[1,2,3,4,5].map(n => <SelectItem key={n} value={n.toString()}>{n} Visitor{n>1?'s':''}</SelectItem>)}
+                           </SelectContent>
+                        </Select>
                       </div>
                    </div>
                 </div>
 
                 {/* 4. MESSAGE */}
                 <div className="space-y-2">
-                  <Label className="text-[7px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1">VISIT NOTES (OPTIONAL)</Label>
-                  <Textarea placeholder="Specific requests or budget context for the RM..." value={formData.comment} onChange={(e) => setFormData({...formData, comment: e.target.value})} className="h-16 text-[10px] rounded-xl border-slate-100 p-3 resize-none shadow-sm" />
+                  <Label className="text-[7px] font-black uppercase tracking-[0.25em] text-slate-400 ml-1 leading-none">MESSAGE / REQUIREMENT (OPTIONAL)</Label>
+                  <Textarea placeholder="Any specific requests for the visit..." value={formData.comment} onChange={(e) => setFormData({...formData, comment: e.target.value})} className="h-16 text-[10px] rounded-xl border-slate-100 p-3 resize-none shadow-sm" />
                 </div>
 
-                {/* 5. CONSENT & SAFETY */}
-                <div className="space-y-3 pt-2">
-                  <div className="p-3 bg-primary/5 rounded-2xl border border-primary/10 flex items-center justify-between shadow-sm">
-                    <Label htmlFor="direct-contact" className="text-[9px] font-bold text-slate-700">Allow owner direct contact</Label>
-                    <Switch id="direct-contact" checked={formData.allowDirectContact} onCheckedChange={(c) => setFormData({...formData, allowDirectContact: c})} className="scale-75" />
-                  </div>
+                {/* 5. CONSENT */}
+                <div className="pt-2">
                   <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-100 flex items-start gap-3 shadow-sm">
                     <Checkbox id="consent" checked={formData.mandatoryConsent} onCheckedChange={(c) => setFormData({...formData, mandatoryConsent: !!c})} className="mt-0.5 border-emerald-300 data-[state=checked]:bg-emerald-600" />
                     <Label htmlFor="consent" className="text-[8px] font-bold leading-relaxed text-emerald-900 cursor-pointer">
@@ -282,7 +275,7 @@ export default function LeadCaptureDialog({
           </div>
         </ScrollArea>
 
-        {/* 🔻 FIXED FOOTER - Standardized to 12px Vertical Padding (px-3 py-3) */}
+        {/* 🔻 FIXED FOOTER */}
         {!showSuccess && (
           <div className="px-3 py-3 bg-white border-t sticky bottom-0 z-50 shrink-0 flex items-center justify-between gap-4 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
              <div className="hidden sm:flex flex-col">
@@ -290,12 +283,15 @@ export default function LeadCaptureDialog({
                 <div className="flex gap-2">
                    <button className="text-[9px] font-black text-primary hover:underline uppercase tracking-tighter">Call</button>
                    <button className="text-[9px] font-black text-emerald-600 hover:underline uppercase tracking-tighter">WhatsApp</button>
+                   <button className="text-[9px] font-black text-blue-600 hover:underline uppercase tracking-tighter flex items-center gap-1">
+                      <MessageSquare className="w-2.5 h-2.5" /> Live Chat
+                   </button>
                 </div>
              </div>
              
              <div className="flex gap-2 w-full sm:w-auto">
                 <DialogClose asChild>
-                   <Button variant="ghost" className="flex-1 h-9 px-4 rounded-xl font-black uppercase text-[8px] text-slate-400">Cancel</Button>
+                   <Button variant="ghost" className="flex-1 h-9 px-4 rounded-xl font-black uppercase text-[8px] text-slate-400 hover:text-slate-600">Cancel</Button>
                 </DialogClose>
                 <Button 
                   onClick={handleSubmit} 
@@ -311,4 +307,3 @@ export default function LeadCaptureDialog({
     </Dialog>
   );
 }
-
