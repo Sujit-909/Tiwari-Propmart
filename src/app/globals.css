@@ -47,6 +47,17 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  
+  /* Modern Custom Scrollbar Utility */
+  .custom-modal-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-modal-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-100 rounded-full;
+  }
+  .custom-modal-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-blue-400/50 rounded-full border-2 border-slate-100 hover:bg-blue-500 transition-colors;
+  }
 }
 
 .glass-morphism {
