@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { 
   Search, 
   MapPin, 
@@ -232,6 +233,13 @@ function SearchContent() {
     setLeadAction(type);
     setActiveProperty({ id, name });
     setIsLeadOpen(true);
+  };
+
+  const handleReset = () => {
+    setSearchTerm('');
+    setSelectedBHK([]);
+    setIsVerifiedOnly(false);
+    setBudget([0, 500000000]);
   };
 
   return (
