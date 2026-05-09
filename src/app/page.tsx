@@ -81,6 +81,7 @@ import ReadyToMoveProperties from '@/components/property/ReadyToMoveProperties';
 import MostViewedToday from '@/components/property/MostViewedToday';
 import BestPlacesToLive from '@/components/locality/BestPlacesToLive';
 import PriceTrend from '@/components/locality/PriceTrend';
+import LocalityDemand from '@/components/locality/LocalityDemand';
 import RecentlyAdded from '@/components/property/RecentlyAdded';
 import { Separator } from '@/components/ui/separator';
 
@@ -419,6 +420,7 @@ export default function LandingPage() {
             <BestPlacesToLive />
 
             <PriceTrend />
+            <LocalityDemand />
             <RecentlyAdded />
 
             {/* BEYOND LISTINGS SECTION */}
@@ -540,7 +542,7 @@ export default function LandingPage() {
           <div className="lg:max-w-[75%] mx-auto">
             <Card className="bg-slate-950 text-white rounded-[3rem] p-8 md:p-12 relative overflow-hidden group border-none">
                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 rounded-full -mr-48 -mt-48 blur-[100px]" />
-               <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+               <div className="relative z-10 space-y-12">
                   <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
                      <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center border border-white/10 shrink-0">
                         <Brain className="w-8 h-8 text-primary" />
