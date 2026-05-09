@@ -36,7 +36,9 @@ import {
   ChevronDown,
   Clock,
   ExternalLink,
-  Plus
+  Plus,
+  Brain,
+  CheckCircle2
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -554,7 +556,7 @@ function SearchContent() {
                   </div>
                   <div className="space-y-2">
                      <h3 className="text-2xl font-black text-slate-900 uppercase">No Properties Found</h3>
-                     <p className="text-slate-500 max-w-sm mx-auto">We couldn't find any results matching your current intelligence matrix.</p>
+                     <p className="text-slate-500 max-sm mx-auto">We couldn't find any results matching your current intelligence matrix.</p>
                   </div>
                   <Button variant="outline" className="rounded-xl border-2 font-black uppercase text-[10px] tracking-widest px-8" onClick={handleReset}>Clear Filter Engine</Button>
                </div>
