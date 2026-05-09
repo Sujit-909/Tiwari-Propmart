@@ -42,7 +42,7 @@ export default function Navbar() {
       "fixed top-0 w-full z-50 transition-all duration-300",
       showSolid ? "bg-white/95 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-5"
     )}>
-      <div className="container mx-auto px-4 flex items-center justify-between">
+      <div className="container max-w-[1400px] mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20"><Sparkles className="text-white w-6 h-6" /></div>
           <span className={cn(
