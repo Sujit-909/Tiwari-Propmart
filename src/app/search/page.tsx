@@ -488,7 +488,7 @@ function SearchContent() {
                    <TableBody>
                       {filteredProperties.map((prop) => (
                         <TableRow key={prop.id} className="hover:bg-slate-50/50 transition-colors border-slate-100 group">
-                           <TableCell className="py-6 pl-10">
+                           <TableCell className="py-8 pl-10">
                               <div className="flex items-center gap-4">
                                  <div className="w-16 h-16 rounded-xl relative overflow-hidden shrink-0 border group-hover:scale-105 transition-transform">
                                     <Image src={prop.image} fill alt="P" className="object-cover" />
@@ -501,23 +501,23 @@ function SearchContent() {
                                  </div>
                               </div>
                            </TableCell>
-                           <TableCell className="py-6 text-center">
+                           <TableCell className="py-8 text-center">
                               <p className="font-black text-primary text-sm">₹ {prop.priceRange}</p>
                               <p className="text-[9px] font-bold text-slate-400 uppercase">₹ {prop.avgPrice}/sq.ft</p>
                            </TableCell>
-                           <TableCell className="py-6 text-center">
+                           <TableCell className="py-8 text-center">
                               <p className="font-bold text-slate-700 text-xs">{prop.config}</p>
                               <p className="text-[10px] text-slate-400">{prop.area}</p>
                            </TableCell>
                            <TableCell className="py-6 text-center font-bold text-slate-600 text-xs">
                               {prop.possession}
                            </TableCell>
-                           <TableCell className="py-6 text-center">
+                           <TableCell className="py-8 text-center">
                               <Badge className="bg-emerald-50 text-emerald-700 border-none font-black text-[9px] uppercase px-3 py-1 rounded-full">
                                  Verified
                               </Badge>
                            </TableCell>
-                           <TableCell className="py-6 pr-10 text-right">
+                           <TableCell className="py-8 pr-10 text-right">
                               <div className="flex justify-end gap-2">
                                  <button 
                                    onClick={() => toggleCompare(prop.id)}

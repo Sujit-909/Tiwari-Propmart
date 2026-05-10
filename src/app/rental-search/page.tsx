@@ -67,11 +67,6 @@ import {
   SelectTrigger, 
   SelectValue 
 } from '@/components/ui/select';
-import { Slider } from '@/components/ui/slider';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { toast } from '@/hooks/use-toast';
-import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 import { 
   Dialog, 
   DialogContent, 
@@ -80,6 +75,11 @@ import {
   DialogDescription,
   DialogClose
 } from '@/components/ui/dialog';
+import { Slider } from '@/components/ui/slider';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { toast } from '@/hooks/use-toast';
+import LeadCaptureDialog, { LeadActionType } from '@/components/shared/LeadCaptureDialog';
 
 // --- RENTAL MOCK DATA ---
 const RENTAL_PROPERTIES = [
@@ -160,7 +160,7 @@ function RentalSearchContent() {
   const [compareList, setCompareList] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
   const [selectedPropId, setSelectedPropId] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchTerm] = useState('');
   
   // Lead State
   const [isLeadOpen, setIsLeadOpen] = useState(false);
@@ -200,7 +200,7 @@ function RentalSearchContent() {
                     placeholder="Search by Locality, Building or Pincode..." 
                     className="h-11 pl-11 rounded-xl border-slate-100 bg-slate-50 focus:bg-white transition-all shadow-inner"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => setSearchTerm(e.target.value)}
                   />
                </div>
                <div className="flex bg-slate-100 p-1 rounded-xl border shrink-0">
@@ -411,7 +411,7 @@ function RentalSearchContent() {
           <div className="container px-4 max-w-7xl mx-auto py-12 animate-in fade-in duration-500">
              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {RENTAL_PROPERTIES.map(p => (
-                   <Card key={p.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white ring-1 ring-slate-100 flex flex-col h-full">
+                   <Card key={p.id} className="group overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[2.5rem] bg-white flex flex-col h-full">
                       <div className="relative aspect-[4/3] w-full overflow-hidden shrink-0">
                          <Image src={p.image} fill alt={p.name} className="object-cover group-hover:scale-110 transition-transform duration-700" />
                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

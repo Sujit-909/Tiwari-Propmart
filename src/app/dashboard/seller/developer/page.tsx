@@ -175,7 +175,9 @@ export default function DeveloperDashboard() {
                                   <p className="text-[10px] font-black text-slate-400 uppercase">Sales Index</p>
                                   <p className="text-sm font-black text-emerald-600">Strong</p>
                                </div>
-                               <Button variant="ghost" size="sm" className="rounded-xl font-black uppercase text-[10px] tracking-widest text-primary gap-2 hover:bg-primary/5">Project Analytics <ChevronRight className="w-3.5 h-3.5" /></Button>
+                               <Link href={`/new-projects/${prj.id}`}>
+                                  <Button variant="ghost" size="sm" className="rounded-xl font-black uppercase text-[10px] tracking-widest text-primary gap-2 hover:bg-primary/5">Project Analytics <ChevronRight className="w-3.5 h-3.5" /></Button>
+                               </Link>
                             </div>
                          </div>
                       </Card>
